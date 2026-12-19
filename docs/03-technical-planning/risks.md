@@ -1,0 +1,22 @@
+# Risk Register
+
+Phase: Technical Planning · Version: draft 1 (provisional) · Date: 2026-12-19
+Likelihood / Impact: L (low) · M (medium) · H (high). Owner = who decides or mitigates (the team lead for business/tech-stack decisions).
+
+| # | Risk | L | I | Mitigation | Owner | Linked |
+|---|------|---|---|------------|-------|--------|
+| R-01 | **Provisional foundation:** Analysis and Design were not approved before planning; any changed answer reworks specs and tasks | H | H | Review [05-provisional-decisions.md](../01-analysis/05-provisional-decisions.md) section D with the team lead **before implementation starts**; each decision lists its change impact | Project Owner → Team lead | Q-001…Q-033 |
+| R-02 | **Map provider undecided** (Q-010): OSM public tile servers are not allowed for production load; a Google/ArcGIS choice needs a different map layer and licence | M | H | Provider-neutral MapLibre config (ADR-003); demo-only warning when the default style is active; decide provider before production; budget a commercial/self-hosted tile source | Team lead | ADR-003, TASK-016/019/023 |
+| R-03 | **Hosting / Saudi regulation undecided** (Q-015): region, PDPL, NCA controls may exclude chosen services (e.g. a PostGIS-less managed DB) | M | H | Cloud-agnostic containers (ADR-010), PostGIS fallback noted in ADR-002, no real data in POC, record the final decision as an ADR | Team lead / Entity IT | ADR-002, ADR-010 |
+| R-04 | **Technology stack not mandated** (ADR-001): the entity or company may require .NET/Java | M | M | OpenAPI contract and domain rules are stack-neutral; only TASK-001…016 would change | Team lead | ADR-001 |
+| R-05 | **Duplicate rule too strict/loose** (10 m, warn-only): GPS accuracy on phones is often 5–20 m, so true duplicates may be missed or neighbours flagged | M | M | Radius is a setting (NFR-MAINT-001); warn-only never blocks; show distance; tune with real field data; consider accuracy-aware radius later | Product / Team lead | Q-011, TASK-014 |
+| R-06 | **10,000 → 50,000+ markers** exceed client clustering budget | L | M | Payload budget tests in TASK-013; vector-tile upgrade path (ADR-004) | Tech lead | NFR-PERF-001 |
+| R-07 | **Poor field connectivity**: no offline mode in scope (Q-018); lost form data on mobile | M | M | Online-only is a documented assumption; form keeps data on validation errors; session-expiry preserves URL; revisit if field tests show a need | Product | Q-018 |
+| R-08 | **Arabic search quality** (normalisation, morphology) disappoints users | M | M | Documented normalisation (RULE-022); test fixtures with variants; trigram substring match; review with real names | QA | TASK-012 |
+| R-09 | **Mixed-direction text bugs** (RTL/LTR) in names, numbers, coordinates | M | M | `dir=auto`, isolated LTR codes, visual review of all 14 screens in both languages (TC-127), Arabic-speaking reviewer in the loop | QA / Design | ADR-009 |
+| R-10 | **Image risks:** EXIF GPS leakage, malicious files, storage growth (~4 GB per 10,000 images) | M | M | Re-encode + strip metadata (TASK-008), size cap, lifecycle/backups, thumbnails | Tech lead | NFR-SEC-005 |
+| R-11 | **Last-admin lockout / credential bootstrap**: only one initial admin created from env vars | L | H | Last-admin rule (RULE-023), documented recovery runbook (`create admin` command in TASK-031), seed passwords never used outside demo | Tech lead | TASK-006, TASK-031 |
+| R-12 | **Security of the POC exposed to the internet** with demo data and demo accounts | M | M | Demo-only banner, unique strong demo passwords from secrets, rate limits, no real data, ZAP baseline before sharing the URL | Tech lead | NFR-SEC-006 |
+| R-13 | **Quality reviewer role unknown** – gates cannot be approved as defined | H | M | Owner names the reviewer (STATUS.md open item 1) | Project Owner | PROCESS.md |
+| R-14 | **Estimate uncertainty:** 101 ideal days assumes one developer, no rework, and no integration surprises (maps, GPS on iOS, image handling) | M | M | Iteration plan (tasks/README.md), early spike inside S2 for GPS/camera on real iOS and Android, re-estimate after S1 | Tech lead | tasks/README.md |
+| R-15 | **Scope growth** (maintenance workflows, import/export, SSO, offline) is likely once stakeholders see the POC | H | M | Out-of-scope decisions are written down (Q-006, Q-013, Q-014, Q-016, Q-018); change requests via `change-requests.md` | Project Owner | PROCESS.md |

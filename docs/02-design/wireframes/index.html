@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoAssets – Wireframes (provisional)</title>
+<style>
+:root{--pri:#1D4E89;--ink:#1f2937;--mut:#6b7280;--line:#d1d5db;--bg:#f3f4f6;--card:#fff;--good:#1B7F4B;--maint:#9A5B00;--out:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",Tahoma,Arial,sans-serif}
+#bar{position:sticky;top:0;z-index:50;background:#111827;color:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 16px}
+#bar b{font-size:15px}
+#bar .grp{display:flex;gap:4px;align-items:center}
+#bar button{background:#374151;color:#fff;border:0;border-radius:6px;padding:5px 11px;cursor:pointer;font:inherit}
+#bar button.on{background:#2563eb}
+#bar select{padding:5px;border-radius:6px;border:0;font:inherit}
+#note{background:#fef3c7;border-bottom:1px solid #f59e0b;padding:8px 16px;font-size:13px}
+main{padding:16px;max-width:1180px;margin:0 auto}
+section.scr{background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 28px;padding:16px}
+section.scr h2{margin:0 0 2px;font-size:18px}
+section.scr .meta{color:var(--mut);font-size:12.5px;margin-bottom:10px}
+section.scr .states{font-size:12.5px;color:#374151;background:#f9fafb;border:1px dashed var(--line);border-radius:6px;padding:6px 10px;margin:10px 0 0}
+.row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.lbl{font-size:12px;color:var(--mut);margin:6px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.dwrap{width:100%;position:relative;overflow:hidden}
+.frame{background:#fff;border:1px solid #9ca3af;border-radius:8px;overflow:hidden;position:relative}
+.frame.d{width:1100px;height:620px;transform-origin:top left}
+.frame.m{width:360px;height:700px;border:6px solid #374151;border-radius:26px}
+.mwrap{flex:0 0 auto}
+/* shell */
+.top{height:52px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 20px}
+.top .brand{font-weight:700;color:var(--pri);font-size:16px}
+.top a{color:var(--ink);text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent}
+.top a.act{color:var(--pri);border-color:var(--pri);font-weight:600}
+.sp{flex:1}
+.pill{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;background:#fff}
+.body{height:calc(100% - 52px);position:relative}
+.mhead{height:48px;background:var(--pri);color:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:600}
+.mhead .pill{background:transparent;color:#fff;border-color:#9bb3d1}
+.mbody{height:calc(100% - 48px - 58px);position:relative;overflow:hidden}
+.mbody.noTabs{height:calc(100% - 48px)}
+.tabs{position:absolute;bottom:0;inset-inline:0;height:58px;border-top:1px solid var(--line);background:#fff;display:flex}
+.tabs div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;color:var(--mut);gap:2px}
+.tabs div.act{color:var(--pri);font-weight:700}
+.tabs i{width:22px;height:22px;border:2px solid currentColor;border-radius:6px;display:block}
+.fab{position:absolute;inset-inline-end:14px;bottom:72px;width:52px;height:52px;border-radius:50%;background:var(--pri);color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.3);z-index:5}
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--pri);background:var(--pri);color:#fff;border-radius:8px;padding:8px 14px;font:inherit;min-height:40px}
+.btn.sec{background:#fff;color:var(--pri)}
+.btn.dng{background:var(--out);border-color:var(--out)}
+.btn.blk{width:100%}
+.btn.sm{padding:4px 10px;min-height:30px;font-size:13px}
+.in{border:1px solid #9ca3af;border-radius:8px;padding:8px 10px;background:#fff;min-height:40px;color:#374151;display:flex;align-items:center;gap:6px}
+.in.err{border-color:var(--out);background:#fef2f2}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}
+.fld .h{font-size:12px;color:var(--mut);margin-top:3px}
+.fld .e{font-size:12px;color:var(--out);margin-top:3px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--c);border-radius:999px;padding:1px 9px 1px 6px;font-size:12px;color:#111;background:color-mix(in srgb,var(--c) 12%,#fff);white-space:nowrap}
+.fchip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;background:#fff}
+.fchip.on{background:#dbeafe;border-color:var(--pri)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;border-bottom:1px solid #e5e7eb;text-align:start;font-size:13px}
+th{background:#f9fafb;font-weight:600}
+.pad{padding:16px}
+.h1{font-size:20px;font-weight:700;margin:0 0 10px}
+.muted{color:var(--mut)}
+.banner{border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+.banner.warn{background:#fef9c3;border:1px solid #eab308}
+.banner.err{background:#fef2f2;border:1px solid var(--out)}
+.banner.ok{background:#ecfdf5;border:1px solid var(--good)}
+.dim{position:absolute;inset:0;background:rgba(17,24,39,.5);display:flex;align-items:center;justify-content:center;z-index:20}
+.dim.sheet{align-items:flex-end}
+.dlg{background:#fff;border-radius:12px;padding:16px;width:460px;max-width:92%}
+.sheet .dlg{width:100%;max-width:100%;border-radius:16px 16px 0 0}
+/* map */
+.map{position:relative;background:#e8eef0;overflow:hidden;width:100%;height:100%}
+.map svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.mk{position:absolute;transform:translate(-50%,-50%);line-height:0}
+.cl{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:var(--pri);color:#fff;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.ring{position:absolute;transform:translate(-50%,-50%);border:3px solid #f59e0b;border-radius:50%;width:40px;height:40px}
+.pin{position:absolute;transform:translate(-50%,-100%);line-height:0}
+.mctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.mctl div{width:36px;height:36px;background:#fff;border:1px solid #9ca3af;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.legend{position:absolute;left:10px;bottom:22px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;display:flex;flex-direction:column;gap:3px}
+.legend span{display:flex;align-items:center;gap:6px}
+.attr{position:absolute;right:4px;bottom:2px;font-size:10px;color:#4b5563;background:rgba(255,255,255,.7);padding:0 4px}
+.panel{width:320px;border-inline-end:1px solid var(--line);height:100%;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.split{display:flex;height:100%}
+.split>.grow{flex:1;position:relative;min-width:0}
+.li{padding:9px 12px;border-bottom:1px solid #eee;display:flex;gap:8px;align-items:center}
+.li .t{flex:1;min-width:0}
+.li .t b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .t small{color:var(--mut)}
+.bar{height:10px;background:#dbeafe;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri)}
+.tile{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}
+.tile .n{font-size:28px;font-weight:700}
+.ph{background:repeating-linear-gradient(45deg,#e5e7eb,#e5e7eb 8px,#f3f4f6 8px,#f3f4f6 16px);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#6b7280;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hide-d .dsec,.hide-m .msec{display:none}
+</style>
+</head>
+<body>
+<div id="bar">
+  <b>GeoAssets wireframes</b>
+  <span class="grp" id="gLang"></span>
+  <span class="grp" id="gRole"></span>
+  <span class="grp" id="gView"></span>
+  <select id="jump"></select>
+</div>
+<div id="note">PROVISIONAL – based on Analysis draft 1 and provisional answers. Low-fidelity: layout, content and states, not final visual design. Sample names are entered text and are intentionally not translated (RULE-019). Use the toolbar: language (RTL/LTR), role (Admin/Viewer), device.</div>
+<main id="app"></main>
+
+<script>
+let lang='ar', role='admin', view='both';
+const S={
+ brand:{en:'GeoAssets',ar:'جيو أسيتس'},
+ nav_map:{en:'Map',ar:'الخريطة'},nav_assets:{en:'Assets',ar:'الأصول'},nav_dash:{en:'Dashboard',ar:'لوحة المؤشرات'},nav_admin:{en:'Administration',ar:'الإدارة'},nav_more:{en:'More',ar:'المزيد'},
+ cat:{en:'Categories',ar:'التصنيفات'},users:{en:'Users',ar:'المستخدمون'},deleted:{en:'Deleted assets',ar:'الأصول المحذوفة'},
+ user_name:{en:'Sara Alharbi',ar:'سارة الحربي'},role_admin:{en:'System Admin',ar:'مدير النظام'},role_viewer:{en:'Viewer',ar:'مستخدم الاستعراض'},
+ signin:{en:'Sign in',ar:'تسجيل الدخول'},signout:{en:'Sign out',ar:'تسجيل الخروج'},chpw:{en:'Change password',ar:'تغيير كلمة المرور'},
+ email:{en:'Email',ar:'البريد الإلكتروني'},password:{en:'Password',ar:'كلمة المرور'},
+ login_err:{en:'Email or password is incorrect.',ar:'البريد الإلكتروني أو كلمة المرور غير صحيحة.'},
+ newpw:{en:'Set a new password',ar:'تعيين كلمة مرور جديدة'},newpw_why:{en:'You signed in with a temporary password. Choose your own to continue.',ar:'سجّلت الدخول بكلمة مرور مؤقتة. اختر كلمة مرور خاصة بك للمتابعة.'},
+ newpw1:{en:'New password',ar:'كلمة المرور الجديدة'},newpw2:{en:'Confirm new password',ar:'تأكيد كلمة المرور'},save:{en:'Save',ar:'حفظ'},cancel:{en:'Cancel',ar:'إلغاء'},
+ pol1:{en:'At least 10 characters',ar:'10 أحرف على الأقل'},pol2:{en:'Contains a letter and a digit',ar:'تحتوي على حرف ورقم'},pol3:{en:'Different from the temporary password',ar:'تختلف عن كلمة المرور المؤقتة'},
+ search_ph:{en:'Search number, name or notes',ar:'ابحث بالرقم أو الاسم أو الملاحظات'},
+ f_cat:{en:'Category',ar:'التصنيف'},f_status:{en:'Status',ar:'الحالة'},f_date:{en:'Registration date',ar:'تاريخ التسجيل'},filters:{en:'Filters',ar:'التصفية'},clear:{en:'Clear filters',ar:'مسح التصفية'},apply:{en:'Apply',ar:'تطبيق'},
+ results:{en:'results',ar:'نتيجة'},add:{en:'Add asset',ar:'إضافة أصل'},view_list:{en:'List',ar:'قائمة'},view_map:{en:'Map',ar:'خريطة'},
+ status_good:{en:'Good condition',ar:'بحالة جيدة'},status_maint:{en:'Needs maintenance',ar:'يحتاج إلى صيانة'},status_out:{en:'Out of service',ar:'خارج الخدمة'},
+ cat_LP:{en:'Light pole',ar:'عمود إنارة'},cat_TR:{en:'Trees',ar:'أشجار'},cat_SG:{en:'Signs',ar:'لوحات إرشادية'},
+ legend:{en:'Legend',ar:'دليل الرموز'},view_details:{en:'View details',ar:'عرض التفاصيل'},edit:{en:'Edit',ar:'تعديل'},del:{en:'Delete',ar:'حذف'},
+ th_no:{en:'Number',ar:'الرقم'},th_name:{en:'Name',ar:'الاسم'},th_cat:{en:'Category',ar:'التصنيف'},th_status:{en:'Status',ar:'الحالة'},th_date:{en:'Registered',ar:'تاريخ التسجيل'},
+ page:{en:'Page 1 of 400 · 25 per page',ar:'صفحة 1 من 400 · 25 في الصفحة'},total:{en:'10,000 assets',ar:'10,000 أصل'},
+ d_loc:{en:'Location',ar:'الموقع'},d_notes:{en:'Notes',ar:'الملاحظات'},d_ref:{en:'Entity reference',ar:'رقم مرجعي للجهة'},d_regdate:{en:'Registration date',ar:'تاريخ التسجيل'},d_by:{en:'Created by',ar:'أنشأه'},d_upd:{en:'Last updated by',ar:'آخر تحديث بواسطة'},
+ hist:{en:'Status history',ar:'سجل الحالة'},hist_init:{en:'Registered as',ar:'تسجيل أولي بحالة'},open_map:{en:'Open in map',ar:'فتح في الخريطة'},
+ notes_txt:{en:'Pole leaning slightly after the storm. Check base bolts.',ar:'العمود مائل قليلًا بعد العاصفة. يُرجى فحص مسامير القاعدة.'},
+ f_title:{en:'Register asset',ar:'تسجيل أصل'},f_title_edit:{en:'Edit asset',ar:'تعديل أصل'},f_no:{en:'Asset number',ar:'رقم الأصل'},f_no_h:{en:'Generated on save',ar:'يُنشأ عند الحفظ'},f_name:{en:'Name',ar:'الاسم'},f_photo:{en:'Photo',ar:'الصورة'},f_take:{en:'Take photo or choose file',ar:'التقاط صورة أو اختيار ملف'},f_photo_h:{en:'JPG or PNG, up to 5 MB',ar:'JPG أو PNG حتى 5 ميجابايت'},
+ f_loc_h:{en:'Tap the map to place the pin, or drag it.',ar:'اضغط على الخريطة لوضع الدبوس أو اسحبه.'},use_loc:{en:'Use my location',ar:'استخدم موقعي'},coords:{en:'Lat 24.713600, Lng 46.675300',ar:'خط العرض 24.713600، خط الطول 46.675300'},
+ req:{en:'This field is required.',ar:'هذا الحقل مطلوب.'},req_note:{en:'* required',ar:'* حقل مطلوب'},loc_req:{en:'Choose the asset location on the map.',ar:'حدّد موقع الأصل على الخريطة.'},
+ outside:{en:'This location is outside the Kingdom. You can still save.',ar:'هذا الموقع خارج المملكة. يمكنك الحفظ مع ذلك.'},
+ nb_title:{en:'Assets already exist within 10 m',ar:'توجد أصول على بُعد 10 م أو أقل'},nb_sub:{en:'Check that this is not the same asset before saving.',ar:'تأكد أنه ليس الأصل نفسه قبل الحفظ.'},
+ same_cat:{en:'Same category',ar:'نفس التصنيف'},view:{en:'View',ar:'عرض'},adjust:{en:'Cancel – adjust location',ar:'إلغاء – تعديل الموقع'},cont:{en:'Continue anyway',ar:'متابعة على أي حال'},cont_tick:{en:'I confirm this is a different asset',ar:'أؤكد أنه أصل مختلف'},
+ del_title:{en:'Delete LP-000123?',ar:'حذف LP-000123؟'},del_msg:{en:'It will be hidden from the map, list and dashboard. An Admin can restore it.',ar:'سيتم إخفاؤه من الخريطة والقائمة ولوحة المؤشرات، ويمكن لمدير النظام استرجاعه.'},
+ th_deleted_on:{en:'Deleted on',ar:'تاريخ الحذف'},th_deleted_by:{en:'Deleted by',ar:'حذفه'},restore:{en:'Restore',ar:'استرجاع'},del_note:{en:'Asset numbers are never reused after deletion.',ar:'لا يُعاد استخدام أرقام الأصول بعد الحذف.'},
+ th_code:{en:'Code',ar:'الرمز'},th_nar:{en:'Arabic name',ar:'الاسم بالعربية'},th_nen:{en:'English name',ar:'الاسم بالإنجليزية'},th_count:{en:'Assets',ar:'عدد الأصول'},th_state:{en:'State',ar:'الحالة'},active:{en:'Active',ar:'نشط'},inactive:{en:'Inactive',ar:'غير نشط'},
+ new_cat:{en:'New category',ar:'تصنيف جديد'},deact:{en:'Deactivate',ar:'إيقاف'},code_locked:{en:'Code is locked because assets use this category.',ar:'الرمز مقفل لأن أصولًا تستخدم هذا التصنيف.'},cat_blocked:{en:'This category is used by assets. Deactivate it instead.',ar:'هذا التصنيف مستخدم في أصول. قم بإيقافه بدلًا من حذفه.'},
+ th_email:{en:'Email',ar:'البريد'},th_role:{en:'Role',ar:'الدور'},th_last:{en:'Last sign-in',ar:'آخر دخول'},new_user:{en:'New user',ar:'مستخدم جديد'},tmp_pw:{en:'Temporary password',ar:'كلمة مرور مؤقتة'},gen:{en:'Generate',ar:'إنشاء'},last_admin:{en:'The last active System Admin cannot be deactivated or changed.',ar:'لا يمكن إيقاف آخر مدير نظام نشط أو تغيير دوره.'},
+ total_assets:{en:'Total assets',ar:'إجمالي الأصول'},by_cat:{en:'Assets by category',ar:'الأصول حسب التصنيف'},by_status:{en:'Assets by status',ar:'الأصول حسب الحالة'},refreshed:{en:'Updated just now',ar:'آخر تحديث الآن'},refresh:{en:'Refresh',ar:'تحديث'},
+ forbidden:{en:"You don't have permission to view this page.",ar:'ليست لديك صلاحية لعرض هذه الصفحة.'},notfound:{en:'Page not found',ar:'الصفحة غير موجودة'},nf_msg:{en:'The asset may have been deleted.',ar:'ربما تم حذف الأصل.'},expired:{en:'Your session expired. Sign in again to continue.',ar:'انتهت جلسة العمل. سجّل الدخول مرة أخرى للمتابعة.'},to_map:{en:'Go to the map',ar:'العودة إلى الخريطة'},
+ offline:{en:'No connection. Changes are not saved.',ar:'لا يوجد اتصال. لن يتم حفظ التغييرات.'},lang_switch:{en:'العربية',ar:'English'},
+ empty:{en:'No assets match your search.',ar:'لا توجد أصول مطابقة للبحث.'},gen_note:{en:'Admin-only items are marked *',ar:'العناصر الخاصة بمدير النظام مؤشّر عليها *'},
+ shell_note:{en:'Content area',ar:'منطقة المحتوى'},
+ from:{en:'from',ar:'من'},to:{en:'to',ar:'إلى'}
+};
+const t=k=>S[k]?S[k][lang]:k;
+const adm=h=>role==='admin'?h:'';
+const ST={good:{c:'#1B7F4B',k:'status_good'},needs_maintenance:{c:'#9A5B00',k:'status_maint'},out_of_service:{c:'#B3261E',k:'status_out'}};
+const A=[
+ {n:'LP-000123',name:'عمود إنارة – طريق الملك فهد',cat:'LP',st:'good',date:'12/10/2026'},
+ {n:'TR-000045',name:'Date palm – Olaya St',cat:'TR',st:'needs_maintenance',date:'03/11/2026'},
+ {n:'SG-000008',name:'لوحة إرشادية – مخرج 14',cat:'SG',st:'out_of_service',date:'21/11/2026'},
+ {n:'LP-000124',name:'Pole near Al Nakheel Park',cat:'LP',st:'good',date:'12/10/2026'},
+ {n:'TR-000046',name:'نخلة – شارع العليا',cat:'TR',st:'good',date:'05/11/2026'}];
+const bdi=x=>`<bdi dir="ltr">${x}</bdi>`;
+const ent=x=>`<span dir="auto">${x}</span>`;
+function sym(st,s=18){const c=ST[st].c;
+ if(st==='good')return `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="${c}" stroke="#fff" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+ if(st==='needs_maintenance')return `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 2L22.5 21H1.5Z" fill="${c}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18" r="1.5" fill="#fff"/></svg>`;
+ return `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="${c}" stroke="#fff" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`;}
+const chip=st=>`<span class="chip" style="--c:${ST[st].c}">${sym(st,14)} ${t(ST[st].k)}</span>`;
+const catn=c=>t('cat_'+c);
+function fld(l,inner,h,e,req){return `<div class="fld"><label>${t(l)}${req?' *':''}</label>${inner}${h?`<div class="h">${t(h)}</div>`:''}${e?`<div class="e">${t(e)}</div>`:''}</div>`;}
+const inp=(txt,cls='')=>`<div class="in ${cls}">${txt}</div>`;
+function mapbg(){return `<svg class="bg" viewBox="0 0 400 300" preserveAspectRatio="none"><rect width="400" height="300" fill="#e8eef0"/><path d="M0 220C80 190 150 240 240 200S360 150 400 170" stroke="#fff" stroke-width="9" fill="none"/><path d="M90 0C110 90 150 140 130 300" stroke="#fff" stroke-width="7" fill="none"/><path d="M300 0C280 80 330 160 300 300" stroke="#fff" stroke-width="6" fill="none"/><path d="M0 90H400" stroke="#f6f8f8" stroke-width="4"/><rect x="170" y="40" width="70" height="46" fill="#d5e8d4"/><path d="M0 270C100 250 200 285 400 250" stroke="#cfe0f2" stroke-width="12" fill="none"/></svg>`;}
+function mk(st,x,y,s=26){return `<span class="mk" style="left:${x}%;top:${y}%">${sym(st,s)}</span>`;}
+function cl(n,x,y,s=38){return `<span class="cl" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px">${n}</span>`;}
+function mapMarkers(m){return cl('1,284',22,34,46)+cl('326',60,28,42)+cl('48',78,64,36)+cl('12',38,70,30)+mk('good',48,52,m?32:26)+mk('needs_maintenance',55,56,m?32:26)+mk('out_of_service',44,60,m?32:26)+mk('good',68,44)+mk('good',30,52);}
+function legend(){return `<div class="legend"><b>${t('legend')}</b>${Object.keys(ST).map(s=>`<span>${sym(s,16)} ${t(ST[s].k)}</span>`).join('')}</div>`;}
+function mctl(top){return `<div class="mctl"${top?` style="top:${top}"`:''}><div>+</div><div>−</div><div>◎</div></div>`;}
+function mapBox(inner,withLegend=true){return `<div class="map">${mapbg()}${inner}${mctl()}${withLegend?legend():''}<span class="attr">© Map provider</span></div>`;}
+function shell(dev,active,content,opt={}){
+ if(dev==='d'){
+  const L=(k,a)=>`<a class="${a===active?'act':''}">${t(k)}</a>`;
+  return `<div class="top"><span class="brand">${t('brand')}</span>${L('nav_map','map')}${L('nav_assets','assets')}${adm(L('nav_dash','dash').replace('</a>',' *</a>'))}${adm(L('nav_admin','admin').replace('</a>',' * ▾</a>'))}<span class="sp"></span><span class="pill">${t('lang_switch')}</span><span class="pill">👤 ${t('user_name')} · ${t(role==='admin'?'role_admin':'role_viewer')} ▾</span></div><div class="body">${content}</div>`;
+ }
+ const T=(k,a)=>`<div class="${a===active?'act':''}"><i></i>${t(k)}</div>`;
+ return `<div class="mhead"><span>${opt.title||t('brand')}</span><span class="sp"></span><span class="pill">${t('lang_switch')}</span></div><div class="mbody">${content}</div><div class="tabs">${T('nav_map','map')}${T('nav_assets','assets')}${adm(T('nav_dash','dash'))}${T('nav_more','more')}</div>${opt.fab&&role==='admin'?'<div class="fab">+</div>':''}`;
+}
+const frameD=(h,extra='')=>`<div class="dwrap"><div class="frame d" dir="${lang==='ar'?'rtl':'ltr'}" ${extra}>${h}</div></div>`;
+const frameM=(h,hh)=>`<div class="mwrap"><div class="frame m" dir="${lang==='ar'?'rtl':'ltr'}" style="${hh?`height:${hh}px`:''}">${h}</div></div>`;
+function searchbar(){return `<div class="in" style="margin:10px">🔍 ${t('search_ph')}</div>`;}
+function filterChips(){return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 10px 8px"><span class="fchip on">${t('f_cat')}: ${catn('LP')} ✕</span><span class="fchip">${t('f_status')} ▾</span><span class="fchip">${t('f_date')} ▾</span></div>`;}
+function listItems(n){return A.slice(0,n).map(a=>`<div class="li">${sym(a.st,22)}<div class="t"><b>${bdi(a.n)} · ${ent(a.name)}</b><small>${catn(a.cat)}</small></div></div>`).join('');}
+function card(){const a=A[0];return `<div class="card" style="box-shadow:0 4px 14px rgba(0,0,0,.25)"><div style="display:flex;gap:10px"><div class="ph" style="width:64px;height:64px">IMG</div><div style="flex:1"><b>${bdi(a.n)}</b> ${chip(a.st)}<div>${ent(a.name)}</div><small class="muted">${catn(a.cat)}</small></div></div><div style="display:flex;gap:8px;margin-top:10px"><span class="btn sm">${t('view_details')}</span>${adm(`<span class="btn sm sec">${t('edit')}</span>`)}</div></div>`;}
+
+const SCR=[];
+function def(id,title,feats,sd,sm,states,hm,ov){SCR.push({id,title,feats,sd,sm,states,hm,ov});}
+
+def('SCR-001','Login','FEAT-001, FEAT-017',
+ ()=>`<div style="height:100%;background:#eef2f7;display:flex;align-items:center;justify-content:center;position:relative"><span class="pill" style="position:absolute;top:14px;inset-inline-end:16px">${t('lang_switch')}</span><div class="card" style="width:380px"><div class="h1" style="color:var(--pri)">${t('brand')}</div><div class="banner err">${t('login_err')}</div>${fld('email',inp('name@example.com'))}${fld('password',inp('••••••••••')+'')}<span class="btn blk">${t('signin')}</span></div></div>`,
+ ()=>`<div style="height:100%;background:#eef2f7;padding:16px;position:relative"><span class="pill" style="position:absolute;top:14px;inset-inline-end:16px">${t('lang_switch')}</span><div style="margin-top:70px" class="card"><div class="h1" style="color:var(--pri)">${t('brand')}</div>${fld('email',inp('name@example.com'))}${fld('password',inp('••••••••••'))}<span class="btn blk">${t('signin')}</span></div></div>`,
+ 'default · submitting · error (generic message) · too many attempts (locked N minutes) · already signed in → redirect');
+
+def('SCR-002','Set new password','FEAT-001',
+ ()=>`<div style="height:100%;background:#eef2f7;display:flex;align-items:center;justify-content:center"><div class="card" style="width:420px"><div class="h1">${t('newpw')}</div><p class="muted">${t('newpw_why')}</p>${fld('newpw1',inp('••••••••••'))}${fld('newpw2',inp(''))}<div style="font-size:12.5px;margin-bottom:10px">✔ ${t('pol1')}<br>✔ ${t('pol2')}<br>✖ ${t('pol3')}</div><span class="btn blk">${t('save')}</span></div></div>`,
+ ()=>`<div style="height:100%;background:#eef2f7;padding:16px"><div class="card" style="margin-top:40px"><div class="h1">${t('newpw')}</div><p class="muted">${t('newpw_why')}</p>${fld('newpw1',inp('••••••••••'))}${fld('newpw2',inp(''))}<div style="font-size:12.5px;margin-bottom:10px">✔ ${t('pol1')}<br>✔ ${t('pol2')}<br>✖ ${t('pol3')}</div><span class="btn blk">${t('save')}</span></div></div>`,
+ 'default · policy not met (checklist) · mismatch · saved → Map. No navigation until done.');
+
+def('SCR-003','App shell and navigation','FEAT-002, FEAT-017, FEAT-018',
+ ()=>shell('d','map',`<div class="pad"><div class="banner warn">${t('offline')}</div><div class="card" style="position:absolute;top:8px;inset-inline-end:20px;width:240px;z-index:3"><b>${t('user_name')}</b><div class="muted">${t(role==='admin'?'role_admin':'role_viewer')}</div><hr><div>${t('chpw')}</div><div style="margin-top:6px">${t('signout')}</div></div><p class="muted">${t('shell_note')} · ${t('gen_note')}</p></div>`),
+ ()=>shell('m','more',`<div class="pad"><div class="banner warn">${t('offline')}</div><div class="card"><b>${t('user_name')}</b><div class="muted">${t(role==='admin'?'role_admin':'role_viewer')}</div></div><div class="li">${t('chpw')}</div>${adm(`<div class="li">${t('cat')} *</div><div class="li">${t('users')} *</div><div class="li">${t('deleted')} *</div>`)}<div class="li">${t('lang_switch')}</div><div class="li">${t('signout')}</div></div>`,{title:t('nav_more')}),
+ 'Admin-only entries (*) disappear for Viewer · active item highlighted · offline banner · language switch keeps place and form data');
+
+def('SCR-004','Map (home) with search, filters, legend, marker card','FEAT-010, FEAT-011, FEAT-014',
+ ()=>shell('d','map',`<div class="split"><div class="panel">${searchbar()}${filterChips()}<div style="padding:0 12px 6px;display:flex;align-items:center"><span class="muted">1,284 ${t('results')}</span><span class="sp"></span><span class="muted" style="text-decoration:underline">${t('clear')}</span></div><div style="overflow:hidden;flex:1">${listItems(5)}${listItems(5)}</div>${adm(`<div style="padding:10px"><span class="btn blk">＋ ${t('add')} *</span></div>`)}</div><div class="grow">${mapBox(mapMarkers(false)+`<div style="position:absolute;left:46%;top:58%;transform:translate(-50%,0);width:300px;z-index:4">${card()}</div>`)}</div></div>`),
+ ()=>shell('m','map',`<div class="map">${mapbg()}${mapMarkers(true)}<div style="position:absolute;top:8px;inset-inline:8px;display:flex;gap:6px"><div class="in" style="flex:1">🔍 ${t('search_ph')}</div><span class="btn sec" style="padding:8px 10px">⚙ <sup>1</sup></span></div><div style="position:absolute;top:62px;inset-inline-start:8px"><span class="pill" style="background:#fff">${t('view_list')} ⇄ ${t('view_map')}</span></div>${mctl('108px')}<div class="legend" style="bottom:150px;left:8px;padding:4px 8px"><span>${sym('good',14)} ${sym('needs_maintenance',14)} ${sym('out_of_service',14)}</span></div><div style="position:absolute;bottom:8px;inset-inline:8px;z-index:4">${card()}</div></div>`,{fab:true}),
+ 'loading · results · no results (empty state + Clear filters) · base map unavailable (message + list stays) · filters active (chips) · cluster tap → zoom · marker tap → card');
+
+def('SCR-005','Assets list','FEAT-014, FEAT-015',
+ ()=>shell('d','assets',`<div class="pad"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div class="in" style="flex:1">🔍 ${t('search_ph')}</div><span class="fchip">${t('f_cat')} ▾</span><span class="fchip">${t('f_status')} ▾</span><span class="fchip">${t('f_date')} ▾</span>${adm(`<span class="btn">＋ ${t('add')} *</span>`)}</div><table><tr><th>${t('th_no')} ↕</th><th>${t('th_name')} ↕</th><th>${t('th_cat')} ↕</th><th>${t('th_status')} ↕</th><th>${t('th_date')} ↓</th></tr>${A.map(a=>`<tr><td>${bdi(a.n)}</td><td>${ent(a.name)}</td><td>${catn(a.cat)}</td><td>${chip(a.st)}</td><td>${bdi(a.date)}</td></tr>`).join('')}</table><div style="display:flex;justify-content:space-between;margin-top:10px" class="muted"><span>${t('total')}</span><span>◀ ${t('page')} ▶</span></div></div>`),
+ ()=>shell('m','assets',`<div style="padding:10px"><div style="display:flex;gap:6px"><div class="in" style="flex:1">🔍 ${t('search_ph')}</div><span class="btn sec" style="padding:8px 10px">⚙</span></div><div class="muted" style="margin:6px 0">${t('total')}</div>${A.slice(0,4).map(a=>`<div class="card" style="margin-bottom:8px;padding:10px"><b>${bdi(a.n)}</b> ${chip(a.st)}<div>${ent(a.name)}</div><small class="muted">${catn(a.cat)} · ${bdi(a.date)}</small></div>`).join('')}</div>`,{fab:true}),
+ 'loading · results · no assets yet (Add asset for Admin) · no match (Clear filters) · page size 25/50/100 · sort by number/name/category/status/date');
+
+def('SCR-006','Asset details (with status history)','FEAT-006, FEAT-007, FEAT-008, FEAT-009',
+ ()=>{const a=A[0];return shell('d','assets',`<div class="pad"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><div class="h1" style="margin:0">${bdi(a.n)} · ${ent(a.name)}</div>${chip(a.st)}<span class="sp"></span>${adm(`<span class="btn sec">${t('edit')} *</span><span class="btn dng">${t('del')} *</span>`)}</div><div class="grid2"><div><div class="ph" style="height:200px">IMG</div><div class="fld" style="margin-top:12px"><label>${t('d_notes')}</label>${ent(t('notes_txt'))}</div><div class="fld"><label>${t('d_ref')}</label>${bdi('MUN-5521')}</div><div class="fld"><label>${t('th_cat')}</label>${catn(a.cat)}</div><div class="fld"><label>${t('d_regdate')}</label>${bdi(a.date)}</div><div class="muted" style="font-size:12px">${t('d_by')}: ${t('user_name')} · ${t('d_upd')}: ${t('user_name')}</div></div><div><div class="fld"><label>${t('d_loc')}</label><div style="height:150px">${mapBox(mk('good',50,50,30),false)}</div><div class="h">${bdi('24.713600, 46.675300')} · <u>${t('open_map')}</u></div></div><div class="fld"><label>${t('hist')}</label><div class="li">${sym('needs_maintenance',16)}<div class="t"><b>${t('from')} ${t('status_good')} ${t('to')} ${t('status_maint')}</b><small>${bdi('03/11/2026 14:20')} · ${t('user_name')}</small></div></div><div class="li">${sym('good',16)}<div class="t"><b>${t('hist_init')} ${t('status_good')}</b><small>${bdi('12/10/2026 09:05')} · ${t('user_name')}</small></div></div></div></div></div></div>`);},
+ ()=>{const a=A[0];return shell('m','assets',`<div style="padding:12px;overflow:hidden;height:100%"><div class="ph" style="height:130px">IMG</div><div class="h1" style="margin-top:10px">${bdi(a.n)}</div><div>${ent(a.name)} ${chip(a.st)}</div><div style="height:90px;margin:10px 0">${mapBox(mk('good',50,50,30),false)}</div><div class="fld"><label>${t('d_notes')}</label>${ent(t('notes_txt'))}</div><div class="li">${sym('needs_maintenance',16)}<div class="t"><b>${t('from')} ${t('status_good')} ${t('to')} ${t('status_maint')}</b><small>${bdi('03/11/2026')}</small></div></div>${adm(`<div style="display:flex;gap:8px;margin-top:8px"><span class="btn sec" style="flex:1">${t('edit')} *</span><span class="btn dng" style="flex:1">${t('del')} *</span></div>`)}</div>`,{title:t('nav_assets')});},
+ 'loading · loaded · no image (placeholder) · not found → SCR-014 for Viewer · Admin sees "Deleted" banner + Restore for a deleted asset · Edit/Delete only for Admin');
+
+function formFields(dev,edit){
+ const loc=`<div style="height:${dev==='d'?280:200}px;position:relative">${mapBox(mk('good',40,45,24)+mk('good',60,55,24)+`<span class="ring" style="left:60%;top:55%"></span><span class="pin"><svg width="34" height="44" viewBox="0 0 24 32"><path d="M12 1C6 1 2 5.5 2 11c0 7 10 20 10 20s10-13 10-20C22 5.5 18 1 12 1z" fill="#1D4E89" stroke="#fff" stroke-width="2"/><circle cx="12" cy="11" r="4" fill="#fff"/></svg></span>`.replace('class="pin"','class="pin" style="left:57%;top:50%"'),false)}</div><div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="btn sec sm">◎ ${t('use_loc')}</span><span class="muted" style="font-size:12px">${bdi(t('coords'))}</span></div><div class="h">${t('f_loc_h')}</div><div class="banner warn" style="margin-top:6px">${t('outside')}</div>`;
+ const no=fld('f_no',inp(edit?bdi('LP-000123'):t('f_no_h')),'',null),dt=edit?fld('d_regdate',inp(bdi('12/10/2026'))):'';
+ const f=[fld('d_loc',loc,'',null,1),no,dt,fld('f_name',inp(ent(edit?A[0].name:'')),'',edit?null:'req',1),fld('th_cat',inp(catn('LP')+' ▾'),'',null,1),fld('th_status',inp(t('status_good')+' ▾'),'',null,1),fld('f_photo',`<div class="in" style="border-style:dashed">📷 ${t('f_take')}</div>`,'f_photo_h'),fld('d_notes',`<div class="in" style="min-height:70px;align-items:flex-start">${edit?ent(t('notes_txt')):''}</div>`,null),fld('d_ref',inp(edit?bdi('MUN-5521'):''))];
+ return f;}
+def('SCR-007','Asset form (register / edit) with location picker','FEAT-005, FEAT-006, FEAT-012',
+ ()=>{const f=formFields('d',false);return shell('d','assets',`<div class="pad"><div class="h1">${t('f_title')} <span class="muted" style="font-size:12px;font-weight:400">${t('req_note')}</span></div><div class="grid2"><div>${f[0]}</div><div>${f.slice(1).join('')}<div style="display:flex;gap:8px"><span class="btn">${t('save')}</span><span class="btn sec">${t('cancel')}</span></div></div></div></div>`);},
+ ()=>{const f=formFields('m',false);return shell('m','assets',`<div style="padding:12px;height:100%;overflow:auto">${f.join('')}<span class="btn blk">${t('save')}</span></div>`,{title:t('f_title')});},
+ 'create · edit (number/date read-only, "changed by someone else" banner + Reload) · saving · field errors · image rejected · GPS pending/denied/unavailable · outside-Kingdom warning · saved → SCR-006. Phone order: Location first. Phone frame scrolls.',900);
+
+def('SCR-008','Nearby assets warning','FEAT-013, FEAT-005',
+ ()=>{const body=`<div class="h1">⚠ ${t('nb_title')}</div><p class="muted">${t('nb_sub')}</p><div class="li">${sym('good',22)}<div class="t"><b>${bdi(A[3].n)} · ${ent(A[3].name)}</b><small>${catn('LP')} · <span style="color:var(--good)">${t('same_cat')}</span> · ${bdi('4 m')}</small></div><span class="btn sm sec">${t('view')}</span></div><div class="li">${sym('needs_maintenance',22)}<div class="t"><b>${bdi(A[1].n)} · ${ent(A[1].name)}</b><small>${catn('TR')} · ${bdi('9 m')}</small></div><span class="btn sm sec">${t('view')}</span></div><div style="margin:10px 0">☐ ${t('cont_tick')}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="btn sec">${t('adjust')}</span><span class="btn" style="opacity:.55">${t('cont')}</span></div>`;return {body};},
+ null,'one match · many matches (max 10 + "n more") · hidden when none · View opens the asset without losing form data · Continue needs confirmation tick',0,true);
+
+def('SCR-009','Delete asset confirmation','FEAT-007',null,null,'confirm / cancel · after delete: back to list with success message',0,true);
+
+def('SCR-010','Deleted assets (Admin)','FEAT-007',
+ ()=>shell('d','admin',`<div class="pad"><div class="h1">${t('deleted')}</div><div class="banner ok">${t('del_note')}</div><table><tr><th>${t('th_no')}</th><th>${t('th_name')}</th><th>${t('th_cat')}</th><th>${t('th_deleted_on')}</th><th>${t('th_deleted_by')}</th><th></th></tr>${[A[2],A[4]].map(a=>`<tr><td>${bdi(a.n)}</td><td>${ent(a.name)}</td><td>${catn(a.cat)}</td><td>${bdi('02/12/2026')}</td><td>${t('user_name')}</td><td><span class="btn sm">${t('restore')}</span></td></tr>`).join('')}</table></div>`),
+ ()=>shell('m','more',`<div style="padding:10px"><div class="banner ok">${t('del_note')}</div>${[A[2],A[4]].map(a=>`<div class="card" style="margin-bottom:8px;padding:10px"><b>${bdi(a.n)}</b><div>${ent(a.name)}</div><small class="muted">${t('th_deleted_on')} ${bdi('02/12/2026')} · ${t('user_name')}</small><div style="margin-top:6px"><span class="btn sm">${t('restore')}</span></div></div>`).join('')}</div>`,{title:t('deleted')}),
+ 'loading · results · empty ("No deleted assets") · restore → success message with unchanged number');
+
+def('SCR-011','Categories (list and form)','FEAT-004',
+ ()=>shell('d','admin',`<div class="pad"><div style="display:flex;align-items:center"><div class="h1" style="margin:0">${t('cat')}</div><span class="sp"></span><span class="btn">＋ ${t('new_cat')}</span></div><table style="margin-top:10px"><tr><th>${t('th_code')}</th><th>${t('th_nar')}</th><th>${t('th_nen')}</th><th>${t('th_count')}</th><th>${t('th_state')}</th><th></th></tr>${[['LP','عمود إنارة','Light pole',5200,1],['TR','أشجار','Trees',3100,1],['SG','لوحات إرشادية','Signs',1700,1],['BN','مقاعد','Benches',0,0]].map(r=>`<tr><td>${bdi(r[0])}</td><td>${r[1]}</td><td dir="ltr" style="text-align:start">${r[2]}</td><td>${bdi(r[3].toLocaleString('en-US'))}</td><td>${r[4]?t('active'):t('inactive')}</td><td>${t('edit')} · ${r[4]?t('deact'):'▶'} · ${t('del')}</td></tr>`).join('')}</table></div><div class="dim"><div class="dlg"><div class="h1">${t('new_cat')}</div>${fld('th_nar',inp('عمود إنارة'),'',null,1)}${fld('th_nen',inp('Light pole'),'',null,1)}${fld('th_code',inp('LP'),'code_locked',null,1)}<div class="banner err">${t('cat_blocked')}</div><div style="display:flex;gap:8px"><span class="btn">${t('save')}</span><span class="btn sec">${t('cancel')}</span></div></div></div>`),
+ ()=>shell('m','more',`<div style="padding:10px"><span class="btn blk">＋ ${t('new_cat')}</span>${[['LP','عمود إنارة','Light pole',5200,1],['TR','أشجار','Trees',3100,1],['BN','مقاعد','Benches',0,0]].map(r=>`<div class="card" style="margin-top:8px;padding:10px"><b>${bdi(r[0])}</b> · ${r[1]} · <span dir="ltr">${r[2]}</span><div class="muted">${t('th_count')}: ${bdi(r[3].toLocaleString('en-US'))} · ${r[4]?t('active'):t('inactive')}</div><div style="margin-top:6px">${t('edit')} · ${r[4]?t('deact'):'▶'} · ${t('del')}</div></div>`).join('')}</div>`,{title:t('cat')}),
+ 'loading · results · empty · form errors (duplicate name/code names the field) · code locked when used · delete refused (offer Deactivate) · delete confirm for unused. Viewer: no access.');
+
+def('SCR-012','Users (list and form)','FEAT-003',
+ ()=>shell('d','admin',`<div class="pad"><div style="display:flex;align-items:center;gap:10px"><div class="h1" style="margin:0">${t('users')}</div><div class="in" style="width:280px">🔍 ${t('th_name')} / ${t('th_email')}</div><span class="sp"></span><span class="btn">＋ ${t('new_user')}</span></div><table style="margin-top:10px"><tr><th>${t('th_name')}</th><th>${t('th_email')}</th><th>${t('th_role')}</th><th>${t('th_state')}</th><th>${t('th_last')}</th></tr>${[['sara@example.com','user_name','role_admin',1,'19/12/2026'],['omar@example.com',null,'role_viewer',1,'18/12/2026'],['lina@example.com',null,'role_viewer',0,'02/11/2026']].map((r,i)=>`<tr><td>${r[1]?t(r[1]):['','عمر القحطاني','Lina Hassan'][i]}</td><td dir="ltr" style="text-align:start">${r[0]}</td><td>${t(r[2])}</td><td>${r[3]?t('active'):t('inactive')}</td><td>${bdi(r[4])}</td></tr>`).join('')}</table></div><div class="dim"><div class="dlg"><div class="h1">${t('new_user')}</div>${fld('th_name',inp(''),'',null,1)}${fld('th_email',inp(''),'',null,1)}${fld('th_role',inp(t('role_viewer')+' ▾'),'',null,1)}${fld('tmp_pw',inp('Xk7#mP2qLw <span class="sp"></span><u>'+t('gen')+'</u>'),'newpw_why',null,1)}<div class="banner warn">${t('last_admin')}</div><div style="display:flex;gap:8px"><span class="btn">${t('save')}</span><span class="btn sec">${t('cancel')}</span></div></div></div>`),
+ ()=>shell('m','more',`<div style="padding:10px"><span class="btn blk">＋ ${t('new_user')}</span>${[['sara@example.com',t('user_name'),'role_admin',1],['omar@example.com','عمر القحطاني','role_viewer',1],['lina@example.com','Lina Hassan','role_viewer',0]].map(r=>`<div class="card" style="margin-top:8px;padding:10px"><b>${ent(r[1])}</b><div dir="ltr" style="text-align:start" class="muted">${r[0]}</div><div>${t(r[2])} · ${r[3]?t('active'):t('inactive')}</div></div>`).join('')}</div>`,{title:t('users')}),
+ 'loading · results · form errors (duplicate email) · confirm deactivate · last active Admin protected · role change applies on next request · temporary password shown once');
+
+def('SCR-013','Dashboard (Admin only)','FEAT-016',
+ ()=>shell('d','dash',`<div class="pad"><div style="display:flex;align-items:center"><div class="h1" style="margin:0">${t('nav_dash')}</div><span class="sp"></span><span class="muted">${t('refreshed')}</span>&nbsp;<span class="btn sm sec">⟳ ${t('refresh')}</span></div><div class="grid2" style="margin-top:12px;grid-template-columns:1fr 2fr"><div class="tile"><div class="muted">${t('total_assets')}</div><div class="n">${bdi('10,000')}</div></div><div class="tile"><div class="muted" style="margin-bottom:8px">${t('by_cat')}</div>${[['LP',5200],['TR',3100],['SG',1700],['BN',0]].map(r=>`<div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><span style="width:130px">${r[0]==='BN'?(lang==='ar'?'مقاعد':'Benches'):catn(r[0])}</span><div class="bar" style="flex:1"><i style="width:${r[1]/52}%"></i></div><span style="width:90px;text-align:end">${bdi(r[1].toLocaleString('en-US'))} (${bdi(r[1]/100+'%')})</span></div>`).join('')}</div></div><div class="muted" style="margin:14px 0 6px">${t('by_status')}</div><div class="grid3">${[['good',7000],['needs_maintenance',2000],['out_of_service',1000]].map(r=>`<div class="tile" style="border-inline-start:6px solid ${ST[r[0]].c}"><div style="display:flex;gap:8px;align-items:center">${sym(r[0],24)} ${t(ST[r[0]].k)}</div><div class="n">${bdi(r[1].toLocaleString('en-US'))}</div></div>`).join('')}</div></div>`),
+ ()=>shell('m','dash',`<div style="padding:10px"><div class="tile"><div class="muted">${t('total_assets')}</div><div class="n">${bdi('10,000')}</div></div><div class="muted" style="margin:10px 0 4px">${t('by_status')}</div>${[['good',7000],['needs_maintenance',2000],['out_of_service',1000]].map(r=>`<div class="tile" style="margin-bottom:6px;padding:8px;border-inline-start:6px solid ${ST[r[0]].c}"><div style="display:flex;gap:8px;align-items:center">${sym(r[0],20)} ${t(ST[r[0]].k)} <span class="sp"></span><b>${bdi(r[1].toLocaleString('en-US'))}</b></div></div>`).join('')}<div class="muted" style="margin:10px 0 4px">${t('by_cat')}</div>${[['LP',5200],['TR',3100],['SG',1700]].map(r=>`<div style="margin-bottom:6px">${catn(r[0])} <b>${bdi(r[1].toLocaleString('en-US'))}</b><div class="bar"><i style="width:${r[1]/52}%"></i></div></div>`).join('')}</div>`,{title:t('nav_dash')}),
+ 'loading (skeleton) · loaded · error (retry) · empty system (zeros + "Add your first asset") · every count links to the Assets list pre-filtered · Viewer: no entry, direct URL → Forbidden');
+
+def('SCR-014','System pages: forbidden, not found, session expired','FEAT-001, FEAT-002, FEAT-007',
+ ()=>`<div style="height:100%;background:#eef2f7;display:flex;gap:16px;align-items:center;justify-content:center;padding:20px">${[['🚫',t('forbidden'),t('to_map')],['🔎',t('notfound')+' – '+t('nf_msg'),t('to_map')],['⏱',t('expired'),t('signin')]].map(r=>`<div class="card" style="flex:1;text-align:center;padding:24px"><div style="font-size:34px">${r[0]}</div><p>${r[1]}</p><span class="btn">${r[2]}</span></div>`).join('')}</div>`,
+ ()=>`<div style="height:100%;background:#eef2f7;padding:16px"><div class="card" style="text-align:center;margin-top:60px;padding:24px"><div style="font-size:34px">🚫</div><p>${t('forbidden')}</p><span class="btn blk">${t('to_map')}</span></div></div>`,
+ 'forbidden (403, role) · not found (404, e.g. deleted asset for Viewer) · session expired → login, then back to the same URL');
+
+function overlay(id,dev){
+ const bg=dev==='d'?shell('d','assets',`<div class="split"><div class="pad" style="flex:1">${formFieldsPlaceholder()}</div><div class="grow">${mapBox(mk('good',40,45,24)+mk('good',60,55,24),false)}</div></div>`):shell('m','assets',`<div style="padding:12px">${formFieldsPlaceholder()}</div>`,{title:t('f_title')});
+ if(id==='SCR-008'){const b=SCR.find(s=>s.id==='SCR-008').sd().body;return `${bg}<div class="dim ${dev==='m'?'sheet':''}"><div class="dlg">${b}</div></div>`;}
+ const b=`<div class="h1">${t('del_title')}</div><p>${t('del_msg')}</p><div style="display:flex;gap:8px"><span class="btn dng">${t('del')}</span><span class="btn sec">${t('cancel')}</span></div>`;
+ return `${shell(dev,'assets',`<div class="pad muted">${A[0].n}</div>`,{title:t('nav_assets')})}<div class="dim ${dev==='m'?'sheet':''}"><div class="dlg">${b}</div></div>`;
+}
+function formFieldsPlaceholder(){return `<div class="h1">${t('f_title')}</div>${fld('f_name',inp(ent(A[3].name)))}${fld('th_cat',inp(catn('LP')+' ▾'))}${fld('th_status',inp(t('status_good')+' ▾'))}`;}
+
+function render(){
+ document.documentElement.lang=lang;
+ const app=document.getElementById('app');
+ app.className=(view==='phone'?'hide-d':view==='desktop'?'hide-m':'');
+ app.innerHTML=SCR.map(s=>{
+  let d,m;
+  if(s.ov){d=overlay(s.id,'d');m=overlay(s.id,'m');}else{d=s.sd();m=s.sm();}
+  return `<section class="scr" id="${s.id}"><h2>${s.id} — ${s.title}</h2><div class="meta">${s.feats}</div><div class="row"><div class="dsec" style="flex:1 1 640px;min-width:0"><div class="lbl">Desktop</div>${frameD(d,s.id==='SCR-007'?'style="height:780px"':'')}</div><div class="msec"><div class="lbl">Phone</div>${frameM(m,s.id==='SCR-007'?s.hm:0)}</div></div><div class="states"><b>States:</b> ${s.states}</div></section>`;}).join('');
+ fit();
+}
+function fit(){document.querySelectorAll('.dwrap').forEach(w=>{const f=w.firstElementChild;const sc=Math.min(1,w.clientWidth/1100);f.style.transform=`scale(${sc})`;w.style.height=(f.offsetHeight*sc)+'px';});}
+function btns(id,items,cur,set){const g=document.getElementById(id);g.innerHTML=items.map(i=>`<button class="${i[0]===cur?'on':''}" data-v="${i[0]}">${i[1]}</button>`).join('');g.querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.dataset.v);init();});}
+function init(){
+ btns('gLang',[['ar','العربية (RTL)'],['en','English (LTR)']],lang,v=>lang=v);
+ btns('gRole',[['admin','Admin'],['viewer','Viewer']],role,v=>role=v);
+ btns('gView',[['both','Both'],['desktop','Desktop'],['phone','Phone']],view,v=>view=v);
+ const j=document.getElementById('jump');j.innerHTML='<option value="">Jump to screen…</option>'+SCR.map(s=>`<option value="${s.id}">${s.id} ${s.title}</option>`).join('');j.onchange=()=>{if(j.value)location.hash=j.value;};
+ render();
+}
+window.addEventListener('resize',fit);
+init();
+</script>
+</body>
+</html>
