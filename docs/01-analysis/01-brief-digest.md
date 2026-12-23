@@ -1,6 +1,6 @@
 # 01 – Brief Digest
 
-Phase: Analysis · Version: draft 1 · Date: 2026-12-19 · Source: [brief.md](../00-brief/brief.md)
+Phase: Analysis · Version: 1 (final, updated 2026-12-23) · Date: 2026-12-23 · Source: [brief.md](../00-brief/brief.md)
 
 Everything below is taken from the brief. Nothing is added here as a decision; gaps are in [02-questions.md](02-questions.md).
 
@@ -70,9 +70,9 @@ Implicit actor not named in the brief: whoever creates user accounts (see Q-008)
 8. **Dashboard (BR-015…017)** says counts only; viewer access to it is not stated (BR-002 gives indicators to Admin).
 9. **10,000 assets on one map (BR-010, BR-022)** is a performance design driver (clustering / viewport loading).
 
-## 7. Candidate feature areas (DRAFT – not features yet)
+## 7. Candidate feature areas (historical preview; delivered in 03-features.md)
 
-Shown only to preview the shape of the next step. They become `FEAT-nnn` after the blocking questions are answered.
+Shown in the first digest to preview the shape of the next step. These became `FEAT-nnn` in [03-features.md](03-features.md) after the questions were answered.
 
 | Area | BR covered |
 |------|-----------|
