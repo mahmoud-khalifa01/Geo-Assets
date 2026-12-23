@@ -1,15 +1,13 @@
 # 03 – Conceptual Data Model
 
-Phase: Design · Version: draft 1 (provisional) · Date: 2026-12-19
+Phase: Design · Version: 2 (aligned to 2026-12-23 decisions) · Date: 2026-12-23
 Technology-neutral: entities, attributes, relationships and rules only. Physical design (types, spatial indexes, storage) belongs to Technical Planning.
 
 ```mermaid
 erDiagram
   CATEGORY ||--o{ ASSET : classifies
-  ASSET ||--|{ STATUS_HISTORY : records
-  USER ||--o{ ASSET : "created / updated / deleted"
-  USER ||--o{ STATUS_HISTORY : "changed by"
-  CATEGORY ||--|| NUMBER_SEQUENCE : "issues numbers"
+  USER ||--o{ ASSET : "created / updated / archived"
+  ASSET }o--|| NUMBER_SEQUENCE : "issued from (global)"
 ```
 
 ## Entities
@@ -17,59 +15,48 @@ erDiagram
 ### USER
 | Attribute | Notes | Rule |
 |-----------|-------|------|
-| name | required | |
-| email | required, unique | RULE-003 |
+| name | required display name | |
+| username | required, unique (case-insensitive at login), Admin-set | RULE-003 |
 | role | `admin` \| `viewer` | RULE-001 |
 | state | `active` \| `inactive` | RULE-023 |
-| must change password | true after admin sets temporary password | RULE-026 |
-| last sign-in at | | FEAT-003 AC6 |
+| last sign-in at | technical metadata | FEAT-003 AC7 |
 | preferred language | `ar` \| `en`, default `ar` | RULE-025 |
-| created at / by, updated at / by | | |
+| created at / by, updated at / by | technical metadata | |
 
-(Credentials/password hash are a technical concern for Technical Planning.)
+No email address. There is no self-registration, no self-service password change, no temporary-password flag and no forced first-login password change (A-03, Q-016, RULE-026). Credentials/password hash and lockout counters are technical concerns defined in Technical Planning.
 
 ### CATEGORY
 | Attribute | Notes | Rule |
 |-----------|-------|------|
-| name (Arabic) | required, unique | RULE-013 |
-| name (English) | required, unique | RULE-013 |
-| code | 2–5 capital letters, unique; locked once any asset (deleted included) uses it | RULE-013 |
+| name (Arabic) | required, unique among Arabic names (case-insensitive per engineering design) | RULE-013 |
+| name (English) | required, unique among English names (case-insensitive per engineering design) | RULE-013 |
 | state | `active` \| `inactive` | RULE-014 |
-| created / updated stamps | | |
+| created / updated stamps | technical metadata | |
 
-Initial data: light poles `LP`, trees `TR`, signs `SG`.
+Flat categories only: no code, no subcategories, no custom attributes. Initial data: light poles (`أعمدة الإنارة` / `Light poles`), trees (`أشجار` / `Trees`), signs (`لوحات إرشادية` / `Signs`).
 
 ### ASSET
 | Attribute | Notes | Rule |
 |-----------|-------|------|
-| number | `<category code>-<6 digits>`, generated, unique, immutable, never reused | RULE-005, RULE-029 |
-| name | required, free text as typed | RULE-007, RULE-019 |
-| category | required → CATEGORY | RULE-007 |
-| status | `good` \| `needs_maintenance` \| `out_of_service`, required | RULE-008 |
-| location | one WGS84 point: latitude, longitude; required | RULE-010 |
-| entity reference | optional text ≤ 50 | RULE-006 |
-| notes | optional text ≤ 2,000 | RULE-017 |
-| image | optional, one, JPG/PNG ≤ 5 MB | RULE-016 |
+| number | system-generated unique identifier, immutable, never reused (also after archive); no business-mandated format | RULE-005 |
+| name | required, free text as typed, max 100 characters | RULE-007, RULE-019, RULE-030 |
+| category | required → CATEGORY; changing it keeps the asset number | RULE-007, RULE-029 |
+| status | current status only: `good` \| `needs_maintenance` \| `out_of_service`, required | RULE-008, Q-005 |
+| location | one WGS84 point (latitude, longitude), required; must be inside Saudi Arabia; editing replaces the value and no location history is kept | RULE-010, Q-003, Q-021 |
+| notes | optional text as typed, max 1,000 characters; not searched; visible to every permitted user | RULE-017, RULE-021, Q-025 |
+| image | optional, at most one, JPG/PNG max 5 MB; can be replaced or removed | RULE-016 |
 | registered at | system timestamp at creation, read-only | RULE-009 |
-| created at / by, updated at / by | | RULE-018 |
-| deleted at / by | empty unless soft-deleted | RULE-011 |
-| version | changes on every save; used to detect concurrent edits | A-11 |
+| created at / by, updated at / by | technical metadata | RULE-018 |
+| archived at / by | empty unless soft-archived; archived assets are excluded from lists, search, map, dashboard and nearby detection and cannot be viewed or restored through the application | RULE-011 |
+| version | changes on every save; used to detect concurrent edits | RULE-031 |
 
-### STATUS_HISTORY
-| Attribute | Notes | Rule |
-|-----------|-------|------|
-| asset | → ASSET | RULE-012 |
-| from status | empty for the first entry | |
-| to status | | |
-| changed at, changed by | | |
-
-Immutable; kept when the asset is soft-deleted or restored.
+No entity reference field. No status history entity (FEAT-008, RULE-012, RULE-028 dropped per Q-005/A-08). There is no maintenance-request or work-order entity (Q-006). There is no business audit/change-log entity; technical/security logs are an engineering concern (Q-019).
 
 ### NUMBER_SEQUENCE
-One counter per category code. Only increases; a number is never reissued, including after deletion (RULE-005, FEAT-007 AC4). The code stays reserved even if the category is later deactivated.
+One global monotonic counter (engineering detail) that issues the next asset number. Only increases; a number is never reissued, including after archive. The exact display format is an engineering choice (no business-mandated format, Q-001); changing a category never changes an asset number (RULE-029).
 
 ### SYSTEM SETTINGS (conceptual)
-`nearby radius = 10 m`, `image max size = 5 MB`, `notes max length = 2,000`, `session timeout = 30 min`, `lock after = 5 failures for 15 min`, `Kingdom bounds` for the outside-area warning (NFR-MAINT-001).
+`nearby radius = 10 m` (distance equal to the radius is included; same category only), `image max size = 5 MB`, `asset name max length = 100`, `notes max length = 1,000`, `session idle timeout = 30 min`, `session absolute timeout = 12 h`, `lock after 5 failures for 15 min`, `Kingdom bounds` for rejecting outside-Kingdom locations, and base-map configuration (style URL/attribution; OSM or Esri Hybrid, no paid service without approval) (NFR-MAINT-001). Final security parameters are recorded in Technical Planning per A-12.
 
 ## Enumerations (bilingual labels)
 
@@ -84,11 +71,14 @@ One counter per category code. Only increases; a number is never reissued, inclu
 
 ## Integrity rules at a glance
 
-1. Asset number never changes and is never reused.
-2. A category cannot be deleted while any asset (deleted or not) references it (RULE-014); its code cannot change either.
-3. Visible-asset queries (list, map, search, dashboard, nearby) always exclude soft-deleted assets (RULE-011, RULE-015, RULE-024).
-4. Every status assignment produces a history entry; unchanged status does not (RULE-012).
-5. At least one active Admin always exists (RULE-023).
+1. Asset number never changes and is never reused; archived assets keep their number.
+2. A category cannot be deleted while any asset (archived or active) references it (RULE-014). Inactive categories cannot be chosen for new assets or category changes; existing assets keep them.
+3. Visible-asset queries (list, map, search, dashboard, nearby) always exclude archived assets (RULE-011, RULE-015, RULE-024).
+4. Only the current status is stored; assigning a new status replaces the old value and writes no history (Q-005).
+5. At least one active Admin always exists; an Admin cannot deactivate their own account or change their own role (RULE-023).
+6. All location writes must be inside Saudi Arabia; outside points are rejected (RULE-010).
+7. Concurrent edits use the `version` attribute; a stale save is rejected and no silent overwrite occurs (RULE-031).
 
-## Volumes (Analysis NFR-CAP-001)
-10,000 assets (design for 50,000), 1–3 history entries each, ≤ 10,000 images, 50 users, 3–20 categories.
+## Volumes (NFR-CAP-001)
+
+10,000 assets initially (design for 50,000), ≤ 10,000 images (one per asset), 50 user accounts (not necessarily concurrent sessions), 3–20 categories. No status history, location history or business audit rows are stored.

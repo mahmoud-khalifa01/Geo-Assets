@@ -1,43 +1,33 @@
-# TASK-010 – Assets API – update, status history, concurrency
+# TASK-010 – Assets API: edit, optimistic concurrency and image replacement
 
-- **Type:** Backend
-- **Estimate:** 4 ideal days
-- **Depends on:** TASK-009
-- **Status:** Planned (provisional)
+**Type:** Backend · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Estimate:** AI 5.5 h · Human review/QA 1.5 h · Total 7.0 h
+**Dependencies:** TASK-009
+**Basis:** OpenAPI `PATCH /assets/{id}`, FEAT-006, FEAT-007.AC5, ADR-007, RULE-010/029/031
 
-## Traceability
-- **Implements:** FEAT-006 (AC1, AC2, AC3, AC4, AC5, AC6, AC8), FEAT-008 (AC1, AC2)
-- **Enables:** FEAT-006, FEAT-008
-- **Screens:** SCR-007, SCR-006
-- **Rules:** RULE-007, RULE-008, RULE-010, RULE-012, RULE-016, RULE-018, RULE-029
-- **NFRs:** NFR-SEC-007
+## Scope
+- Implement `PATCH /assets/{id}` (Admin only) for name, categoryId, status, location, notes, imageUploadId replacement and removeImage.
+- Optimistic concurrency with `version`; 409 `ASSET_VERSION_CONFLICT` on stale version; reject archived/missing with 404.
+- Current-value replacement only: no status history, location history, audit module or restore. Category change retains number.
 
 ## Technical specification
-- `PATCH /assets/{id}` requires `version`; transaction: `UPDATE … WHERE id=$1 AND version=$2` → 0 rows ⇒ `409 ASSET_VERSION_CONFLICT`; bump version, set updated_by/at.
-- Immutable fields are ignored/rejected: number, registered_at, created_*; category change keeps the number (RULE-029).
-- Status change inserts a `status_history` row (from → to); unchanged status inserts nothing.
-- Location change replaces the old value; no history of locations (RULE-010).
-- Image: `imageUploadId` replaces; `removeImage:true` removes record and objects after commit (file no longer reachable).
-- `GET /assets/{id}/history` newest first with user names; history rows cannot be altered through any API (no endpoint) and DB role cannot UPDATE/DELETE them.
-- Inactive category allowed only if unchanged.
+- **Request (`AssetPatch`):** required `version` ≥1; optional `name` 1–100, `categoryId`, `status`, `location` `{lat,lng}`, `notes` ≤1,000/null, `imageUploadId`, `removeImage` boolean. Reject `number`, `registeredAt`, `created*`, history/entity fields if sent. At least one mutable field besides version (else 400/422 documented).
+- **Lookup/concurrency:** load active asset via `assets_visible`; none → `404 ASSET_NOT_FOUND`. Validate fields/category/location before write; category may remain same even if inactive, a different category must be active (`CATEGORY_INACTIVE`); location outside Saudi bounds → `422 OUTSIDE_KINGDOM` and previous location remains. Update with `WHERE id=$1 AND version=$2 AND archived_at IS NULL` incrementing `version`, updating `updated_at/by`; 0 affected after passing lookup → `409 ASSET_VERSION_CONFLICT` (stale/racing edit). Never silently overwrite.
+- **Category/status/location rules:** category change does not touch `number` (FEAT-006.AC3); status change overwrites current value only; location change replaces point, old point not kept; changing neither location nor category is fine and does not trigger nearby client-side (API response flags changed fields for client evaluation). Nearby warning never blocks API save.
+- **Image:** if `removeImage=true`, clear keys and delete old object after commit; if `imageUploadId`, verify staged upload unexpired/available, replace keys, mark upload attached, delete replaced object after commit; cannot both remove and replace (422). No image → no keys. Old URL must stop serving (TASK-008).
+- Response 200 `Asset` updated. Security event asset updated (changed field names only). No history rows/triggers. Out-of-service active asset remains visible in normal reads/list/map/dashboard.
 
-## Acceptance (derived from the linked acceptance criteria)
-- **FEAT-006.AC1** – Given an existing asset, when an Admin edits name, category, status, notes, entity reference, image or location and saves, then changes are stored with updated-by/at (RULE-018).
-- **FEAT-006.AC2** – Given the edit form, then asset number and registration date are shown read-only.
-- **FEAT-006.AC3** – Given a category change, when saved, then the asset keeps its original number (RULE-029).
-- **FEAT-006.AC4** – Given a status change, when saved, then a status-history entry with from, to, timestamp and user is added (RULE-012). Given the status is unchanged, then no entry is added.
-- **FEAT-006.AC5** – Given a location change, when saved, then the old location is replaced and not kept (RULE-010), and nearby detection runs excluding the asset itself (FEAT-013).
-- **FEAT-006.AC6** – Given an Admin removes the image, when saved, then the asset has no image and the file is no longer reachable by URL.
-- **FEAT-006.AC8** – Given two Admins editing the same asset, when the second saves after the first, then the second is warned that the asset changed and must reload before saving (no silent overwrite).
-- **FEAT-008.AC1** – Given an asset's details, when opened, then a status-history section lists entries newest first with from, to, date/time and user name.
-- **FEAT-008.AC2** – Given any user, when they try to change or delete a history entry, then no such control exists and the API refuses.
+## Traceability
+- **Features:** FEAT-006, FEAT-007, FEAT-009
+- **Acceptance criteria implemented:** FEAT-006.AC1–AC6, AC8, AC9, AC10; FEAT-007.AC5 (out-of-service remains active/visible)
+- **Rules/NFRs:** RULE-005, 007, 008, 010, 011, 016, 018, 019, 029, 030, 031; NFR-SEC-007, NFR-MAINT-001
+- **Screens:** SCR-007 edit form (API), SCR-006 details (API)
+- **Planned tests:** TC-034, TC-035, TC-036, TC-037, TC-038, TC-039, TC-041, TC-125, TC-137, TC-142, TC-143
+- **Code paths:** `apps/api/src/assets/update.ts`, shared asset patch schema, concurrency tests
 
-## Planned tests
-TC-034, TC-035, TC-036, TC-037, TC-038, TC-039, TC-041, TC-047, TC-048
-
-## Definition of done
-- [ ] Specification above implemented; no behaviour outside linked FEAT/RULE (otherwise raise a change request).
-- [ ] Automated tests written and passing for every linked acceptance criterion (test names start with their `TC-nnn`).
-- [ ] Lint, type-check and build pass in CI; no new high/critical dependency advisories.
-- [ ] All user-visible strings exist in Arabic and English (UI tasks) / stable error codes documented in OpenAPI (API tasks).
-- [ ] Traceability matrix TASK column updated with the code location; ADR/docs updated if a decision changed.
+## Definition of Done
+- [ ] Only allowed fields are mutable; number/date/stamps remain server-controlled; category change keeps number.
+- [ ] Stale version returns 409 with no overwrite; concurrent tests verify one update wins and the other reloads.
+- [ ] Location replacement/outside-Kingdom rejection, field limits and status overwrite verified; no history tables or endpoints touched.
+- [ ] Image replace/remove consistent with TASK-008 object cleanup and old URL 404.
+- [ ] Security event emitted; traceability/ledger updated; human review sign-off; commit `TASK-010: ...`.

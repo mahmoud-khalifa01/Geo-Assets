@@ -1,36 +1,33 @@
 # TASK-005 – Role-based access control and route authorisation tests
 
-- **Type:** Backend
-- **Estimate:** 2 ideal days
-- **Depends on:** TASK-004
-- **Status:** Planned (provisional)
+**Type:** Backend / Enabler · **Wave:** S1 – Access and catalogue · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Estimate:** AI 4.0 h · Human review/QA 1.5 h · Total 5.5 h
+**Dependencies:** TASK-004
+**Basis:** ADR-005, ADR-011, [../03-security-and-compliance.md](../03-security-and-compliance.md), FEAT-002, NFR-SEC-003/004
 
-## Traceability
-- **Implements:** FEAT-002 (AC2, AC3, AC5, AC6), FEAT-006 (AC7)
-- **Enables:** FEAT-002
-- **Screens:** –
-- **Rules:** RULE-001, RULE-002, RULE-024
-- **NFRs:** NFR-SEC-003
+## Scope
+- Implement the session → current user role/state resolution hook and `requireRole` guard for `admin` / `viewer` on every route.
+- Route authorisation registry: every Fastify route must declare allowed role(s) in code; CI script enumerates registered routes and compares with the 24 operations/`x-roles` in `api/openapi.yaml`, failing on undeclared/unknown routes or role drift.
+- Enforce: unauthenticated 401; authenticated wrong role 403 `FORBIDDEN`; missing/wrong CSRF on non-GET 403; inactive user/session fail closed; archived/missing asset reads 404 (helper used by asset routes).
+- Parameterised role × operation test suite covering anonymous, Viewer and Admin for all 24 operations, plus UI guard checks in TASK-017.
 
 ## Technical specification
-- Auth hook resolves the session → user (re-read role and state from DB each request, so role changes apply on the next request – FEAT-002 AC6).
-- Role guard from the route's mandatory `roles` array; viewer on admin route → `403 FORBIDDEN`; unauthenticated → `401`.
-- Test that **enumerates every registered route** and asserts a role declaration exists, then runs the role × endpoint matrix from 03-security-and-compliance.md (admin allowed, viewer 403, anonymous 401).
-- Visibility rule helper `visibleAssetFilter(role)` – viewer never sees deleted rows (404 instead of 403 for deleted ids).
+- Authorisation is server-side only; UI hiding is not a control. Viewer is read-only: Dashboard, config, categories read, assets read, map, images allowed; all write/admin routes return `403`.
+- Role/state re-read every request; role change applies next request; deactivation blocks immediately (sessions revoked by TASK-006).
+- No endpoints for change-password, restore, archived list, status/location history, self-registration or SSO exist; route registry test asserts the 24-operation inventory.
+- Common not-found helper for assets queries `assets_visible` so archived and missing are indistinguishable `404 ASSET_NOT_FOUND`.
 
-## Acceptance (derived from the linked acceptance criteria)
-- **FEAT-002.AC2** – Given a Viewer, when they call any write endpoint directly (create, edit, delete, restore, category or user management), then the server answers *forbidden* and nothing changes.
-- **FEAT-002.AC3** – Given a Viewer, when they request the dashboard (UI or API), then access is denied (RULE-024).
-- **FEAT-002.AC5** – Given an Admin, when they use any feature, then access is granted.
-- **FEAT-002.AC6** – Given a user whose role was changed, when their next request arrives, then the new role applies.
-- **FEAT-006.AC7** – Given a Viewer, when they attempt to open the edit form or submit an edit, then access is denied (FEAT-002).
+## Traceability
+- **Features:** FEAT-002, FEAT-006, FEAT-007
+- **Acceptance criteria implemented:** FEAT-002.AC2–AC6; FEAT-006.AC7 (server denial); FEAT-007.AC4 (server denial)
+- **Rules/NFRs:** RULE-001, 002, 011, 023, 027; NFR-SEC-003, NFR-SEC-004
+- **Screens:** SCR-014 (403/404 mapping); all screens via role guard
+- **Planned tests:** TC-008, TC-009, TC-011, TC-012, TC-016, TC-040, TC-046, TC-121, TC-122
+- **Code paths:** `apps/api/src/auth/authorize.ts`, route registry, route inventory script, role-matrix tests
 
-## Planned tests
-TC-008, TC-009, TC-011, TC-012, TC-040
-
-## Definition of done
-- [ ] Specification above implemented; no behaviour outside linked FEAT/RULE (otherwise raise a change request).
-- [ ] Automated tests written and passing for every linked acceptance criterion (test names start with their `TC-nnn`).
-- [ ] Lint, type-check and build pass in CI; no new high/critical dependency advisories.
-- [ ] All user-visible strings exist in Arabic and English (UI tasks) / stable error codes documented in OpenAPI (API tasks).
-- [ ] Traceability matrix TASK column updated with the code location; ADR/docs updated if a decision changed.
+## Definition of Done
+- [ ] Route enumeration fails CI if a route lacks role declaration or diverges from OpenAPI `x-roles`; 24 operations verified.
+- [ ] Matrix tests pass for anonymous/Viewer/Admin across every operation and documented restricted route.
+- [ ] CSRF/auth error mapping matches problem contract; no write action succeeds for Viewer at API level.
+- [ ] No hidden/stale endpoint or role bypass; Viewer Dashboard access confirmed.
+- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-005: ...`.

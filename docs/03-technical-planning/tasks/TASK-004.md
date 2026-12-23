@@ -1,40 +1,35 @@
-# TASK-004 – Authentication: login, logout, sessions, password change, language preference
+# TASK-004 – Authentication API: login, logout, sessions, CSRF and language preference
 
-- **Type:** Backend
-- **Estimate:** 4 ideal days
-- **Depends on:** TASK-003
-- **Status:** Planned (provisional)
+**Type:** Backend · **Wave:** S1 – Access and catalogue · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Estimate:** AI 8.5 h · Human review/QA 2.5 h · Total 11.0 h
+**Dependencies:** TASK-003
+**Basis:** ADR-005, [../03-security-and-compliance.md](../03-security-and-compliance.md), FEAT-001, FEAT-017, RULE-004/023/026, NFR-SEC-001/002/004/007
 
-## Traceability
-- **Implements:** FEAT-001 (AC1, AC2, AC3, AC4, AC5), FEAT-017 (AC3)
-- **Enables:** FEAT-001, FEAT-017
-- **Screens:** SCR-001, SCR-002
-- **Rules:** RULE-004, RULE-023, RULE-025, RULE-026
-- **NFRs:** NFR-SEC-001, NFR-SEC-002, NFR-SEC-004
+## Scope
+- Implement the four auth operations from `api/openapi.yaml`: `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `PUT /auth/language`.
+- Username + password authentication only; an internal `Authenticator` interface (no SSO/Nafath/MFA adapter, no email login, no self-registration, no change-password endpoint).
+- Session lifecycle, cookie, CSRF token, lockout, per-IP login rate limit, language preference, security events.
+- Export helpers for other tasks: `createSession`, `revokeSession`, `revokeAllUserSessions`, `resolveRequestUser`, `requireRole` hook (TASK-005 completes guard).
 
 ## Technical specification
-- `POST /auth/login`: normalise email, constant-time verify (dummy hash for unknown email), lockout after 5 failures for 15 min (`423 ACCOUNT_LOCKED` + `retryAfterSeconds`), generic `401 INVALID_CREDENTIALS`, refuse inactive users with the same response; per-IP limit 10/min.
-- On success: new random session id (stored as SHA-256), `__Host-ga_session` cookie `HttpOnly; Secure; SameSite=Lax`, update `last_sign_in_at`, reset counters; return `Me` incl. `csrfToken`, `mustChangePassword`, `lang`.
-- `POST /auth/logout`, `GET /auth/me`, `PUT /auth/language`; idle timeout 30 min and absolute 12 h evaluated on every request; session rotation on login/password change; `DELETE FROM sessions` for the user on deactivation (hook used by TASK-006).
-- `POST /auth/change-password`: verify current password, apply policy from `packages/shared` (≥10 chars, letter+digit, ≠ temporary), Argon2id (tune to ~100 ms on target hardware), clear `must_change_password`, revoke other sessions.
-- While `must_change_password` is true every route except `/auth/me`, `/auth/change-password`, `/auth/logout` answers `403 PASSWORD_CHANGE_REQUIRED`.
-- CSRF: all non-GET require `X-CSRF-Token` equal to the session's token (`403 CSRF_INVALID`).
-- Security events logged (success, failure, lockout, password change).
+- **Login:** trim/lowercase username lookup; password case-sensitive; zod `username` 3–64 and `password` 1–128. Argon2id verify (19 MiB, 2 iterations, parallelism 1, unique salt); on unknown username perform a dummy Argon2id verify. Wrong username/password or deactivated account → identical `401 INVALID_CREDENTIALS` body/timing. Per-IP limit 10 login requests/min → `429`; never reveal username existence.
+- **Lockout:** 5 consecutive failures → `locked_until = now + 15 min`, `423 ACCOUNT_LOCKED` with `retryAfterSeconds`; successful login/reset clears count/lockout (TASK-006 reset calls helper).
+- **Session:** random 256-bit ID in `__Host-ga_session` (`HttpOnly; Secure; SameSite=Lax; Path=/`); store SHA-256 hash only; store CSRF token (random 256-bit), created/last_seen/absolute expiry. Idle timeout 30 min, absolute 12 h from settings. Session resolution rejects expired/inactive user; re-read role/state each request. Update last_seen. Login rotates/creates new session; logout deletes current session and clears cookie.
+- **CSRF:** non-GET authenticated requests require `X-CSRF-Token` matching session token → otherwise `403` problem; `GET /auth/me` returns identity, role, language, csrfToken and id.
+- **Language:** `PUT /auth/language` body `{lang: ar|en}` persists `users.preferred_lang`; `/auth/me` returns it; default `ar`.
+- **Password policy helper** (shared): 10–128 chars, at least one letter and one digit, case-sensitive, no trimming; reused by TASK-006.
 
-## Acceptance (derived from the linked acceptance criteria)
-- **FEAT-001.AC1** – Given an active user, when they submit correct credentials, then they are signed in and land on the Map (Admin and Viewer).
-- **FEAT-001.AC2** – Given wrong email or password, when submitted, then a single generic error is shown that does not reveal whether the email exists, and no session is created.
-- **FEAT-001.AC3** – Given a deactivated user, when they submit correct credentials, then sign-in is refused with the same generic error.
-- **FEAT-001.AC4** – Given a signed-in user, when they sign out, then the session ends and any protected page redirects to the login page.
-- **FEAT-001.AC5** – Given a user with a temporary password, when they sign in, then they must set a new password (per NFR-SEC-002) before using the system (RULE-026).
-- **FEAT-017.AC3** – Given the user's choice, then it persists across sessions; a new user sees Arabic (RULE-025).
+## Traceability
+- **Features:** FEAT-001, FEAT-017
+- **Acceptance criteria implemented:** FEAT-001.AC1–AC7; FEAT-017.AC1 (message resources/API language), FEAT-017.AC3 (stored preference)
+- **Rules/NFRs:** RULE-003, 004, 023, 025, 026; NFR-SEC-001, 002, 004, 007, NFR-MAINT-001
+- **Screens:** SCR-001 (API), SCR-003 user menu/logout, SCR-014 expired-session redirect
+- **Planned tests:** TC-001, TC-002, TC-003, TC-004, TC-005, TC-006, TC-098, TC-100, TC-120, TC-122, TC-125, TC-133, TC-134
+- **Code paths:** `apps/api/src/auth/*`, session repository, `packages/shared` password/username schemas
 
-## Planned tests
-TC-001, TC-002, TC-003, TC-004, TC-005, TC-100
-
-## Definition of done
-- [ ] Specification above implemented; no behaviour outside linked FEAT/RULE (otherwise raise a change request).
-- [ ] Automated tests written and passing for every linked acceptance criterion (test names start with their `TC-nnn`).
-- [ ] Lint, type-check and build pass in CI; no new high/critical dependency advisories.
-- [ ] All user-visible strings exist in Arabic and English (UI tasks) / stable error codes documented in OpenAPI (API tasks).
-- [ ] Traceability matrix TASK column updated with the code location; ADR/docs updated if a decision changed.
+## Definition of Done
+- [ ] All four operations match OpenAPI and error codes; cookie flags and CSRF enforced; no change-password/SSO/email-password code.
+- [ ] Tests: valid/invalid login, case rules, generic error and timing, lockout/reset, per-IP limit, idle/absolute expiry with fake clock, logout/revocation, deactivated account fail-closed, CSRF missing/wrong, language save.
+- [ ] Security logs emitted with redaction; no CSRF/session/password values in logs.
+- [ ] `Authenticator` interface documented as extension point only; no unused SSO code.
+- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-004: ...`.

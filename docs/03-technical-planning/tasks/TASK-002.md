@@ -1,32 +1,34 @@
 # TASK-002 – Database schema, migrations and bootstrap data
 
-- **Type:** Enabler
-- **Estimate:** 3 ideal days
-- **Depends on:** TASK-001
-- **Status:** Planned (provisional)
+**Type:** Enabler · **Wave:** S0 – Foundations · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Estimate:** AI 6.5 h · Human review/QA 2.0 h · Total 8.5 h
+**Dependencies:** TASK-001
+**Basis:** [../02-data-physical.md](../02-data-physical.md), ADR-002, ADR-007, ADR-008, ADR-010
 
-## Traceability
-- **Enables:** FEAT-001, FEAT-004, FEAT-005, FEAT-007, FEAT-008
-- **Screens:** –
-- **Rules:** RULE-005, RULE-011, RULE-012, RULE-013
-- **NFRs:** NFR-SEC-007, NFR-CAP-001
-- **Note:** enabler task – no acceptance criteria of its own; accepted when the tasks that depend on it pass.
+## Scope
+- Plain SQL migrations implementing the final DDL in `02-data-physical.md`: extensions, enums, `users`, `sessions`, `categories`, `assets`, `asset_number_sequence`, `uploads`, `settings`, `assets_visible`.
+- Role separation `ga_migrator` / `ga_app`; indexes (GiST location, partial active GiST, trigram name/number, browse/status/category), constraints and `security_invoker` view.
+- Seed default `settings` values and bootstrap an initial Admin from environment variables (no default password); bootstrap/create the three initial bilingual categories if empty.
+- Migration runner (up/down or forward-only documented) callable by local/CI; test fixtures can reset schema.
 
 ## Technical specification
-- Implement `02-data-physical.md` as numbered SQL migrations (node-pg-migrate or plain SQL runner) – extensions, enums, tables, indexes, `assets_visible` view, guard triggers (history immutable, category code lock).
-- Create separate DB roles: `ga_migrator` (DDL) and `ga_app` (DML only; no UPDATE/DELETE on `status_history`).
-- Bootstrap command `pnpm db:bootstrap`: inserts `settings` defaults, the 3 initial categories (LP, TR, SG) and **one initial Admin** whose email and temporary password come from environment variables (no default credentials in the repo).
-- Test: migrations apply from empty DB and are idempotent in CI against PostGIS container; constraint tests (unique email/code/number, FK category, history immutability).
+- Asset number: singleton `asset_number_sequence.last_value`; helper increments in the asset-insert transaction and formats `GA-` + 8 digits. Unique constraint covers archived rows; no category prefix/field.
+- Archive: `archived_at`/`archived_by`; `assets_visible` filters archived; FK category `on delete restrict`; no restore/deleted table/view.
+- Constraints enforce username lowercase/length/pattern, category names 1–80, asset name 1–100, notes ≤1,000, one image key pair, location NOT NULL geography, check archived pair, status/category enums.
+- **Explicitly absent:** entity reference, category code/parent/custom attributes, status/location history, audit table, `must_change_password`, deleted-assets list, offline/import/export tables.
+- `ga_app` has no DELETE privilege on `assets`/`users`; archived category guard also checks all rows including archived (TASK-007).
 
-## Acceptance (derived from the linked acceptance criteria)
-- Enabler: build, CI and the dependent tasks run on it.
+## Traceability
+- **Supporting features:** FEAT-001, FEAT-003, FEAT-004, FEAT-005, FEAT-006, FEAT-007, FEAT-009, FEAT-013, FEAT-014, FEAT-016, FEAT-019
+- **Acceptance criteria implemented:** schema invariants support all asset/category/user ACs (primary data assertions exercised in TASK-004/006/007/009/010/011/014/015)
+- **Rules/NFRs:** RULE-003, 005, 007, 010, 011, 013, 014, 015, 018, 019, 023, 026, 029, 030, 031; NFR-SEC-008, NFR-MAINT-001, NFR-HOST-001
+- **Screens:** none
+- **Planned tests:** TC-126 (data minimisation/schema), TC-133 (settings defaults) plus constraint tests used by API tasks
+- **Code paths:** `apps/api/migrations/*.sql`, `apps/api/src/db`, bootstrap script
 
-## Planned tests
-Covered by the enabled tasks; see quality-matrix.md for NFR tests.
-
-## Definition of done
-- [ ] Specification above implemented; no behaviour outside linked FEAT/RULE (otherwise raise a change request).
-- [ ] Automated tests written and passing for every linked acceptance criterion (test names start with their `TC-nnn`).
-- [ ] Lint, type-check and build pass in CI; no new high/critical dependency advisories.
-- [ ] All user-visible strings exist in Arabic and English (UI tasks) / stable error codes documented in OpenAPI (API tasks).
-- [ ] Traceability matrix TASK column updated with the code location; ADR/docs updated if a decision changed.
+## Definition of Done
+- [ ] Migrations apply cleanly to an empty PostGIS database and are idempotent/forward-only as documented; rollback/restore procedure verified locally.
+- [ ] Constraint tests prove duplicate username/name rejection, unique archive-covered number, category FK block, archived view exclusion, and transaction-safe number increment.
+- [ ] No out-of-scope tables, columns, triggers or history; schema matches `02-data-physical.md`.
+- [ ] Bootstrap has no committed/default password; `APP_ENV` guard groundwork in place.
+- [ ] Traceability/ledger notes updated; human review sign-off; commit `TASK-002: ...`.

@@ -1,0 +1,81 @@
+# Live Traceability Ledger (Implementation, Test Results, Bugs, Fixes, Retests, Release)
+
+Owner: Technical Planning / future Implementation & Testing · Last updated: 2026-12-23 · Status: **initialized at Technical Planning; no implementation or execution yet.**
+
+This append-only ledger is the live record of what was actually built and verified. It complements [matrix.md](matrix.md), which holds the planned requirement→FEAT/NFR→SCR→TASK→TC chain. Rules are defined in [PROCESS.md](../process/PROCESS.md) and [project-profile.md](../process/project-profile.md).
+
+**Truth rules:** `Planned` ≠ implemented; a test gets a `TR-nnn` row only after it is actually executed, with commit/build, environment, runner and evidence. Never overwrite or delete a prior failure row; retests append a new row. A failed TC creates a `BUG-nnn`; fixes link TASK/commit; dropped items are excluded from active counts. No rows below are pre-filled with passes.
+
+## 1. Implementation task status
+
+All 32 tasks are **Planned (not started)** as of 2026-12-23; implementation must not begin before Project Owner approval of Technical Planning. Planned test references are in [../03-technical-planning/quality-matrix.md](../03-technical-planning/quality-matrix.md) and each task file.
+
+| TASK | Wave | Status | Implementation commit | Code paths (planned/actual) | Tests added (actual) | Review sign-off |
+|------|------|--------|-----------------------|-----------------------------|----------------------|-----------------|
+| TASK-001 | S0 | Planned | — | `apps/web`, `apps/api`, `packages/shared`, `tests` scaffold (planned) | — | — |
+| TASK-002 | S0 | Planned | — | `apps/api/migrations`, db/bootstrap (planned) | — | — |
+| TASK-003 | S0 | Planned | — | API config/errors/logging/settings (planned) | — | — |
+| TASK-004 | S1 | Planned | — | Auth/session API (planned) | — | — |
+| TASK-005 | S1 | Planned | — | RBAC/route registry (planned) | — | — |
+| TASK-006 | S1 | Planned | — | Users API (planned) | — | — |
+| TASK-007 | S1 | Planned | — | Categories API (planned) | — | — |
+| TASK-008 | S2 | Planned | — | Upload/media/storage (planned) | — | — |
+| TASK-009 | S2 | Planned | — | Assets create/read API (planned) | — | — |
+| TASK-010 | S2 | Planned | — | Assets update/concurrency (planned) | — | — |
+| TASK-011 | S2 | Planned | — | Assets archive API (planned) | — | — |
+| TASK-012 | S3 | Planned | — | Assets query/list/search API (planned) | — | — |
+| TASK-013 | S3 | Planned | — | Map points API (planned) | — | — |
+| TASK-014 | S2 | Planned | — | Nearby API (planned) | — | — |
+| TASK-015 | S4 | Planned | — | Dashboard API (planned) | — | — |
+| TASK-016 | S2 | Planned | — | `/config` + map presets (planned) | — | — |
+| TASK-017 | S1 | Planned | — | Web shell/routing/i18n/design system (planned) | — | — |
+| TASK-018 | S1 | Planned | — | Login screen (planned) | — | — |
+| TASK-019 | S3 | Planned | — | Map screen (planned) | — | — |
+| TASK-020 | S3 | Planned | — | Shared search/filter panel (planned) | — | — |
+| TASK-021 | S3 | Planned | — | Assets list screen (planned) | — | — |
+| TASK-022 | S2 | Planned | — | Asset details screen (planned) | — | — |
+| TASK-023 | S2 | Planned | — | Location picker (planned) | — | — |
+| TASK-024 | S2 | Planned | — | Asset register/edit form (planned) | — | — |
+| TASK-025 | S2 | Planned | — | Nearby warning dialog (planned) | — | — |
+| TASK-026 | S2 | Planned | — | Archive confirmation/cleanup (planned) | — | — |
+| TASK-027 | S1 | Planned | — | Categories screen (planned) | — | — |
+| TASK-028 | S1 | Planned | — | Users screen (planned) | — | — |
+| TASK-029 | S4 | Planned | — | Dashboard screen (planned) | — | — |
+| TASK-030 | S4 | Planned | — | Demo seed/reset tooling (planned) | — | — |
+| TASK-031 | S0 start → S4 finish | Planned | — | Compose/proxy/backup/restore (planned) | — | — |
+| TASK-032 | S4 continuous | Planned | — | E2E/security/perf/NFR suites (planned) | — | — |
+
+## 2. Test results (append-only TR rows)
+
+**No TR rows yet — all TC-001…046, TC-050…113, TC-134…144 and TC-114…133 are planned, not executed.** (TC-047…049 are Dropped.)
+
+Required columns for every future row:
+
+`TR | Date | TC | AC / NFR | FEAT | TASK | Commit / build | Environment (local/demo/test, dataset, browser/device) | Runner (AI/human) | Outcome (Pass/Fail/Blocked) | Evidence (log/report/screenshot path) | BUG | Retest of TR | Notes`
+
+| TR | Date | TC | AC / NFR | FEAT | TASK | Commit/build | Environment | Runner | Outcome | Evidence | BUG | Retest of | Notes |
+|----|------|----|----------|------|------|--------------|-------------|--------|---------|----------|-----|-----------|-------|
+| _–_ | | | | | | | | | | | | | |
+
+## 3. Bugs, fixes and retests
+
+**No bugs logged yet (no execution).** Every future failed TR creates a `BUG-nnn`; fixes link fix TASK/commit; retests add new TR rows above and update the retest link below without erasing the original failure.
+
+| BUG | Severity / priority | TC / AC or NFR / FEAT | Found in TR | Summary / evidence | Fix TASK / commit | Retest TRs | Status |
+|-----|---------------------|-----------------------|-------------|--------------------|-------------------|------------|--------|
+| _–_ | | | | | | | |
+
+## 4. Release links
+
+**No releases yet.** A release links only to approved-scope features/NFRs and passing TR evidence; open Blocker/Critical bugs exclude release unless an approved CR/waiver exists. See [release skill](../../.claude/skills/release/SKILL.md).
+
+| REL | Version / tag | Date | Included FEAT / NFR | Passing TR evidence | Known open BUGs | Deployment/smoke result | Approval (name/date) |
+|-----|---------------|------|---------------------|---------------------|-----------------|-------------------------|----------------------|
+| _–_ | | | | | | | |
+
+## 5. How this ledger is updated
+
+- **Implementation:** update task status/commit/code paths; add tests written; record `TR` rows only for tests actually run. No fake passes.
+- **Testing:** append `TR` rows for every execution/retest, create `BUG` rows for failures, record fix TASK/commit and retest TRs; report links release to passing TRs and open bugs.
+- **Release:** append REL row and update matrix REL column; record smoke/deployment outcome only when executed.
+- **Change request:** if a failure changes approved scope/spec, open `CR-nnn` in [change-requests.md](../process/change-requests.md), mark affected rows `Stale`, and do not close until re-approved and retested.

@@ -1,40 +1,34 @@
-# TASK-009 – Assets API – create and read
+# TASK-009 – Assets API: register and read active assets
 
-- **Type:** Backend
-- **Estimate:** 4 ideal days
-- **Depends on:** TASK-007, TASK-008
-- **Status:** Planned (provisional)
+**Type:** Backend · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Estimate:** AI 7.0 h · Human review/QA 1.5 h · Total 8.5 h
+**Dependencies:** TASK-007, TASK-008, TASK-003
+**Basis:** OpenAPI `/assets` POST and `/assets/{id}` GET, FEAT-005, FEAT-009, FEAT-007, ADR-002/007/008
 
-## Traceability
-- **Implements:** FEAT-005 (AC2, AC3, AC5, AC6), FEAT-009 (AC1, AC3), FEAT-008 (AC3)
-- **Enables:** FEAT-005, FEAT-009
-- **Screens:** SCR-007, SCR-006
-- **Rules:** RULE-005, RULE-006, RULE-007, RULE-008, RULE-009, RULE-012, RULE-017, RULE-018, RULE-019, RULE-027
-- **NFRs:** NFR-SEC-007
+## Scope
+- Implement `POST /assets` (Admin only) and `GET /assets/{id}` (Admin/Viewer) plus shared asset DTO/validation helpers.
+- Transactional asset registration: validation, active category check, Kingdom bounds, global number allocation, timestamps/stamps, optional staged image attach.
+- Normal active-only read through `assets_visible`; archived or missing → `404 ASSET_NOT_FOUND` for both roles. No entity reference, history or restore.
 
 ## Technical specification
-- `POST /assets` (admin): zod validation (name 1–200, category active, status enum, location lat/lng ranges, entityRef ≤ 50, notes ≤ 2,000, optional `imageUploadId`); field-level `422` codes.
-- Single transaction: increment `number_sequences` for the category code (`UPDATE … RETURNING`), build `LP-000123`, insert asset (registered_at = now, created/updated by = actor, version 1), insert first `status_history` row (`from_status` null), attach image if given; commit then clean staged upload.
-- Fill `name_norm`/`notes_norm` using the shared Arabic-normaliser (RULE-022) so search works from day one.
-- `GET /assets/{id}` returns `Asset` incl. `hasImage`, created/updated metadata, `outsideKingdom` (computed from `settings.kingdom_bounds`); viewer gets 404 for deleted.
-- Concurrency test: 50 parallel creates in one category → 50 distinct sequential numbers, none failing.
-- Text stored exactly as typed (RULE-019) – round-trip test with Arabic, English, mixed and emoji.
+- **Request (`AssetCreate`):** required `name` 1–100, `categoryId` active UUID, `status` in good|needs_maintenance|out_of_service (client pre-selects good), `location` `{lat,lng}`; optional `notes` ≤1,000 (or null), `imageUploadId` UUID. No `number`, registration date, status history, entity reference or category code fields; unknown fields rejected by validation.
+- **Validation:** trim name for emptiness but store user text unchanged (RULE-019); category must exist and be active unless unchanged (create always active) else `422 CATEGORY_INACTIVE`; location must be a finite point inside configured Saudi Arabia bounds → `422 OUTSIDE_KINGDOM`; else field errors 422 with `fields`.
+- **Create transaction:** `update asset_number_sequence set last_value=last_value+1 where id=1 returning last_value` (never `max()+1`); format `GA-` + 8 zero-padded digits; insert asset with `number`, `version=1`, `registered_at=now()`, created/updated_by=actor, `location = ST_SetSRID(ST_MakePoint(lng,lat),4326)::geography`, computed `name_norm` via shared normaliser. If `imageUploadId`: lock/verify staged `uploads` row unexpired, belonging/available to attach; set asset image keys and `uploads.asset_id` in same transaction; on failure cleanup staged object (TASK-008 helper). Concurrency: two saves same category must both succeed with different numbers.
+- **No duplicate rejection:** nearby detection is advisory only (TASK-014/025); never block create for proximity. No entity reference or category code.
+- **Read DTO (`Asset`):** id, number, name, category `{id,nameAr,nameEn,state}` (including inactive for existing asset), status, location `{lat,lng}` (6 dp presentation), notes, `hasImage`, registeredAt, version, createdAt, updatedAt. Do not expose created_by/password/hash or archived rows. Archived/missing → 404. Notes readable by Admin and Viewer.
+- Security event: asset created (ids only, no notes content in logs); redact sensitive fields.
 
-## Acceptance (derived from the linked acceptance criteria)
-- **FEAT-005.AC2** – Given valid mandatory fields, when the Admin saves, then the asset is created with a number per RULE-005, the registration date set to now, created-by/at set (RULE-018), and the first status-history entry recorded (RULE-012); it then appears in list, map and dashboard counts.
-- **FEAT-005.AC3** – Given a missing mandatory field (name, category, status or location), when the Admin saves, then inline errors identify each missing field, and nothing is created.
-- **FEAT-005.AC5** – Given two Admins registering assets of the same category at the same time, when both save, then the two numbers are different and neither fails.
-- **FEAT-005.AC6** – Given a name and notes in Arabic or English, when saved and reopened, then the text is unchanged (RULE-019).
-- **FEAT-009.AC1** – Given any user opens an asset, then they see number, name, entity reference (if any), category (in the interface language), status label, location (coordinates + a small map), image (if any), notes, registration date, created/updated info.
-- **FEAT-009.AC3** – Given an asset without image, then a neutral placeholder is shown.
-- **FEAT-008.AC3** – Given an asset deleted then restored, then its history is complete and unchanged.
+## Traceability
+- **Features:** FEAT-005, FEAT-009, FEAT-007
+- **Acceptance criteria implemented:** FEAT-005.AC2, AC3, AC5, AC6, AC9, AC10; FEAT-009.AC1, AC5, AC6; FEAT-007.AC2 (normal read 404), AC3 (sequence never reuses numbers)
+- **Rules/NFRs:** RULE-005, 007, 008, 009, 010, 011, 016, 018, 019, 021, 029, 030; NFR-SEC-003, 007, 008; NFR-MAINT-001
+- **Screens:** SCR-007 form (API), SCR-006 details (API)
+- **Planned tests:** TC-027, TC-028, TC-030, TC-031, TC-043, TC-044, TC-045, TC-050, TC-079, TC-125, TC-139, TC-140, TC-141
+- **Code paths:** `apps/api/src/assets/create.ts`, `read.ts`, `assets.service.ts`, shared asset schemas/normaliser
 
-## Planned tests
-TC-027, TC-028, TC-030, TC-031, TC-049, TC-050, TC-052
-
-## Definition of done
-- [ ] Specification above implemented; no behaviour outside linked FEAT/RULE (otherwise raise a change request).
-- [ ] Automated tests written and passing for every linked acceptance criterion (test names start with their `TC-nnn`).
-- [ ] Lint, type-check and build pass in CI; no new high/critical dependency advisories.
-- [ ] All user-visible strings exist in Arabic and English (UI tasks) / stable error codes documented in OpenAPI (API tasks).
-- [ ] Traceability matrix TASK column updated with the code location; ADR/docs updated if a decision changed.
+## Definition of Done
+- [ ] Create/read operations match OpenAPI; server-only fields cannot be injected; number format/immutability and sequence transaction verified under concurrent requests.
+- [ ] Missing mandatory, over-limit, inactive category and outside-Kingdom cases return documented 422 problems and create nothing.
+- [ ] Staged image attach is consistent; orphan cleanup on failure; archived/missing reads 404 for both roles.
+- [ ] No entity reference, category code, history, notes search or duplicate-proximity blocking exists.
+- [ ] Security event emitted with redaction; traceability/ledger updated; human review sign-off; commit `TASK-009: ...`.

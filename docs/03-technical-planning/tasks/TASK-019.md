@@ -1,45 +1,34 @@
-# TASK-019 – Map screen: markers, clusters, legend, marker card
+# TASK-019 – Map screen: MapLibre, clusters, status symbols, marker card and map states (SCR-004)
 
-- **Type:** Frontend
-- **Estimate:** 6 ideal days
-- **Depends on:** TASK-013, TASK-016, TASK-017
-- **Status:** Planned (provisional)
+**Type:** Frontend · **Wave:** S3 – Map and search · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Estimate:** AI 8.0 h · Human review/QA 2.0 h · Total 10.0 h
+**Dependencies:** TASK-013, TASK-016, TASK-017, TASK-020 (filter integration)
+**Basis:** ADR-003, ADR-004, FEAT-010, FEAT-011, FEAT-018, design SCR-004, 05-design-system.md
 
-## Traceability
-- **Implements:** FEAT-010 (AC1, AC2, AC3, AC4, AC5, AC6, AC7), FEAT-011 (AC1, AC2, AC3, AC4), FEAT-018 (AC3)
-- **Enables:** FEAT-010, FEAT-011
-- **Screens:** SCR-004
-- **Rules:** RULE-020, RULE-021
-- **NFRs:** NFR-PERF-001, NFR-USA-002
+## Scope
+- Build the map home screen with MapLibre GL JS consuming `/config` and `/map/assets`, integrated with the shared search/filter state (TASK-020) and user role.
+- All active matching assets shown; statuses differentiated by colour + shape/icon; legend; cluster counts with zoom-to-split; marker selection card; base-map failure fallback; mobile controls; Admin add/edit controls, Viewer read-only.
 
 ## Technical specification
-- MapLibre GL JS component fed by `GET /map/assets` (TanStack Query, refetch on filter change); GeoJSON source with `cluster:true` (radius 50, max zoom 16), cluster circles with counts, click → zoom in.
-- Status symbols as symbol layers with distinct colour **and** shape/glyph from the shared icon set; selected state; legend component (collapsible on phone).
-- Marker select → bottom/side card (number, name, category, status chip, thumbnail from `?size=thumb`, *View details*, *Edit* only for Admin); close on map click/other marker.
-- Initial view from config (Kingdom); *Zoom to results*; locate-me control; attribution from config; touch pan/pinch.
-- States: loading, results, empty (message + clear filters), tile/base-map failure message with retry while list stays reachable (FEAT-010 AC7).
-- Keyboard/AT path: every asset is reachable via the list (SCR-005) – link provided in the map toolbar.
+- **Initialization:** load `/config` first (provider/styleUrl/attribution/initialCenter/zoom/bounds); server returns license-compatible style preset (`osm` default local/demo or `esri-hybrid`); attribution always visible and never hidden by UI; initial view framed on Saudi Arabia. No paid key/API; tile requests per configured preset. If config/tile/style fails, show non-blocking alert + Retry and keep list link (`/assets`) functional (FEAT-010.AC7).
+- **Data source:** `/map/assets` compact points mapped to GeoJSON; statusOrder/categories from payload drive symbol/colour/label lookups; use MapLibre GeoJSON source `cluster: true`, cluster radius and max zoom appropriate for 10k; layers for clusters (count labels), unclustered points by status with distinct colour + shape/glyph (not colour alone); out-of-service shown by default. Never create one DOM node per asset. Fetch uses same query state as list; debounce/cancel stale requests.
+- **Interactions:** clicking a cluster zooms toward its bounds until it splits (within max zoom); clicking a marker opens a card (desktop panel/popover, phone bottom card) with number, name, category in current language, status chip, thumbnail if any, *View details* link; Admin card also *Edit*; Viewer never sees Edit/Add/Archive; selecting another marker changes card; tapping map background/closes button closes; card actions navigate without stale state.
+- **Controls:** zoom +/−, locate-me (browser geolocation with fallback message; optional map centering only; no auto-saving), legend always explaining status colours/shapes in AR/EN; attribution visible; Admin FAB/Add button opens registration form. Locate button on mobile and desktop.
+- **Mobile:** touch pan/pinch zoom, controls sized ≥44 px, marker card doesn't cover critical controls, no horizontal overflow; performance under documented 4G diagnostics.
+- **States:** config/data loading skeleton/indicator; empty result message + Clear filters; base map unavailable; map data API error retry; stale request ignored. No history/entity fields in card.
+- **Performance:** initial page ≤3 s under desktop documented conditions; payload budgets from TASK-013; screenshot/trace evidence recorded; Escape closes card, keyboard focus for map controls/cards; ARIA labels.
 
-## Acceptance (derived from the linked acceptance criteria)
-- **FEAT-010.AC1** – Given a user opens the map, then it shows all non-deleted assets in view over the base map, initially framed on the Kingdom.
-- **FEAT-010.AC2** – Given assets of the three statuses, then each is drawn with a different colour and shape/icon, and a legend explains them (never colour alone).
-- **FEAT-010.AC3** – Given thousands of assets in a small area, then they are clustered with a count, and zooming in splits clusters into individual assets (performance per NFR-PERF-001).
-- **FEAT-010.AC4** – Given an out-of-service asset, then it is displayed by default with its own symbol.
-- **FEAT-010.AC5** – Given active search/filters (FEAT-014), then only matching assets are drawn.
-- **FEAT-010.AC6** – Given a mobile device, then the map supports touch pan, pinch zoom and a locate-me button.
-- **FEAT-010.AC7** – Given the base-map provider is unreachable, then a clear message is shown and the asset list still works.
-- **FEAT-011.AC1** – Given a marker, when a user selects it, then a card shows number, name, category, status, thumbnail (if any) and a *View details* link (FEAT-009).
-- **FEAT-011.AC2** – Given a cluster, when selected, then the map zooms into it.
-- **FEAT-011.AC3** – Given an Admin, then the card also offers *Edit*; given a Viewer, it does not.
-- **FEAT-011.AC4** – Given a card is open, when the user selects another marker or taps the map background, then the card changes or closes accordingly.
-- **FEAT-018.AC3** – Given a phone, then an Admin can register an asset end-to-end (photo, GPS location, fields) without desktop-only controls.
+## Traceability
+- **Features:** FEAT-010, FEAT-011, FEAT-014, FEAT-018, FEAT-002
+- **Acceptance criteria implemented:** FEAT-010.AC1–AC7; FEAT-011.AC1–AC4; FEAT-002.AC4 (Viewer map), FEAT-014.AC3 (map/list sync), FEAT-018.AC3, AC5; FEAT-007.AC5 (out-of-service visible)
+- **Rules/NFRs:** RULE-011, 019, 020, 021, 027; NFR-PERF-001, NFR-CAP-001, NFR-USA-002, ADR-003/004
+- **Screens:** SCR-004 map (desktop + phone); links to SCR-006/SCR-007/SCR-005
+- **Planned tests:** TC-010, TC-027, TC-054, TC-055, TC-056, TC-057, TC-058, TC-059, TC-060, TC-061, TC-062, TC-063, TC-064, TC-082, TC-106, TC-108, TC-115, TC-137
+- **Code paths:** `apps/web/src/features/map/*` (MapLibre layers, cluster source, marker card, legend, states)
 
-## Planned tests
-TC-054, TC-055, TC-056, TC-057, TC-058, TC-059, TC-060, TC-061, TC-062, TC-063, TC-064, TC-106
-
-## Definition of done
-- [ ] Specification above implemented; no behaviour outside linked FEAT/RULE (otherwise raise a change request).
-- [ ] Automated tests written and passing for every linked acceptance criterion (test names start with their `TC-nnn`).
-- [ ] Lint, type-check and build pass in CI; no new high/critical dependency advisories.
-- [ ] All user-visible strings exist in Arabic and English (UI tasks) / stable error codes documented in OpenAPI (API tasks).
-- [ ] Traceability matrix TASK column updated with the code location; ADR/docs updated if a decision changed.
+## Definition of Done
+- [ ] Map renders all matching active assets with status colour + shape/icon + legend; out-of-service included; archived never requested/displayed.
+- [ ] Clustering splits on zoom and handles 10k within budget; marker card fields/actions role-correct; no per-marker DOM nodes.
+- [ ] Base-map failure, API error, loading and empty states verified; list remains usable; attribution always visible.
+- [ ] Mobile touch/controls/card and desktop keyboard checks pass; AR/EN RTL/LTR verified.
+- [ ] Performance evidence linked; traceability/ledger updated; human review sign-off; commit `TASK-019: ...`.

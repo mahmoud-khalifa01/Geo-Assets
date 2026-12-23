@@ -1,37 +1,33 @@
-# TASK-020 – Search and filter panel (shared by map and list)
+# TASK-020 – Search and filter panel shared by map and list
 
-- **Type:** Frontend
-- **Estimate:** 3 ideal days
-- **Depends on:** TASK-012, TASK-017
-- **Status:** Planned (provisional)
+**Type:** Frontend · **Wave:** S3 – Map and search · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Estimate:** AI 4.0 h · Human review/QA 1.5 h · Total 5.5 h
+**Dependencies:** TASK-012, TASK-017
+**Basis:** FEAT-014, RULE-021/022, OpenAPI `AssetQuery`, design SCR-004/005, NFR-PERF-002
 
-## Traceability
-- **Implements:** FEAT-014 (AC1, AC2, AC3, AC4, AC5, AC6)
-- **Enables:** FEAT-014
-- **Screens:** SCR-004, SCR-005
-- **Rules:** RULE-021, RULE-022
-- **NFRs:** NFR-USA-001
+## Scope
+- Implement shared search/filter state, hooks and panel used identically by map (TASK-019) and list (TASK-021).
+- Search input (debounced) matching asset name or number; filters category (multi), status (multi), registration date range (`From`/`To`); active filter chips, result count, Apply on mobile, Clear filters, empty state.
+- URL query string as source of truth so switching map/list preserves criteria and page refresh/back behaves predictably.
 
 ## Technical specification
-- One filter state kept in the URL query (shareable, survives language switch and map⇄list switch) used by both screens (FEAT-014 AC3).
-- Search box (debounced 300 ms), multi-select category (shows localised names), multi-select status with symbols, registration date range; active-filter chips, result count, *Clear filters*.
-- Desktop: side panel; phone: full-height filter sheet with *Apply* / *Clear*, badge with active filter count; keeps map or list visible after apply.
-- Empty-result state with clear action (`search.empty`).
+- **Search:** placeholder “Search by asset name or number” (localised), debounce ~250 ms, trim query, max 100; never hint notes/entity reference; send `q`; show latest response only (cancel/ignore stale requests); loading indicator without layout jump.
+- **Filters:** multi-select category list from `/categories` (bilingual names; inactive categories remain selectable in filters and show an inactive indicator because existing assets may belong to them; the new-asset form separately excludes inactive categories). Status multi-select labels from i18n with status symbols. Date range: native/accessible date inputs (Gregorian, no Hijri), send `registeredFrom`/`registeredTo`; validate from ≤ to inline; inclusive full days in Riyadh handled server-side. All criteria combine AND; query URL keys `q`, `categoryId`, `status`, `from`, `to`; deterministic order.
+- **Panel UI:** desktop filter bar/popover; phone full-width sheet with Apply and Clear; chips show active criteria removable; Clear resets all + URL params; result count live region; empty state friendly with Clear filters button (map empty overlay/list empty row). Keep map/list view visible/state preserved after apply (close sheet to same view).
+- **Integration:** export `useAssetFilters()` / serialization and result count contract; map and list call same API params; any change triggers map and list sync. No page-specific filters. Loading/errors don't wipe criteria.
+- **Performance:** UI result ≤2 s p95 at 10,000 assets (with API TASK-012); no full page reload; accessible labels, focus management for sheet, keyboard operable.
 
-## Acceptance (derived from the linked acceptance criteria)
-- **FEAT-014.AC1** – Given a text query, then assets whose number, name, notes or entity reference contain it are matched (Arabic normalisation per RULE-022).
-- **FEAT-014.AC2** – Given filters for category (multiple), status (multiple) and registration date range, then only assets satisfying all selected filters and the text query are returned (AND).
-- **FEAT-014.AC3** – Given any change in search/filter, then the list and the map show the same result set, with a result count.
-- **FEAT-014.AC4** – Given *Clear filters*, then all criteria reset and all assets show.
-- **FEAT-014.AC5** – Given no match, then a friendly empty state is shown with a clear-filters action.
-- **FEAT-014.AC6** – Given the filter panel on mobile, then it opens as a full-width panel and keeps the map or list visible after applying.
+## Traceability
+- **Features:** FEAT-014, FEAT-010, FEAT-015
+- **Acceptance criteria implemented:** FEAT-014.AC1–AC6; FEAT-010.AC5 (map filter integration); supports FEAT-015.AC3
+- **Rules/NFRs:** RULE-021, 022, 027; NFR-PERF-002, NFR-I18N-001, NFR-USA-002
+- **Screens:** SCR-004, SCR-005 (shared controls)
+- **Planned tests:** TC-058, TC-080, TC-081, TC-082, TC-083, TC-084, TC-085, TC-116
+- **Code paths:** `apps/web/src/features/assets/filters/*`, URL query hook
 
-## Planned tests
-TC-080, TC-081, TC-082, TC-083, TC-084, TC-085
-
-## Definition of done
-- [ ] Specification above implemented; no behaviour outside linked FEAT/RULE (otherwise raise a change request).
-- [ ] Automated tests written and passing for every linked acceptance criterion (test names start with their `TC-nnn`).
-- [ ] Lint, type-check and build pass in CI; no new high/critical dependency advisories.
-- [ ] All user-visible strings exist in Arabic and English (UI tasks) / stable error codes documented in OpenAPI (API tasks).
-- [ ] Traceability matrix TASK column updated with the code location; ADR/docs updated if a decision changed.
+## Definition of Done
+- [ ] All controls/search/filters/clear/empty states work in AR/EN desktop/phone and keep map/list state in sync.
+- [ ] URL state round-trips on reload/back and map↔list; debounce cancels stale responses; filters combine with AND and dates validated.
+- [ ] Active chips/count/empty state accessible; mobile sheet full-width and returns to map/list; no horizontal overflow.
+- [ ] Notes/entity reference never appear in search hints or query behavior; performance UI target measured.
+- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-020: ...`.

@@ -1,38 +1,33 @@
-# TASK-007 – Categories API
+# TASK-007 – Categories API: bilingual flat categories and guarded delete
 
-- **Type:** Backend
-- **Estimate:** 3 ideal days
-- **Depends on:** TASK-005
-- **Status:** Planned (provisional)
+**Type:** Backend · **Wave:** S1 – Access and catalogue · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Estimate:** AI 5.0 h · Human review/QA 1.5 h · Total 6.5 h
+**Dependencies:** TASK-005, TASK-002
+**Basis:** OpenAPI `/categories*`, FEAT-004, RULE-013/014/019, ADR-002
 
-## Traceability
-- **Implements:** FEAT-004 (AC1, AC2, AC3, AC4, AC5, AC6)
-- **Enables:** FEAT-004
-- **Screens:** SCR-011
-- **Rules:** RULE-013, RULE-014, RULE-019
-- **NFRs:** NFR-SEC-003
+## Scope
+- Implement `GET /categories` (Admin and Viewer), `POST /categories`, `PATCH /categories/{id}`, `DELETE /categories/{id}` (Admin only).
+- Flat categories with required Arabic and English names, unique per language (case-insensitive/normalised for Latin where applicable), active/inactive state, `assetCount` including archived assets.
+- Guarded deletion: any asset row (archived included) referencing the category blocks delete; deactivation always available.
 
 ## Technical specification
-- `GET /categories` returns all categories with `assetCount` (soft-deleted included) and `codeLocked`; `POST` creates (also inserts the `number_sequences` row); `PATCH` edits names/code/state; `DELETE` only if no asset references it.
-- Uniqueness (case-insensitive names, code) → `409 DUPLICATE_NAME_AR | DUPLICATE_NAME_EN | DUPLICATE_CODE` naming the field; code format `^[A-Z]{2,5}$`.
-- Code change allowed only when no asset (deleted ones included) uses the category, else `409 CODE_LOCKED`.
-- Delete when used → `409 CATEGORY_IN_USE`; inactive categories are rejected by asset create/edit (`422 CATEGORY_INACTIVE`) unless the asset already has it and category is unchanged.
-- Viewer may call `GET` (names needed by filters/popups).
+- `nameAr`, `nameEn`: 1–80 characters after trim, required, both stored exactly as entered (RULE-019); unique index `lower(name_ar)` / `lower(name_en)`. Duplicate → `409` problem with code `DUPLICATE_NAME_AR` or `DUPLICATE_NAME_EN` and field map naming the duplicated field. **No category code, parent, subcategory or custom attributes.**
+- `GET /categories` returns all categories with id, nameAr, nameEn, state, `assetCount` (count of `assets` rows including archived), createdAt/updatedAt; stable order (e.g. name or created) documented.
+- `POST` creates active category; `PATCH` edits names/state; no code fields accepted (unknown fields rejected/stripped). Deactivation allowed even when assets use it; existing assets keep and display inactive category; new assets/re-categorisation cannot choose inactive category (shared validator used by TASK-009/010).
+- `DELETE`: in a transaction check `exists (select 1 from assets where category_id=$1)` including archived → `409 CATEGORY_IN_USE` (do not offer forced delete); FK `on delete restrict` is backstop. Unused category deleted with `204`.
+- Security event on delete; no history table.
 
-## Acceptance (derived from the linked acceptance criteria)
-- **FEAT-004.AC1** – Given an Admin, when they create a category with Arabic name, English name and code, then it is available for new assets and shown in the interface language.
-- **FEAT-004.AC2** – Given an existing name or code, when an Admin saves a category that duplicates it, then it is rejected with a message naming the duplicated field.
-- **FEAT-004.AC3** – Given a category with no assets, when an Admin edits its code, then it is saved; given a category used by any asset (deleted ones included), then the code field is locked and names remain editable.
-- **FEAT-004.AC4** – Given a category used by no asset, when an Admin deletes it and confirms, then it is removed.
-- **FEAT-004.AC5** – Given a category used by any asset, when an Admin tries to delete it, then deletion is refused with a message offering deactivation; deactivating succeeds.
-- **FEAT-004.AC6** – Given an inactive category, when an Admin registers or re-categorises an asset, then the category is not offered; existing assets keep and display it.
+## Traceability
+- **Features:** FEAT-004, FEAT-005, FEAT-006, FEAT-007
+- **Acceptance criteria implemented:** FEAT-004.AC1–AC7; FEAT-007.AC6 (server guard); FEAT-004.AC6 shared inactive-category validation
+- **Rules/NFRs:** RULE-013, 014, 019; NFR-I18N-001 (bilingual names), NFR-MAINT-001 (limits)
+- **Screens:** SCR-011 (API); category labels used on SCR-004/005/006
+- **Planned tests:** TC-019, TC-020, TC-021, TC-022, TC-023, TC-024, TC-138
+- **Code paths:** `apps/api/src/categories/*`, `packages/shared/categories.ts`
 
-## Planned tests
-TC-019, TC-020, TC-021, TC-022, TC-023, TC-024
-
-## Definition of done
-- [ ] Specification above implemented; no behaviour outside linked FEAT/RULE (otherwise raise a change request).
-- [ ] Automated tests written and passing for every linked acceptance criterion (test names start with their `TC-nnn`).
-- [ ] Lint, type-check and build pass in CI; no new high/critical dependency advisories.
-- [ ] All user-visible strings exist in Arabic and English (UI tasks) / stable error codes documented in OpenAPI (API tasks).
-- [ ] Traceability matrix TASK column updated with the code location; ADR/docs updated if a decision changed.
+## Definition of Done
+- [ ] CRUD operations match OpenAPI; names validated/trimmed and duplicate per language rejected with field-specific code.
+- [ ] Delete blocked for categories referenced by active or archived assets; deactivation succeeds; FK backstop verified.
+- [ ] Inactive-category validation exported for asset services; Viewer GET allowed, Viewer writes 403 (TASK-005 matrix).
+- [ ] No code/parent/attribute/history columns or fields anywhere.
+- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-007: ...`.

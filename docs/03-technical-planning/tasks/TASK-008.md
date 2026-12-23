@@ -1,35 +1,35 @@
-# TASK-008 – Image upload pipeline and storage adapter
+# TASK-008 – Image upload pipeline and private storage adapter
 
-- **Type:** Backend
-- **Estimate:** 4 ideal days
-- **Depends on:** TASK-003
-- **Status:** Planned (provisional)
+**Type:** Backend · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Estimate:** AI 6.5 h · Human review/QA 1.5 h · Total 8.0 h
+**Dependencies:** TASK-003
+**Basis:** ADR-006, OpenAPI `/uploads/images` and `/assets/{id}/image`, FEAT-005.AC4, FEAT-006.AC6, FEAT-009, NFR-SEC-005
 
-## Traceability
-- **Implements:** FEAT-005 (AC4), FEAT-006 (AC6)
-- **Enables:** FEAT-005, FEAT-006
-- **Screens:** –
-- **Rules:** RULE-016
-- **NFRs:** NFR-SEC-005
+## Scope
+- Implement `POST /uploads/images` (Admin only, one optional image ≤5 MB, JPEG/PNG), staging row, re-encoding, thumbnail and storage abstraction.
+- Implement `GET /assets/{id}/image` (Admin/Viewer) serving active asset image/thumb privately; archived/missing/no-image → 404.
+- Storage adapter: MinIO (S3 API) in local/test/demo; in-memory/temp-dir adapter for unit tests. Cleanup for expired staged uploads and after failed/replaced/removed images; archive keeps image objects per schema while the normal image route hides them.
+- Helpers consumed by TASK-009/010 for attached/replaced/removed images and post-commit deletion.
 
 ## Technical specification
-- `StorageAdapter` interface (`put`, `get`, `delete`) with S3 implementation (MinIO locally) and a filesystem implementation for tests.
-- `POST /uploads/images` (multipart, ≤ 5 MB enforced at proxy and API): detect type from magic bytes (JPEG/PNG only → `415 IMAGE_TYPE_NOT_ALLOWED`), size → `413 IMAGE_TOO_LARGE`; decode and **re-encode with sharp** (auto-orient, ≤ 4000 px, quality 85, **metadata removed incl. EXIF GPS**), create 256 px thumbnail; store under random keys; insert `uploads` row (expires 1 h).
-- Service methods used by asset create/edit: attach (move staged → permanent, tie to asset), replace, remove (delete objects after commit).
-- `GET /assets/{id}/image?size=thumb|full` authenticated, honours soft-delete visibility, `Cache-Control: private, max-age=3600`.
-- Janitor job (cron/interval) deleting expired uploads and their objects.
-- Tests: wrong type, renamed `.exe`, polyglot, oversized, corrupt, EXIF-GPS present → absent in output.
+- **Upload:** `multipart/form-data` field `file`; server/proxy body cap allows 5 MB; >5 MB → `413 IMAGE_TOO_LARGE`. Detect type from magic bytes (JPEG `FF D8 FF`, PNG signature), not extension/Content-Type; unsupported/SVG/GIF/polyglot → `415 IMAGE_TYPE_NOT_ALLOWED`.
+- **Re-encode with `sharp`:** auto-orient, longest edge ≤4,000 px, JPEG/PNG quality 85, **all metadata stripped (EXIF incl. GPS)**; thumbnail 256 px longest edge. Random object keys (crypto) for original-reencoded and thumbnail; original filename never used as key or served.
+- **Staging:** `uploads` row with object/thumb keys, mime, bytes, dimensions, uploaded_by, `asset_id NULL`, `expires_at = now()+1h`. Return `{id, mime, bytes,width,height,expiresAt}`. Only uploader/Admin can attach; attaching done in asset transaction (TASK-009/010).
+- **Serving:** authenticated both roles; query `assets_visible` active join uploads/asset keys; missing/archived/no image → `404 ASSET_NOT_FOUND`; return bytes with exact safe Content-Type, `Cache-Control: private, no-store`, `X-Content-Type-Options: nosniff`; optional `size=thumb` returns thumbnail.
+- **Cleanup:** scheduled/on-demand delete expired staged upload keys and rows; failed asset save deletes staged objects; replacing/removing image marks old keys for deletion after commit; no public bucket/static path; no multiple images/SVG/GIF/video.
+- Security: never log file bytes; limit decompression/bomb inputs via sharp settings; tests include invalid/truncated data handling as 415/422 without crash.
 
-## Acceptance (derived from the linked acceptance criteria)
-- **FEAT-005.AC4** – Given an image that is not JPG/PNG or exceeds 5 MB, when selected, then it is rejected with a message stating the allowed types and size.
-- **FEAT-006.AC6** – Given an Admin removes the image, when saved, then the asset has no image and the file is no longer reachable by URL.
+## Traceability
+- **Features:** FEAT-005, FEAT-006, FEAT-009
+- **Acceptance criteria implemented:** FEAT-005.AC4; FEAT-006.AC6; FEAT-009.AC3 (image/placeholder backend contract)
+- **Rules/NFRs:** RULE-016, NFR-SEC-005, NFR-SEC-008, ADR-006
+- **Screens:** SCR-007 (upload/preview), SCR-006 (image/placeholder), SCR-004/005 (thumbnail)
+- **Planned tests:** TC-029, TC-039, TC-123
+- **Code paths:** `apps/api/src/uploads/*`, `storage/s3.ts`, `media/image.ts`
 
-## Planned tests
-TC-029, TC-039
-
-## Definition of done
-- [ ] Specification above implemented; no behaviour outside linked FEAT/RULE (otherwise raise a change request).
-- [ ] Automated tests written and passing for every linked acceptance criterion (test names start with their `TC-nnn`).
-- [ ] Lint, type-check and build pass in CI; no new high/critical dependency advisories.
-- [ ] All user-visible strings exist in Arabic and English (UI tasks) / stable error codes documented in OpenAPI (API tasks).
-- [ ] Traceability matrix TASK column updated with the code location; ADR/docs updated if a decision changed.
+## Definition of Done
+- [ ] Magic-byte type detection, size/type errors, EXIF-GPS stripping, thumbnail, private headers and expired staged cleanup verified by tests.
+- [ ] Failed save/attach does not orphan objects; replaced/removed image URL no longer served; archived asset image 404.
+- [ ] Storage adapter configured by env for local/Compose (MinIO) only; no cloud contract or public bucket.
+- [ ] No multiple-image, SVG/GIF or metadata-retaining path; security logs redact content.
+- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-008: ...`.
