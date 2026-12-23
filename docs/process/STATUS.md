@@ -1,17 +1,17 @@
 # Process Status
 
-Updated: 2026-12-23 (Analysis v2 and Design v2 accepted per the Project Owner instruction "complete technical planning"; Technical Planning v1 completed and submitted for Project Owner approval — **Waiting for approval**; Implementation, Testing and Release not started)
+Updated: 2026-12-23 (Project Owner / Team Lead approved Analysis v2, Design direction and Engineering Planning, and authorised immediate implementation; Implementation **In progress**; Testing and Release not started)
 
 ## Phase gates
 
 | # | Phase | State | Approved by | Date | Version (commit) |
 |---|-------|-------|-------------|------|------------------|
-| 1 | Analysis | **Approved** — Analysis v2: 18 active features + FEAT-008 dropped, 28 active rules, 20 NFRs, 121 active ACs, 12 active screens scope; all 33 questions answered and 12 assumptions resolved; traceability check clean | Project Owner | 2026-12-23 | Analysis v2 — `e98accf` (accepted under the owner instruction "complete technical planning") |
-| 2 | Design | **Approved** — Design v2: 12 active screens, SCR-002/SCR-010 and dropped items excluded; bilingual AR/EN RTL/LTR, mobile, accessibility, data model, UI rules and design system; prototype covers active screens | Project Owner | 2026-12-23 | Design v2 — `e98accf` (accepted under the owner instruction "complete technical planning") |
-| 3 | Technical Planning | **Waiting for approval** — v1 final for gate: architecture + ADR-001…011, data, OpenAPI (24 operations, lint-valid), security/NFR plans, Quality Matrix (141 active TCs + 3 dropped), 32 task specs, risks, AI-assisted execution plan (158.5 AI + 47.5 human review/QA = 206.0 h), live matrix/ledger initialized; traceability check clean; submitted 2026-12-23 | — (awaiting Project Owner) | — | Technical Planning v1 — `e98accf` (submitted; not yet approved) |
-| 4 | Implementation | **Not started** — must not start before Technical Planning approval; all 32 tasks are Planned | — | — | — |
-| 5 | Testing | **Not started** — no tests executed, no `TR-nnn` result rows, no bugs logged | — | — | — |
-| 6 | Release | **Not started** | — | — | — |
+| 1 | Analysis | **Approved** — Analysis v2: 18 active features + FEAT-008 dropped, 28 active rules, 20 NFRs, 121 active ACs; all 33 questions answered and 12 assumptions resolved; traceability check clean | Project Owner / Team Lead (relayed review) | 2026-12-23 | Analysis v2 — `52a9760` |
+| 2 | Design | **Approved** — Design v2: functional direction and design system approved; 12 active screens, SCR-002/SCR-010 dropped; AR/EN RTL/LTR, mobile, accessibility, data model, UI rules and prototype. Follow-up: complete visual review of prototype/screens during implementation (non-blocking) | Project Owner / Team Lead (relayed review) | 2026-12-23 | Design v2 — `52a9760` |
+| 3 | Technical Planning | **Approved** — v1: architecture + ADR-001…011, data, OpenAPI (24 operations, lint-valid), security/NFR plans, Quality Matrix (141 active TCs + 3 dropped), 32 task specs, risks, AI-assisted execution plan (158.5 AI + 47.5 human review/QA = 206.0 h), live matrix/ledger initialized; explicit instruction: begin implementation directly without resubmitting the execution plan | Project Owner / Team Lead (relayed review) | 2026-12-23 | Technical Planning v1 — `52a9760` |
+| 4 | Implementation | **In progress** — started 2026-12-23 under approved Engineering Planning; all 32 tasks initially Planned; actuals and re-estimation recorded as work proceeds | — | — | — |
+| 5 | Testing | **Not started** — no test executions recorded yet; independent testing/report follows implementation | — | — | — |
+| 6 | Release | **Not started** — final runnable local/demo release package, deployment/setup instructions and final lessons-learned report required | — | — | — |
 
 States: `Not started` · `In progress` · `Waiting for approval` · `Approved` · `Changes required`
 
@@ -19,23 +19,30 @@ States: `Not started` · `In progress` · `Waiting for approval` · `Approved` �
 
 | # | Item | Owner |
 |---|------|-------|
-| 1 | **Technical Planning gate approval** — Project Owner to review the [Technical Planning package](../03-technical-planning/01-architecture.md) ([ADRs](../03-technical-planning/adr/README.md), [OpenAPI](../03-technical-planning/api/openapi.yaml), [Quality Matrix](../03-technical-planning/quality-matrix.md), [tasks](../03-technical-planning/tasks/README.md), [risks](../03-technical-planning/risks.md), [execution plan](../03-technical-planning/05-execution-plan.md), [live matrix](../traceability/matrix.md), [ledger](../traceability/ledger.md)) and record **approved** or **changes required** (with specific points) in this file. The engineering parameters left open by A-12 are finalised inside the package for this decision. | Project Owner |
-| 2 | **Implementation entry** — starts only after the Technical Planning gate above is Approved. Until then all tasks remain Planned, no code is written and no approvals/results are fabricated. | AI + Project Owner |
-| 3 | **Future-only considerations (not current scope):** production hosting/cloud, Saudi data residency, PDPL/NCA controls, SSO/Nafath/MFA, email login, import/export, maintenance workflows, offline mode, paid map services, status/location history, restore or archived-assets screen. Keep documented; do not implement without an approved change request/ADR. | Project Owner / future phases |
-| 4 | **Traceability and change control** — keep [matrix.md](../traceability/matrix.md), [ledger.md](../traceability/ledger.md) and [change-requests.md](change-requests.md) current through Implementation/Testing; no change to approved scope without a CR. No open business questions (`Q-001…033` answered) and no change requests open. | AI + Project Owner |
+| 1 | **Implementation and continuous re-estimation** — execute approved tasks with AI agents (parallel where dependencies allow), record actual AI/human effort, update estimates after the first task group and on >20% variance; no unapproved scope additions. | AI implementation team |
+| 2 | **Design visual follow-up (non-blocking)** — complete visual review of the prototype/screens against the approved functional direction and design system during implementation; record findings/fixes. | AI implementation + Project Owner / Team Lead |
+| 3 | **Mandatory verification focus** — (a) asset registration coordinates are validated inside Saudi Arabia, (b) image storage stays consistent with database records across upload/replace/failure/delete/archive flows, (c) actual browser test results and known limitations are documented truthfully. | AI implementation + QA |
+| 4 | **Skills/process improvement** — update reusable methodology/skills based on real implementation challenges while preserving human approvals and avoiding unnecessary process additions. | AI implementation + Project Owner / Team Lead |
+| 5 | **Testing and final deliverable** — complete the implementation/testing cycle, provide a runnable final release with Deployment/Publish package and setup/run steps (no GitHub Release or production deployment required), and deliver the final report covering actual time, AI/agent benefit, skills/workflows, errors, challenges, improvements and lessons learned. | AI implementation + QA; Project Owner approval at gates |
+| 6 | **Future-only considerations (not current scope):** production hosting/cloud, Saudi data residency, PDPL/NCA controls, SSO/Nafath/MFA, email login, import/export, maintenance workflows, offline mode, paid map services, status/location history, restore or archived-assets screen. Keep documented; do not implement without an approved change request/ADR. | Project Owner / future phases |
 
 Resolved items:
-- Review of `05-provisional-decisions.md` with the team lead — completed 2026-12-23; all 33 questions answered and all 12 analyst assumptions resolved; see [05-provisional-decisions.md](../01-analysis/05-provisional-decisions.md).
-- Stack (React/TypeScript/Node/Fastify/PostgreSQL/PostGIS/MapLibre) — approved in principle by owner; map provider OSM default local/demo or Esri Hybrid alternative; no paid services without prior approval.
-- Document language — English for technical documents, Arabic for client-facing documents/questions (owner instruction).
-- Quality reviewer — Project Owner is the approver for this trial; internal traceability/quality checks are the quality mechanism; a separate named reviewer is optional if later designated.
-- Design v2 and Technical Planning v1 completed and committed (`e98accf`); reusable process/skills separated into generic core + GeoAssets project profile.
+- Analysis, Design direction and Engineering Planning approved 2026-12-23 in the Team Lead relaying Project Owner review; implementation authorised immediately with no extra technical studies or plan re-approval loop.
+- Stack and architecture ADRs (React/TypeScript/Node/Fastify/PostgreSQL/PostGIS/MapLibre; local/test/demo only) approved; no paid map services without prior approval.
+- Business review, design system, reusable process/skills split, live traceability and change control completed before implementation.
 
 ## Approval log
 
-- 2026-12-19 — Provisional working instruction by Project Owner (in chat): proceed on existing material; changes to be discussed with team lead. Not a gate approval.
-- 2026-12-23 — Review decisions received from Project Owner / Team Lead (in chat): 33 questions answered, 12 assumptions resolved; recorded in [02-questions.md](../01-analysis/02-questions.md) and [05-provisional-decisions.md](../01-analysis/05-provisional-decisions.md). Not a gate approval.
-- 2026-12-23 — Project Owner instruction "complete technical planning" recorded as acceptance of Analysis v2 and Design v2 and authorisation to complete and submit Technical Planning v1 (commit `e98accf`). **Gates 1–2 set Approved on this basis; not an approval of Technical Planning itself.**
-- 2026-12-23 — Technical Planning v1 submitted for Project Owner approval (commit `e98accf`). **Gate 3 is Waiting for approval; no implementation authorized yet.**
+- 2026-12-19 — Provisional working instruction by Project Owner (in chat): proceed on existing material. Not a gate approval.
+- 2026-12-23 — Review decisions received: 33 questions answered, 12 assumptions resolved; recorded in [02-questions.md](../01-analysis/02-questions.md) and [05-provisional-decisions.md](../01-analysis/05-provisional-decisions.md). Not a gate approval.
+- 2026-12-23 — Project Owner instruction "complete technical planning" recorded as acceptance of Analysis v2 and Design v2 and authorisation to complete/submit Technical Planning v1 (commit `e98accf`); later merged to `main` at `52a9760`.
+- 2026-12-23 — **Project Owner / Team Lead approval review relayed in chat**:
+  - **Business Analysis:** approved updated business requirements, recorded decisions, question answers and assumptions (Features, Business Rules, Acceptance Criteria).
+  - **Product Design:** approved functional direction and design system; visual review of prototype/screens to continue (non-blocking).
+  - **Engineering Planning & Technical Specifications:** approved technical/architectural choices and project/feature/task specifications, Quality Matrix and execution plan; explicit authorisation to start implementation directly without resubmitting the plan. Focus: KSA coordinate validation, image-storage/database consistency, actual browser test documentation and known limitations. No additional technical studies requested.
+  - **AI Execution & Efficiency:** authorised updating execution plan with actual AI-assisted effort, parallel AI agents, and re-estimating remaining work from the first task group's results; no new time plan required before implementation.
+  - **Skills & Process:** approved reusable process/skills and traceability/change control; continue improving from actual implementation challenges.
+  - **Testing & Release:** complete implementation, testing and delivery of a final runnable release with a clear Deployment/Publish package and setup/run steps; GitHub Release or production deployment not required; deliver a final report on actual time, AI/skills/workflow benefit, errors, challenges, improvements and lessons learned.
+  - Recorded gates 1–3 **Approved** and gate 4 **In progress**; no Testing/Release approval is claimed before actual evidence exists.
 
-No gate approval has been recorded yet for Technical Planning, Implementation, Testing or Release.
+No gate approval has been claimed yet for Testing or Release.
