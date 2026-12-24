@@ -6,7 +6,9 @@ A change request (`CR-nnn`) is required whenever a new/changed requirement, scop
 
 ## Open change requests
 
-_None as of 2026-12-23._ The 2026-12-23 stakeholder decisions were incorporated during Analysis v2 before any gate approval and are recorded in [05-provisional-decisions.md](../01-analysis/05-provisional-decisions.md), not as later-phase CRs.
+| CR | Date | Requested by | What / why | Affected IDs | Earliest affected phase | Decision | Status |
+|----|------|--------------|------------|--------------|-------------------------|----------|--------|
+| CR-001 | 2026-12-24 | Execution team / Tech lead | Replace Node.js/Fastify + PostgreSQL/PostGIS + cookie-session auth with .NET + JWT + MS SQL Server, to better support future mobile client and avoid rewriting auth/validation when extending. | ADR-001, ADR-002, ADR-005, ADR-012, TASK-001…006, `02-data-physical.md`, `api/openapi.yaml`, `packages/shared`, `03-security-and-compliance.md`, `01-architecture.md`, `05-execution-plan.md`, `quality-matrix.md`, `STATUS.md` | Technical Planning / Implementation | Pending Project Owner approval | Open |
 
 ## Closed change requests
 
@@ -16,7 +18,8 @@ _None recorded yet._
 
 | CR | Date | Requested by | What / why | Affected IDs | Earliest affected phase | Decision (approver, date) | Downstream marked Stale | Status |
 |----|------|--------------|------------|--------------|-------------------------|---------------------------|--------------------------|--------|
-| _–_ | | | | | | | | |
+| CR-001 | 2026-12-24 | Execution team / Tech lead | Replace Node.js/Fastify + PostgreSQL/PostGIS + cookie-session auth with .NET + JWT + MS SQL Server, to better support future mobile client and avoid rewriting auth/validation when extending. | ADR-001, ADR-002, ADR-005, ADR-012, TASK-001…006, `02-data-physical.md`, `api/openapi.yaml`, `packages/shared`, `03-security-and-compliance.md`, `01-architecture.md`, `05-execution-plan.md`, `quality-matrix.md`, `STATUS.md` | Technical Planning / Implementation | Pending Project Owner approval | To be marked Stale upon approval | Open |
+| _–_ | | | | | | | | | |
 
 ## How to open a CR
 

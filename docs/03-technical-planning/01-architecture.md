@@ -114,7 +114,7 @@ flowchart TB
 
 | Component | Responsibility | Tasks |
 |-----------|----------------|-------|
-| Auth/session | Login with username/password, session create/read/revoke, CSRF, lockout, language preference | TASK-004 |
+| Auth/session | Login with username/password, session create/read/revoke, CSRF, lockout, language preference; transport-independent per ADR-012 | TASK-004 |
 | RBAC | Route role declarations, authenticated viewer/admin guards, re-read role/state, active-only visibility | TASK-005 |
 | Users | Admin CRUD (no delete), role/state rules, last-Admin/self protections, password set/reset | TASK-006 |
 | Categories | Bilingual names, no code, flat list, state, delete blocked when used including archived | TASK-007 |

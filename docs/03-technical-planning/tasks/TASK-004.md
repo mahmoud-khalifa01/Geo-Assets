@@ -3,7 +3,7 @@
 **Type:** Backend · **Wave:** S1 – Access and catalogue · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
 **Estimate:** AI 8.5 h · Human review/QA 2.5 h · Total 11.0 h
 **Dependencies:** TASK-003
-**Basis:** ADR-005, [../03-security-and-compliance.md](../03-security-and-compliance.md), FEAT-001, FEAT-017, RULE-004/023/026, NFR-SEC-001/002/004/007
+**Basis:** ADR-005, ADR-012, [../03-security-and-compliance.md](../03-security-and-compliance.md), FEAT-001, FEAT-017, RULE-004/023/026, NFR-SEC-001/002/004/007
 
 ## Scope
 - Implement the four auth operations from `api/openapi.yaml`: `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `PUT /auth/language`.
@@ -25,7 +25,7 @@
 - **Rules/NFRs:** RULE-003, 004, 023, 025, 026; NFR-SEC-001, 002, 004, 007, NFR-MAINT-001
 - **Screens:** SCR-001 (API), SCR-003 user menu/logout, SCR-014 expired-session redirect
 - **Planned tests:** TC-001, TC-002, TC-003, TC-004, TC-005, TC-006, TC-098, TC-100, TC-120, TC-122, TC-125, TC-133, TC-134
-- **Code paths:** `apps/api/src/auth/*`, session repository, `packages/shared` password/username schemas
+- **Code paths:** `apps/api/src/auth/*` (transport plugin + `SessionService` per ADR-012), session repository, `packages/shared` password/username schemas
 
 ## Definition of Done
 - [ ] All four operations match OpenAPI and error codes; cookie flags and CSRF enforced; no change-password/SSO/email-password code.
