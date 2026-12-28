@@ -14,6 +14,7 @@
     "lint": "pnpm --filter shared lint && pnpm --filter web lint && pnpm --filter api lint",
     "typecheck": "pnpm --filter shared typecheck && pnpm --filter web typecheck && pnpm --filter api typecheck",
     "test": "pnpm --filter shared test && pnpm --filter web test && pnpm --filter api test",
+    "test:db": "pnpm --filter api test:integration",
     "test:e2e": "pnpm --filter e2e test",
     "i18n:check": "tsx scripts/i18n-key-parity.js"
   },

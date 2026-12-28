@@ -2,16 +2,22 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 export const config = {
-  env: (process.env.APP_ENV || 'demo') as 'demo' | 'production',
+  env: (process.env.APP_ENV || 'demo') as 'local' | 'demo' | 'test' | 'production',
   apiPort: parseInt(process.env.API_PORT || '3000', 10),
   webPort: parseInt(process.env.WEB_PORT || '5173', 10),
   apiBaseUrl: process.env.API_BASE_URL || 'http://localhost:3000',
   webBaseUrl: process.env.WEB_BASE_URL || 'http://localhost:5173',
   databaseUrl: process.env.DATABASE_URL || 'postgresql://ga_app:ga_app_password@localhost:5432/geo_assets',
+  databaseAdminUrl: process.env.DATABASE_ADMIN_URL || 'postgresql://postgres:postgres@localhost:5432/postgres',
+  migratorDatabaseUrl:
+    process.env.MIGRATOR_DATABASE_URL ||
+    'postgresql://ga_migrator:ga_migrator_password@localhost:5432/geo_assets',
   pgHost: process.env.PG_HOST || 'localhost',
   pgPort: parseInt(process.env.PG_PORT || '5432', 10),
   pgUser: process.env.PG_USER || 'ga_app',
   pgPassword: process.env.PG_PASSWORD || 'ga_app_password',
+  pgMigratorPassword: process.env.PG_MIGRATOR_PASSWORD || 'ga_migrator_password',
+  pgAppPassword: process.env.PG_APP_PASSWORD || 'ga_app_password',
   pgDatabase: process.env.PG_DATABASE || 'geo_assets',
   minioEndpoint: process.env.MINIO_ENDPOINT || 'localhost:9000',
   minioAccessKey: process.env.MINIO_ACCESS_KEY || 'minioadmin',

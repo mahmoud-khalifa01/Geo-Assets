@@ -9,7 +9,11 @@
     "start": "node dist/server.js",
     "lint": "eslint src --ext .ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "db:init": "tsx src/db/init-cli.ts",
+    "db:migrate": "tsx src/db/migrate-cli.ts",
+    "db:bootstrap": "tsx src/db/bootstrap-cli.ts"
   },
   "dependencies": {
     "@geo-assets/shared": "workspace:*",
@@ -26,6 +30,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.9.0",
+    "@types/pg": "^8.11.10",
     "tsx": "^4.19.2",
     "typescript": "~5.6.3",
     "vitest": "^2.1.4",

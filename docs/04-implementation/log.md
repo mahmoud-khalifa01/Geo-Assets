@@ -39,3 +39,33 @@ Chronological record of work performed per task, with commit/test links and issu
 **Changed files/spec deviations:** None against spec; no out-of-scope features implemented. `/auth/*` endpoints are explicit placeholders for TASK-004 only.
 
 **Open:** Human review sign-off; CI run on push; Docker prerequisite installation for TASK-002+.
+
+## 2026-12-28 — TASK-002: Database schema, migrations and bootstrap data
+
+**Status:** In progress — implementation complete; pending commit and human review. **Code commit:** pending.
+
+**Done:**
+- Completed the uncommitted TASK-002 draft found in the working tree (migrations, runner, role setup, bootstrap).
+- Added `nextAssetNumber` (`apps/api/src/db/asset-number.ts`): allocation inside the asset-insert transaction (ADR-008).
+- Added 15 integration tests (`pnpm test:db`) that create and drop their own database.
+- Updated `pnpm-lock.yaml` for `@types/pg`; without it the frozen-lockfile install would fail in CI.
+
+**Defects found in the draft and fixed:**
+- `db:migrate` failed on a fresh database: `permission denied to create extension "postgis"`. `ga_migrator` is not a superuser, so `db:init` now installs the extensions over the superuser connection.
+- `resetSchema` dropped the `public` schema and PostGIS with it, which `ga_migrator` cannot recreate. It now drops only objects owned by `ga_migrator`.
+- Migration checksums differed between CRLF (Windows) and LF checkouts, causing false "modified after being applied" errors. Line endings are now normalised.
+
+**Verification run (2026-12-28, Linux cloud workspace, Node 22, PostgreSQL 16 + PostGIS, not the project machine):**
+- `db:init` → `db:migrate` → `db:migrate` (no-op) → `db:bootstrap` — pass
+- `pnpm test:db` — pass (15 tests)
+- Structural `pg_dump` diff against the DDL in `02-data-physical.md` — identical except one added check: `image_key` and `thumb_key` must both be set or both be null (required by the TASK-002 constraint list); settings identical
+- Rollback/restore: `pg_dump` → drop → `pg_restore` — row counts and password hash unchanged, no pending migrations
+- `pnpm install --frozen-lockfile`, `lint`, `typecheck`, `test` (24), `i18n:check`, `build` — pass
+
+No TR rows recorded: there is no commit to reference yet, and TC-126/TC-133 also depend on later tasks.
+
+**Open:**
+- Add the prepared `db-integration-tests` job (PostGIS 16) to `.github/workflows/ci.yml`; until then CI does not run `pnpm test:db`.
+- Commit, CI run and human review sign-off.
+- Docker or PostgreSQL 16 + PostGIS is still needed on the project machine to run the database locally.
+- For TASK-003: the Kingdom bounds defaults in `config.ts` and `.env.example` (lat 16.0–32.0, lng 34.0–55.0) differ from the approved `settings` values (lat 16.0–32.5, lng 34.5–56.0). Nothing reads them yet; the settings loader should use the database values and the env copies should be removed.
