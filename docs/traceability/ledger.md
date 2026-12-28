@@ -1,6 +1,6 @@
 # Live Traceability Ledger (Implementation, Test Results, Bugs, Fixes, Retests, Release)
 
-Owner: Technical Planning / future Implementation & Testing · Last updated: 2026-12-28 · Status: **Implementation in progress — TASK-001 and TASK-002 implemented and verified (pending human review); no TR rows recorded yet.**
+Owner: Technical Planning / future Implementation & Testing · Last updated: 2026-12-28 · Status: **Implementation in progress — TASK-001, TASK-002 and TASK-003 implemented and verified (pending human review); no TR rows recorded yet.**
 
 This append-only ledger is the live record of what was actually built and verified. It complements [matrix.md](matrix.md), which holds the planned requirement→FEAT/NFR→SCR→TASK→TC chain. Rules are defined in [PROCESS.md](../process/PROCESS.md) and [project-profile.md](../process/project-profile.md).
 
@@ -8,13 +8,13 @@ This append-only ledger is the live record of what was actually built and verifi
 
 ## 1. Implementation task status
 
-TASK-001 and TASK-002 are **In progress (implementation complete; pending human review)** as of 2026-12-28, and TASK-002 is not yet committed; the other 30 tasks remain **Planned (not started)**. Planned test references are in [../03-technical-planning/quality-matrix.md](../03-technical-planning/quality-matrix.md) and each task file.
+TASK-001 and TASK-002 are **In progress (implementation complete; pending human review)** as of 2026-12-28; both were merged to `main` in PR #1 (`2a8ee91`). TASK-003 is implemented but not yet committed; the other 29 tasks remain **Planned (not started)**. Planned test references are in [../03-technical-planning/quality-matrix.md](../03-technical-planning/quality-matrix.md) and each task file.
 
 | TASK | Wave | Status | Implementation commit | Code paths (planned/actual) | Tests added (actual) | Review sign-off |
 |------|------|--------|-----------------------|-----------------------------|----------------------|-----------------|
 | TASK-001 | S0 | In progress — implementation complete; pending human review | `b38991a` | root scaffold/config, `apps/web`, `apps/api`, `packages/shared`, `tests/e2e`, `.github/workflows/ci.yml`, `scripts/i18n-key-parity.js` | `packages/shared/src/__tests__/schemas.test.ts` (21), `apps/web/src/__tests__/smoke.test.tsx` (1), `apps/api/src/__tests__/smoke.test.ts` (2) | Pending |
-| TASK-002 | S0 | In progress — implementation complete; pending human review | Pending commit | `apps/api/migrations/*.sql`, `apps/api/src/db/*` | `apps/api/src/db/__tests__/schema.integration.test.ts` (15; TC-126 and TC-133 schema/settings parts only) | Pending |
-| TASK-003 | S0 | Planned | — | API config/errors/logging/settings (planned) | — | — |
+| TASK-002 | S0 | In progress — implementation complete; pending human review | `0c2cfe6` (merged `2a8ee91`, PR #1) | `apps/api/migrations/*.sql`, `apps/api/src/db/*`, `.github/workflows/ci.yml` | `apps/api/src/db/__tests__/schema.integration.test.ts` (15; TC-126 and TC-133 schema/settings parts only) | Pending |
+| TASK-003 | S0 | In progress — implementation complete; pending human review | Pending commit | `apps/api/src/{config,index,server}.ts`, `apps/api/src/{http,logging,middleware,routes,settings}/*`, `apps/api/src/db/{database,types}.ts`, `packages/shared/src/{enums,errors}.ts` | `apps/api/src/__tests__/`: `app.test.ts` (15), `openapi.test.ts` (3), `config.test.ts` (3), `app.integration.test.ts` (4); TC-125 and TC-133 API-foundation parts only | Pending |
 | TASK-004 | S1 | Planned | — | Auth/session API (planned) | — | — |
 | TASK-005 | S1 | Planned | — | RBAC/route registry (planned) | — | — |
 | TASK-006 | S1 | Planned | — | Users API (planned) | — | — |

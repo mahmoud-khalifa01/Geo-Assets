@@ -1,6 +1,6 @@
 # TASK-002 – Database schema, migrations and bootstrap data
 
-**Type:** Enabler · **Wave:** S0 – Foundations · **Status:** In progress — implementation complete; pending commit and human review · **Date:** 2026-12-23 (updated 2026-12-28)
+**Type:** Enabler · **Wave:** S0 – Foundations · **Status:** In progress — implementation complete; merged; pending human review · **Date:** 2026-12-23 (updated 2026-12-28)
 **Estimate:** AI 6.5 h · Human review/QA 2.0 h · Total 8.5 h
 **Dependencies:** TASK-001
 **Basis:** [../02-data-physical.md](../02-data-physical.md), ADR-002, ADR-007, ADR-008, ADR-010
@@ -31,4 +31,4 @@
 - [x] Constraint tests prove duplicate username/name rejection, unique archive-covered number, category FK block, archived view exclusion, and transaction-safe number increment.
 - [x] No out-of-scope tables, columns, triggers or history; schema matches `02-data-physical.md`.
 - [x] Bootstrap has no committed/default password; `APP_ENV` guard groundwork in place.
-- [ ] Traceability/ledger notes updated; human review sign-off; commit `TASK-002: ...`. *(Traceability/ledger updated 2026-12-28; commit and human review pending.)*
+- [ ] Traceability/ledger notes updated; human review sign-off; commit `TASK-002: ...`. *(Traceability/ledger updated 2026-12-28; commit `0c2cfe6`, merged `2a8ee91`; human review pending.)*
