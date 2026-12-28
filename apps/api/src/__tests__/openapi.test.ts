@@ -4,6 +4,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { createDatabase } from '../db/database.js';
 import { API_PREFIX, buildApp } from '../index.js';
+import { testConfig } from './test-config.js';
 
 const CONTRACT = new URL(
   '../../../../docs/03-technical-planning/api/openapi.yaml',
@@ -58,7 +59,7 @@ describe('TASK-003 OpenAPI contract', () => {
 
   it('covers every implemented route with the same roles', async () => {
     const db = createDatabase('postgresql://unused@127.0.0.1:1/none');
-    const app = await buildApp({ config: { logLevel: 'silent' }, db });
+    const app = await buildApp({ config: testConfig, db });
     try {
       const allowed = new Map(operations.map((o) => [o.key, o.operation['x-roles']]));
       expect(app.routeRegistry.length).toBeGreaterThan(0);

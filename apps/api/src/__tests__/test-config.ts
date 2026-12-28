@@ -1,0 +1,7 @@
+import type { AppDependencies } from '../index.js';
+
+export const testConfig: AppDependencies['config'] = {
+  logLevel: 'silent',
+  perIpLoginLimit: 10,
+  trustProxy: undefined,
+};

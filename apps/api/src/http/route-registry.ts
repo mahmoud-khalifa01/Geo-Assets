@@ -21,7 +21,7 @@ declare module 'fastify' {
 
 /**
  * Records every route with its declared roles and refuses to register one without them.
- * The roles are only declared here: the session and role guard is added in TASK-004/005.
+ * auth/guard.ts enforces the roles on each request.
  */
 export function installRouteRegistry(app: FastifyInstance): void {
   const registry: RegisteredRoute[] = [];
