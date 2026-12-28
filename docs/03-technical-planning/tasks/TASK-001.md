@@ -1,6 +1,6 @@
 # TASK-001 – Monorepo scaffold, tooling and CI
 
-**Type:** Enabler · **Wave:** S0 – Foundations · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Enabler · **Wave:** S0 – Foundations · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-28)
 **Estimate:** AI 6.0 h · Human review/QA 1.5 h · Total 7.5 h
 **Dependencies:** none
 **Basis:** ADR-001, ADR-009, NFR-I18N-001, 05-execution-plan.md
@@ -26,7 +26,7 @@
 - **Code paths:** root workspace files, `packages/shared`, CI workflow
 
 ## Definition of Done
-- [ ] Fresh clone installs with frozen lockfile; lint, typecheck, unit smoke test, key-parity check and build pass in CI.
-- [ ] No secrets, no production deploy, no out-of-scope feature code, no stale IDs.
-- [ ] Shared package export and path aliases verified by a smoke test.
-- [ ] Traceability/ledger notes updated; human review sign-off; commit `TASK-001: ...`.
+- [ ] Fresh clone installs with frozen lockfile; lint, typecheck, unit smoke test, key-parity check and build pass in CI. *(Local 2026-12-28: frozen-lockfile install, lint, typecheck, 24 unit smoke tests, i18n key-parity check and build pass; CI run pending push.)*
+- [x] No secrets, no production deploy, no out-of-scope feature code, no stale IDs.
+- [x] Shared package export and path aliases verified by a smoke test.
+- [ ] Traceability/ledger notes updated; human review sign-off; commit `TASK-001: ...`. *(Traceability/ledger updated; human review sign-off pending.)*

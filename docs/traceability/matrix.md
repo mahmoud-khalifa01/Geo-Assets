@@ -1,6 +1,6 @@
 # Traceability Matrix (Live)
 
-Last updated: 2026-12-23 (Technical Planning complete, awaiting gate approval; no implementation or test execution recorded).
+Last updated: 2026-12-28 (Implementation in progress: TASK-001 and TASK-002 implemented and verified; pending human review; no TR rows recorded).
 
 Sources: [requirements/brief digest](../01-analysis/01-brief-digest.md) (BR-001…BR-024), [features/rules/ACs](../01-analysis/03-features.md), [NFRs](../01-analysis/04-nfr.md), [screens](../02-design/02-screens.md), [tasks](../03-technical-planning/tasks/README.md), [Quality Matrix](../03-technical-planning/quality-matrix.md). Live test results/bugs/fixes/retests/release links are in [ledger.md](ledger.md).
 
@@ -107,12 +107,12 @@ Sources: [requirements/brief digest](../01-analysis/01-brief-digest.md) (BR-001�
 | NFR-AVAIL-001 | Q-031 (no BR source in analysis) | 031 | TC-132 | TR pending; tasks Planned |
 | NFR-MAINT-001 | Q-011, A-09, A-12 (resolved) | 002, 003, 004, 014, 016, 031 | TC-133 | TR pending; tasks Planned |
 
-## 5. Reverse check: TASK → features/NFRs (all tasks Planned)
+## 5. Reverse check: TASK → features/NFRs
 
 | TASK | Features / acceptance scope | NFRs / notes | State |
 |------|------------------------------|--------------|-------|
-| TASK-001 | Enabler: FEAT-017, FEAT-018, all features (scaffold/CI) | NFR-I18N-001, NFR-COMP-001 | Planned |
-| TASK-002 | Supporting: FEAT-001, 003, 004, 005, 006, 007, 009, 013, 014, 016, 019 (schema/bootstrap) | NFR-SEC-008, MAINT-001, HOST-001 | Planned |
+| TASK-001 | Enabler: FEAT-017, FEAT-018, all features (scaffold/CI) | NFR-I18N-001, NFR-COMP-001 | In progress |
+| TASK-002 | Supporting: FEAT-001, 003, 004, 005, 006, 007, 009, 013, 014, 016, 019 (schema/bootstrap) | NFR-SEC-008, MAINT-001, HOST-001 | In progress |
 | TASK-003 | Enabler: all backend features (API config/errors/validation/logging/OpenAPI) | NFR-SEC-006, 007, 008; MAINT-001 | Planned |
 | TASK-004 | FEAT-001, FEAT-017 | NFR-SEC-001, 002, 004, 007; MAINT-001 | Planned |
 | TASK-005 | FEAT-002, FEAT-006, FEAT-007 | NFR-SEC-003, 004 | Planned |
