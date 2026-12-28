@@ -15,16 +15,9 @@ const envSchema = z.object({
   APP_ENV: z.enum(['local', 'demo', 'test', 'production']).default('demo'),
   API_PORT: port(3000),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
-  DATABASE_URL: z
-    .string()
-    .url()
-    .default('postgresql://ga_app:ga_app_password@localhost:5432/geo_assets'),
-  DATABASE_ADMIN_URL: z
-    .string()
-    .url()
-    .default('postgresql://postgres:postgres@localhost:5432/postgres'),
+  DATABASE_URL: z.url().default('postgresql://ga_app:ga_app_password@localhost:5432/geo_assets'),
+  DATABASE_ADMIN_URL: z.url().default('postgresql://postgres:postgres@localhost:5432/postgres'),
   MIGRATOR_DATABASE_URL: z
-    .string()
     .url()
     .default('postgresql://ga_migrator:ga_migrator_password@localhost:5432/geo_assets'),
   PG_MIGRATOR_PASSWORD: z.string().default('ga_migrator_password'),
@@ -36,7 +29,7 @@ const envSchema = z.object({
   MINIO_BUCKET: z.string().default('geo-assets-images'),
   MINIO_USE_SSL: z.enum(['true', 'false']).default('false'),
   PER_IP_LOGIN_LIMIT: z.coerce.number().int().positive().default(10),
-  MAP_PROVIDER: z.nativeEnum(MapProvider).default('osm'),
+  MAP_PROVIDER: z.enum(MapProvider).default('osm'),
   MAP_STYLE_URL: z.string().default('https://tile.openstreetmap.org/{z}/{x}/{y}.png'),
   MAP_ATTRIBUTION: z.string().default('&copy; OpenStreetMap contributors'),
   MAP_INITIAL_CENTER_LAT: z.coerce.number().min(-90).max(90).default(23.8859),

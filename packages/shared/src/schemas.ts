@@ -1,4 +1,4 @@
-import { z, ZodTypeAny } from 'zod';
+import { z } from 'zod';
 import { Limits } from './limits.js';
 import { UserRole, RecordState, AssetStatus, Language } from './enums.js';
 
@@ -31,14 +31,14 @@ export const LoginRequestSchema = z.object({
 
 // Language preference
 export const LanguagePreferenceSchema = z.object({
-  lang: z.nativeEnum(Language),
+  lang: z.enum(Language),
 });
 
 // User create (Admin sets initial password)
 export const UserCreateSchema = z.object({
   name: z.string().min(1, 'الاسم مطلوب').max(100, 'الاسم طويل جداً'),
   username: usernameSchema,
-  role: z.nativeEnum(UserRole),
+  role: z.enum(UserRole),
   password: passwordSchema,
 });
 
@@ -46,8 +46,8 @@ export const UserCreateSchema = z.object({
 export const UserPatchSchema = z.object({
   name: z.string().min(1).max(100).optional(),
   username: usernameSchema.optional(),
-  role: z.nativeEnum(UserRole).optional(),
-  state: z.nativeEnum(RecordState).optional(),
+  role: z.enum(UserRole).optional(),
+  state: z.enum(RecordState).optional(),
 }).refine((data) => Object.keys(data).length > 0, 'يجب تحديد حقل واحد على الأقل للتعديل');
 
 // Password reset
@@ -64,33 +64,33 @@ export const CategoryCreateSchema = z.object({
 export const CategoryPatchSchema = z.object({
   nameAr: z.string().min(1).max(80).optional(),
   nameEn: z.string().min(1).max(80).optional(),
-  state: z.nativeEnum(RecordState).optional(),
+  state: z.enum(RecordState).optional(),
 }).refine((data) => Object.keys(data).length > 0, 'يجب تحديد حقل واحد على الأقل للتعديل');
 
 // Asset
 export const AssetCreateSchema = z.object({
   name: z.string().min(1, 'اسم الأصل مطلوب').max(100, 'اسم الأصل طويل جداً'),
-  categoryId: z.string().uuid('معرف التصنيف غير صالح'),
-  status: z.nativeEnum(AssetStatus),
+  categoryId: z.uuid('معرف التصنيف غير صالح'),
+  status: z.enum(AssetStatus),
   notes: z.string().max(1000, 'الملاحظات طويلة جداً').optional().nullable(),
-  imageUploadId: z.string().uuid('معرف الصورة المرفوعة غير صالح').optional(),
+  imageUploadId: z.uuid('معرف الصورة المرفوعة غير صالح').optional(),
 });
 
 export const AssetPatchSchema = z.object({
   version: z.number().int().positive('الإصدار مطلوب'),
   name: z.string().min(1).max(100).optional(),
-  categoryId: z.string().uuid().optional(),
-  status: z.nativeEnum(AssetStatus).optional(),
+  categoryId: z.uuid().optional(),
+  status: z.enum(AssetStatus).optional(),
   notes: z.string().max(1000).optional().nullable(),
-  imageUploadId: z.string().uuid().optional(),
+  imageUploadId: z.uuid().optional(),
   removeImage: z.boolean().optional(),
 }).refine((data) => Object.keys(data).length > 1, 'يجب تحديد حقل واحد على الأقل للتعديل');
 
 // Asset query params
 export const AssetQuerySchema = z.object({
   q: z.string().max(100).optional(),
-  categoryId: z.string().uuid().optional(),
-  status: z.nativeEnum(AssetStatus).optional(),
+  categoryId: z.uuid().optional(),
+  status: z.enum(AssetStatus).optional(),
   registeredFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'التاريخ يجب أن يكون بصيغة YYYY-MM-DD').optional(),
   registeredTo: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'التاريخ يجب أن يكون بصيغة YYYY-MM-DD').optional(),
   sort: z.string().optional(),
@@ -100,15 +100,10 @@ export const AssetQuerySchema = z.object({
 
 // Upload response
 export const UploadResponseSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   mime: z.enum(['image/jpeg', 'image/png']),
   bytes: z.number().int().positive().max(Limits.imageMaxBytes),
   width: z.number().int().positive().max(Limits.imageMaxWidth),
   height: z.number().int().positive().max(Limits.imageMaxHeight),
-  expiresAt: z.string().datetime(),
+  expiresAt: z.iso.datetime(),
 });
-
-// Helper: check if schema is ZodTypeAny
-export const isZodSchema = (schema: unknown): schema is ZodTypeAny => {
-  return schema != null && typeof schema === 'object' && '_def' in schema;
-};

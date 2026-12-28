@@ -6,29 +6,27 @@ const CACHE_TTL_MS = 60_000;
 const count = z.number().int().positive();
 
 /** Upper limits match the column sizes and checks in migrations/0001_schema.sql. */
-const settingsSchema = z
-  .object({
-    nearby_radius_m: z.number().min(1),
-    name_max_length: count.max(100),
-    notes_max_length: count.max(1000),
-    image_max_bytes: count.max(5_242_880),
-    session_idle_minutes: count,
-    session_absolute_minutes: count,
-    lock_after_failures: count,
-    lock_minutes: count,
-    kingdom_bounds: z
-      .object({
-        minLat: z.number().min(-90).max(90),
-        maxLat: z.number().min(-90).max(90),
-        minLng: z.number().min(-180).max(180),
-        maxLng: z.number().min(-180).max(180),
-      })
-      .refine((b) => b.minLat < b.maxLat && b.minLng < b.maxLng, 'min must be below max'),
-    map_style_url: z.object({ value: z.string() }),
-    map_attribution: z.object({ value: z.string().min(1) }),
-    map_provider: z.object({ value: z.nativeEnum(MapProvider) }),
-  })
-  .strict();
+const settingsSchema = z.strictObject({
+  nearby_radius_m: z.number().min(1),
+  name_max_length: count.max(100),
+  notes_max_length: count.max(1000),
+  image_max_bytes: count.max(5_242_880),
+  session_idle_minutes: count,
+  session_absolute_minutes: count,
+  lock_after_failures: count,
+  lock_minutes: count,
+  kingdom_bounds: z
+    .object({
+      minLat: z.number().min(-90).max(90),
+      maxLat: z.number().min(-90).max(90),
+      minLng: z.number().min(-180).max(180),
+      maxLng: z.number().min(-180).max(180),
+    })
+    .refine((b) => b.minLat < b.maxLat && b.minLng < b.maxLng, 'min must be below max'),
+  map_style_url: z.object({ value: z.string() }),
+  map_attribution: z.object({ value: z.string().min(1) }),
+  map_provider: z.object({ value: z.enum(MapProvider) }),
+});
 
 function parseSettings(rows: { key: string; value: unknown }[]) {
   const parsed = settingsSchema.safeParse(Object.fromEntries(rows.map((r) => [r.key, r.value])));

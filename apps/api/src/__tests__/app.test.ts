@@ -34,7 +34,7 @@ describe('TASK-003 API foundation', () => {
       {
         config: PUBLIC,
         schema: {
-          params: z.object({ id: z.string().uuid() }),
+          params: z.object({ id: z.uuid() }),
           body: z.object({ name: z.string().min(1).max(5), at: z.object({ lat: z.number() }) }),
         },
       },
@@ -77,7 +77,7 @@ describe('TASK-003 API foundation', () => {
     it('validates path parameters and strips unknown body fields', async () => {
       const payload = { name: 'Pole', at: { lat: 24 } };
       const bad = await app.inject({ method: 'POST', url: '/echo/1', payload });
-      expect(bad.json()).toMatchObject({ status: 422, fields: { id: 'invalid_string' } });
+      expect(bad.json()).toMatchObject({ status: 422, fields: { id: 'invalid_format' } });
       const good = await app.inject({
         method: 'POST',
         url: `/echo/${ID}`,

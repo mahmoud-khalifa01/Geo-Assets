@@ -29,6 +29,5 @@ export {
   AssetPatchSchema,
   AssetQuerySchema,
   UploadResponseSchema,
-  isZodSchema,
 } from './schemas.js';
 export { z };
