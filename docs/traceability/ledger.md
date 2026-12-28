@@ -12,7 +12,7 @@ TASK-001 is **In progress (implementation complete; pending human review)** as o
 
 | TASK | Wave | Status | Implementation commit | Code paths (planned/actual) | Tests added (actual) | Review sign-off |
 |------|------|--------|-----------------------|-----------------------------|----------------------|-----------------|
-| TASK-001 | S0 | In progress — implementation complete; pending human review | `TASK-001` code commit (see git log) | root scaffold/config, `apps/web`, `apps/api`, `packages/shared`, `tests/e2e`, `.github/workflows/ci.yml`, `scripts/i18n-key-parity.js` | `packages/shared/src/__tests__/schemas.test.ts` (21), `apps/web/src/__tests__/smoke.test.tsx` (1), `apps/api/src/__tests__/smoke.test.ts` (2) | Pending |
+| TASK-001 | S0 | In progress — implementation complete; pending human review | `b38991a` | root scaffold/config, `apps/web`, `apps/api`, `packages/shared`, `tests/e2e`, `.github/workflows/ci.yml`, `scripts/i18n-key-parity.js` | `packages/shared/src/__tests__/schemas.test.ts` (21), `apps/web/src/__tests__/smoke.test.tsx` (1), `apps/api/src/__tests__/smoke.test.ts` (2) | Pending |
 | TASK-002 | S0 | Planned | — | `apps/api/migrations`, db/bootstrap (planned) | — | — |
 | TASK-003 | S0 | Planned | — | API config/errors/logging/settings (planned) | — | — |
 | TASK-004 | S1 | Planned | — | Auth/session API (planned) | — | — |

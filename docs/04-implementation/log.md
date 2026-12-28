@@ -4,7 +4,7 @@ Chronological record of work performed per task, with commit/test links and issu
 
 ## 2026-12-28 — TASK-001: Monorepo scaffold, tooling and CI
 
-**Status:** In progress — implementation complete; pending human review.
+**Status:** In progress — implementation complete; pending human review. **Code commit:** `b38991a` (`TASK-001: Monorepo scaffold, tooling and CI`).
 
 **Done:**
 - Created pnpm workspace monorepo: root config, `packages/shared`, `apps/web`, `apps/api`, `tests/e2e`, `scripts/`, `.github/workflows/ci.yml`.
