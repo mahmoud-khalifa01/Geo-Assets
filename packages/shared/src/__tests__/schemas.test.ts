@@ -1,0 +1,130 @@
+import { describe, it, expect } from 'vitest';
+import {
+  usernameSchema,
+  passwordSchema,
+  LoginRequestSchema,
+  UserCreateSchema,
+  AssetCreateSchema,
+  AssetPatchSchema,
+  AssetQuerySchema,
+  CategoryCreateSchema,
+} from '../schemas.js';
+
+describe('shared schemas', () => {
+  describe('usernameSchema', () => {
+    it('accepts valid lowercase usernames', () => {
+      expect(() => usernameSchema.parse('admin_user')).not.toThrow();
+      expect(() => usernameSchema.parse('user-1.name')).not.toThrow();
+    });
+    it('normalizes uppercase to lowercase', () => {
+      expect(usernameSchema.parse('Admin')).toBe('admin');
+    });
+    it('rejects too short', () => {
+      expect(() => usernameSchema.parse('ab')).toThrow();
+    });
+    it('transforms to lowercase and trims', () => {
+      expect(usernameSchema.parse('  Admin_User  ')).toBe('admin_user');
+    });
+  });
+
+  describe('passwordSchema', () => {
+    it('accepts valid password', () => {
+      expect(() => passwordSchema.parse('SecurePass123')).not.toThrow();
+    });
+    it('rejects missing letter', () => {
+      expect(() => passwordSchema.parse('1234567890')).toThrow();
+    });
+    it('rejects missing digit', () => {
+      expect(() => passwordSchema.parse('SecurePass')).toThrow();
+    });
+    it('rejects too short', () => {
+      expect(() => passwordSchema.parse('Abc123')).toThrow();
+    });
+  });
+
+  describe('LoginRequestSchema', () => {
+    it('accepts valid login', () => {
+      expect(() => LoginRequestSchema.parse({ username: 'admin', password: 'SecurePass123' })).not.toThrow();
+    });
+    it('rejects empty username', () => {
+      expect(() => LoginRequestSchema.parse({ username: '', password: 'SecurePass123' })).toThrow();
+    });
+  });
+
+  describe('UserCreateSchema', () => {
+    it('accepts valid user create', () => {
+      expect(() => UserCreateSchema.parse({
+        name: 'أحمد علي',
+        username: 'ahmed_ali',
+        role: 'admin',
+        password: 'SecurePass123',
+      })).not.toThrow();
+    });
+    it('rejects invalid role', () => {
+      expect(() => UserCreateSchema.parse({
+        name: 'test',
+        username: 'tester',
+        role: 'superadmin',
+        password: 'SecurePass123',
+      })).toThrow();
+    });
+  });
+
+  describe('AssetCreateSchema', () => {
+    it('accepts valid asset create', () => {
+      expect(() => AssetCreateSchema.parse({
+        name: 'عمود إنارة',
+        categoryId: '550e8400-e29b-41d4-a716-446655440000',
+        status: 'good',
+      })).not.toThrow();
+    });
+    it('rejects missing name', () => {
+      expect(() => AssetCreateSchema.parse({
+        name: '',
+        categoryId: '550e8400-e29b-41d4-a716-446655440000',
+        status: 'good',
+      })).toThrow();
+    });
+  });
+
+  describe('AssetPatchSchema', () => {
+    it('requires version', () => {
+      expect(() => AssetPatchSchema.parse({ name: 'test' })).toThrow();
+    });
+    it('rejects empty patch', () => {
+      expect(() => AssetPatchSchema.parse({ version: 1 })).toThrow();
+    });
+    it('accepts valid patch', () => {
+      expect(() => AssetPatchSchema.parse({ version: 1, name: 'اسم جديد' })).not.toThrow();
+    });
+  });
+
+  describe('AssetQuerySchema', () => {
+    it('defaults page and pageSize', () => {
+      const result = AssetQuerySchema.parse({});
+      expect(result.page).toBe(1);
+      expect(result.pageSize).toBe('25');
+    });
+    it('accepts valid filters', () => {
+      expect(() => AssetQuerySchema.parse({
+        q: 'عمود',
+        categoryId: '550e8400-e29b-41d4-a716-446655440000',
+        status: 'good',
+        page: 2,
+        pageSize: '50',
+      })).not.toThrow();
+    });
+  });
+
+  describe('CategoryCreateSchema', () => {
+    it('accepts valid bilingual category', () => {
+      expect(() => CategoryCreateSchema.parse({
+        nameAr: 'أعمدة الإنارة',
+        nameEn: 'Light poles',
+      })).not.toThrow();
+    });
+    it('rejects empty names', () => {
+      expect(() => CategoryCreateSchema.parse({ nameAr: '', nameEn: 'Test' })).toThrow();
+    });
+  });
+});

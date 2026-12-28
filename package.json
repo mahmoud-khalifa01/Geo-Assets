@@ -1,0 +1,32 @@
+{
+  "name": "geo-assets",
+  "private": true,
+  "type": "module",
+  "description": "GeoAssets POC — field asset registration and mapping for KSA public facilities",
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter shared build && pnpm --filter web build && pnpm --filter api build",
+    "lint": "pnpm --filter shared lint && pnpm --filter web lint && pnpm --filter api lint",
+    "typecheck": "pnpm --filter shared typecheck && pnpm --filter web typecheck && pnpm --filter api typecheck",
+    "test": "pnpm --filter shared test && pnpm --filter web test && pnpm --filter api test",
+    "test:e2e": "pnpm --filter e2e test",
+    "i18n:check": "tsx scripts/i18n-key-parity.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "eslint": "^9.15.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "prettier": "^3.3.3",
+    "tsx": "^4.19.2",
+    "typescript": "~5.6.3",
+    "typescript-eslint": "^8.15.0",
+    "vitest": "^2.1.4"
+  }
+}

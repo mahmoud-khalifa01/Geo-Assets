@@ -1,6 +1,6 @@
 # Live Traceability Ledger (Implementation, Test Results, Bugs, Fixes, Retests, Release)
 
-Owner: Technical Planning / future Implementation & Testing · Last updated: 2026-12-23 · Status: **initialized at Technical Planning; no implementation or execution yet.**
+Owner: Technical Planning / future Implementation & Testing · Last updated: 2026-12-28 · Status: **Implementation in progress — TASK-001 implemented and locally verified (pending human review); no TR rows recorded yet.**
 
 This append-only ledger is the live record of what was actually built and verified. It complements [matrix.md](matrix.md), which holds the planned requirement→FEAT/NFR→SCR→TASK→TC chain. Rules are defined in [PROCESS.md](../process/PROCESS.md) and [project-profile.md](../process/project-profile.md).
 
@@ -8,11 +8,11 @@ This append-only ledger is the live record of what was actually built and verifi
 
 ## 1. Implementation task status
 
-All 32 tasks are **Planned (not started)** as of 2026-12-23; implementation must not begin before Project Owner approval of Technical Planning. Planned test references are in [../03-technical-planning/quality-matrix.md](../03-technical-planning/quality-matrix.md) and each task file.
+TASK-001 is **In progress (implementation complete; pending human review)** as of 2026-12-28; the other 31 tasks remain **Planned (not started)**. Planned test references are in [../03-technical-planning/quality-matrix.md](../03-technical-planning/quality-matrix.md) and each task file.
 
 | TASK | Wave | Status | Implementation commit | Code paths (planned/actual) | Tests added (actual) | Review sign-off |
 |------|------|--------|-----------------------|-----------------------------|----------------------|-----------------|
-| TASK-001 | S0 | Planned | — | `apps/web`, `apps/api`, `packages/shared`, `tests` scaffold (planned) | — | — |
+| TASK-001 | S0 | In progress — implementation complete; pending human review | `TASK-001` code commit (see git log) | root scaffold/config, `apps/web`, `apps/api`, `packages/shared`, `tests/e2e`, `.github/workflows/ci.yml`, `scripts/i18n-key-parity.js` | `packages/shared/src/__tests__/schemas.test.ts` (21), `apps/web/src/__tests__/smoke.test.tsx` (1), `apps/api/src/__tests__/smoke.test.ts` (2) | Pending |
 | TASK-002 | S0 | Planned | — | `apps/api/migrations`, db/bootstrap (planned) | — | — |
 | TASK-003 | S0 | Planned | — | API config/errors/logging/settings (planned) | — | — |
 | TASK-004 | S1 | Planned | — | Auth/session API (planned) | — | — |

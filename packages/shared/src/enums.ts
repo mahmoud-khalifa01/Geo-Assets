@@ -1,0 +1,52 @@
+export const UserRole = {
+  admin: 'admin',
+  viewer: 'viewer',
+} as const;
+
+export type UserRole = (typeof UserRole)[keyof typeof UserRole];
+
+export const RecordState = {
+  active: 'active',
+  inactive: 'inactive',
+} as const;
+
+export type RecordState = (typeof RecordState)[keyof typeof RecordState];
+
+export const AssetStatus = {
+  good: 'good',
+  needsMaintenance: 'needs_maintenance',
+  outOfService: 'out_of_service',
+} as const;
+
+export type AssetStatus = (typeof AssetStatus)[keyof typeof AssetStatus];
+
+export const Language = {
+  ar: 'ar',
+  en: 'en',
+} as const;
+
+export type Language = (typeof Language)[keyof typeof Language];
+
+export const MapProvider = {
+  osm: 'osm',
+  esriHybrid: 'esri-hybrid',
+} as const;
+
+export type MapProvider = (typeof MapProvider)[keyof typeof MapProvider];
+
+export const ErrorCode = {
+  INVALID_CREDENTIALS: 'INVALID_CREDENTIALS',
+  ACCOUNT_LOCKED: 'ACCOUNT_LOCKED',
+  TOO_MANY_REQUESTS: 'TOO_MANY_REQUESTS',
+  FORBIDDEN: 'FORBIDDEN',
+  ASSET_NOT_FOUND: 'ASSET_NOT_FOUND',
+  ASSET_VERSION_CONFLICT: 'ASSET_VERSION_CONFLICT',
+  OUTSIDE_KINGDOM: 'OUTSIDE_KINGDOM',
+  IMAGE_TYPE_NOT_ALLOWED: 'IMAGE_TYPE_NOT_ALLOWED',
+  IMAGE_TOO_LARGE: 'IMAGE_TOO_LARGE',
+  CATEGORY_IN_USE: 'CATEGORY_IN_USE',
+  USERNAME_DUPLICATE: 'USERNAME_DUPLICATE',
+  VALIDATION_ERROR: 'VALIDATION_ERROR',
+} as const;
+
+export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
