@@ -35,10 +35,10 @@ export function installAuthGuard(app: FastifyInstance, sessions: SessionService)
       throw new AppError(HttpStatus.Unauthorized, ErrorCode.UNAUTHENTICATED);
     }
     request.user = user;
+    requireRole(user, roles);
     if (!hasValidCsrfToken(request, user.csrfToken)) {
       throw new AppError(HttpStatus.Forbidden, ErrorCode.INVALID_CSRF_TOKEN);
     }
-    requireRole(user, roles);
   });
 }
 

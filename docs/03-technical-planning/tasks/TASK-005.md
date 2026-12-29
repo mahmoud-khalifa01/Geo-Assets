@@ -1,6 +1,6 @@
 # TASK-005 – Role-based access control and route authorisation tests
 
-**Type:** Backend / Enabler · **Wave:** S1 – Access and catalogue · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Backend / Enabler · **Wave:** S1 – Access and catalogue · **Status:** In progress — guard complete; matrix uses stubs for unbuilt operations; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 4.0 h · Human review/QA 1.5 h · Total 5.5 h
 **Dependencies:** TASK-004
 **Basis:** ADR-005, ADR-011, [../03-security-and-compliance.md](../03-security-and-compliance.md), FEAT-002, NFR-SEC-003/004
@@ -26,8 +26,8 @@
 - **Code paths:** `apps/api/src/auth/authorize.ts`, route registry, route inventory script, role-matrix tests
 
 ## Definition of Done
-- [ ] Route enumeration fails CI if a route lacks role declaration or diverges from OpenAPI `x-roles`; 24 operations verified.
-- [ ] Matrix tests pass for anonymous/Viewer/Admin across every operation and documented restricted route.
-- [ ] CSRF/auth error mapping matches problem contract; no write action succeeds for Viewer at API level.
-- [ ] No hidden/stale endpoint or role bypass; Viewer Dashboard access confirmed.
-- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-005: ...`.
+- [x] Route enumeration fails CI if a route lacks role declaration or diverges from OpenAPI `x-roles`; 24 operations verified.
+- [ ] Matrix tests pass for anonymous/Viewer/Admin across every operation and documented restricted route. *(Passes for all 24, but 19 run against stubs until TASK-006…016 add the real routes.)*
+- [x] CSRF/auth error mapping matches problem contract; no write action succeeds for Viewer at API level.
+- [x] No hidden/stale endpoint or role bypass; Viewer Dashboard access confirmed.
+- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-005: ...`. *(Traceability/ledger updated 2026-12-29; commit `046b526`; human review pending.)*
