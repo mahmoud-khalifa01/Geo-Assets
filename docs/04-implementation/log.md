@@ -202,3 +202,31 @@ No TR rows recorded: these test cases also need the web screens (TASK-028).
 **Verification run (2026-12-29, Windows local, Node 26, PostgreSQL 16 + PostGIS Docker `geo-db`):**
 - `lint`, `typecheck`, `test` (53: shared 24, web 1, api 28), `test:db` (153), `build` — pass
 - Built `dist/server.js`: `/api/v1/docs/` 200 HTML, `/api/v1/docs/json` 200 with 18 paths / 24 operations, static bundle 200.
+
+## 2026-12-29 — TASK-007: Categories API
+
+**Status:** In progress — implementation complete; pending human review. **Code commit:** `c389cc3`.
+
+**Done:**
+- The four `/categories` operations (`GET`, `POST`, `PATCH /categories/{id}`, `DELETE /categories/{id}`) with real routes in the role matrix. 13 of the 24 operations are now built.
+- Flat categories only: `nameAr` and `nameEn` required, 1–80 characters after trim; per-language duplicate names map `categories_name_ar_uq` / `categories_name_en_uq` to `409 DUPLICATE_NAME_AR` / `DUPLICATE_NAME_EN` with the duplicated field in `fields`; unknown fields are stripped (no code, parent, attributes or stamps).
+- `GET /categories` returns all categories (active and inactive) with computed `assetCount` over all `assets` rows, archived included, and a stable order.
+- `PATCH` edits names/state; deactivation is always allowed, even when assets use the category.
+- `DELETE` runs in a transaction, locks the category row, checks for any referencing asset (archived included), maps a foreign-key violation to `409 CATEGORY_IN_USE`, and logs the `category_delete` security event (actor and target ids only).
+- Exported `categorySelectionError` / `isCategorySelectable` in `packages/shared/src/categories.ts` for TASK-009/010; they return `CATEGORY_INACTIVE` for an inactive category.
+- `TASK-007` removed from `PENDING_TASKS`; role matrix now exercises the real category routes. The allowed-role assertion no longer treats `404` as failure because `DELETE /categories/{id}` legitimately answers `404` for the test's random id; it now checks "not 401/403" and that the route is registered.
+
+**Choices for review:**
+- Category names are trimmed at the ends before storage, matching the TASK-006 person-name choice and the TASK-007 DoD ("validated/trimmed"); inner spaces, spelling and letter case are kept as entered, and the 1–80 length is checked after trimming. The unique indexes compare `lower(name)` without trimming, so trimming before storage is what makes `" Light poles "` collide with `"light poles"`.
+- List order: `lower(name_en)`, then `id` as tie-breaker. The UI may re-sort by the active interface language in TASK-027.
+- Duplicate conflict `fields` values are the same stable codes (`nameAr: DUPLICATE_NAME_AR`, `nameEn: DUPLICATE_NAME_EN`), consistent with field reasons being machine-readable rather than sentences.
+- `CATEGORY_INACTIVE` status is not in the TASK-007 contract route responses; the shared helper returns the code and TASK-009/010 map it to the contract's `422`.
+- Category schemas stay in `packages/shared/src/schemas.ts` with the others; only the inactive-selection helper is in a new `categories.ts`.
+
+**Verification run (2026-12-29, Windows local, Node 26, PostgreSQL 16 + PostGIS Docker `geo-db`):**
+- `lint`, `typecheck`, `test` (57: shared 28, web 1, api 28), `i18n:check`, `build` — pass
+- `test:db` (171: adds 18 category integration tests) — pass
+
+No TR rows recorded: these test cases also need the web screens (TASK-027) or asset flows (TASK-009/010/011/024); the API portions were verified by tests.
+
+**Open:** human review sign-off.

@@ -1,6 +1,6 @@
 # TASK-007 – Categories API: bilingual flat categories and guarded delete
 
-**Type:** Backend · **Wave:** S1 – Access and catalogue · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Backend · **Wave:** S1 – Access and catalogue · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 5.0 h · Human review/QA 1.5 h · Total 6.5 h
 **Dependencies:** TASK-005, TASK-002
 **Basis:** OpenAPI `/categories*`, FEAT-004, RULE-013/014/019, ADR-002
@@ -26,8 +26,8 @@
 - **Code paths:** `apps/api/src/categories/*`, `packages/shared/categories.ts`
 
 ## Definition of Done
-- [ ] CRUD operations match OpenAPI; names validated/trimmed and duplicate per language rejected with field-specific code.
-- [ ] Delete blocked for categories referenced by active or archived assets; deactivation succeeds; FK backstop verified.
-- [ ] Inactive-category validation exported for asset services; Viewer GET allowed, Viewer writes 403 (TASK-005 matrix).
-- [ ] No code/parent/attribute/history columns or fields anywhere.
-- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-007: ...`.
+- [x] CRUD operations match OpenAPI; names validated/trimmed and duplicate per language rejected with field-specific code.
+- [x] Delete blocked for categories referenced by active or archived assets; deactivation succeeds; FK backstop verified.
+- [x] Inactive-category validation exported for asset services; Viewer GET allowed, Viewer writes 403 (TASK-005 matrix).
+- [x] No code/parent/attribute/history columns or fields anywhere.
+- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-007: ...`. *(Traceability/ledger updated 2026-12-29; commit `c389cc3`; human review pending.)*
