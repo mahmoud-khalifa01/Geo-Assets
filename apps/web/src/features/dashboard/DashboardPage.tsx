@@ -5,6 +5,7 @@ import { Button } from '@dev-dga/react';
 import { AssetStatus, type DashboardDto } from '@geo-assets/shared';
 import { dashboardQuery } from '../../api/resources';
 import { useCurrentUser } from '../../app/session';
+import { CategoryIcon } from '../../components/CategoryIcon';
 import { categoryName } from '../../components/category-name';
 import { Code } from '../../components/Code';
 import { Page } from '../../components/Page';
@@ -49,6 +50,7 @@ function Counts({ data }: { data: DashboardDto }) {
             return (
               <li key={category.categoryId}>
                 <Link to={`/assets?categoryId=${category.categoryId}`}>
+                  <CategoryIcon nameEn={category.nameEn} />
                   <span>
                     {categoryName(category, locale)}
                     {category.state === 'inactive' && ` (${t('state.inactive')})`}

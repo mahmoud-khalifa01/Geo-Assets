@@ -9,7 +9,8 @@ export function createDatabase(
   connectionString: string,
   onIdleError: (error: Error) => void = () => {}
 ): Db {
-  const pool = new Pool({ connectionString, max: 10, connectionTimeoutMillis: 3_000 });
+  // Ten seconds: a serverless demo database first has to wake up.
+  const pool = new Pool({ connectionString, max: 10, connectionTimeoutMillis: 10_000 });
   // Without a listener, losing an idle connection (e.g. a database restart) ends the process.
   pool.on('error', onIdleError);
   return new Kysely<Database>({ dialect: new PostgresDialect({ pool }) });

@@ -458,3 +458,34 @@ No TR rows recorded: independent testing is still ahead.
 **Result:** 112 KB at 10,000 assets (budget 150 KB) and 570 KB at 50,000 (budget 750 KB).
 
 **Verification run (2026-12-29, same environment as TASK-032):** `lint`, `typecheck`, `test` (149), `test:db` (243), `build` and Playwright (46 runs) — pass.
+
+## 2026-12-29 — CR-008: free public demo
+
+**Status:** Prepared, not deployed. The choice of Render and Neon awaits the Project Owner's confirmation.
+
+**Done:** Docker target `cloud` (nginx and the API in one unprivileged container), `render.yaml`, database setup for a host without a superuser, photos in the database (`IMAGE_STORAGE=database`, migration `0004`), [runbook](../runbooks/public-demo.md) and ADR-013.
+
+**Verification run (2026-12-29, Linux; the start script, nginx files and production API package of the `cloud` target, without Docker; a database owner without superuser rights):**
+- Database setup, twice in a row: the second run changed nothing
+- `lint`, `typecheck`, API unit tests (42), `test:db` (244) — pass
+- Playwright, 46 runs on Chromium desktop and Pixel 5 emulation — pass, photo upload included
+- Login limit counts per visitor and cannot be avoided with a false `X-Forwarded-For`
+- Memory of the API after the run: 219 MB of the 512 MB available
+
+**Open:** building the image with Docker, and the real Render and Neon services.
+
+## 2026-12-30 — CR-009: map without the result list
+
+**Status:** Implemented; approved by the Project Owner in chat.
+
+**Done:** on wide screens the map had a side panel with the same assets as the Assets screen. The list is gone; search, filters, count, "View as list" and "Add asset" are in one row above the map, which now takes the rest of the screen. Phones and tablets are unchanged.
+
+**Verification run (2026-12-30, Linux, real API + PostgreSQL/PostGIS, Chromium):** `lint`, `typecheck`, `test` (149), `i18n:check` (221 keys), `build`, and the Playwright tests of assets and the map on desktop and Pixel 5 emulation — pass.
+
+## 2026-12-30 — CR-010: category icons and demo numbers
+
+**Status:** Implemented; requested by the Project Owner in chat.
+
+**Done:** the dashboard shows an icon beside each category. The demo data now has 47% light poles, 34% trees and 19% signs. An existing demo database keeps its old numbers until `seed reset --confirm` and `seed seed` are run again.
+
+**Verification run (2026-12-30, same environment as CR-009):** `lint`, `typecheck`, `test` (149), `test:db` (244), `build`, and the Playwright checks of the dashboard on desktop and Pixel 5 emulation — pass.

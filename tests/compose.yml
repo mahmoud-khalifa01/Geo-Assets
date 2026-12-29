@@ -1,0 +1,44 @@
+# Test tools on top of docker-compose.yml. Use another project name, so that the tests have a
+# database and a storage of their own:
+#
+#   docker compose -p geo-assets-test --env-file <test.env> -f docker-compose.yml -f tests/compose.yml ...
+#
+# test.env needs BOOTSTRAP_ADMIN_PASSWORD (any throwaway value), PER_IP_LOGIN_LIMIT=1000 and free
+# ports: WEB_HTTPS_PORT=18443, WEB_PORT=18080.
+x-test: &test
+  build: ./tests/e2e
+  image: geo-assets-e2e
+  profiles: [tools]
+  ipc: host
+  environment:
+    E2E_BASE_URL: https://web
+    E2E_ADMIN_USERNAME: ${BOOTSTRAP_ADMIN_USERNAME:-admin}
+    E2E_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD}
+    # The certificate is self-signed.
+    NODE_TLS_REJECT_UNAUTHORIZED: '0'
+  volumes:
+    - ./backups/e2e:/results
+
+services:
+  e2e: *test
+
+  # `create` registers an asset with a photo, `check` proves that a restore brought it back.
+  drill:
+    <<: *test
+    entrypoint: [node, drill.mjs]
+
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    profiles: [tools]
+    user: root
+    command: zap-baseline.py -t https://web -I -J zap.json -w zap.md
+    volumes:
+      - ./backups/e2e:/zap/wrk
+
+  backup:
+    volumes:
+      - ./backups/e2e:/backups
+
+  restore:
+    volumes:
+      - ./backups/e2e:/backups

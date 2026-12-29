@@ -3,7 +3,7 @@ import { parseArgs } from 'node:util';
 import { Pool } from 'pg';
 import { config } from '../config.js';
 import { createDatabase } from '../db/database.js';
-import { S3Storage } from '../storage/s3.js';
+import { createStorage } from '../storage/index.js';
 import { DEFAULT_ASSET_COUNT, DEMO_USERS, resetDemo, seedDemo } from './seed.js';
 
 const USAGE = `Usage:
@@ -62,7 +62,7 @@ async function main(): Promise<void> {
       }
       const { imageKeys, ...result } = await resetDemo(pool, { env });
       if (imageKeys.length > 0) {
-        const storage = new S3Storage(config);
+        const storage = createStorage(config, db);
         await Promise.allSettled(imageKeys.map((key) => storage.delete(key)));
       }
       console.log(JSON.stringify({ env, ...result, durationMs: Date.now() - startedAt }));

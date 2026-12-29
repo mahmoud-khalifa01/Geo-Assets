@@ -1,0 +1,6 @@
+# Docker Compose only: plain HTTP sends the browser on to HTTPS.
+server {
+  listen 80;
+  server_tokens off;
+  return 302 https://$host:${WEB_HTTPS_PORT}$request_uri;
+}

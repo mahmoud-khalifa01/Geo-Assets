@@ -54,6 +54,15 @@ const ASSET_NAMES = [
   { ar: 'لوحة إرشادية', en: 'Sign' },
 ] as const;
 
+/** Assets of each category per hundred, so that the dashboard shows realistic differences. */
+const CATEGORY_SHARES = [47, 34, 19] as const;
+
+/** 37 and 100 have no common factor: every 100 rows hold the exact shares, well mixed. */
+function categoryOf(row: number): number {
+  let left = (row * 37) % 100;
+  return CATEGORY_SHARES.findIndex((share) => (left -= share) < 0);
+}
+
 const NOTES = {
   [AssetStatus.good]: ['بيانات تجريبية', 'Synthetic demo data'],
   [AssetStatus.needsMaintenance]: ['بيانات تجريبية: يحتاج إلى صيانة', 'Demo data: needs a visit'],
@@ -137,7 +146,7 @@ export function buildDataset({
     const original = i >= firstNeighbour ? assets[i - firstNeighbour] : undefined;
     const city = original ? cities[i - firstNeighbour] : pickCity();
     cities.push(city);
-    let category = i % BOOTSTRAP_CATEGORIES.length;
+    let category = categoryOf(i);
     let lat = city.lat + gaussian() * CITY_SPREAD_DEGREES;
     let lng = city.lng + gaussian() * CITY_SPREAD_DEGREES;
     if (original) {

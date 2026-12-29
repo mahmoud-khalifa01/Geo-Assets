@@ -459,10 +459,6 @@ const messages = {
     ar: 'الأصل المحدد',
     en: 'Selected asset',
   },
-  'map.results': {
-    ar: 'نتائج البحث',
-    en: 'Search results',
-  },
   'map.as_list': {
     ar: 'عرض كقائمة',
     en: 'View as list',

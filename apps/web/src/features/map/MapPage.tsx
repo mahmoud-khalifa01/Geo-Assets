@@ -5,13 +5,12 @@ import { LngLatBounds, type Map as MapLibre } from 'maplibre-gl';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Button, FloatingButton } from '@dev-dga/react';
 import { assetNumber, Limits, type MapResultDto } from '@geo-assets/shared';
-import { assetListQuery, mapAssetsQuery } from '../../api/resources';
+import { mapAssetsQuery } from '../../api/resources';
 import { useCurrentUser } from '../../app/session';
 import { LoadError } from '../../components/QueryState';
 import { useMediaQuery, WIDE } from '../../hooks/useMediaQuery';
 import { formatCount } from '../../i18n/format';
 import { useText } from '../../i18n/useText';
-import { AssetCard } from '../assets/AssetCard';
 import { FilterBar } from '../assets/FilterBar';
 import { NoMatch } from '../assets/NoMatch';
 import { sharedSearch, useAssetFilters } from '../assets/filters';
@@ -38,7 +37,7 @@ function zoomToResults(map: MapLibre, { points }: MapResultDto) {
   if (!bounds.isEmpty()) map.fitBounds(bounds, { padding: 64, maxZoom: ASSET_ZOOM });
 }
 
-/** Moves the map to an asset opened by address or chosen in the result list, once each. */
+/** Moves the map to an asset opened by address, once. */
 function FocusSelected({
   map,
   data,
@@ -67,11 +66,6 @@ export default function MapPage() {
   const focusTarget = useRef(selected);
 
   const assets = useQuery({ ...mapAssetsQuery(apiSearch), placeholderData: keepPreviousData });
-  const results = useQuery({
-    ...assetListQuery(apiSearch),
-    placeholderData: keepPreviousData,
-    enabled: isWide,
-  });
   const { data } = assets;
 
   const select = useCallback(
@@ -97,7 +91,7 @@ export default function MapPage() {
   return (
     <div className="ga-map-page">
       <h1 className="ga-visually-hidden">{t('nav.map')}</h1>
-      <div className="ga-map-page__panel">
+      <div className="ga-map-page__toolbar">
         <FilterBar filters={filters} setFilters={setFilters} clear={clear} />
         <div className="ga-map-page__summary">
           <p role="status">
@@ -111,24 +105,6 @@ export default function MapPage() {
           <Button asChild size="lg" startIcon={<Plus aria-hidden="true" />}>
             <Link to="/assets/new">{t('asset.add')}</Link>
           </Button>
-        )}
-        {isWide && results.data && (
-          <ul className="ga-map-page__results" aria-label={t('map.results')}>
-            {results.data.items.map((asset) => (
-              <li key={asset.id}>
-                <button
-                  type="button"
-                  aria-pressed={asset.number === selected}
-                  onClick={() => {
-                    focusTarget.current = asset.number;
-                    select(asset.number);
-                  }}
-                >
-                  <AssetCard asset={asset} />
-                </button>
-              </li>
-            ))}
-          </ul>
         )}
       </div>
       <div className="ga-map-page__map">

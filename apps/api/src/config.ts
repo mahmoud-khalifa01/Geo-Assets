@@ -25,6 +25,8 @@ const envSchema = z.object({
   PG_MIGRATOR_PASSWORD: z.string().default('ga_migrator_password'),
   PG_APP_PASSWORD: z.string().default('ga_app_password'),
   PG_DATABASE: z.string().default('geo_assets'),
+  /** `database` is for a small demo host without object storage. */
+  IMAGE_STORAGE: z.enum(['s3', 'database']).default('s3'),
   MINIO_ENDPOINT: z.string().default('localhost:9000'),
   MINIO_ACCESS_KEY: z.string().default('minioadmin'),
   MINIO_SECRET_KEY: z.string().default('minioadmin'),
@@ -92,6 +94,7 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env) {
     pgMigratorPassword: env.PG_MIGRATOR_PASSWORD,
     pgAppPassword: env.PG_APP_PASSWORD,
     pgDatabase: env.PG_DATABASE,
+    imageStorage: env.IMAGE_STORAGE,
     minioEndpoint: env.MINIO_ENDPOINT,
     minioAccessKey: env.MINIO_ACCESS_KEY,
     minioSecretKey: env.MINIO_SECRET_KEY,

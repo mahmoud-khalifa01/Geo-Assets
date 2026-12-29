@@ -49,6 +49,12 @@ export async function ensureRolesAndDatabase(
   await upsertRole(admin, MIGRATOR_ROLE, options.migratorPassword);
   await upsertRole(admin, APP_ROLE, options.appPassword);
 
+  // A hosted database's owner is no superuser, and may only hand objects to its own roles.
+  const { rows } = await admin.query<{ rolsuper: boolean }>(
+    'select rolsuper from pg_roles where rolname = current_user'
+  );
+  if (!rows[0].rolsuper) await admin.query(`grant ${MIGRATOR_ROLE} to current_user`);
+
   let createdDatabase = false;
   if (!(await databaseExists(admin, options.databaseName))) {
     await admin.query(

@@ -83,6 +83,13 @@ export interface UploadsTable {
   expires_at: GeneratedTimestamp;
 }
 
+export interface ImageObjectsTable {
+  key: string;
+  content_type: string;
+  body: Buffer;
+  created_at: GeneratedTimestamp;
+}
+
 export interface SettingsTable {
   key: string;
   value: unknown;
@@ -99,5 +106,6 @@ export interface Database {
   assets_visible: AssetsTable;
   asset_number_sequence: { id: number; last_value: number };
   uploads: UploadsTable;
+  image_objects: ImageObjectsTable;
   settings: SettingsTable;
 }

@@ -18,5 +18,6 @@ All ADRs below are **final for the Technical Planning gate**: every business que
 | [ADR-010](ADR-010.md) | Containerised local/POC deployment; no production hosting now; future hosting/Saudi residency as a new ADR | Final for Technical Planning gate (Q-015 resolved) |
 | [ADR-011](ADR-011.md) | REST + OpenAPI 3.1 contract (24 operations) with `problem+json` errors | Final for Technical Planning gate |
 | [ADR-012](ADR-012.md) | Multi-client authentication transport: Web cookie + CSRF now; Bearer Token prepared for mobile | Final for Technical Planning gate (extends ADR-005) |
+| [ADR-013](ADR-013.md) | Free public demo on Render and Neon, synthetic data only; photos in the database there | Proposed (CR-008) |
 
 Change control: any change to an accepted ADR needs a change request in [../../process/change-requests.md](../../process/change-requests.md) and, if it affects approved scope or gates, Project Owner approval.

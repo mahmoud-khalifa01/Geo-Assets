@@ -1,0 +1,18 @@
+# docker compose -f deploy/cloud-setup.yml run --rm setup   (docs/runbooks/public-demo.md)
+name: geo-assets-public-demo-setup
+services:
+  setup:
+    build:
+      context: ..
+      target: api
+    image: geo-assets-api
+    user: root
+    environment:
+      APP_ENV: demo
+      BOOTSTRAP_ADMIN_USERNAME: admin
+      BOOTSTRAP_ADMIN_NAME: System Administrator
+    env_file: ../backups/neon.env
+    volumes:
+      - ../backups:/backups
+      - ./cloud-setup.sh:/cloud-setup.sh:ro
+    command: [sh, /cloud-setup.sh]

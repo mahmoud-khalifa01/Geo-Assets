@@ -1,0 +1,29 @@
+# Free public demo on Render (CR-008). Steps: docs/runbooks/public-demo.md
+services:
+  - type: web
+    name: geo-assets-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    # New versions go out only when someone presses "Manual Deploy".
+    autoDeployTrigger: 'off'
+    # A static page: asking the API instead would keep the free database awake.
+    healthCheckPath: /favicon.svg
+    envVars:
+      - key: PORT
+        value: '10000'
+      - key: APP_ENV
+        value: demo
+      - key: LOG_LEVEL
+        value: info
+      - key: API_DOCS_ENABLED
+        value: 'false'
+      - key: IMAGE_STORAGE
+        value: database
+      - key: TRUST_PROXY
+        value: loopback
+      - key: MAP_PROVIDER
+        value: osm
+      # Asked for once in the dashboard; from backups/public-demo.txt.
+      - key: DATABASE_URL
+        sync: false

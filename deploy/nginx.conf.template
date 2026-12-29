@@ -1,21 +1,11 @@
 # Serves the web app and forwards /api to the API, so both share one origin (session cookie).
-# A template: the container fills in ${...} at start (deploy/map-hosts.envsh).
+# A template: the container fills in ${...} at start (deploy/map-hosts.envsh), and
+# `entry.conf` is the part that differs between Docker Compose and the public demo.
 
 server {
-  listen 80;
-  server_tokens off;
-  return 302 https://$host:${WEB_HTTPS_PORT}$request_uri;
-}
-
-server {
-  listen 443 ssl;
-  http2 on;
+  include /etc/nginx/entry.conf;
   server_tokens off;
   root /usr/share/nginx/html;
-
-  ssl_certificate /etc/nginx/certs/tls.crt;
-  ssl_certificate_key /etc/nginx/certs/tls.key;
-  ssl_protocols TLSv1.2 TLSv1.3;
 
   # HSTS covers every port of a host name. Five minutes is enough to protect a session, and
   # does not lock other projects on this computer's `localhost` out of plain HTTP.
@@ -35,7 +25,7 @@ server {
 
   # The API sets its own security headers.
   location /api/ {
-    proxy_pass http://api:3000;
+    proxy_pass ${API_URL};
     proxy_set_header Host $host;
     proxy_set_header X-Forwarded-For $remote_addr;
     proxy_set_header X-Forwarded-Proto $scheme;

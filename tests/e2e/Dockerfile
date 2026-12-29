@@ -1,0 +1,8 @@
+# All Playwright browsers for tests/compose.yml. The version must match @playwright/test.
+FROM mcr.microsoft.com/playwright:v1.66.1-noble
+WORKDIR /work
+RUN npm init -y >/dev/null && npm pkg set type=module \
+  && npm install --no-audit --no-fund @playwright/test@1.66.1 @axe-core/playwright@4
+COPY playwright.config.ts drill.mjs ./
+COPY src ./src
+ENTRYPOINT ["npx", "playwright", "test", "--reporter=line", "--output=/tmp/test-results"]

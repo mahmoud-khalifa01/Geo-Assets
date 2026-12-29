@@ -81,6 +81,9 @@ The stack has its own database and publishes only the ports 8443 and 8080 (`WEB_
 `BOOTSTRAP_ADMIN_PASSWORD` later does not change an existing Admin. Restore, the base map setting
 and other operations are in the [runbook](docs/runbooks/local-operations.md).
 
+A free public demo on Render and Neon is described in its own
+[runbook](docs/runbooks/public-demo.md).
+
 ## Scripts
 
 | Script | Description |

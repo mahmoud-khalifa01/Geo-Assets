@@ -45,7 +45,7 @@ Dropped 2026-12-23 (A-03, Q-016): there is no temporary password, no forced firs
 
 ### SCR-004 — Map (home)
 **Purpose:** see all non-archived assets by status, search/filter, open an asset.
-**Desktop:** left panel (320 px): search box (asset name or number), filter chips (Category, Status, Registration date), result count, scrolling result list; map fills the rest; legend bottom corner; zoom and "locate me" controls; Admin "Add asset" button.
+**Desktop:** one row above the map: search box (asset name or number), filter chips (Category, Status, Registration date), result count, *View as list*; map fills the rest (CR-009); legend bottom corner; zoom and "locate me" controls; Admin "Add asset" button.
 **Phone:** full-screen map; top search bar with filter button (badge shows active filter count); *Map ⇄ List* switch; tap marker opens a bottom card; filter opens a full-height sheet with *Apply* and *Clear*.
 **Marker card:** number, name, category, status chip, thumbnail, *View details*, *Edit* (Admin only).
 **Map rules:** status symbology per UI rules (colour + shape); clusters with count; initial view = Kingdom of Saudi Arabia; legend always visible (collapsible on phone); base-map attribution always visible.
@@ -97,7 +97,7 @@ Dropped 2026-12-23 (Q-004): there is no Deleted assets screen, restore action or
 **Covers:** FEAT-002: AC6 · FEAT-003: AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8
 
 ### SCR-013 — Dashboard
-**Purpose:** simple indicators, read-only for both roles. **Content:** large *Total assets* tile; *By category* bar list (localised name + count + share) including zero counts for active categories and any inactive category that still has assets; *By status* three tiles with the status symbols (Good, Needs maintenance, Out of service, including zeros). Counts exclude archived assets and include out-of-service assets. Each count links to the Assets list pre-filtered (helpful shortcut, no extra feature). Last refreshed time and *Refresh*.
+**Purpose:** simple indicators, read-only for both roles. **Content:** large *Total assets* tile; *By category* bar list (icon + localised name + count + share; CR-010) including zero counts for active categories and any inactive category that still has assets; *By status* three tiles with the status symbols (Good, Needs maintenance, Out of service, including zeros). Counts exclude archived assets and include out-of-service assets. Each count links to the Assets list pre-filtered (helpful shortcut, no extra feature). Last refreshed time and *Refresh*.
 **Phone:** tiles stack; bars full width.
 **States:** loading (skeleton) · loaded · error (retry) · empty system (zeros; *Add asset* link only for Admin).
 **Access:** both Admin and Viewer; no management controls.

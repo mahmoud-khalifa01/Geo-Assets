@@ -103,8 +103,8 @@ services:
       WEB_HTTPS_PORT: ${WEB_HTTPS_PORT:-8443}
       MAP_PROVIDER: ${MAP_PROVIDER:-osm}
       MAP_EXTRA_HOSTS: ${MAP_EXTRA_HOSTS:-}
-      # nginx has variables of its own; only these two are ours to fill in.
-      NGINX_ENVSUBST_FILTER: '^(WEB_HTTPS_PORT|MAP_HOSTS)$$'
+      # nginx has variables of its own; only these three are ours to fill in.
+      NGINX_ENVSUBST_FILTER: '^(WEB_HTTPS_PORT|MAP_HOSTS|API_URL)$$'
     volumes:
       - certs:/etc/nginx/certs
     depends_on:

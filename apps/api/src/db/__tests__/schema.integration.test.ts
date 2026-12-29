@@ -6,13 +6,19 @@ import type { Pool } from 'pg';
 import { sql } from 'kysely';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { nextAssetNumber } from '../asset-number.js';
+import { DatabaseStorage } from '../../storage/database.js';
 import { bootstrap } from '../bootstrap.js';
 import { inTransaction, type Db, type Trx } from '../database.js';
 import { defaultMigrationsDir, resetSchema, runMigrations } from '../migrator.js';
 import { createTestDatabase, type TestDatabase } from './test-database.js';
 
 const ADMIN = { username: 'Admin.User', password: 'Integration1Test', env: 'test' };
-const MIGRATIONS = ['0001_schema.sql', '0002_settings.sql', '0003_privileges.sql'];
+const MIGRATIONS = [
+  '0001_schema.sql',
+  '0002_settings.sql',
+  '0003_privileges.sql',
+  '0004_image_objects.sql',
+];
 
 describe('TASK-002 database schema, migrations and bootstrap', () => {
   let database: TestDatabase;
@@ -82,10 +88,10 @@ describe('TASK-002 database schema, migrations and bootstrap', () => {
       try {
         await cp(defaultMigrationsDir(), dir, { recursive: true });
         await writeFile(
-          path.join(dir, '0004_bad.sql'),
+          path.join(dir, '0005_bad.sql'),
           'create table half_done (id int); select 1/0;'
         );
-        await expect(runMigrations(migrator, { migrationsDir: dir })).rejects.toThrow(/0004_bad/);
+        await expect(runMigrations(migrator, { migrationsDir: dir })).rejects.toThrow(/0005_bad/);
         const left = await migrator.query("select to_regclass('half_done') as t");
         expect(left.rows[0].t).toBeNull();
       } finally {
@@ -106,6 +112,7 @@ describe('TASK-002 database schema, migrations and bootstrap', () => {
         'assets',
         'assets_visible',
         'categories',
+        'image_objects',
         'schema_migrations',
         'sessions',
         'settings',
@@ -138,6 +145,16 @@ describe('TASK-002 database schema, migrations and bootstrap', () => {
         kingdom_bounds: { minLat: 16, maxLat: 32.5, minLng: 34.5, maxLng: 56 },
       });
     });
+  });
+
+  it('TC-123 stores, reads and deletes image objects in the database', async () => {
+    const storage = new DatabaseStorage(db);
+    const body = Buffer.from([0, 255, 10, 13, 128]);
+    await storage.put('images/a.png', body, 'image/png');
+    expect(await storage.get('images/a.png')).toEqual(body);
+    await storage.delete('images/a.png');
+    await storage.delete('images/a.png');
+    expect(await storage.get('images/a.png')).toBeUndefined();
   });
 
   describe('constraints', () => {

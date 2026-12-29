@@ -1,7 +1,7 @@
 import { config } from './config.js';
 import { createDatabase } from './db/database.js';
 import { buildApp } from './index.js';
-import { S3Storage } from './storage/s3.js';
+import { createStorage } from './storage/index.js';
 
 const CLEANUP_INTERVAL_MS = 10 * 60 * 1000;
 
@@ -12,7 +12,7 @@ async function main(): Promise<void> {
   const app = await buildApp({
     config,
     db,
-    storage: new S3Storage(config),
+    storage: createStorage(config, db),
   });
 
   const cleanupExpiredUploads = async (): Promise<void> => {

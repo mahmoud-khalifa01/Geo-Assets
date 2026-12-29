@@ -42,7 +42,7 @@ Colour is never the only signal: each status has a colour **and** a shape **and*
 |------------|-------|---------|
 | Phone | 360–767 px | Single column; all links in a sidebar that opens over the page (CR-006); map full screen; sheets and full-screen forms; cards instead of tables |
 | Tablet | 768–1199 px | Desktop pattern, filter panel collapsible, tables allowed |
-| Desktop | ≥ 1200 px | Sidebar with all links, which the user can hide (CR-006), side filter panel (320 px), two-column forms |
+| Desktop | ≥ 1200 px | Sidebar with all links, which the user can hide (CR-006), filters in a row above the map (CR-009), two-column forms |
 
 - No horizontal page scroll at any width; long text wraps; tables become cards on phone.
 - Touch targets ≥ 44×44 px with ≥ 8 px spacing; primary actions reachable by thumb (bottom of phone screens).

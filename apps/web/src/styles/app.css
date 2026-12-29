@@ -355,7 +355,6 @@ fieldset {
 
 :is(.ga-nav, .ga-cards, .ga-tiles, .ga-bars) a:focus-visible,
 .ga-header__brand:focus-visible,
-.ga-map-page__results button:focus-visible,
 .ga-chip:focus-visible,
 .ga-legend summary:focus-visible,
 .ga-file:focus-within {
@@ -728,7 +727,7 @@ fieldset {
   min-block-size: 0;
 }
 
-.ga-map-page__panel {
+.ga-map-page__toolbar {
   display: grid;
   align-content: start;
   gap: var(--ddga-space-3);
@@ -761,26 +760,6 @@ fieldset {
   background: var(--ddga-color-background);
   border-radius: var(--ddga-radius-lg);
   box-shadow: var(--ddga-shadow-lg);
-}
-
-.ga-map-page__results button {
-  inline-size: 100%;
-  padding: var(--ddga-space-3);
-  border: 0;
-  border-block-end: 1px solid var(--ddga-color-border);
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-}
-
-.ga-map-page__results button:hover {
-  background: var(--ga-bg);
-}
-
-.ga-map-page__results button[aria-pressed='true'] {
-  background: color-mix(in srgb, var(--ga-teal) 14%, transparent);
 }
 
 .ga-legend {
@@ -919,7 +898,8 @@ fieldset {
 
 .ga-bars a {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
   gap: var(--ddga-space-2) var(--ddga-space-4);
   min-block-size: 44px;
   padding-block: var(--ddga-space-2);
@@ -927,8 +907,19 @@ fieldset {
   text-decoration: none;
 }
 
+.ga-category-icon {
+  display: grid;
+  place-items: center;
+  grid-row: span 2;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: var(--ddga-radius-lg);
+  background: color-mix(in srgb, var(--ga-teal) 14%, transparent);
+  color: var(--ga-teal);
+}
+
 .ga-bars__track {
-  grid-column: 1 / -1;
+  grid-column: 2 / -1;
   block-size: 10px;
   overflow: hidden;
   border-radius: var(--ddga-radius-full);
@@ -1180,15 +1171,17 @@ fieldset {
   }
 
   .ga-map-page {
-    flex-direction: row;
     block-size: calc(100dvh - var(--ga-header-height));
     flex: none;
   }
 
-  .ga-map-page__panel {
-    inline-size: 320px;
-    overflow-y: auto;
-    border-block-end: 0;
-    border-inline-end: 1px solid var(--ddga-color-border);
+  /* Search, count and actions in one row, so that the map gets the rest (CR-009). */
+  .ga-map-page__toolbar {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: start;
+  }
+
+  .ga-map-page__toolbar > * {
+    min-block-size: 48px;
   }
 }

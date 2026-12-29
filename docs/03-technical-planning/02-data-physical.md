@@ -149,6 +149,14 @@ insert into settings (key, value) values
   ('map_provider',           '{"value":"osm","allowed":["osm","esri-hybrid"]}'::jsonb)
 on conflict (key) do nothing;
 
+-- photos of the free public demo only (CR-008, ADR-013); empty with S3 storage ---
+create table image_objects (
+  key           text        primary key,
+  content_type  text        not null check (content_type in ('image/jpeg','image/png')),
+  body          bytea       not null,
+  created_at    timestamptz not null default now()
+);
+
 -- No status_history table; no history trigger; no entity_ref; no category code;
 -- no must_change_password; no deleted_assets view/table; no audit table.
 ```
