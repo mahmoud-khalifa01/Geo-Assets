@@ -262,3 +262,30 @@ No TR rows recorded: API portions of TC-029, TC-039 and TC-123 are verified by t
 **Open:**
 - Human review sign-off.
 - Live MinIO/Compose smoke and browser image flows come with TASK-031 and TASK-024.
+
+## 2026-12-29 — TASK-009: Assets API — register and read active assets
+
+**Status:** In progress — implementation complete; pending human review. **Code commit:** `a9d9b79`.
+
+**Done:**
+- `POST /assets` (Admin only): `AssetCreateSchema` is a strict object with required `name` (1–100, stored unchanged, trim only rejects blank), active UUID `categoryId`, `status`, required `location {lat,lng}`, optional `notes` ≤ 1,000/null and `imageUploadId`; unknown/server-only fields (`number`, `version`, stamps, `createdBy`, entity/category codes, history) are rejected with 422 field errors.
+- Shared `normaliseSearchText` in `packages/shared/src/normalise.ts` (NFKC, lowercase, Arabic alef/hamza/ya/ta-marbuta unification, diacritic/tatweel removal, whitespace collapse) feeds `assets.name_norm`; original asset text is untouched.
+- Registration runs in one transaction: active-category check (missing → 422 field `categoryId: not_found`; inactive → `422 CATEGORY_INACTIVE`), Kingdom bounds from `settings.kingdomBounds` (inclusive; outside → `422 OUTSIDE_KINGDOM` with `fields.location`), `nextAssetNumber(trx)` sequence increment (`GA-` + 8 digits), insert with PostGIS point, `version=1`, actor stamps, `registered_at=now()`, and optional staged image claim via `claimForAsset` with `image_key`/`thumb_key` set in the same transaction.
+- Failed registration discards only the actor's own still-staged upload objects/row after rollback (`discardStagedUpload(uploadId, actorId)`); uploads owned by another Admin or already attached are not harmed.
+- `GET /assets/{id}` (Admin/Viewer): active-only read via `assets_visible` joined to `categories`; DTO matches OpenAPI `Asset` (`location` rounded to 6 dp, category includes inactive state, `hasImage` from `image_key`, never `created_by`/archive fields); archived or missing (including malformed UUID) → `404 ASSET_NOT_FOUND` for both roles.
+- Security event `asset_create` logs actor id, asset id and generated number only; no name/notes content. No entity reference, status/location history, notes search or proximity blocking.
+- `TASK-009` removed from `PENDING_TASKS`; 17 of 24 operations built; the role matrix and contract tests now exercise `POST /assets` and `GET /assets/{id}`.
+
+**Choices for review:**
+- Missing category is reported as `422 VALIDATION_ERROR` with `fields.categoryId: 'not_found'`; existing-active/inactive states use `categorySelectionError`.
+- `PATCH` asset schema remains TASK-010 scope; only create/read shared types were changed here.
+- A request rejected by Fastify body validation (before the service runs) leaves its staged upload to expire normally; service-level failures with an `imageUploadId` clean up the actor's staged upload immediately.
+
+**Verification run (2026-12-29, Windows local, Node 26, PostgreSQL 16 + PostGIS Docker `geo-db`):**
+- `lint`, `typecheck`, `test` (73: shared 31, web 1, api 41), `i18n:check`, `build` — pass
+- `test:db` (197: adds 16 asset integration tests) — pass
+
+No TR rows recorded: API portions of TC-027, TC-028, TC-030, TC-031, TC-043, TC-044, TC-045, TC-050, TC-079, TC-125, TC-139, TC-140 and TC-141 are verified by tests; UI/independent testing is still ahead.
+
+**Open:**
+- Human review sign-off.

@@ -1,6 +1,6 @@
 # TASK-009 – Assets API: register and read active assets
 
-**Type:** Backend · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Backend · **Wave:** S2 – Assets core · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 7.0 h · Human review/QA 1.5 h · Total 8.5 h
 **Dependencies:** TASK-007, TASK-008, TASK-003
 **Basis:** OpenAPI `/assets` POST and `/assets/{id}` GET, FEAT-005, FEAT-009, FEAT-007, ADR-002/007/008
@@ -24,11 +24,11 @@
 - **Rules/NFRs:** RULE-005, 007, 008, 009, 010, 011, 016, 018, 019, 021, 029, 030; NFR-SEC-003, 007, 008; NFR-MAINT-001
 - **Screens:** SCR-007 form (API), SCR-006 details (API)
 - **Planned tests:** TC-027, TC-028, TC-030, TC-031, TC-043, TC-044, TC-045, TC-050, TC-079, TC-125, TC-139, TC-140, TC-141
-- **Code paths:** `apps/api/src/assets/create.ts`, `read.ts`, `assets.service.ts`, shared asset schemas/normaliser
+- **Code paths:** `apps/api/src/assets/asset-service.ts`, `apps/api/src/routes/assets.ts`, `packages/shared/src/{schemas,normalise,index}.ts`, `apps/api/src/uploads/upload-service.ts`
 
 ## Definition of Done
-- [ ] Create/read operations match OpenAPI; server-only fields cannot be injected; number format/immutability and sequence transaction verified under concurrent requests.
-- [ ] Missing mandatory, over-limit, inactive category and outside-Kingdom cases return documented 422 problems and create nothing.
-- [ ] Staged image attach is consistent; orphan cleanup on failure; archived/missing reads 404 for both roles.
-- [ ] No entity reference, category code, history, notes search or duplicate-proximity blocking exists.
-- [ ] Security event emitted with redaction; traceability/ledger updated; human review sign-off; commit `TASK-009: ...`.
+- [x] Create/read operations match OpenAPI; server-only fields cannot be injected; number format/immutability and sequence transaction verified under concurrent requests.
+- [x] Missing mandatory, over-limit, inactive category and outside-Kingdom cases return documented 422 problems and create nothing.
+- [x] Staged image attach is consistent; orphan cleanup on failure; archived/missing reads 404 for both roles.
+- [x] No entity reference, category code, history, notes search or duplicate-proximity blocking exists.
+- [ ] Security event emitted with redaction; traceability/ledger updated; human review sign-off; commit `TASK-009: ...`. *(Traceability/ledger updated 2026-12-29; commit `a9d9b79`; human review pending.)*
