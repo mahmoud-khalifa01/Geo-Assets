@@ -26,6 +26,7 @@ export {
   PasswordResetSchema,
   CategoryCreateSchema,
   CategoryPatchSchema,
+  GeoPointSchema,
   AssetCreateSchema,
   AssetPatchSchema,
   AssetQuerySchema,
@@ -40,7 +41,12 @@ export type {
   CategoryPatch,
   UploadResponse,
   AssetImageQuery,
+  AssetCreate,
+  AssetPatch,
+  AssetQuery,
+  GeoPoint,
 } from './schemas.js';
 export { categorySelectionError, isCategorySelectable } from './categories.js';
 export type { CategorySelection } from './categories.js';
+export { normaliseSearchText } from './normalise.js';
 export { z };

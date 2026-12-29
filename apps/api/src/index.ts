@@ -16,7 +16,9 @@ import { loggerOptions } from './logging/logger.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
 import { markApiDocsRoutes, registerApiDocs } from './docs.js';
 import { API_PREFIX } from './http/constants.js';
+import { AssetService } from './assets/asset-service.js';
 import { CategoryService } from './categories/category-service.js';
+import { assetRoutes } from './routes/assets.js';
 import { authRoutes } from './routes/auth.js';
 import { categoryRoutes } from './routes/categories.js';
 import { healthRoutes } from './routes/health.js';
@@ -72,6 +74,7 @@ export async function buildApp({
   const settings = new SettingsStore(db, () => now().getTime());
   const sessions = new SessionService(db, settings, now);
   const uploads = new UploadService(db, storage, now);
+  const assets = new AssetService(db, uploads, settings, now);
   app.decorate('settings', settings);
   app.decorate('uploads', uploads);
   app.setValidatorCompiler(zodValidatorCompiler);
@@ -133,6 +136,7 @@ export async function buildApp({
   );
   await app.register(userRoutes(new UserService(db, sessions, now)), { prefix: API_PREFIX });
   await app.register(categoryRoutes(new CategoryService(db, now)), { prefix: API_PREFIX });
+  await app.register(assetRoutes(assets), { prefix: API_PREFIX });
   await app.register(uploadRoutes(uploads), { prefix: API_PREFIX });
   if (config.apiDocsEnabled) await registerApiDocs(app);
 

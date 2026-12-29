@@ -103,10 +103,23 @@ export type CategoryCreate = z.output<typeof CategoryCreateSchema>;
 export type CategoryPatch = z.output<typeof CategoryPatchSchema>;
 
 // Asset
-export const AssetCreateSchema = z.object({
-  name: z.string().min(1, 'اسم الأصل مطلوب').max(100, 'اسم الأصل طويل جداً'),
+export const GeoPointSchema = z.strictObject({
+  lat: z.number().min(-90, 'خط العرض غير صالح').max(90, 'خط العرض غير صالح'),
+  lng: z.number().min(-180, 'خط الطول غير صالح').max(180, 'خط الطول غير صالح'),
+});
+
+// Name is stored exactly as entered (RULE-019); trimming is only used to reject blank names.
+const assetNameSchema = z
+  .string()
+  .min(1, 'اسم الأصل مطلوب')
+  .max(100, 'اسم الأصل طويل جداً')
+  .refine((value) => value.trim().length > 0, 'اسم الأصل مطلوب');
+
+export const AssetCreateSchema = z.strictObject({
+  name: assetNameSchema,
   categoryId: z.uuid('معرف التصنيف غير صالح'),
   status: z.enum(AssetStatus),
+  location: GeoPointSchema,
   notes: z.string().max(1000, 'الملاحظات طويلة جداً').optional().nullable(),
   imageUploadId: z.uuid('معرف الصورة المرفوعة غير صالح').optional(),
 });
@@ -149,3 +162,8 @@ export const AssetImageQuerySchema = z.object({
   size: z.enum(['full', 'thumb']).default('full'),
 });
 export type AssetImageQuery = z.output<typeof AssetImageQuerySchema>;
+
+export type AssetCreate = z.output<typeof AssetCreateSchema>;
+export type AssetPatch = z.output<typeof AssetPatchSchema>;
+export type AssetQuery = z.output<typeof AssetQuerySchema>;
+export type GeoPoint = z.output<typeof GeoPointSchema>;

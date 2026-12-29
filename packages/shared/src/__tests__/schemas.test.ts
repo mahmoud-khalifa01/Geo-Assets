@@ -97,19 +97,41 @@ describe('shared schemas', () => {
   });
 
   describe('AssetCreateSchema', () => {
-    it('accepts valid asset create', () => {
-      expect(() => AssetCreateSchema.parse({
-        name: 'عمود إنارة',
-        categoryId: '550e8400-e29b-41d4-a716-446655440000',
-        status: 'good',
-      })).not.toThrow();
+    const base = {
+      name: 'عمود إنارة',
+      categoryId: '550e8400-e29b-41d4-a716-446655440000',
+      status: 'good',
+      location: { lat: 24.7136, lng: 46.6753 },
+    };
+    it('accepts valid asset create and keeps name/notes text unchanged', () => {
+      expect(() => AssetCreateSchema.parse(base)).not.toThrow();
+      expect(
+        AssetCreateSchema.parse({ ...base, name: '  اسم  ', notes: ' ملاحظة ' })
+      ).toMatchObject({ name: '  اسم  ', notes: ' ملاحظة ' });
     });
-    it('rejects missing name', () => {
-      expect(() => AssetCreateSchema.parse({
-        name: '',
-        categoryId: '550e8400-e29b-41d4-a716-446655440000',
-        status: 'good',
-      })).toThrow();
+    it('rejects missing or blank name and missing location', () => {
+      for (const bad of [
+        { ...base, name: '' },
+        { ...base, name: '   ' },
+        { ...base, name: 'a'.repeat(101) },
+        { ...base, location: undefined },
+        { ...base, location: { lat: 91, lng: 46 } },
+        { ...base, location: { lat: 24, lng: 181 } },
+        { name: base.name, categoryId: base.categoryId, status: base.status },
+      ]) {
+        expect(AssetCreateSchema.safeParse(bad).success).toBe(false);
+      }
+    });
+    it('rejects server-only and unknown fields', () => {
+      for (const extra of [
+        { number: 'GA-99999999' },
+        { version: 5 },
+        { registeredAt: '2020-01-01T00:00:00Z' },
+        { createdBy: 'x' },
+        { history: [] },
+      ]) {
+        expect(AssetCreateSchema.safeParse({ ...base, ...extra }).success).toBe(false);
+      }
     });
   });
 

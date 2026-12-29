@@ -198,18 +198,20 @@ export class UploadService {
 
   /**
    * Removes a still-staged upload and its objects after a failed asset save rolled back
-   * (TASK-009 helper). An already-attached upload is left untouched.
+   * (TASK-009 helper). An already-attached upload is left untouched. When `actorId` is
+   * given, only that uploader's staged row is removed (so a failed save cannot discard
+   * another Admin's upload).
    */
-  async discardStagedUpload(uploadId: string): Promise<void> {
+  async discardStagedUpload(uploadId: string, actorId?: string): Promise<void> {
     if (!UUID_PATTERN.test(uploadId)) return;
     const removed = await inTransaction(this.db, async (trx) => {
-      const upload = await trx
+      let query = trx
         .selectFrom('uploads')
         .select(['id', 'object_key', 'thumb_key'])
         .where('id', '=', uploadId)
-        .where('asset_id', 'is', null)
-        .forUpdate()
-        .executeTakeFirst();
+        .where('asset_id', 'is', null);
+      if (actorId) query = query.where('uploaded_by', '=', actorId);
+      const upload = await query.forUpdate().executeTakeFirst();
       if (!upload) return null;
       await trx.deleteFrom('uploads').where('id', '=', upload.id).execute();
       return upload;
