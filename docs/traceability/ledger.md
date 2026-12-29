@@ -1,6 +1,6 @@
 # Live Traceability Ledger (Implementation, Test Results, Bugs, Fixes, Retests, Release)
 
-Owner: Technical Planning / future Implementation & Testing · Last updated: 2026-12-28 · Status: **Implementation in progress — TASK-001 to TASK-004 implemented and verified (pending human review); no TR rows recorded yet.**
+Owner: Technical Planning / future Implementation & Testing · Last updated: 2026-12-29 · Status: **Implementation in progress — TASK-001 to TASK-005 implemented and verified (pending human review); no TR rows recorded yet.**
 
 This append-only ledger is the live record of what was actually built and verified. It complements [matrix.md](matrix.md), which holds the planned requirement→FEAT/NFR→SCR→TASK→TC chain. Rules are defined in [PROCESS.md](../process/PROCESS.md) and [project-profile.md](../process/project-profile.md).
 
@@ -8,7 +8,7 @@ This append-only ledger is the live record of what was actually built and verifi
 
 ## 1. Implementation task status
 
-TASK-001 and TASK-002 are **In progress (implementation complete; pending human review)** as of 2026-12-28; both were merged to `main` in PR #1 (`2a8ee91`). TASK-003 (PR #2) and TASK-004 are implemented and pushed but not yet merged; the other 28 tasks remain **Planned (not started)**. Planned test references are in [../03-technical-planning/quality-matrix.md](../03-technical-planning/quality-matrix.md) and each task file.
+TASK-001 and TASK-002 are **In progress (implementation complete; pending human review)** as of 2026-12-28; both were merged to `main` in PR #1 (`2a8ee91`). TASK-003 (PR #2, `4de9f4f`) and TASK-004 (PR #3, `dcada83`) were merged on 2026-12-29 at the user's request, without a recorded human review. TASK-005 is implemented; the other 27 tasks remain **Planned (not started)**. Planned test references are in [../03-technical-planning/quality-matrix.md](../03-technical-planning/quality-matrix.md) and each task file.
 
 | TASK | Wave | Status | Implementation commit | Code paths (planned/actual) | Tests added (actual) | Review sign-off |
 |------|------|--------|-----------------------|-----------------------------|----------------------|-----------------|
@@ -16,7 +16,7 @@ TASK-001 and TASK-002 are **In progress (implementation complete; pending human 
 | TASK-002 | S0 | In progress — implementation complete; pending human review | `0c2cfe6` (merged `2a8ee91`, PR #1) | `apps/api/migrations/*.sql`, `apps/api/src/db/*`, `.github/workflows/ci.yml` | `apps/api/src/db/__tests__/schema.integration.test.ts` (15; TC-126 and TC-133 schema/settings parts only) | Pending |
 | TASK-003 | S0 | In progress — implementation complete; pending human review | `49775e2` | `apps/api/src/{config,index,server}.ts`, `apps/api/src/{http,logging,middleware,routes,settings}/*`, `apps/api/src/db/{database,types}.ts`, `packages/shared/src/{enums,errors}.ts` | `apps/api/src/__tests__/`: `app.test.ts` (15), `openapi.test.ts` (3), `config.test.ts` (3), `app.integration.test.ts` (4); TC-125 and TC-133 API-foundation parts only | Pending |
 | TASK-004 | S1 | In progress — implementation complete; pending human review | `8e255c2` | `apps/api/src/auth/*`, `apps/api/src/routes/auth.ts`, `apps/api/src/clock.ts`, `packages/shared/src/{enums,schemas}.ts` | `apps/api/src/__tests__/auth.integration.test.ts` (27); API parts of TC-001…004, 006, 100, 122, 125, 133, 134 | Pending |
-| TASK-005 | S1 | Planned | — | RBAC/route registry (planned) | — | — |
+| TASK-005 | S1 | In progress — implementation complete; pending human review | `046b526` | `apps/api/src/auth/guard.ts`, `apps/api/src/http/route-registry.ts`, `apps/api/src/assets/visible-asset.ts` | `apps/api/src/__tests__/authorization.integration.test.ts` (86), `openapi.test.ts` (4); guard parts of TC-008, 009, 011, 012, 040, 046, 121, 122 | Pending |
 | TASK-006 | S1 | Planned | — | Users API (planned) | — | — |
 | TASK-007 | S1 | Planned | — | Categories API (planned) | — | — |
 | TASK-008 | S2 | Planned | — | Upload/media/storage (planned) | — | — |

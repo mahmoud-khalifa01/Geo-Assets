@@ -139,3 +139,29 @@ No TR rows recorded: these test cases also need the web screens or later tasks.
 **Open:**
 - Human review sign-off.
 - The session cookie is `Secure`. Chrome and Firefox accept it on `http://localhost`; Safari does not, so local work in Safari needs the TLS proxy from TASK-031.
+
+## 2026-12-29 — Merges of TASK-003 and TASK-004
+
+PR #2 (`4de9f4f`) and PR #3 (`dcada83`) merged to `main` at the user's request. GitHub Actions passed on `dcada83`, including `db-integration-tests`, which had failed on `main` since PR #1. Merging is not a human review; sign-off for TASK-001 to TASK-004 is still open.
+
+## 2026-12-29 — TASK-005: Role-based access control and route authorisation tests
+
+**Status:** In progress — implementation complete; pending human review. **Code commit:** `046b526`.
+
+**Done:**
+- Role × operation matrix (anonymous, Viewer, Admin, missing CSRF) generated from `x-roles` in the contract, for all 24 operations.
+- Inventory test: implemented routes must equal the operations of finished tasks, with the same roles. `PENDING_TASKS` in `apps/api/src/__tests__/contract.ts` lists the unfinished tasks; each task removes itself when it adds its routes.
+- Shared not-found helper for assets: archived and missing assets give identical responses.
+- Role is now checked before CSRF, so a Viewer gets `FORBIDDEN` on every admin route.
+
+**Limits:** only 5 operations have real routes. The other 19 use stubs behind the real guard, which proves the guard but not the future handlers. TC-121 is complete only when `PENDING_TASKS` is empty.
+
+**Deviation:** the guard is in `auth/guard.ts` (built in TASK-004), not `auth/authorize.ts`; the route inventory check is a test in `pnpm test`, not a separate script.
+
+**Verification run (2026-12-29, Linux cloud workspace, Node 22, PostgreSQL 16 + PostGIS):**
+- `lint`, `typecheck`, `test` (44), `test:db` (132), `i18n:check`, `build` — pass
+- Fault injection: removing the role check fails 13 tests; making `/auth/me` public fails the matrix and the inventory test
+
+No TR rows recorded, for the reason under Limits.
+
+**Open:** human review sign-off.
