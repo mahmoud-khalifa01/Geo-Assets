@@ -1,12 +1,18 @@
 import { randomUUID } from 'node:crypto';
 import Fastify, { LogController, type FastifyInstance } from 'fastify';
 import fastifyCookie from '@fastify/cookie';
+import { PasswordAuthenticator } from './auth/authenticator.js';
+import { installAuthGuard } from './auth/guard.js';
+import { RateLimiter } from './auth/rate-limiter.js';
+import { SessionService } from './auth/session-service.js';
+import { systemClock, type Clock } from './clock.js';
 import type { AppConfig } from './config.js';
 import type { Db } from './db/database.js';
 import { installRouteRegistry } from './http/route-registry.js';
 import { zodValidatorCompiler } from './http/validation.js';
 import { loggerOptions } from './logging/logger.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
+import { authRoutes } from './routes/auth.js';
 import { healthRoutes } from './routes/health.js';
 import { SettingsStore } from './settings/settings.js';
 
@@ -19,23 +25,19 @@ declare module 'fastify' {
   interface FastifyInstance {
     settings: SettingsStore;
   }
-  interface FastifyRequest {
-    /** Signed-in user id for log lines; set when the session is resolved (TASK-004). */
-    actorId: string | null;
-  }
 }
 
 export interface AppDependencies {
-  config: Pick<AppConfig, 'logLevel'>;
+  config: Pick<AppConfig, 'logLevel' | 'perIpLoginLimit' | 'trustProxy'>;
   db: Db;
-  settings?: SettingsStore;
+  now?: Clock;
   logStream?: { write(line: string): void };
 }
 
 export async function buildApp({
   config,
   db,
-  settings = new SettingsStore(db),
+  now = systemClock,
   logStream,
 }: AppDependencies): Promise<FastifyInstance> {
   const app = Fastify({
@@ -43,6 +45,7 @@ export async function buildApp({
     genReqId: () => randomUUID(),
     bodyLimit: JSON_BODY_LIMIT_BYTES,
     requestTimeout: 30_000,
+    trustProxy: config.trustProxy ?? false,
     // Only the operations in the contract exist: no implicit HEAD routes.
     exposeHeadRoutes: false,
     // Replaced by the single access line below, which never contains the raw URL or headers.
@@ -50,8 +53,9 @@ export async function buildApp({
     frameworkErrors: errorHandler,
   });
 
+  const settings = new SettingsStore(db, () => now().getTime());
+  const sessions = new SessionService(db, settings, now);
   app.decorate('settings', settings);
-  app.decorateRequest('actorId', null);
   app.setValidatorCompiler(zodValidatorCompiler);
   app.setErrorHandler(errorHandler);
   app.setNotFoundHandler(notFoundHandler);
@@ -75,14 +79,27 @@ export async function buildApp({
         route: request.routeOptions.url ?? null,
         status: reply.statusCode,
         latencyMs: Math.round(reply.elapsedTime),
-        actorId: request.actorId ?? undefined,
+        actorId: request.user?.id,
       },
       'request completed'
     );
   });
 
+  // The cookie plugin parses in its own onRequest hook, so it must come before the guard.
   await app.register(fastifyCookie);
+  installAuthGuard(app, sessions);
+
   await app.register(healthRoutes(db), { prefix: API_PREFIX });
+  await app.register(
+    authRoutes({
+      db,
+      authenticator: new PasswordAuthenticator(db, settings, now),
+      sessions,
+      loginLimiter: new RateLimiter(config.perIpLoginLimit, now),
+      now,
+    }),
+    { prefix: API_PREFIX }
+  );
 
   return app;
 }

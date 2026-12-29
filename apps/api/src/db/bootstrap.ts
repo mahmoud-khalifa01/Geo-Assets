@@ -1,14 +1,6 @@
-import argon2 from 'argon2';
 import type { Pool } from 'pg';
 import { passwordSchema, usernameSchema } from '@geo-assets/shared';
-
-/** Argon2id parameters required by NFR-SEC-002: 19 MiB, 2 iterations, parallelism 1. */
-export const ARGON2_OPTIONS = {
-  type: argon2.argon2id,
-  memoryCost: 19456,
-  timeCost: 2,
-  parallelism: 1,
-} as const;
+import { hashPassword } from '../auth/password.js';
 
 export const BOOTSTRAP_CATEGORIES = [
   { nameAr: 'أعمدة الإنارة', nameEn: 'Light poles' },
@@ -59,7 +51,7 @@ export async function bootstrap(pool: Pool, options: BootstrapOptions): Promise<
     throw new Error('BOOTSTRAP_ADMIN_NAME must be 1-100 characters');
   }
 
-  const passwordHash = await argon2.hash(password, ARGON2_OPTIONS);
+  const passwordHash = await hashPassword(password);
   const client = await pool.connect();
 
   try {

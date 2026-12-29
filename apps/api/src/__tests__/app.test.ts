@@ -5,6 +5,7 @@ import { createDatabase, type Db } from '../db/database.js';
 import { AppError } from '../http/app-error.js';
 import type { ZodTypeProvider } from '../http/validation.js';
 import { buildApp } from '../index.js';
+import { testConfig } from './test-config.js';
 import { logSecurityEvent, SECURITY_EVENTS } from '../logging/security-events.js';
 
 const PUBLIC = { roles: ['public'] as const };
@@ -25,7 +26,7 @@ describe('TASK-003 API foundation', () => {
     // Nothing listens on port 1: these tests must not need a database.
     db = createDatabase('postgresql://ga_app:db-secret@127.0.0.1:1/none');
     app = await buildApp({
-      config: { logLevel: 'info' },
+      config: { ...testConfig, logLevel: 'info' },
       db,
       logStream: { write: (line) => void (output += line) },
     });
@@ -34,7 +35,7 @@ describe('TASK-003 API foundation', () => {
       {
         config: PUBLIC,
         schema: {
-          params: z.object({ id: z.string().uuid() }),
+          params: z.object({ id: z.uuid() }),
           body: z.object({ name: z.string().min(1).max(5), at: z.object({ lat: z.number() }) }),
         },
       },
@@ -77,7 +78,7 @@ describe('TASK-003 API foundation', () => {
     it('validates path parameters and strips unknown body fields', async () => {
       const payload = { name: 'Pole', at: { lat: 24 } };
       const bad = await app.inject({ method: 'POST', url: '/echo/1', payload });
-      expect(bad.json()).toMatchObject({ status: 422, fields: { id: 'invalid_string' } });
+      expect(bad.json()).toMatchObject({ status: 422, fields: { id: 'invalid_format' } });
       const good = await app.inject({
         method: 'POST',
         url: `/echo/${ID}`,

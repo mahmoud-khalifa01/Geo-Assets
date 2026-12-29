@@ -1,6 +1,6 @@
 # TASK-004 – Authentication API: login, logout, sessions, CSRF and language preference
 
-**Type:** Backend · **Wave:** S1 – Access and catalogue · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Backend · **Wave:** S1 – Access and catalogue · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-28)
 **Estimate:** AI 8.5 h · Human review/QA 2.5 h · Total 11.0 h
 **Dependencies:** TASK-003
 **Basis:** ADR-005, ADR-012, [../03-security-and-compliance.md](../03-security-and-compliance.md), FEAT-001, FEAT-017, RULE-004/023/026, NFR-SEC-001/002/004/007
@@ -28,8 +28,8 @@
 - **Code paths:** `apps/api/src/auth/*` (transport plugin + `SessionService` per ADR-012), session repository, `packages/shared` password/username schemas
 
 ## Definition of Done
-- [ ] All four operations match OpenAPI and error codes; cookie flags and CSRF enforced; no change-password/SSO/email-password code.
-- [ ] Tests: valid/invalid login, case rules, generic error and timing, lockout/reset, per-IP limit, idle/absolute expiry with fake clock, logout/revocation, deactivated account fail-closed, CSRF missing/wrong, language save.
-- [ ] Security logs emitted with redaction; no CSRF/session/password values in logs.
-- [ ] `Authenticator` interface documented as extension point only; no unused SSO code.
-- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-004: ...`.
+- [x] All four operations match OpenAPI and error codes; cookie flags and CSRF enforced; no change-password/SSO/email-password code.
+- [x] Tests: valid/invalid login, case rules, generic error and timing, lockout/reset, per-IP limit, idle/absolute expiry with fake clock, logout/revocation, deactivated account fail-closed, CSRF missing/wrong, language save.
+- [x] Security logs emitted with redaction; no CSRF/session/password values in logs.
+- [x] `Authenticator` interface documented as extension point only; no unused SSO code.
+- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-004: ...`. *(Traceability/ledger updated 2026-12-28; commit `8e255c2`; human review pending.)*

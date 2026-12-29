@@ -1,6 +1,6 @@
 # TASK-003 – API foundation: config, errors, validation, logging and OpenAPI
 
-**Type:** Backend / Enabler · **Wave:** S0 – Foundations · **Status:** In progress — implementation complete; pending commit, CI and human review · **Date:** 2026-12-23 (updated 2026-12-28)
+**Type:** Backend / Enabler · **Wave:** S0 – Foundations · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-28)
 **Estimate:** AI 6.0 h · Human review/QA 1.5 h · Total 7.5 h
 **Dependencies:** TASK-001, TASK-002
 **Basis:** ADR-005, ADR-011, [../03-security-and-compliance.md](../03-security-and-compliance.md), NFR-SEC-006/007/MAINT-001
@@ -31,5 +31,5 @@
 - [x] Health endpoint returns DB status without leaking credentials; error contract fixtures pass; validation errors map to 422 problem details.
 - [x] Logs tests prove redaction of sensitive fields and presence of required security events; no audit/history table or module.
 - [x] Settings loader validates values and changes behaviour without code edits where consumed.
-- [ ] OpenAPI lint passes in CI; route registry rejects any route without role declaration once TASK-005 lands. *(Contract check runs inside `pnpm test` and passes locally; CI run pending. The registry already rejects undeclared routes.)*
-- [ ] Traceability/ledger notes updated; human review sign-off; commit `TASK-003: ...`. *(Traceability/ledger updated 2026-12-28; commit and human review pending.)*
+- [ ] OpenAPI lint passes in CI; route registry rejects any route without role declaration once TASK-005 lands. *(Contract check runs inside `pnpm test` and passes locally; CI passed on `49775e2`. The registry already rejects undeclared routes.)*
+- [ ] Traceability/ledger notes updated; human review sign-off; commit `TASK-003: ...`. *(Traceability/ledger updated 2026-12-28; commit `49775e2`; human review pending.)*

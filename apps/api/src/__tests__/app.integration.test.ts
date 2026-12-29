@@ -2,6 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createTestDatabase, type TestDatabase } from '../db/__tests__/test-database.js';
 import { resetSchema, runMigrations } from '../db/migrator.js';
 import { buildApp } from '../index.js';
+import { testConfig } from './test-config.js';
 import { SettingsStore } from '../settings/settings.js';
 
 describe('TASK-003 API with a database', () => {
@@ -27,7 +28,7 @@ describe('TASK-003 API with a database', () => {
     ]);
 
   it('health reports a reachable database', async () => {
-    const app = await buildApp({ config: { logLevel: 'silent' }, db: database.db });
+    const app = await buildApp({ config: testConfig, db: database.db });
     try {
       const res = await app.inject('/api/v1/health');
       expect(res.statusCode).toBe(200);

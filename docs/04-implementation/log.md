@@ -74,7 +74,7 @@ No TR rows recorded: TC-126/TC-133 also depend on later tasks and are only partl
 
 ## 2026-12-28 — TASK-003: API foundation: config, errors, validation, logging and OpenAPI
 
-**Status:** In progress — implementation complete; pending commit, CI and human review. **Code commit:** pending.
+**Status:** In progress — implementation complete; pending human review. **Code commit:** `49775e2` (PR #2); GitHub Actions passed on it.
 
 **Done:**
 - Typed environment configuration; settings loader with validation and a 60 s cache; Kysely database access with a transaction helper; `GET /api/v1/health` with a real database probe.
@@ -108,6 +108,34 @@ No TR rows recorded: TC-124, TC-125 and TC-133 also depend on later tasks and ar
 - Still open: `maplibre-gl` <5.24.1 (critical), `react-router` <7.18.3 (high/moderate), `zod` <4.6.6 (high), `i18next` <26.3.4 (moderate). Each fix is a major version upgrade.
 
 **Open:**
-- Commit, CI run and human review sign-off.
+- Human review sign-off.
 - Upgrade `react-router` and `i18next` at the start of TASK-017 and `maplibre-gl` before map code in TASK-019/023; no code uses them yet.
-- Decide on zod 4 before TASK-004 adds more schemas. The advisory concerns validating very large collections; the 64 KB JSON limit reduces the exposure.
+- zod: upgraded to 4.x in TASK-004 after user approval.
+
+## 2026-12-28 — TASK-004: Authentication API: login, logout, sessions, CSRF and language preference
+
+**Status:** In progress — implementation complete; pending human review. **Code commit:** `8e255c2`.
+
+**Done:**
+- The four `/auth` operations of the contract; `Authenticator` interface with the password implementation only; `SessionService` independent of cookies (ADR-012); cookie and CSRF transport.
+- Guard on every route not declared `public`: session, then CSRF on writes, then role. TASK-005 adds the full role matrix tests.
+- Lockout, per-address login limit, security events, and `revokeAllUserSessions` / `CLEARED_LOCKOUT` for TASK-006.
+- zod 3 → 4 (separate commit): field reason `invalid_string` is now `invalid_format`, and invalid enum values give `invalid_value`.
+
+**Decisions for review:**
+- **Lockout for unknown usernames.** The plan answers a locked account with `423` and also requires that responses never reveal whether a username exists. If only real accounts locked, `423` would reveal them, so unknown usernames lock in the same way (kept in memory, at most 10,000).
+- The fifth failure itself returns `423`. After the lock ends, counting starts again from one.
+- New error codes: `UNAUTHENTICATED` (no valid session) and `INVALID_CSRF_TOKEN`. The contract fixes the statuses (401, 403) but not these codes.
+- `TRUST_PROXY` setting: behind nginx it must name the proxy (TASK-031), otherwise all users share one login limit.
+- The login limit and unknown-username lockout are per process and reset on restart; the POC runs one API process.
+- Submitted usernames are not logged, because people sometimes type a password there.
+
+**Verification run (2026-12-28, Linux cloud workspace, Node 22, PostgreSQL 16 + PostGIS):**
+- `lint`, `typecheck`, `test` (43), `test:db` (46), `i18n:check`, `build` — pass
+- Built server, 60 failed logins each: median 34.6 ms for an existing username, 32.5 ms for an unknown one. The approved Argon2id parameters take about 30 ms here, below the ~100 ms aim in the plan; tune on the target hardware in TASK-032.
+
+No TR rows recorded: these test cases also need the web screens or later tasks.
+
+**Open:**
+- Human review sign-off.
+- The session cookie is `Secure`. Chrome and Firefox accept it on `http://localhost`; Safari does not, so local work in Safari needs the TLS proxy from TASK-031.
