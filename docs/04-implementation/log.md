@@ -230,3 +230,35 @@ No TR rows recorded: these test cases also need the web screens (TASK-028).
 No TR rows recorded: these test cases also need the web screens (TASK-027) or asset flows (TASK-009/010/011/024); the API portions were verified by tests.
 
 **Open:** human review sign-off.
+
+## 2026-12-29 — TASK-008: Image upload pipeline and private storage adapter
+
+**Status:** In progress — implementation complete; pending human review. **Code commit:** `fbf2f7d`.
+
+**Done:**
+- `POST /uploads/images` (Admin only): multipart field `file`, single file ≤ 5 MB, magic-byte JPEG/PNG detection ignoring filename and Content-Type, `413 IMAGE_TOO_LARGE` / `415 IMAGE_TYPE_NOT_ALLOWED`, truncation/polyglot rejection.
+- `sharp` re-encode: auto-orient, longest edge ≤ 4,000 px, JPEG/PNG quality 85, EXIF/GPS/all metadata stripped, 256 px thumbnail, pixel-limit decompression-bomb guard; random UUID object keys (`images/…`, `thumbs/…`).
+- Staging row in `uploads` with 1-hour expiry, sanitized `original_name` kept out of keys/URLs/responses, and response `{id, mime, bytes, width, height, expiresAt}` matching `UploadResponse`.
+- `GET /assets/{id}/image` (Admin/Viewer): active-asset lookup through `assets_visible` joined to the upload row; full or `size=thumb`; exact `image/jpeg` or `image/png`; `Cache-Control: private, no-store`; `X-Content-Type-Options: nosniff`; missing/archived/no-image/missing-object all answer `404 ASSET_NOT_FOUND`.
+- Storage abstraction with env-configured MinIO adapter (`apps/api/src/storage/s3.ts`, lazy private bucket ensure, no public policy/static URL) and in-memory test adapter. `server.ts` injects S3 storage and runs expired-staged cleanup at startup, every 10 minutes, and on shutdown-safe timer.
+- Helpers for TASK-009/010: `claimForAsset` (locked attach with stable `imageUploadId` reasons), `discardStagedUpload`, `releaseAssetImage(assetId, keepUploadId?)`, `cleanupExpiredStaged`, best-effort post-commit `deleteObjects`.
+- `TASK-008` removed from `PENDING_TASKS`; 15 of 24 operations are now built and the role matrix runs the real upload/image routes.
+
+**Choices for review:**
+- Container structure is checked before sharp (JPEG EOI/trailing data, PNG chunk walk/IEND at end) so simple image/markup polyglots are rejected with 415; sharp output is re-encoded, so any surviving trailing bytes are also stripped.
+- Inputs above `Limits.imageMaxInputPixels` (50 MP) are `413 IMAGE_TOO_LARGE` rather than a server error; other invalid/truncated images map to `415 IMAGE_TYPE_NOT_ALLOWED`.
+- Multipart parse errors from busboy/plugin: oversize → `413 IMAGE_TOO_LARGE`; extra files/fields/wrong field/wrong field name/missing file → `422 VALIDATION_ERROR` with `fields.file`; non-multipart → `400 BAD_REQUEST`.
+- `claimForAsset` allows only the uploader (an Admin) and returns `422 VALIDATION_ERROR` with reasons `not_found`, `already_attached`, `not_owner`, `expired`; TASK-009 will map a failed asset save to `discardStagedUpload`.
+- `releaseAssetImage` deletes the old upload row then objects after the asset transaction commits; archive keeps both per schema while the image route hides the asset.
+- Storage/object cleanup is best-effort `Promise.allSettled` after DB changes; failed upload staging deletes objects already written. No file bytes or filenames are logged.
+- MinIO is not started in the current environment (Compose/MinIO service belongs to TASK-031), so integration tests inject `MemoryStorage`; the S3 adapter and endpoint parser are unit-tested with a fake client.
+
+**Verification run (2026-12-29, Windows local, Node 26, PostgreSQL 16 + PostGIS Docker `geo-db`):**
+- `lint`, `typecheck`, `test` (70: shared 28, web 1, api 41), `i18n:check`, `build` — pass
+- `test:db` (181: adds 10 upload integration tests; role matrix now exercises real upload/image routes) — pass
+
+No TR rows recorded: API portions of TC-029, TC-039 and TC-123 are verified by tests; image UI flows belong to TASK-024 and final independent testing is still ahead.
+
+**Open:**
+- Human review sign-off.
+- Live MinIO/Compose smoke and browser image flows come with TASK-031 and TASK-024.

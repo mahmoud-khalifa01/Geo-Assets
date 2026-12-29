@@ -1,6 +1,6 @@
 # TASK-008 – Image upload pipeline and private storage adapter
 
-**Type:** Backend · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Backend · **Wave:** S2 – Assets core · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 6.5 h · Human review/QA 1.5 h · Total 8.0 h
 **Dependencies:** TASK-003
 **Basis:** ADR-006, OpenAPI `/uploads/images` and `/assets/{id}/image`, FEAT-005.AC4, FEAT-006.AC6, FEAT-009, NFR-SEC-005
@@ -25,11 +25,11 @@
 - **Rules/NFRs:** RULE-016, NFR-SEC-005, NFR-SEC-008, ADR-006
 - **Screens:** SCR-007 (upload/preview), SCR-006 (image/placeholder), SCR-004/005 (thumbnail)
 - **Planned tests:** TC-029, TC-039, TC-123
-- **Code paths:** `apps/api/src/uploads/*`, `storage/s3.ts`, `media/image.ts`
+- **Code paths:** `apps/api/src/media/image.ts`, `apps/api/src/storage/{types,memory,s3}.ts`, `apps/api/src/uploads/upload-service.ts`, `apps/api/src/routes/uploads.ts`, `apps/api/src/{index,server}.ts`, `packages/shared/src/{limits,schemas,index}.ts`
 
 ## Definition of Done
-- [ ] Magic-byte type detection, size/type errors, EXIF-GPS stripping, thumbnail, private headers and expired staged cleanup verified by tests.
-- [ ] Failed save/attach does not orphan objects; replaced/removed image URL no longer served; archived asset image 404.
-- [ ] Storage adapter configured by env for local/Compose (MinIO) only; no cloud contract or public bucket.
-- [ ] No multiple-image, SVG/GIF or metadata-retaining path; security logs redact content.
-- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-008: ...`.
+- [x] Magic-byte type detection, size/type errors, EXIF-GPS stripping, thumbnail, private headers and expired staged cleanup verified by tests.
+- [x] Failed save/attach does not orphan objects; replaced/removed image URL no longer served; archived asset image 404.
+- [x] Storage adapter configured by env for local/Compose (MinIO) only; no cloud contract or public bucket.
+- [x] No multiple-image, SVG/GIF or metadata-retaining path; security logs redact content.
+- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-008: ...`. *(Traceability/ledger updated 2026-12-29; commit `fbf2f7d`; human review pending.)*

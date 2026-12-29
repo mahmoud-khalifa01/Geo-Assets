@@ -1,6 +1,6 @@
 # Live Traceability Ledger (Implementation, Test Results, Bugs, Fixes, Retests, Release)
 
-Owner: Technical Planning / future Implementation & Testing · Last updated: 2026-12-29 · Status: **Implementation in progress — TASK-001 to TASK-007 implemented and verified (pending human review); no TR rows recorded yet.**
+Owner: Technical Planning / future Implementation & Testing · Last updated: 2026-12-29 · Status: **Implementation in progress — TASK-001 to TASK-008 implemented and verified (pending human review); no TR rows recorded yet.**
 
 This append-only ledger is the live record of what was actually built and verified. It complements [matrix.md](matrix.md), which holds the planned requirement→FEAT/NFR→SCR→TASK→TC chain. Rules are defined in [PROCESS.md](../process/PROCESS.md) and [project-profile.md](../process/project-profile.md).
 
@@ -8,7 +8,7 @@ This append-only ledger is the live record of what was actually built and verifi
 
 ## 1. Implementation task status
 
-TASK-001 and TASK-002 are **In progress (implementation complete; pending human review)** as of 2026-12-28; both were merged to `main` in PR #1 (`2a8ee91`). TASK-003 (PR #2, `4de9f4f`), TASK-004 (PR #3, `dcada83`) and TASK-005 (PR #4, `9b4945e`) were merged on 2026-12-29 at the user's request, without a recorded human review. TASK-006 and TASK-007 are implemented; the other 25 tasks remain **Planned (not started)**. Planned test references are in [../03-technical-planning/quality-matrix.md](../03-technical-planning/quality-matrix.md) and each task file.
+TASK-001 and TASK-002 are **In progress (implementation complete; pending human review)** as of 2026-12-28; both were merged to `main` in PR #1 (`2a8ee91`). TASK-003 (PR #2, `4de9f4f`), TASK-004 (PR #3, `dcada83`) and TASK-005 (PR #4, `9b4945e`) were merged on 2026-12-29 at the user's request, without a recorded human review. TASK-006, TASK-007 and TASK-008 are implemented; the other 24 tasks remain **Planned (not started)**. Planned test references are in [../03-technical-planning/quality-matrix.md](../03-technical-planning/quality-matrix.md) and each task file.
 
 | TASK | Wave | Status | Implementation commit | Code paths (planned/actual) | Tests added (actual) | Review sign-off |
 |------|------|--------|-----------------------|-----------------------------|----------------------|-----------------|
@@ -20,7 +20,7 @@ TASK-001 and TASK-002 are **In progress (implementation complete; pending human 
 | TASK-006 | S1 | In progress — implementation complete; pending human review | `3ac437e` | `apps/api/src/users/user-service.ts`, `apps/api/src/routes/users.ts`, `packages/shared/src/schemas.ts` | `apps/api/src/__tests__/users.integration.test.ts` (21), `packages/shared/src/__tests__/schemas.test.ts` (3 added); API parts of TC-003, 005, 012…018, 120, 125, 135, 136 | Pending |
 | CR-002 (tooling) | — | Implemented — approved in chat 2026-12-29 | see git log `CR-002` | `apps/api/src/docs.ts`, `apps/api/src/config.ts`, `apps/api/src/index.ts`, `apps/api/src/http/route-registry.ts`, `apps/api/src/__tests__/docs.test.ts` | docs tests (5) in `apps/api/src/__tests__/docs.test.ts`; no business plan/contract change | Pending | 
 | TASK-007 | S1 | In progress — implementation complete; pending human review | `c389cc3` | `apps/api/src/categories/category-service.ts`, `apps/api/src/routes/categories.ts`, `apps/api/src/index.ts`, `apps/api/src/__tests__/contract.ts`, `packages/shared/src/{categories,schemas,index}.ts` | `apps/api/src/__tests__/categories.integration.test.ts` (18), `packages/shared/src/__tests__/categories.test.ts` (4); API parts of TC-019…024, 138; authorisation matrix now runs real category routes | Pending |
-| TASK-008 | S2 | Planned | — | Upload/media/storage (planned) | — | — |
+| TASK-008 | S2 | In progress — implementation complete; pending human review | `fbf2f7d` | `apps/api/src/media/image.ts`, `apps/api/src/storage/{types,memory,s3}.ts`, `apps/api/src/uploads/upload-service.ts`, `apps/api/src/routes/uploads.ts`, `apps/api/src/{index,server}.ts`, `packages/shared/src/{limits,schemas,index}.ts` | `apps/api/src/media/image.test.ts` (8), `apps/api/src/storage/storage.test.ts` (5), `apps/api/src/__tests__/uploads.integration.test.ts` (10); API parts of TC-029, TC-039, TC-123; role matrix now runs real upload/image routes | Pending |
 | TASK-009 | S2 | Planned | — | Assets create/read API (planned) | — | — |
 | TASK-010 | S2 | Planned | — | Assets update/concurrency (planned) | — | — |
 | TASK-011 | S2 | Planned | — | Assets archive API (planned) | — | — |
