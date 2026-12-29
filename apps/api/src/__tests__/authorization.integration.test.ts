@@ -103,7 +103,10 @@ describe('TASK-005 authorisation', () => {
     it.each(['admin', 'viewer'] as const)('TC-008 TC-011 TC-121 role %s', async (role) => {
       const result = await send(method, url, await signIn(role));
       if (roles.includes(role)) {
-        expect([401, 403, 404]).not.toContain(result.status);
+        // A finished operation may legitimately answer 404 for the random id used here
+        // (e.g. DELETE an unknown category); hasRoute proves the path is registered.
+        expect([401, 403]).not.toContain(result.status);
+        expect(app.hasRoute({ method: method as HTTPMethods, url })).toBe(true);
         stubRan(operation);
       } else {
         expect(result).toEqual({ status: 403, code: 'FORBIDDEN' });

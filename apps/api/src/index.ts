@@ -14,7 +14,9 @@ import { loggerOptions } from './logging/logger.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
 import { markApiDocsRoutes, registerApiDocs } from './docs.js';
 import { API_PREFIX } from './http/constants.js';
+import { CategoryService } from './categories/category-service.js';
 import { authRoutes } from './routes/auth.js';
+import { categoryRoutes } from './routes/categories.js';
 import { healthRoutes } from './routes/health.js';
 import { userRoutes } from './routes/users.js';
 import { SettingsStore } from './settings/settings.js';
@@ -106,6 +108,7 @@ export async function buildApp({
     { prefix: API_PREFIX }
   );
   await app.register(userRoutes(new UserService(db, sessions, now)), { prefix: API_PREFIX });
+  await app.register(categoryRoutes(new CategoryService(db, now)), { prefix: API_PREFIX });
   if (config.apiDocsEnabled) await registerApiDocs(app);
 
   return app;

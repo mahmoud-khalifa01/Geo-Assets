@@ -74,17 +74,33 @@ export const PasswordResetSchema = z.object({
   password: passwordSchema,
 });
 
-// Category
+// Category: bilingual names, trimmed at the ends; length is checked after trimming.
+const categoryNameArSchema = z
+  .string()
+  .trim()
+  .min(Limits.categoryNameMinLength, 'الاسم العربي مطلوب')
+  .max(Limits.categoryNameMaxLength, 'الاسم العربي طويل جداً');
+const categoryNameEnSchema = z
+  .string()
+  .trim()
+  .min(Limits.categoryNameMinLength, 'الاسم الإنجليزي مطلوب')
+  .max(Limits.categoryNameMaxLength, 'الاسم الإنجليزي طويل جداً');
+
 export const CategoryCreateSchema = z.object({
-  nameAr: z.string().min(1, 'الاسم العربي مطلوب').max(80, 'الاسم العربي طويل جداً'),
-  nameEn: z.string().min(1, 'الاسم الإنجليزي مطلوب').max(80, 'الاسم الإنجليزي طويل جداً'),
+  nameAr: categoryNameArSchema,
+  nameEn: categoryNameEnSchema,
 });
 
-export const CategoryPatchSchema = z.object({
-  nameAr: z.string().min(1).max(80).optional(),
-  nameEn: z.string().min(1).max(80).optional(),
-  state: z.enum(RecordState).optional(),
-}).refine((data) => Object.keys(data).length > 0, 'يجب تحديد حقل واحد على الأقل للتعديل');
+export const CategoryPatchSchema = z
+  .object({
+    nameAr: categoryNameArSchema.optional(),
+    nameEn: categoryNameEnSchema.optional(),
+    state: z.enum(RecordState).optional(),
+  })
+  .refine((data) => Object.keys(data).length > 0, 'يجب تحديد حقل واحد على الأقل للتعديل');
+
+export type CategoryCreate = z.output<typeof CategoryCreateSchema>;
+export type CategoryPatch = z.output<typeof CategoryPatchSchema>;
 
 // Asset
 export const AssetCreateSchema = z.object({

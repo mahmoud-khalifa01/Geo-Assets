@@ -31,5 +31,13 @@ export {
   AssetQuerySchema,
   UploadResponseSchema,
 } from './schemas.js';
-export type { UserCreate, UserPatch, UserQuery } from './schemas.js';
+export type {
+  UserCreate,
+  UserPatch,
+  UserQuery,
+  CategoryCreate,
+  CategoryPatch,
+} from './schemas.js';
+export { categorySelectionError, isCategorySelectable } from './categories.js';
+export type { CategorySelection } from './categories.js';
 export { z };
