@@ -12,13 +12,15 @@ import { installRouteRegistry } from './http/route-registry.js';
 import { zodValidatorCompiler } from './http/validation.js';
 import { loggerOptions } from './logging/logger.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
+import { markApiDocsRoutes, registerApiDocs } from './docs.js';
+import { API_PREFIX } from './http/constants.js';
 import { authRoutes } from './routes/auth.js';
 import { healthRoutes } from './routes/health.js';
 import { userRoutes } from './routes/users.js';
 import { SettingsStore } from './settings/settings.js';
 import { UserService } from './users/user-service.js';
 
-export const API_PREFIX = '/api/v1';
+export { API_PREFIX };
 
 /** Largest JSON body is an asset with 1,000 characters of notes; image upload sets its own limit. */
 const JSON_BODY_LIMIT_BYTES = 64 * 1024;
@@ -30,7 +32,7 @@ declare module 'fastify' {
 }
 
 export interface AppDependencies {
-  config: Pick<AppConfig, 'logLevel' | 'perIpLoginLimit' | 'trustProxy'>;
+  config: Pick<AppConfig, 'logLevel' | 'perIpLoginLimit' | 'trustProxy' | 'apiDocsEnabled'>;
   db: Db;
   now?: Clock;
   logStream?: { write(line: string): void };
@@ -61,6 +63,7 @@ export async function buildApp({
   app.setValidatorCompiler(zodValidatorCompiler);
   app.setErrorHandler(errorHandler);
   app.setNotFoundHandler(notFoundHandler);
+  if (config.apiDocsEnabled) markApiDocsRoutes(app);
   installRouteRegistry(app);
 
   app.addHook('onRequest', async (request, reply) => {
@@ -103,6 +106,7 @@ export async function buildApp({
     { prefix: API_PREFIX }
   );
   await app.register(userRoutes(new UserService(db, sessions, now)), { prefix: API_PREFIX });
+  if (config.apiDocsEnabled) await registerApiDocs(app);
 
   return app;
 }

@@ -38,7 +38,11 @@ export interface Operation {
 }
 
 export interface Contract {
-  document: { servers: { url: string }[] };
+  document: {
+    servers: { url: string }[];
+    info: Record<string, unknown>;
+    paths: Record<string, Record<string, unknown>>;
+  };
   operations: Operation[];
 }
 

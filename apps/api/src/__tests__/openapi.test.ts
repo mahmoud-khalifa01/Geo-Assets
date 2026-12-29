@@ -1,6 +1,7 @@
 import { Validator } from '@seriousme/openapi-schema-validator';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createDatabase } from '../db/database.js';
+import { API_DOCS_PREFIX } from '../docs.js';
 import { API_PREFIX, buildApp } from '../index.js';
 import { isPending, loadContract, PENDING_TASKS, type Contract } from './contract.js';
 import { testConfig } from './test-config.js';
@@ -41,9 +42,9 @@ describe('TASK-003 OpenAPI contract', () => {
     const db = createDatabase('postgresql://unused@127.0.0.1:1/none');
     const app = await buildApp({ config: testConfig, db });
     try {
-      const implemented = app.routeRegistry.map(
-        ({ method, url, roles }) => `${method} ${url} [${roles.join(', ')}]`
-      );
+      const implemented = app.routeRegistry
+        .filter(({ url }) => !url.startsWith(API_DOCS_PREFIX))
+        .map(({ method, url, roles }) => `${method} ${url} [${roles.join(', ')}]`);
       const expected = contract.operations
         .filter((operation) => !isPending(operation))
         .map(({ key, roles }) => `${key} [${roles.join(', ')}]`);

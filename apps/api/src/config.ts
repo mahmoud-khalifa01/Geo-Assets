@@ -14,6 +14,8 @@ const port = (fallback: number) => z.coerce.number().int().min(1).max(65535).def
 const envSchema = z.object({
   APP_ENV: z.enum(['local', 'demo', 'test', 'production']).default('demo'),
   API_PORT: port(3000),
+  /** Set to `false` to hide Swagger UI outside production as well. */
+  API_DOCS_ENABLED: z.enum(['true', 'false']).optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   DATABASE_URL: z.url().default('postgresql://ga_app:ga_app_password@localhost:5432/geo_assets'),
   DATABASE_ADMIN_URL: z.url().default('postgresql://postgres:postgres@localhost:5432/postgres'),
@@ -62,6 +64,7 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env) {
   return {
     env: env.APP_ENV,
     apiPort: env.API_PORT,
+    apiDocsEnabled: env.APP_ENV !== 'production' && env.API_DOCS_ENABLED !== 'false',
     logLevel: env.LOG_LEVEL,
     databaseUrl: env.DATABASE_URL,
     databaseAdminUrl: env.DATABASE_ADMIN_URL,

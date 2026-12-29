@@ -4,4 +4,5 @@ export const testConfig: AppDependencies['config'] = {
   logLevel: 'silent',
   perIpLoginLimit: 10,
   trustProxy: undefined,
+  apiDocsEnabled: true,
 };

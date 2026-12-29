@@ -21,4 +21,17 @@ describe('TASK-003 environment configuration', () => {
       /DATABASE_URL, MINIO_ACCESS_KEY, MINIO_SECRET_KEY/
     );
   });
+
+  it('enables API docs outside production unless explicitly turned off', () => {
+    expect(loadConfig({}).apiDocsEnabled).toBe(true);
+    expect(loadConfig({ API_DOCS_ENABLED: 'false' }).apiDocsEnabled).toBe(false);
+    expect(
+      loadConfig({
+        APP_ENV: 'production',
+        DATABASE_URL: 'postgresql://u:p@localhost:5432/db',
+        MINIO_ACCESS_KEY: 'key',
+        MINIO_SECRET_KEY: 'secret',
+      }).apiDocsEnabled
+    ).toBe(false);
+  });
 });

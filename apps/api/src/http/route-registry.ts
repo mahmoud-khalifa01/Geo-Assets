@@ -13,6 +13,8 @@ declare module 'fastify' {
   interface FastifyContextConfig {
     /** Who may call the route; must match `x-roles` in api/openapi.yaml. */
     roles?: readonly RouteRole[];
+    /** Developer documentation route (Swagger UI), not part of the business contract. */
+    apiDocs?: boolean;
   }
   interface FastifyInstance {
     routeRegistry: RegisteredRoute[];

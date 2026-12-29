@@ -42,6 +42,11 @@ pnpm --filter web dev
 
 The web app proxies `/api` to `http://localhost:3000` during development.
 
+Interactive API documentation (Swagger UI) is served by the API at
+**http://localhost:3000/api/v1/docs** (also through the web proxy at
+http://localhost:5173/api/v1/docs). It renders `docs/03-technical-planning/api/openapi.yaml`.
+It is off in production by default; set `API_DOCS_ENABLED=false` to hide it elsewhere.
+
 ## Run Full Stack (Docker Compose)
 
 ```bash

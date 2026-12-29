@@ -188,3 +188,17 @@ No TR rows recorded, for the reason under Limits.
 No TR rows recorded: these test cases also need the web screens (TASK-028).
 
 **Open:** human review sign-off.
+
+## 2026-12-29 — CR-002: Swagger UI for the OpenAPI contract
+
+**Status:** Approved by Project Owner request in chat; implementation complete.
+
+**Done:**
+- `@fastify/swagger` and `@fastify/swagger-ui` serve `docs/03-technical-planning/api/openapi.yaml` at `/api/v1/docs` (`/api/v1/docs/json`, `/api/v1/docs/yaml`, static assets). Also reachable via the web dev proxy at `/api/v1/docs`.
+- Public developer route, flagged `apiDocs` so the 24-operation business route inventory stays exact. Docs routes stay out of the 24-operation contract.
+- Disabled in production, and in local/demo/test with `API_DOCS_ENABLED=false`.
+- Tests in `apps/api/src/__tests__/docs.test.ts` (5); `openapi.test.ts` filters docs routes.
+
+**Verification run (2026-12-29, Windows local, Node 26, PostgreSQL 16 + PostGIS Docker `geo-db`):**
+- `lint`, `typecheck`, `test` (53: shared 24, web 1, api 28), `test:db` (153), `build` — pass
+- Built `dist/server.js`: `/api/v1/docs/` 200 HTML, `/api/v1/docs/json` 200 with 18 paths / 24 operations, static bundle 200.
