@@ -23,4 +23,5 @@ export const HttpStatus = {
   ImageTypeNotAllowed: 415,
   ImageTooLarge: 413,
   ServerError: 500,
+  ServiceUnavailable: 503,
 } as const;

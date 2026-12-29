@@ -28,7 +28,12 @@ pnpm install
 # Copy environment example (adjust values as needed)
 cp .env.example .env
 
-# Start API (port 3000)
+# Prepare the database (needs PostgreSQL 16 + PostGIS; set BOOTSTRAP_ADMIN_PASSWORD in .env first)
+pnpm --filter api db:init
+pnpm --filter api db:migrate
+pnpm --filter api db:bootstrap
+
+# Start API (port 3000); check it at http://localhost:3000/api/v1/health
 pnpm --filter api dev
 
 # Start Web (port 5173)
@@ -52,7 +57,8 @@ This starts: web, api, PostgreSQL/PostGIS, MinIO.
 | `pnpm install` | Install all workspace dependencies (frozen lockfile) |
 | `pnpm lint` | ESLint across all packages |
 | `pnpm typecheck` | TypeScript strict check across all packages |
-| `pnpm test` | Vitest unit tests across all packages |
+| `pnpm test` | Vitest unit tests across all packages, including the OpenAPI contract check |
+| `pnpm test:db` | API and database integration tests (needs PostgreSQL 16 + PostGIS) |
 | `pnpm test:e2e` | Playwright E2E tests |
 | `pnpm i18n:check` | Arabic/English key-parity check |
 | `pnpm build` | Build web + API |

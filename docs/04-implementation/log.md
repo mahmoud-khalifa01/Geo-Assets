@@ -42,7 +42,7 @@ Chronological record of work performed per task, with commit/test links and issu
 
 ## 2026-12-28 — TASK-002: Database schema, migrations and bootstrap data
 
-**Status:** In progress — implementation complete; pending commit and human review. **Code commit:** pending.
+**Status:** In progress — implementation complete; merged; pending human review sign-off. **Code commit:** `0c2cfe6`, merged to `main` as `2a8ee91` (PR #1).
 
 **Done:**
 - Completed the uncommitted TASK-002 draft found in the working tree (migrations, runner, role setup, bootstrap).
@@ -62,10 +62,52 @@ Chronological record of work performed per task, with commit/test links and issu
 - Rollback/restore: `pg_dump` → drop → `pg_restore` — row counts and password hash unchanged, no pending migrations
 - `pnpm install --frozen-lockfile`, `lint`, `typecheck`, `test` (24), `i18n:check`, `build` — pass
 
-No TR rows recorded: there is no commit to reference yet, and TC-126/TC-133 also depend on later tasks.
+**Re-verified on the merged commit `2a8ee91`** (fresh clone, same cloud workspace): frozen-lockfile install, `lint`, `typecheck`, `test` (24), `test:db` (15), `i18n:check`, `build` — pass. This is not the GitHub Actions result.
+
+No TR rows recorded: TC-126/TC-133 also depend on later tasks and are only partly covered here.
 
 **Open:**
-- Add the prepared `db-integration-tests` job (PostGIS 16) to `.github/workflows/ci.yml`; until then CI does not run `pnpm test:db`.
-- Commit, CI run and human review sign-off.
+- GitHub Actions on `0c2cfe6` (PR #1) and `2a8ee91` (`main`): **failed**. `db-integration-tests` failed in both runs: the tests passed, but the cleanup closed database connections that were still open. Lint, typecheck, unit tests, i18n and build passed. Fixed in TASK-003.
+- Human review sign-off (reviewer, date, decision) for TASK-001 and TASK-002; the merge itself is not recorded as a review.
 - Docker or PostgreSQL 16 + PostGIS is still needed on the project machine to run the database locally.
 - For TASK-003: the Kingdom bounds defaults in `config.ts` and `.env.example` (lat 16.0–32.0, lng 34.0–55.0) differ from the approved `settings` values (lat 16.0–32.5, lng 34.5–56.0). Nothing reads them yet; the settings loader should use the database values and the env copies should be removed.
+
+## 2026-12-28 — TASK-003: API foundation: config, errors, validation, logging and OpenAPI
+
+**Status:** In progress — implementation complete; pending commit, CI and human review. **Code commit:** pending.
+
+**Done:**
+- Typed environment configuration; settings loader with validation and a 60 s cache; Kysely database access with a transaction helper; `GET /api/v1/health` with a real database probe.
+- Central `problem+json` errors, zod request validation, request id in every response (`X-Request-Id`), security headers, 64 KB JSON limit, graceful shutdown.
+- JSON logs with redaction, one access line per request, and a helper for the 12 security events. The events are emitted by the tasks that own each action (TASK-004 onward).
+- Route role registry: a route without declared roles cannot be registered. Roles are declared only; the guard that enforces them is TASK-004/005.
+- OpenAPI contract check (3.1 validity, 24 operations, roles match implemented routes) as part of `pnpm test`, so the existing CI job runs it.
+
+**TASK-001/002 code corrected against the approved contract:**
+- Routes were served at `/`; they are now under `/api/v1`.
+- Health always answered `db: ok` without a query. Error responses included internal messages.
+- `USERNAME_DUPLICATE` renamed to the ADR-011 code `USERNAME_TAKEN`; the missing ADR-011 codes were added.
+- `.env` was looked up in `apps/api`, so the root `.env` from the README was ignored; it is now read from the repository root.
+- Environment copies of values owned by the `settings` table were removed. This also resolves the Kingdom bounds mismatch noted under TASK-002.
+- Removed the placeholder `/auth/*` and `/` routes and the generated Swagger UI (not in the 24 operations), and `@fastify/csrf-protection` (ADR-005 uses a per-session token, built in TASK-004).
+- `nextAssetNumber` now takes the Kysely transaction.
+- Integration-test cleanup dropped its database while connections were still closing, which failed CI for PR #1 and `main`. It now waits for them to close.
+
+**Implementation choices for review:**
+- `fields` in validation errors holds a reason code per field (e.g. `too_small`), not a sentence, so the web app can translate it.
+- The API does not start when a setting is missing, unknown or invalid.
+
+**Verification run (2026-12-28, Linux cloud workspace, Node 22, PostgreSQL 16 + PostGIS, not the project machine):**
+- `pnpm install --frozen-lockfile`, `lint`, `typecheck`, `test` (43), `i18n:check`, `build` — pass; `test:db` (19) — pass, six consecutive runs
+- Built server: health 200; 503 while PostgreSQL was stopped and 200 again after restart; `SIGTERM` exits 0; a deleted setting stops startup with exit 1
+
+No TR rows recorded: TC-124, TC-125 and TC-133 also depend on later tasks and are only partly covered here.
+
+**Dependency audit (`pnpm audit --prod`, 2026-12-28; groundwork for TC-124, no result recorded):**
+- `kysely` upgraded to 0.28.x to clear three high advisories.
+- Still open: `maplibre-gl` <5.24.1 (critical), `react-router` <7.18.3 (high/moderate), `zod` <4.6.6 (high), `i18next` <26.3.4 (moderate). Each fix is a major version upgrade.
+
+**Open:**
+- Commit, CI run and human review sign-off.
+- Upgrade `react-router` and `i18next` at the start of TASK-017 and `maplibre-gl` before map code in TASK-019/023; no code uses them yet.
+- Decide on zod 4 before TASK-004 adds more schemas. The advisory concerns validating very large collections; the 64 KB JSON limit reduces the exposure.

@@ -1,44 +1,94 @@
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
-dotenv.config();
+import { MapProvider, z } from '@geo-assets/shared';
 
-export const config = {
-  env: (process.env.APP_ENV || 'demo') as 'local' | 'demo' | 'test' | 'production',
-  apiPort: parseInt(process.env.API_PORT || '3000', 10),
-  webPort: parseInt(process.env.WEB_PORT || '5173', 10),
-  apiBaseUrl: process.env.API_BASE_URL || 'http://localhost:3000',
-  webBaseUrl: process.env.WEB_BASE_URL || 'http://localhost:5173',
-  databaseUrl: process.env.DATABASE_URL || 'postgresql://ga_app:ga_app_password@localhost:5432/geo_assets',
-  databaseAdminUrl: process.env.DATABASE_ADMIN_URL || 'postgresql://postgres:postgres@localhost:5432/postgres',
-  migratorDatabaseUrl:
-    process.env.MIGRATOR_DATABASE_URL ||
-    'postgresql://ga_migrator:ga_migrator_password@localhost:5432/geo_assets',
-  pgHost: process.env.PG_HOST || 'localhost',
-  pgPort: parseInt(process.env.PG_PORT || '5432', 10),
-  pgUser: process.env.PG_USER || 'ga_app',
-  pgPassword: process.env.PG_PASSWORD || 'ga_app_password',
-  pgMigratorPassword: process.env.PG_MIGRATOR_PASSWORD || 'ga_migrator_password',
-  pgAppPassword: process.env.PG_APP_PASSWORD || 'ga_app_password',
-  pgDatabase: process.env.PG_DATABASE || 'geo_assets',
-  minioEndpoint: process.env.MINIO_ENDPOINT || 'localhost:9000',
-  minioAccessKey: process.env.MINIO_ACCESS_KEY || 'minioadmin',
-  minioSecretKey: process.env.MINIO_SECRET_KEY || 'minioadmin',
-  minioBucket: process.env.MINIO_BUCKET || 'geo-assets-images',
-  minioUseSsl: (process.env.MINIO_USE_SSL || 'false') === 'true',
-  sessionSecret: process.env.SESSION_SECRET || 'change-me-in-demo-only',
-  sessionIdleMinutes: parseInt(process.env.SESSION_IDLE_MINUTES || '30', 10),
-  sessionAbsoluteMinutes: parseInt(process.env.SESSION_ABSOLUTE_MINUTES || '720', 10),
-  lockAfterFailures: parseInt(process.env.LOCK_AFTER_FAILURES || '5', 10),
-  lockMinutes: parseInt(process.env.LOCK_MINUTES || '15', 10),
-  perIpLoginLimit: parseInt(process.env.PER_IP_LOGIN_LIMIT || '10', 10),
-  nearbyRadiusMeters: parseInt(process.env.NEARBY_RADIUS_M || '10', 10),
-  mapProvider: (process.env.MAP_PROVIDER || 'osm') as 'osm' | 'esri-hybrid',
-  mapStyleUrl: process.env.MAP_STYLE_URL || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  mapAttribution: process.env.MAP_ATTRIBUTION || '&copy; OpenStreetMap contributors',
-  mapInitialCenterLat: parseFloat(process.env.MAP_INITIAL_CENTER_LAT || '23.8859'),
-  mapInitialCenterLng: parseFloat(process.env.MAP_INITIAL_CENTER_LNG || '45.0792'),
-  mapInitialZoom: parseFloat(process.env.MAP_INITIAL_ZOOM || '5'),
-  kingdomMinLat: parseFloat(process.env.KINGDOM_MIN_LAT || '16.0'),
-  kingdomMaxLat: parseFloat(process.env.KINGDOM_MAX_LAT || '32.0'),
-  kingdomMinLng: parseFloat(process.env.KINGDOM_MIN_LNG || '34.0'),
-  kingdomMaxLng: parseFloat(process.env.KINGDOM_MAX_LNG || '55.0'),
-};
+// The .env file lives at the repository root, while pnpm runs this package from apps/api.
+dotenv.config({ path: fileURLToPath(new URL('../../../.env', import.meta.url)) });
+
+const port = (fallback: number) => z.coerce.number().int().min(1).max(65535).default(fallback);
+
+/**
+ * Deployment configuration only. Business limits (session timeouts, lockout, nearby radius,
+ * Kingdom bounds...) live in the `settings` table and are read through SettingsStore.
+ */
+const envSchema = z.object({
+  APP_ENV: z.enum(['local', 'demo', 'test', 'production']).default('demo'),
+  API_PORT: port(3000),
+  LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
+  DATABASE_URL: z
+    .string()
+    .url()
+    .default('postgresql://ga_app:ga_app_password@localhost:5432/geo_assets'),
+  DATABASE_ADMIN_URL: z
+    .string()
+    .url()
+    .default('postgresql://postgres:postgres@localhost:5432/postgres'),
+  MIGRATOR_DATABASE_URL: z
+    .string()
+    .url()
+    .default('postgresql://ga_migrator:ga_migrator_password@localhost:5432/geo_assets'),
+  PG_MIGRATOR_PASSWORD: z.string().default('ga_migrator_password'),
+  PG_APP_PASSWORD: z.string().default('ga_app_password'),
+  PG_DATABASE: z.string().default('geo_assets'),
+  MINIO_ENDPOINT: z.string().default('localhost:9000'),
+  MINIO_ACCESS_KEY: z.string().default('minioadmin'),
+  MINIO_SECRET_KEY: z.string().default('minioadmin'),
+  MINIO_BUCKET: z.string().default('geo-assets-images'),
+  MINIO_USE_SSL: z.enum(['true', 'false']).default('false'),
+  PER_IP_LOGIN_LIMIT: z.coerce.number().int().positive().default(10),
+  MAP_PROVIDER: z.nativeEnum(MapProvider).default('osm'),
+  MAP_STYLE_URL: z.string().default('https://tile.openstreetmap.org/{z}/{x}/{y}.png'),
+  MAP_ATTRIBUTION: z.string().default('&copy; OpenStreetMap contributors'),
+  MAP_INITIAL_CENTER_LAT: z.coerce.number().min(-90).max(90).default(23.8859),
+  MAP_INITIAL_CENTER_LNG: z.coerce.number().min(-180).max(180).default(45.0792),
+  MAP_INITIAL_ZOOM: z.coerce.number().min(0).max(24).default(5),
+});
+
+/** Local defaults above are demo credentials, so production must supply its own. */
+const REQUIRED_IN_PRODUCTION = ['DATABASE_URL', 'MINIO_ACCESS_KEY', 'MINIO_SECRET_KEY'] as const;
+
+export function loadConfig(source: NodeJS.ProcessEnv = process.env) {
+  // `KEY=` in a .env file means "not set".
+  const values = Object.fromEntries(Object.entries(source).filter(([, value]) => value !== ''));
+  const parsed = envSchema.safeParse(values);
+  if (!parsed.success) {
+    // Name the variables only: their values may be secrets.
+    const names = [...new Set(parsed.error.issues.map((issue) => issue.path.join('.')))];
+    throw new Error(`Invalid environment configuration: ${names.join(', ')}`);
+  }
+  const env = parsed.data;
+  if (env.APP_ENV === 'production') {
+    const missing = REQUIRED_IN_PRODUCTION.filter((name) => values[name] === undefined);
+    if (missing.length > 0) {
+      throw new Error(`Missing environment configuration: ${missing.join(', ')}`);
+    }
+  }
+
+  return {
+    env: env.APP_ENV,
+    apiPort: env.API_PORT,
+    logLevel: env.LOG_LEVEL,
+    databaseUrl: env.DATABASE_URL,
+    databaseAdminUrl: env.DATABASE_ADMIN_URL,
+    migratorDatabaseUrl: env.MIGRATOR_DATABASE_URL,
+    pgMigratorPassword: env.PG_MIGRATOR_PASSWORD,
+    pgAppPassword: env.PG_APP_PASSWORD,
+    pgDatabase: env.PG_DATABASE,
+    minioEndpoint: env.MINIO_ENDPOINT,
+    minioAccessKey: env.MINIO_ACCESS_KEY,
+    minioSecretKey: env.MINIO_SECRET_KEY,
+    minioBucket: env.MINIO_BUCKET,
+    minioUseSsl: env.MINIO_USE_SSL === 'true',
+    perIpLoginLimit: env.PER_IP_LOGIN_LIMIT,
+    mapProvider: env.MAP_PROVIDER,
+    mapStyleUrl: env.MAP_STYLE_URL,
+    mapAttribution: env.MAP_ATTRIBUTION,
+    mapInitialCenterLat: env.MAP_INITIAL_CENTER_LAT,
+    mapInitialCenterLng: env.MAP_INITIAL_CENTER_LNG,
+    mapInitialZoom: env.MAP_INITIAL_ZOOM,
+  };
+}
+
+export type AppConfig = ReturnType<typeof loadConfig>;
+
+export const config = loadConfig();

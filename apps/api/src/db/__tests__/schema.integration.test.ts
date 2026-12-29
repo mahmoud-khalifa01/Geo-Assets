@@ -2,63 +2,46 @@ import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import argon2 from 'argon2';
-import { Pool, type PoolClient } from 'pg';
+import type { Pool } from 'pg';
+import { sql } from 'kysely';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { config } from '../../config.js';
 import { nextAssetNumber } from '../asset-number.js';
 import { bootstrap } from '../bootstrap.js';
+import { inTransaction, type Db, type Trx } from '../database.js';
 import { defaultMigrationsDir, resetSchema, runMigrations } from '../migrator.js';
-import {
-  dropDatabaseIfExists,
-  ensureExtensions,
-  ensureRolesAndDatabase,
-  withDatabase,
-} from '../roles.js';
+import { createTestDatabase, type TestDatabase } from './test-database.js';
 
-const DATABASE = `geo_assets_test_${process.pid}`;
 const ADMIN = { username: 'Admin.User', password: 'Integration1Test', env: 'test' };
 const MIGRATIONS = ['0001_schema.sql', '0002_settings.sql', '0003_privileges.sql'];
 
-function roleUrl(role: string, password: string): string {
-  const url = new URL(withDatabase(config.databaseAdminUrl, DATABASE));
-  url.username = role;
-  url.password = encodeURIComponent(password);
-  return url.toString();
-}
-
 describe('TASK-002 database schema, migrations and bootstrap', () => {
-  let server: Pool;
+  let database: TestDatabase;
+  let db: Db;
   let migrator: Pool;
   let app: Pool;
   let adminId: string;
   let categoryId: string;
 
-  async function insertAsset(client: Pool | PoolClient, number: string): Promise<string> {
-    const result = await client.query<{ id: string }>(
-      `insert into assets
-         (number, name, name_norm, category_id, status, location, created_by, updated_by)
-       values ($1, 'Pole', 'pole', $2, 'good',
-               ST_SetSRID(ST_MakePoint(46.6753, 24.7136), 4326)::geography, $3, $3)
-       returning id`,
-      [number, categoryId, adminId]
-    );
-    return result.rows[0].id;
+  function insertAsset(number: string, executor: Db | Trx = db): Promise<{ id: string }> {
+    return executor
+      .insertInto('assets')
+      .values({
+        number,
+        name: 'Pole',
+        name_norm: 'pole',
+        category_id: categoryId,
+        status: 'good',
+        location: sql`ST_SetSRID(ST_MakePoint(46.6753, 24.7136), 4326)::geography`,
+        created_by: adminId,
+        updated_by: adminId,
+      })
+      .returning('id')
+      .executeTakeFirstOrThrow();
   }
 
   beforeAll(async () => {
-    server = new Pool({ connectionString: config.databaseAdminUrl });
-    await ensureRolesAndDatabase(server, {
-      migratorPassword: config.pgMigratorPassword,
-      appPassword: config.pgAppPassword,
-      databaseName: DATABASE,
-    });
-    const targetAdmin = new Pool({
-      connectionString: withDatabase(config.databaseAdminUrl, DATABASE),
-    });
-    await ensureExtensions(targetAdmin);
-    await targetAdmin.end();
-    migrator = new Pool({ connectionString: roleUrl('ga_migrator', config.pgMigratorPassword) });
-    app = new Pool({ connectionString: roleUrl('ga_app', config.pgAppPassword) });
+    database = await createTestDatabase('schema');
+    ({ migrator, app, db } = database);
   });
 
   beforeEach(async () => {
@@ -69,10 +52,7 @@ describe('TASK-002 database schema, migrations and bootstrap', () => {
   });
 
   afterAll(async () => {
-    await app?.end();
-    await migrator?.end();
-    await dropDatabaseIfExists(server, DATABASE);
-    await server.end();
+    await database?.drop();
   });
 
   describe('migration runner', () => {
@@ -178,7 +158,7 @@ describe('TASK-002 database schema, migrations and bootstrap', () => {
     });
 
     it('requires a location and a complete image key pair', async () => {
-      const id = await insertAsset(app, 'GA-00000001');
+      const { id } = await insertAsset('GA-00000001');
       await expect(
         app.query('update assets set location = null where id = $1', [id])
       ).rejects.toMatchObject({ code: '23502' });
@@ -188,7 +168,7 @@ describe('TASK-002 database schema, migrations and bootstrap', () => {
     });
 
     it('hides archived assets but keeps their number and category reserved', async () => {
-      const id = await insertAsset(app, 'GA-00000001');
+      const { id } = await insertAsset('GA-00000001');
       await expect(
         app.query('update assets set archived_at = now() where id = $1', [id])
       ).rejects.toMatchObject({ code: '23514' });
@@ -197,7 +177,7 @@ describe('TASK-002 database schema, migrations and bootstrap', () => {
         adminId,
       ]);
       expect((await app.query('select 1 from assets_visible')).rowCount).toBe(0);
-      await expect(insertAsset(app, 'GA-00000001')).rejects.toMatchObject({ code: '23505' });
+      await expect(insertAsset('GA-00000001')).rejects.toMatchObject({ code: '23505' });
       await expect(
         app.query('delete from categories where id = $1', [categoryId])
       ).rejects.toMatchObject({ code: '23503' });
@@ -218,27 +198,26 @@ describe('TASK-002 database schema, migrations and bootstrap', () => {
   });
 
   describe('asset number sequence', () => {
-    async function register(commit: boolean): Promise<string> {
-      const client = await app.connect();
-      try {
-        await client.query('begin');
-        const number = await nextAssetNumber(client);
-        await insertAsset(client, number);
-        await client.query(commit ? 'commit' : 'rollback');
+    function register(): Promise<string> {
+      return inTransaction(db, async (trx) => {
+        const number = await nextAssetNumber(trx);
+        await insertAsset(number, trx);
         return number;
-      } finally {
-        client.release();
-      }
+      });
     }
 
     it('does not consume a number when the transaction rolls back', async () => {
-      expect(await register(true)).toBe('GA-00000001');
-      expect(await register(false)).toBe('GA-00000002');
-      expect(await register(true)).toBe('GA-00000002');
+      expect(await register()).toBe('GA-00000001');
+      const failed = inTransaction(db, async (trx) => {
+        expect(await nextAssetNumber(trx)).toBe('GA-00000002');
+        throw new Error('save failed');
+      });
+      await expect(failed).rejects.toThrow('save failed');
+      expect(await register()).toBe('GA-00000002');
     });
 
     it('stays unique and gapless under concurrent inserts', async () => {
-      const numbers = await Promise.all(Array.from({ length: 30 }, () => register(true)));
+      const numbers = await Promise.all(Array.from({ length: 30 }, () => register()));
       expect([...numbers].sort()).toEqual(
         Array.from({ length: 30 }, (_, i) => `GA-${String(i + 1).padStart(8, '0')}`)
       );
