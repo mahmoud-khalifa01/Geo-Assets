@@ -34,21 +34,40 @@ export const LanguagePreferenceSchema = z.object({
   lang: z.enum(Language),
 });
 
+// Person name: surrounding spaces are not part of it
+const userNameSchema = z.string().trim().min(1, 'الاسم مطلوب').max(100, 'الاسم طويل جداً');
+
 // User create (Admin sets initial password)
 export const UserCreateSchema = z.object({
-  name: z.string().min(1, 'الاسم مطلوب').max(100, 'الاسم طويل جداً'),
+  name: userNameSchema,
   username: usernameSchema,
   role: z.enum(UserRole),
   password: passwordSchema,
 });
 
 // User patch
-export const UserPatchSchema = z.object({
-  name: z.string().min(1).max(100).optional(),
-  username: usernameSchema.optional(),
+export const UserPatchSchema = z
+  .object({
+    name: userNameSchema.optional(),
+    username: usernameSchema.optional(),
+    role: z.enum(UserRole).optional(),
+    state: z.enum(RecordState).optional(),
+  })
+  .refine((data) => Object.keys(data).length > 0, 'يجب تحديد حقل واحد على الأقل للتعديل');
+
+// Users list query
+export const UserQuerySchema = z.object({
+  q: z.string().trim().max(Limits.searchQueryMaxLength).optional(),
   role: z.enum(UserRole).optional(),
   state: z.enum(RecordState).optional(),
-}).refine((data) => Object.keys(data).length > 0, 'يجب تحديد حقل واحد على الأقل للتعديل');
+  // Upper bound keeps the row offset within what the database accepts
+  page: z.coerce.number().int().min(1).max(1_000_000).default(1),
+  pageSize: z.enum(['25', '50', '100']).default('25').transform(Number),
+});
+
+export type UserCreate = z.output<typeof UserCreateSchema>;
+export type UserPatch = z.output<typeof UserPatchSchema>;
+export type UserQuery = z.output<typeof UserQuerySchema>;
 
 // Password reset
 export const PasswordResetSchema = z.object({

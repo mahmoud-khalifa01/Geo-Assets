@@ -4,6 +4,8 @@ import {
   passwordSchema,
   LoginRequestSchema,
   UserCreateSchema,
+  UserPatchSchema,
+  UserQuerySchema,
   AssetCreateSchema,
   AssetPatchSchema,
   AssetQuerySchema,
@@ -49,6 +51,30 @@ describe('shared schemas', () => {
     it('rejects empty username', () => {
       expect(() => LoginRequestSchema.parse({ username: '', password: 'SecurePass123' })).toThrow();
     });
+  });
+
+  it('TC-120 applies the password policy without altering the value', () => {
+    const ok = (value: string) => passwordSchema.safeParse(value).success;
+    expect([ok('a'.repeat(9) + '1'), ok('a'.repeat(127) + '1')]).toEqual([true, true]);
+    expect([ok('a'.repeat(8) + '1'), ok('a'.repeat(128) + '1')]).toEqual([false, false]);
+    expect(passwordSchema.parse('  Spaces 1 kept  ')).toBe('  Spaces 1 kept  ');
+  });
+
+  it('UserPatchSchema needs at least one known field', () => {
+    expect(UserPatchSchema.safeParse({}).success).toBe(false);
+    expect(UserPatchSchema.safeParse({ email: 'a@b.c' }).success).toBe(false);
+    expect(UserPatchSchema.parse({ name: '  Sara  ' })).toEqual({ name: 'Sara' });
+  });
+
+  it('UserQuerySchema applies defaults and rejects other page sizes', () => {
+    expect(UserQuerySchema.parse({})).toEqual({ page: 1, pageSize: 25 });
+    expect(UserQuerySchema.parse({ page: '3', pageSize: '100' })).toEqual({
+      page: 3,
+      pageSize: 100,
+    });
+    for (const bad of [{ pageSize: '10' }, { page: '0' }, { page: '1e18' }, { state: 'gone' }]) {
+      expect(UserQuerySchema.safeParse(bad).success).toBe(false);
+    }
   });
 
   describe('UserCreateSchema', () => {
