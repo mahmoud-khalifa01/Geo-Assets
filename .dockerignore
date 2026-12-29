@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/test-results
+**/playwright-report
+.git
+.claude
+.env
+.env.*
+docs/*
+!docs/03-technical-planning
+docs/03-technical-planning/*
+!docs/03-technical-planning/api
+tests
+backups

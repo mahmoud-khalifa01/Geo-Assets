@@ -1,6 +1,6 @@
 # TASK-012 – Assets list, search, filter, sort and paging API
 
-**Type:** Backend · **Wave:** S3 – Map and search · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Backend · **Wave:** S3 – Map and search · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 6.5 h · Human review/QA 1.5 h · Total 8.0 h
 **Dependencies:** TASK-009
 **Basis:** OpenAPI `GET /assets` and shared `AssetQuery`, FEAT-014, FEAT-015, ADR-004/011, RULE-021/022

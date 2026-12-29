@@ -20,19 +20,19 @@ Colour is never the only signal: each status has a colour **and** a shape **and*
 
 | Status | Colour | Shape | Glyph | English / Arabic |
 |--------|--------|-------|-------|------------------|
-| `good` | green `#1B7F4B` | circle | ✓ | Good condition / بحالة جيدة |
-| `needs_maintenance` | amber `#9A5B00` | triangle | ! | Needs maintenance / يحتاج إلى صيانة |
-| `out_of_service` | red `#B3261E` | square | × | Out of service / خارج الخدمة |
+| `good` | green `#067647` | circle | ✓ | Good condition / بحالة جيدة |
+| `needs_maintenance` | amber `#B54708` | triangle | ! | Needs maintenance / يحتاج إلى صيانة |
+| `out_of_service` | red `#B42318` | square | × | Out of service / خارج الخدمة |
 
 - Marker: 28 px (phone 32 px) filled shape, 2 px white outline, white glyph. Selected marker grows 1.25× with a dark ring.
-- Cluster: dark-blue `#1D4E89` circle with the count (white), size grows with count (3 steps).
+- Cluster: navy `#17365D` circle with the count (white), size grows with count (3 steps).
 - Highlight of nearby matches (SCR-008): pulsing ring around the marker, plus list item highlight.
 - Chips: symbol + label, text colour dark on a light tint of the status colour (contrast ≥ 4.5:1).
 
-## 3. Visual style (neutral POC theme, Q-030)
+## 3. Visual style (DGA Platforms Code with the GeoAssets brand, Q-030, CR-003, CR-005, CR-006)
 
-- Tokens and component specifications: [05-design-system.md](05-design-system.md). Primary `#1D4E89`; neutral grey scale; destructive/out-of-service red; white surfaces; 8 px spacing grid; corner radius 8 px; 1 px borders; light shadow only for overlays.
-- Typography: "IBM Plex Sans Arabic" (fallback "Noto Sans Arabic", system fonts) for Arabic and Latin; base 16 px, headings 20/24/32; line height 1.5 (1.7 for Arabic paragraphs).
+- Tokens and component specifications: [05-design-system.md](05-design-system.md). Primary `#17365D`; neutral grey scale; destructive/out-of-service red; white surfaces; 8 px spacing grid; corner radius 4 px for controls and 16 px for cards; 1 px borders; light shadow only for overlays.
+- Typography: "Cairo", the typeface of the Arabic logo, for Arabic and Latin (CR-006; fallback "Noto Sans Arabic", system fonts); base 16 px, headings 20/24/32; line height 1.5 (1.7 for Arabic paragraphs).
 - Icons: outline set; directional icons mirror in RTL.
 - Simple, practical layout: no marketing hero pages, no decorative dashboard charts beyond simple bars/tiles, no hidden gestures for primary actions.
 
@@ -40,9 +40,9 @@ Colour is never the only signal: each status has a colour **and** a shape **and*
 
 | Breakpoint | Width | Pattern |
 |------------|-------|---------|
-| Phone | 360–767 px | Single column; bottom tab bar (Map, Assets, Dashboard, More); map full screen; sheets and full-screen forms; cards instead of tables |
+| Phone | 360–767 px | Single column; all links in a sidebar that opens over the page (CR-006); map full screen; sheets and full-screen forms; cards instead of tables |
 | Tablet | 768–1199 px | Desktop pattern, filter panel collapsible, tables allowed |
-| Desktop | ≥ 1200 px | Top bar, side filter panel (320 px), two-column forms |
+| Desktop | ≥ 1200 px | Sidebar with all links, which the user can hide (CR-006), side filter panel (320 px), two-column forms |
 
 - No horizontal page scroll at any width; long text wraps; tables become cards on phone.
 - Touch targets ≥ 44×44 px with ≥ 8 px spacing; primary actions reachable by thumb (bottom of phone screens).

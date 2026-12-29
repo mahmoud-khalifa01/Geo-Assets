@@ -1,6 +1,6 @@
 # TASK-023 – Location picker component: map pin, drag, GPS and Kingdom bounds
 
-**Type:** Frontend · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Frontend · **Wave:** S2 – Assets core · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 4.5 h · Human review/QA 1.5 h · Total 6.0 h
 **Dependencies:** TASK-016, TASK-017
 **Basis:** FEAT-012, RULE-010, FEAT-005.AC10, FEAT-006.AC9, design SCR-007, NFR-USA-002

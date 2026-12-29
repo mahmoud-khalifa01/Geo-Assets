@@ -1,6 +1,6 @@
 # TASK-014 – Nearby assets API: same-category-radius advisory
 
-**Type:** Backend · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Backend · **Wave:** S2 – Assets core · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 4.0 h · Human review/QA 1.5 h · Total 5.5 h
 **Dependencies:** TASK-009
 **Basis:** OpenAPI `GET /assets/nearby`, FEAT-013, RULE-015, ADR-002, NFR-PERF-003/MAINT-001

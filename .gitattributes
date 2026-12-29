@@ -1,0 +1,4 @@
+# These run inside Linux containers, where a CR at the end of a line is an error.
+*.sh text eol=lf
+*.envsh text eol=lf
+*.conf.template text eol=lf

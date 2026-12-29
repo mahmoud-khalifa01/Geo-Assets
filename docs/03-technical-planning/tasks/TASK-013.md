@@ -1,18 +1,18 @@
 # TASK-013 – Map points API: compact active asset data
 
-**Type:** Backend · **Wave:** S3 – Map and search · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Backend · **Wave:** S3 – Map and search · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 3.0 h · Human review/QA 1.0 h · Total 4.0 h
 **Dependencies:** TASK-012
 **Basis:** ADR-004, OpenAPI `GET /map/assets`, FEAT-010, RULE-021/027, NFR-CAP-001/PERF-001
 
 ## Scope
 - Implement `GET /map/assets` (Admin/Viewer): every active asset matching the same query/filter parser as `GET /assets` (no pagination).
-- Compact response for MapLibre GeoJSON clustering: count, fixed status order, categories index and points `[id, lng, lat, statusIndex, categoryIndex]` rounded to 6 decimals.
+- Compact response for MapLibre GeoJSON clustering: count, fixed status order, categories index and points `[number, lng, lat, statusIndex, categoryIndex]` (`number`: counter of the asset number, CR-007) rounded to 6 decimals.
 - Ensure payload budgets and query performance; no per-marker payload fields such as notes/image.
 
 ## Technical specification
 - Reuse `AssetQuery` parameters (`q`, `categoryId`, `status`, `registeredFrom`, `registeredTo`) and TASK-012 filter builder; map endpoint ignores paging/sort but returns all matching active assets via `assets_visible`. Archived excluded; out-of-service included.
-- `statusOrder = ["good","needs_maintenance","out_of_service"]`; `categories` is the list of all categories referenced by returned points, sorted by id, each `{id,nameAr,nameEn,state}`; `categoryIndex` is the zero-based index into that array. Points are sorted by id for deterministic payload. `count = points.length`.
+- `statusOrder = ["good","needs_maintenance","out_of_service"]`; `categories` is the list of all categories referenced by returned points, sorted by id, each `{id,nameAr,nameEn,state}`; `categoryIndex` is the zero-based index into that array. Points are sorted by number for deterministic payload. `count = points.length`.
 - Coordinate conversion: `ST_X(location::geometry)` = lng, `ST_Y(...)` = lat; round to 6 decimals (API numeric, not strings). Only active matching assets included; no `ST_AsMVT`, no server clusters/tiles in this task.
 - Compression handled by proxy/config; measure gzip output ≤150 KB at 10,000 assets and ≤750 KB at 50,000. If budget exceeded, raise ADR-004 review/change request (vector tiles) rather than silently changing contract.
 - Security: both roles allowed, no write; no private fields; parameterised SQL. Empty result → `{count:0,statusOrder,categories:[],points:[]}`.

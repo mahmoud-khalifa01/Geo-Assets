@@ -1,6 +1,6 @@
 # TASK-016 – Client configuration endpoint and base-map provider configuration
 
-**Type:** Backend / Config · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Backend / Config · **Wave:** S2 – Assets core · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 3.0 h · Human review/QA 1.0 h · Total 4.0 h
 **Dependencies:** TASK-003, TASK-002
 **Basis:** ADR-003, OpenAPI `GET /config`, FEAT-010, FEAT-012, Q-010, NFR-HOST-001/MAINT-001

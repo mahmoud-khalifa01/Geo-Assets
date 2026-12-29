@@ -1,6 +1,6 @@
 # TASK-017 – Web foundation: shell, routing, auth guard, API client, i18n, theme and responsive layout
 
-**Type:** Frontend · **Wave:** S1 – Access and catalogue · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Frontend · **Wave:** S1 – Access and catalogue · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 8.0 h · Human review/QA 2.0 h · Total 10.0 h
 **Dependencies:** TASK-001, TASK-004
 **Basis:** ADR-005, ADR-009, ADR-011, [../../02-design/05-design-system.md](../../02-design/05-design-system.md), FEAT-002/017/018

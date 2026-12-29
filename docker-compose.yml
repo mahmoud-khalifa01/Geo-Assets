@@ -1,0 +1,154 @@
+# Local/demo stack only (ADR-010): docker compose up -d --build  →  https://localhost:8443
+# Values come from .env; set BOOTSTRAP_ADMIN_PASSWORD there first.
+name: geo-assets
+
+x-api: &api
+  build:
+    context: .
+    target: api
+  image: geo-assets-api
+  environment: &api-env
+    APP_ENV: demo
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+    DATABASE_URL: postgresql://ga_app:${PG_APP_PASSWORD:-ga_app_password}@db:5432/geo_assets
+    MINIO_ENDPOINT: minio:9000
+    MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+    MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+    MINIO_BUCKET: ${MINIO_BUCKET:-geo-assets-images}
+    MINIO_USE_SSL: 'false'
+    PER_IP_LOGIN_LIMIT: ${PER_IP_LOGIN_LIMIT:-10}
+    # Only the web container reaches the API, so its X-Forwarded-For is the real client.
+    TRUST_PROXY: loopback,uniquelocal
+    MAP_PROVIDER: ${MAP_PROVIDER:-osm}
+    MAP_STYLE_URL: ${MAP_STYLE_URL:-}
+    MAP_ATTRIBUTION: ${MAP_ATTRIBUTION:-}
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_PASSWORD: ${DB_SUPERUSER_PASSWORD:-postgres}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # Over TCP: the first-run setup server listens on the socket only.
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  minio:
+    # MinIO removed its own images from Docker Hub and quay.io in September 2026; this is
+    # Chainguard's build of the same server. Its free tier only offers the `latest` tag.
+    image: cgr.dev/chainguard/minio:latest
+    # The image runs as a user that cannot write to a new volume. Local/demo only, not published.
+    user: '0:0'
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    volumes:
+      - minio-data:/data
+
+  # Creates roles, applies migrations and adds the first Admin; safe to repeat.
+  setup:
+    <<: *api
+    environment:
+      <<: *api-env
+      DATABASE_ADMIN_URL: postgresql://postgres:${DB_SUPERUSER_PASSWORD:-postgres}@db:5432/postgres
+      MIGRATOR_DATABASE_URL: postgresql://ga_migrator:${PG_MIGRATOR_PASSWORD:-ga_migrator_password}@db:5432/geo_assets
+      PG_MIGRATOR_PASSWORD: ${PG_MIGRATOR_PASSWORD:-ga_migrator_password}
+      PG_APP_PASSWORD: ${PG_APP_PASSWORD:-ga_app_password}
+      BOOTSTRAP_ADMIN_USERNAME: ${BOOTSTRAP_ADMIN_USERNAME:-admin}
+      BOOTSTRAP_ADMIN_NAME: ${BOOTSTRAP_ADMIN_NAME:-System Administrator}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:?Set BOOTSTRAP_ADMIN_PASSWORD in .env}
+    command:
+      - sh
+      - -c
+      - node dist/db/init-cli.js && node dist/db/migrate-cli.js && node dist/db/bootstrap-cli.js
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *api
+    restart: unless-stopped
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      minio:
+        condition: service_started
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/v1/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  web:
+    build:
+      context: .
+      target: web
+    image: geo-assets-web
+    restart: unless-stopped
+    ports:
+      # This computer only.
+      - '127.0.0.1:${WEB_HTTPS_PORT:-8443}:443'
+      # Only sends the browser on to HTTPS.
+      - '127.0.0.1:${WEB_PORT:-8080}:80'
+    environment:
+      WEB_HTTPS_PORT: ${WEB_HTTPS_PORT:-8443}
+      MAP_PROVIDER: ${MAP_PROVIDER:-osm}
+      MAP_EXTRA_HOSTS: ${MAP_EXTRA_HOSTS:-}
+      # nginx has variables of its own; only these two are ours to fill in.
+      NGINX_ENVSUBST_FILTER: '^(WEB_HTTPS_PORT|MAP_HOSTS)$$'
+    volumes:
+      - certs:/etc/nginx/certs
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # Tools, not services: they only run when called with `docker compose run --rm <name>`.
+  seed:
+    <<: *api
+    profiles: [tools]
+    environment:
+      <<: *api-env
+      MIGRATOR_DATABASE_URL: postgresql://ga_migrator:${PG_MIGRATOR_PASSWORD:-ga_migrator_password}@db:5432/geo_assets
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-}
+      DEMO_VIEWER_PASSWORD: ${DEMO_VIEWER_PASSWORD:-}
+    entrypoint: [node, dist/seed/cli.js]
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  backup:
+    &ops
+    image: postgis/postgis:16-3.4
+    profiles: [tools]
+    environment: &ops-env
+      APP_ENV: demo
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD: ${DB_SUPERUSER_PASSWORD:-postgres}
+      PGDATABASE: geo_assets
+    volumes:
+      - ./ops:/ops:ro
+      - ./backups:/backups
+      - minio-data:/media
+    entrypoint: [bash, /ops/backup.sh]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  restore:
+    <<: *ops
+    entrypoint: [bash, /ops/restore.sh]
+
+volumes:
+  db-data:
+  minio-data:
+  certs:

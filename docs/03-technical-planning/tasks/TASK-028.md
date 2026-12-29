@@ -1,6 +1,6 @@
 # TASK-028 – Users administration screen (SCR-012)
 
-**Type:** Frontend · **Wave:** S1 – Access and catalogue · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Frontend · **Wave:** S1 – Access and catalogue · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 4.0 h · Human review/QA 1.5 h · Total 5.5 h
 **Dependencies:** TASK-006, TASK-017
 **Basis:** FEAT-003, RULE-003/023/026, design SCR-012, ADR-005/009

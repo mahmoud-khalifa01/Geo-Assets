@@ -1,0 +1,12 @@
+# Sourced by the nginx image before it fills in the template.
+# Every preset of apps/web/public/maps needs its tile host here (TASK-016).
+case "${MAP_PROVIDER:-osm}" in
+  osm) MAP_HOSTS='https://tile.openstreetmap.org' ;;
+  esri-hybrid) MAP_HOSTS='https://services.arcgisonline.com' ;;
+  *)
+    echo "Unknown MAP_PROVIDER: ${MAP_PROVIDER}" >&2
+    exit 1
+    ;;
+esac
+# Hosts of a custom MAP_STYLE_URL, separated by spaces.
+export MAP_HOSTS="${MAP_HOSTS}${MAP_EXTRA_HOSTS:+ ${MAP_EXTRA_HOSTS}}"

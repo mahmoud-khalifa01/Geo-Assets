@@ -137,16 +137,55 @@ export const AssetPatchSchema = z
   })
   .refine((data) => Object.keys(data).length > 1, 'يجب تحديد حقل واحد على الأقل للتعديل');
 
-// Asset query params
-export const AssetQuerySchema = z.object({
-  q: z.string().max(100).optional(),
-  categoryId: z.uuid().optional(),
-  status: z.enum(AssetStatus).optional(),
-  registeredFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'التاريخ يجب أن يكون بصيغة YYYY-MM-DD').optional(),
-  registeredTo: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'التاريخ يجب أن يكون بصيغة YYYY-MM-DD').optional(),
-  sort: z.string().optional(),
-  page: z.coerce.number().int().min(1).default(1),
-  pageSize: z.enum(['25', '50', '100']).default('25'),
+/** A repeatable query key arrives as one string or as an array. */
+const repeatable = <T extends z.ZodType>(item: T) =>
+  z.preprocess(
+    (value) => (value === undefined || Array.isArray(value) ? value : [value]),
+    z.array(item).max(100).optional()
+  );
+
+const assetFilterShape = {
+  q: z.string().trim().max(Limits.searchQueryMaxLength).optional(),
+  categoryId: repeatable(z.uuid()),
+  status: repeatable(z.enum(AssetStatus)),
+  // Whole days in Riyadh time, both ends included
+  registeredFrom: z.iso.date().optional(),
+  registeredTo: z.iso.date().optional(),
+};
+
+const datesInOrder = (value: { registeredFrom?: string; registeredTo?: string }) =>
+  !value.registeredFrom || !value.registeredTo || value.registeredFrom <= value.registeredTo;
+const DATES_OUT_OF_ORDER = { message: 'registeredFrom > registeredTo', path: ['registeredTo'] };
+
+/** Criteria shared by the list and the map, so both always show the same assets. */
+export const AssetFilterSchema = z
+  .object(assetFilterShape)
+  .refine(datesInOrder, DATES_OUT_OF_ORDER);
+
+export const ASSET_SORT_FIELDS = ['registeredAt', 'number', 'name', 'category', 'status'] as const;
+export const ASSET_SORTS = ASSET_SORT_FIELDS.flatMap((field) => [
+  `${field}_asc` as const,
+  `${field}_desc` as const,
+]);
+
+export const AssetQuerySchema = z
+  .object({
+    ...assetFilterShape,
+    sort: z.enum(ASSET_SORTS).default('registeredAt_desc'),
+    page: z.coerce.number().int().min(1).max(1_000_000).default(1),
+    pageSize: z.enum(['25', '50', '100']).default('25').transform(Number),
+  })
+  .refine(datesInOrder, DATES_OUT_OF_ORDER);
+
+/** `Number('')` is 0, so an empty coordinate must be refused before it is converted. */
+const coordinateParam = (limit: number) =>
+  z.string().trim().min(1).transform(Number).pipe(z.number().min(-limit).max(limit));
+
+export const NearbyQuerySchema = z.object({
+  lat: coordinateParam(90),
+  lng: coordinateParam(180),
+  categoryId: z.uuid(),
+  excludeId: z.uuid().optional(),
 });
 
 // Upload response
@@ -168,5 +207,9 @@ export type AssetImageQuery = z.output<typeof AssetImageQuerySchema>;
 
 export type AssetCreate = z.output<typeof AssetCreateSchema>;
 export type AssetPatch = z.output<typeof AssetPatchSchema>;
+export type AssetFilter = z.output<typeof AssetFilterSchema>;
 export type AssetQuery = z.output<typeof AssetQuerySchema>;
+export type AssetSort = (typeof ASSET_SORTS)[number];
+export type AssetSortField = (typeof ASSET_SORT_FIELDS)[number];
+export type NearbyQuery = z.output<typeof NearbyQuerySchema>;
 export type GeoPoint = z.output<typeof GeoPointSchema>;

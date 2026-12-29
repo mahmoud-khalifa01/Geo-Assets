@@ -3,10 +3,13 @@ import {
   categorySelectionError,
   ErrorCode,
   HttpStatus,
+  isInsideBounds,
   normaliseSearchText,
   type AssetCreate,
+  type AssetDto,
   type AssetPatch,
   type AssetStatusType,
+  type GeoBounds,
   type GeoPoint,
   type RecordStateType,
 } from '@geo-assets/shared';
@@ -17,28 +20,9 @@ import { AppError } from '../http/app-error.js';
 import type { SettingsStore } from '../settings/settings.js';
 import type { UploadService } from '../uploads/upload-service.js';
 
-/** The `Asset` schema of the contract (TASK-009). */
-export interface AssetDto {
-  id: string;
-  number: string;
-  name: string;
-  category: {
-    id: string;
-    nameAr: string;
-    nameEn: string;
-    state: RecordStateType;
-  };
-  status: AssetStatusType;
-  location: { lat: number; lng: number };
-  notes: string | null;
-  hasImage: boolean;
-  registeredAt: string;
-  version: number;
-  createdAt: string;
-  updatedAt: string;
-}
+export type { AssetDto };
 
-interface AssetRow {
+export interface AssetRow {
   id: string;
   number: string;
   name: string;
@@ -59,7 +43,8 @@ interface AssetRow {
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const DTO_COLUMNS = [
+/** Selects an `AssetRow` from `assets_visible as a` joined to `categories as c`. */
+export const DTO_COLUMNS = [
   'a.id',
   'a.number',
   'a.name',
@@ -80,30 +65,18 @@ const DTO_COLUMNS = [
 
 const assetNotFound = () => new AppError(HttpStatus.NotFound, ErrorCode.ASSET_NOT_FOUND);
 
-const versionConflict = () =>
-  new AppError(HttpStatus.Conflict, ErrorCode.ASSET_VERSION_CONFLICT);
+const versionConflict = () => new AppError(HttpStatus.Conflict, ErrorCode.ASSET_VERSION_CONFLICT);
 
 const outsideKingdom = () =>
   new AppError(HttpStatus.ValidationError, ErrorCode.OUTSIDE_KINGDOM, {
     fields: { location: ErrorCode.OUTSIDE_KINGDOM },
   });
 
-function assertInsideKingdom(
-  location: GeoPoint,
-  bounds: { minLat: number; maxLat: number; minLng: number; maxLng: number }
-): void {
-  const { lat, lng } = location;
-  const outside =
-    !Number.isFinite(lat) ||
-    !Number.isFinite(lng) ||
-    lat < bounds.minLat ||
-    lat > bounds.maxLat ||
-    lng < bounds.minLng ||
-    lng > bounds.maxLng;
-  if (outside) throw outsideKingdom();
+function assertInsideKingdom(location: GeoPoint, bounds: GeoBounds): void {
+  if (!isInsideBounds(location, bounds)) throw outsideKingdom();
 }
 
-function toAsset(row: AssetRow): AssetDto {
+export function toAsset(row: AssetRow): AssetDto {
   return {
     id: row.id,
     number: row.number,
@@ -335,9 +308,7 @@ export class AssetService {
       });
 
       if (removeImage || imageUploadId) {
-        await this.uploads
-          .releaseAssetImage(id, imageUploadId)
-          .catch(() => undefined);
+        await this.uploads.releaseAssetImage(id, imageUploadId).catch(() => undefined);
       }
       return { asset: updated, changedFields };
     } catch (error) {
@@ -346,5 +317,29 @@ export class AssetService {
       }
       throw error;
     }
+  }
+
+  /**
+   * Archives an asset: it leaves every normal read, keeps its number and category reference,
+   * and cannot be restored here (ADR-007). Its image objects stay in storage, unserved.
+   * Archived, missing and lost-race cases are the same 404.
+   */
+  async archive(actorId: string, id: string): Promise<{ number: string }> {
+    const now = this.now();
+    const archived = await this.db
+      .updateTable('assets')
+      .set((eb) => ({
+        archived_at: now,
+        archived_by: actorId,
+        version: eb('version', '+', 1),
+        updated_at: now,
+        updated_by: actorId,
+      }))
+      .where('id', '=', id)
+      .where('archived_at', 'is', null)
+      .returning('number')
+      .executeTakeFirst();
+    if (!archived) throw assetNotFound();
+    return archived;
   }
 }

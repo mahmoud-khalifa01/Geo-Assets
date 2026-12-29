@@ -441,6 +441,13 @@ paths:
       x-tasks: [TASK-012]
       parameters:
         - $ref: '#/components/parameters/AssetQuery'
+        - $ref: '#/components/parameters/AssetCategoryIds'
+        - $ref: '#/components/parameters/AssetStatuses'
+        - $ref: '#/components/parameters/RegisteredFrom'
+        - $ref: '#/components/parameters/RegisteredTo'
+        - $ref: '#/components/parameters/AssetSort'
+        - $ref: '#/components/parameters/AssetPageNumber'
+        - $ref: '#/components/parameters/AssetPageSize'
       responses:
         '200':
           description: Active assets page.
@@ -629,12 +636,16 @@ paths:
       operationId: getMapAssets
       description: |
         Uses the same filters as GET /assets (no pagination; every matching active asset). Points are
-        `[id, lng, lat, statusIndex, categoryIndex]`; status/category arrays define the indexes.
+        `[number, lng, lat, statusIndex, categoryIndex]`, ordered by number; status/category arrays define the indexes.
       x-roles: [admin, viewer]
       x-features: [FEAT-010, FEAT-014]
       x-tasks: [TASK-013]
       parameters:
         - $ref: '#/components/parameters/AssetQuery'
+        - $ref: '#/components/parameters/AssetCategoryIds'
+        - $ref: '#/components/parameters/AssetStatuses'
+        - $ref: '#/components/parameters/RegisteredFrom'
+        - $ref: '#/components/parameters/RegisteredTo'
       responses:
         '200':
           description: Compact map points.
@@ -684,6 +695,51 @@ components:
       required: false
       description: Search asset name or number only (normalised; notes not searched).
       schema: {type: string, maxLength: 100}
+    AssetCategoryIds:
+      name: categoryId
+      in: query
+      required: false
+      description: Repeatable. Assets in any of the given categories.
+      schema: {type: array, items: {type: string, format: uuid}}
+    AssetStatuses:
+      name: status
+      in: query
+      required: false
+      description: Repeatable. Assets with any of the given statuses.
+      schema: {type: array, items: {$ref: '#/components/schemas/AssetStatus'}}
+    RegisteredFrom:
+      name: registeredFrom
+      in: query
+      required: false
+      description: First registration day (Asia/Riyadh), inclusive.
+      schema: {type: string, format: date}
+    RegisteredTo:
+      name: registeredTo
+      in: query
+      required: false
+      description: Last registration day (Asia/Riyadh), inclusive; not before `registeredFrom`.
+      schema: {type: string, format: date}
+    AssetSort:
+      name: sort
+      in: query
+      required: false
+      description: |
+        Name uses the normalised name, category the name in the user's language, status the order
+        good, needs_maintenance, out_of_service. Equal values are ordered by asset number.
+      schema:
+        type: string
+        default: registeredAt_desc
+        enum: [registeredAt_asc, registeredAt_desc, number_asc, number_desc, name_asc, name_desc, category_asc, category_desc, status_asc, status_desc]
+    AssetPageNumber:
+      name: page
+      in: query
+      required: false
+      schema: {type: integer, minimum: 1, default: 1}
+    AssetPageSize:
+      name: pageSize
+      in: query
+      required: false
+      schema: {type: integer, enum: [25, 50, 100], default: 25}
   responses:
     BadRequest:
       description: Malformed request.
@@ -988,7 +1044,7 @@ components:
           items:
             type: array
             prefixItems:
-              - {type: string, format: uuid}
+              - {type: integer, minimum: 1, description: 'Counter of the asset number: 7 is GA-00000007 (CR-007)'}
               - {type: number, description: longitude rounded to 6 decimals}
               - {type: number, description: latitude rounded to 6 decimals}
               - {type: integer, enum: [0, 1, 2]}

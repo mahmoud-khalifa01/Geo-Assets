@@ -16,11 +16,13 @@ import { loggerOptions } from './logging/logger.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
 import { markApiDocsRoutes, registerApiDocs } from './docs.js';
 import { API_PREFIX } from './http/constants.js';
+import { AssetReads } from './assets/asset-reads.js';
 import { AssetService } from './assets/asset-service.js';
 import { CategoryService } from './categories/category-service.js';
 import { assetRoutes } from './routes/assets.js';
 import { authRoutes } from './routes/auth.js';
 import { categoryRoutes } from './routes/categories.js';
+import { configRoutes } from './routes/config.js';
 import { healthRoutes } from './routes/health.js';
 import { uploadRoutes } from './routes/uploads.js';
 import { userRoutes } from './routes/users.js';
@@ -43,7 +45,7 @@ declare module 'fastify' {
 }
 
 export interface AppDependencies {
-  config: Pick<AppConfig, 'logLevel' | 'perIpLoginLimit' | 'trustProxy' | 'apiDocsEnabled'>;
+  config: Pick<AppConfig, 'logLevel' | 'perIpLoginLimit' | 'trustProxy' | 'apiDocsEnabled' | 'map'>;
   db: Db;
   /** Required in the running API (`server.ts` passes MinIO); defaults to memory for tests. */
   storage?: StorageAdapter;
@@ -136,7 +138,10 @@ export async function buildApp({
   );
   await app.register(userRoutes(new UserService(db, sessions, now)), { prefix: API_PREFIX });
   await app.register(categoryRoutes(new CategoryService(db, now)), { prefix: API_PREFIX });
-  await app.register(assetRoutes(assets), { prefix: API_PREFIX });
+  await app.register(assetRoutes(assets, new AssetReads(db, settings, now)), {
+    prefix: API_PREFIX,
+  });
+  await app.register(configRoutes(settings, config.map), { prefix: API_PREFIX });
   await app.register(uploadRoutes(uploads), { prefix: API_PREFIX });
   if (config.apiDocsEnabled) await registerApiDocs(app);
 

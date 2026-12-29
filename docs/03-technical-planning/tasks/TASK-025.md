@@ -1,6 +1,6 @@
 # TASK-025 – Nearby-assets warning dialog (SCR-008)
 
-**Type:** Frontend · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Frontend · **Wave:** S2 – Assets core · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 3.0 h · Human review/QA 1.0 h · Total 4.0 h
 **Dependencies:** TASK-014, TASK-024
 **Basis:** FEAT-013, FEAT-005.AC8, FEAT-006.AC5, design SCR-008, RULE-015

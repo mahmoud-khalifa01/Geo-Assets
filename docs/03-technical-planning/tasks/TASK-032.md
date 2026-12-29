@@ -1,6 +1,6 @@
 # TASK-032 – Test automation, security, accessibility, performance and NFR verification suite
 
-**Type:** QA / Test automation · **Wave:** S4 – Dashboard, demo and QA · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** QA / Test automation · **Wave:** S4 – Dashboard, demo and QA · **Status:** In progress — suites, load profile and first measurements done; other browsers, devices, ZAP, ASVS and usability open · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 7.5 h · Human review/QA 3.0 h · Total 10.5 h
 **Dependencies:** all implementation tasks; can start Playwright harness after TASK-017/018, security/perf after APIs and seed exist
 **Basis:** [../quality-matrix.md](../quality-matrix.md), [../04-nfr-plan.md](../04-nfr-plan.md), NFR-SEC/PERF/USA/I18N/COMP/HOST/AVAIL/MAINT, NFR-COMP-001

@@ -8,7 +8,9 @@ import {
   UserQuerySchema,
   AssetCreateSchema,
   AssetPatchSchema,
+  AssetFilterSchema,
   AssetQuerySchema,
+  NearbyQuerySchema,
   CategoryCreateSchema,
 } from '../schemas.js';
 
@@ -46,7 +48,9 @@ describe('shared schemas', () => {
 
   describe('LoginRequestSchema', () => {
     it('accepts valid login', () => {
-      expect(() => LoginRequestSchema.parse({ username: 'admin', password: 'SecurePass123' })).not.toThrow();
+      expect(() =>
+        LoginRequestSchema.parse({ username: 'admin', password: 'SecurePass123' })
+      ).not.toThrow();
     });
     it('rejects empty username', () => {
       expect(() => LoginRequestSchema.parse({ username: '', password: 'SecurePass123' })).toThrow();
@@ -79,20 +83,24 @@ describe('shared schemas', () => {
 
   describe('UserCreateSchema', () => {
     it('accepts valid user create', () => {
-      expect(() => UserCreateSchema.parse({
-        name: 'أحمد علي',
-        username: 'ahmed_ali',
-        role: 'admin',
-        password: 'SecurePass123',
-      })).not.toThrow();
+      expect(() =>
+        UserCreateSchema.parse({
+          name: 'أحمد علي',
+          username: 'ahmed_ali',
+          role: 'admin',
+          password: 'SecurePass123',
+        })
+      ).not.toThrow();
     });
     it('rejects invalid role', () => {
-      expect(() => UserCreateSchema.parse({
-        name: 'test',
-        username: 'tester',
-        role: 'superadmin',
-        password: 'SecurePass123',
-      })).toThrow();
+      expect(() =>
+        UserCreateSchema.parse({
+          name: 'test',
+          username: 'tester',
+          role: 'superadmin',
+          password: 'SecurePass123',
+        })
+      ).toThrow();
     });
   });
 
@@ -180,25 +188,64 @@ describe('shared schemas', () => {
     it('defaults page and pageSize', () => {
       const result = AssetQuerySchema.parse({});
       expect(result.page).toBe(1);
-      expect(result.pageSize).toBe('25');
+      expect(result.pageSize).toBe(25);
+      expect(result.sort).toBe('registeredAt_desc');
+    });
+    it('TC-081 reads a repeated and a single filter value the same way', () => {
+      expect(AssetFilterSchema.parse({ status: 'good' }).status).toEqual(['good']);
+      expect(AssetFilterSchema.parse({ status: ['good', 'out_of_service'] }).status).toEqual([
+        'good',
+        'out_of_service',
+      ]);
+      expect(AssetFilterSchema.parse({}).status).toBeUndefined();
+    });
+    it('TC-081 rejects unknown values and dates in the wrong order', () => {
+      for (const bad of [
+        { status: 'broken' },
+        { categoryId: 'x' },
+        { registeredFrom: '2026-02-30' },
+        { registeredFrom: '2026-02-02', registeredTo: '2026-02-01' },
+        { sort: 'notes_asc' },
+        { page: 0 },
+        { pageSize: '10' },
+        { q: 'x'.repeat(101) },
+      ]) {
+        expect(AssetQuerySchema.safeParse(bad).success, JSON.stringify(bad)).toBe(false);
+      }
     });
     it('accepts valid filters', () => {
-      expect(() => AssetQuerySchema.parse({
-        q: 'عمود',
-        categoryId: '550e8400-e29b-41d4-a716-446655440000',
-        status: 'good',
-        page: 2,
-        pageSize: '50',
-      })).not.toThrow();
+      expect(() =>
+        AssetQuerySchema.parse({
+          q: 'عمود',
+          categoryId: '550e8400-e29b-41d4-a716-446655440000',
+          status: 'good',
+          page: 2,
+          pageSize: '50',
+        })
+      ).not.toThrow();
     });
+  });
+
+  it('TC-072 NearbyQuerySchema needs real coordinates', () => {
+    const categoryId = '550e8400-e29b-41d4-a716-446655440000';
+    expect(NearbyQuerySchema.parse({ lat: '24.5', lng: '46', categoryId })).toEqual({
+      lat: 24.5,
+      lng: 46,
+      categoryId,
+    });
+    for (const lat of ['', ' ', 'abc', '91', 'Infinity', undefined]) {
+      expect(NearbyQuerySchema.safeParse({ lat, lng: '46', categoryId }).success, lat).toBe(false);
+    }
   });
 
   describe('CategoryCreateSchema', () => {
     it('accepts valid bilingual category', () => {
-      expect(() => CategoryCreateSchema.parse({
-        nameAr: 'أعمدة الإنارة',
-        nameEn: 'Light poles',
-      })).not.toThrow();
+      expect(() =>
+        CategoryCreateSchema.parse({
+          nameAr: 'أعمدة الإنارة',
+          nameEn: 'Light poles',
+        })
+      ).not.toThrow();
     });
     it('rejects empty names', () => {
       expect(() => CategoryCreateSchema.parse({ nameAr: '', nameEn: 'Test' })).toThrow();

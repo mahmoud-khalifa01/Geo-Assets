@@ -1,6 +1,6 @@
 # Traceability Matrix (Live)
 
-Last updated: 2026-12-29 (Implementation in progress: TASK-001 to TASK-009 implemented and verified; pending human review; no TR rows recorded).
+Last updated: 2026-12-29 (Implementation in progress: TASK-001 to TASK-030 implemented; TASK-031 awaits its Docker drill; TASK-032 partly done; pending human review; no TR rows recorded).
 
 Sources: [requirements/brief digest](../01-analysis/01-brief-digest.md) (BR-001…BR-024), [features/rules/ACs](../01-analysis/03-features.md), [NFRs](../01-analysis/04-nfr.md), [screens](../02-design/02-screens.md), [tasks](../03-technical-planning/tasks/README.md), [Quality Matrix](../03-technical-planning/quality-matrix.md). Live test results/bugs/fixes/retests/release links are in [ledger.md](ledger.md).
 
@@ -12,30 +12,30 @@ Sources: [requirements/brief digest](../01-analysis/01-brief-digest.md) (BR-001�
 
 | BR | FEAT / NFR | SCR | Primary TASKs | Planned TC coverage | Result / state |
 |----|-----------|-----|---------------|---------------------|----------------|
-| BR-001 | FEAT-001, FEAT-002, FEAT-003 | SCR-001, 003, 004, 005, 012, 013, 014 | 002, 004, 005, 006, 015, 017, 018, 019, 021, 028, 029, 031 | TC-001…018, 134…136 | TR pending; tasks Planned |
-| BR-002 | FEAT-002, FEAT-003, FEAT-004, FEAT-016 | SCR-003, 004, 005, 011, 012, 013, 014 | 002, 005, 006, 007, 015, 017, 018, 019, 021, 027, 028, 029 | TC-007…025, 091…097, 135…136 | TR pending; tasks Planned |
-| BR-003 | FEAT-002, FEAT-009, FEAT-014, FEAT-015 | SCR-003, 004, 005, 006, 012, 014 | 005, 006, 008, 009, 010, 012, 013, 015, 017, 018, 019, 020, 021, 022, 026, 028, 029 | TC-007…012, 044, 050…053, 080…090, 139, 144 | TR pending; tasks Planned |
-| BR-004 | FEAT-005, FEAT-006, FEAT-015 | SCR-005, 006, 007, 008 | 002, 005, 007, 008, 009, 010, 012, 014, 017, 020, 021, 022, 023, 024, 025 | TC-026…041, 086…090, 140…144 | TR pending; tasks Planned |
-| BR-005 | FEAT-005, FEAT-006, FEAT-009, FEAT-015 | SCR-005, 006, 007, 008 | 002, 005, 007, 008, 009, 010, 012, 014, 017, 020, 021, 022, 023, 024, 025, 026 | TC-026…041, 044, 050…053, 086…090, 139…144 | TR pending; tasks Planned |
-| BR-006 | FEAT-005, FEAT-006, FEAT-016 | SCR-006, 007, 008, 013 | 002, 007, 008, 009, 010, 012, 014, 015, 017, 023, 024, 025, 029 | TC-026…041, 091…097, 140…143 | TR pending; tasks Planned |
-| BR-007 | FEAT-005, FEAT-006, FEAT-007 | SCR-003, 006, 007, 008, 009 | 002, 005, 007, 008, 009, 010, 011, 012, 013, 014, 015, 017, 022, 023, 024, 025, 026, 027, 029 | TC-026…046, 137…143 | TR pending; tasks Planned |
-| BR-008 | FEAT-004 | SCR-011 | 002, 007, 027 | TC-019…025 | TR pending; tasks Planned |
-| BR-009 | FEAT-005, FEAT-012 | SCR-007, 008 | 002, 007, 008, 009, 012, 014, 016, 023, 024, 025 | TC-026…033, 065…071, 140…141 | TR pending; tasks Planned |
-| BR-010 | FEAT-010, NFR-PERF-001 | SCR-004 | 013, 016, 019, 020, 032 | TC-054…060, 115 | TR pending; tasks Planned |
-| BR-011 | FEAT-010 | SCR-004 | 013, 016, 019, 020 | TC-054…060 | TR pending; tasks Planned |
-| BR-012 | FEAT-011 | SCR-004 | 019 | TC-061…064 | TR pending; tasks Planned |
-| BR-013 | FEAT-014, NFR-PERF-002 | SCR-004, 005 | 012, 013, 019, 020, 021, 032 | TC-080…085, 116 | TR pending; tasks Planned |
-| BR-014 | FEAT-013, NFR-PERF-003 | SCR-007, 008 | 014, 024, 025, 030, 032 | TC-072…079, 117 | TR pending; tasks Planned |
-| BR-015 | FEAT-016, NFR-PERF-004 | SCR-013 | 015, 029, 032 | TC-091…097, 118 | TR pending; tasks Planned |
-| BR-016 | FEAT-016 | SCR-013 | 015, 029 | TC-091…097 | TR pending; tasks Planned |
-| BR-017 | FEAT-016 | SCR-013 | 015, 029 | TC-091…097 | TR pending; tasks Planned |
-| BR-018 | FEAT-018, NFR-COMP-001 | SCR-003, 004, 007 | 001, 017, 019, 023, 024, 032 | TC-104…108, 130 | TR pending; tasks Planned |
-| BR-019 | FEAT-017, NFR-I18N-001 | SCR-001, 003, 006, 007 | 001, 004, 017, 018, 022, 024, 027, 028, 032 | TC-098…103, 127 | TR pending; tasks Planned |
-| BR-020 | FEAT-018, NFR-COMP-001 | SCR-003, 004, 007 | 017, 019, 023, 024, 032 | TC-104…108, 130 | TR pending; tasks Planned |
-| BR-021 | FEAT-012, FEAT-017, NFR-HOST-001 | SCR-001, 003, 006, 007 | 004, 016, 017, 018, 022, 023, 024, 025, 028, 030, 031, 032 | TC-065…071, 098…103, 131, 133 | TR pending; tasks Planned |
-| BR-022 | FEAT-019, NFR-CAP-001, NFR-PERF-001..004 | — (tooling/NFR; UI support via SCR-004/005/013) | 002, 012, 013, 014, 015, 019, 020, 021, 029, 030, 032 | TC-109…118 | TR pending; tasks Planned |
-| BR-023 | FEAT-018, NFR-USA-001, NFR-USA-002 | SCR-003, 004, 005, 006, 007, 008, 009, 013 | 017, 019, 020, 021, 022, 023, 024, 025, 026, 028, 029, 032 | TC-104…108, 128…129 | TR pending; tasks Planned |
-| BR-024 | FEAT-001, FEAT-002, FEAT-003, FEAT-007, NFR-SEC-001..008 | SCR-001, 003, 004, 006, 009, 012, 014 | 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 017, 018, 022, 026, 028, 030, 031, 032 | TC-001…018, 042…046, 119…126, 134…138 | TR pending; tasks Planned |
+| BR-001 | FEAT-001, FEAT-002, FEAT-003 | SCR-001, 003, 004, 005, 012, 013, 014 | 002, 004, 005, 006, 015, 017, 018, 019, 021, 028, 029, 031 | TC-001…018, 134…136 | TR pending; tasks In progress |
+| BR-002 | FEAT-002, FEAT-003, FEAT-004, FEAT-016 | SCR-003, 004, 005, 011, 012, 013, 014 | 002, 005, 006, 007, 015, 017, 018, 019, 021, 027, 028, 029 | TC-007…025, 091…097, 135…136 | TR pending; tasks In progress |
+| BR-003 | FEAT-002, FEAT-009, FEAT-014, FEAT-015 | SCR-003, 004, 005, 006, 012, 014 | 005, 006, 008, 009, 010, 012, 013, 015, 017, 018, 019, 020, 021, 022, 026, 028, 029 | TC-007…012, 044, 050…053, 080…090, 139, 144 | TR pending; tasks In progress |
+| BR-004 | FEAT-005, FEAT-006, FEAT-015 | SCR-005, 006, 007, 008 | 002, 005, 007, 008, 009, 010, 012, 014, 017, 020, 021, 022, 023, 024, 025 | TC-026…041, 086…090, 140…144 | TR pending; tasks In progress |
+| BR-005 | FEAT-005, FEAT-006, FEAT-009, FEAT-015 | SCR-005, 006, 007, 008 | 002, 005, 007, 008, 009, 010, 012, 014, 017, 020, 021, 022, 023, 024, 025, 026 | TC-026…041, 044, 050…053, 086…090, 139…144 | TR pending; tasks In progress |
+| BR-006 | FEAT-005, FEAT-006, FEAT-016 | SCR-006, 007, 008, 013 | 002, 007, 008, 009, 010, 012, 014, 015, 017, 023, 024, 025, 029 | TC-026…041, 091…097, 140…143 | TR pending; tasks In progress |
+| BR-007 | FEAT-005, FEAT-006, FEAT-007 | SCR-003, 006, 007, 008, 009 | 002, 005, 007, 008, 009, 010, 011, 012, 013, 014, 015, 017, 022, 023, 024, 025, 026, 027, 029 | TC-026…046, 137…143 | TR pending; tasks In progress |
+| BR-008 | FEAT-004 | SCR-011 | 002, 007, 027 | TC-019…025 | TR pending; tasks In progress |
+| BR-009 | FEAT-005, FEAT-012 | SCR-007, 008 | 002, 007, 008, 009, 012, 014, 016, 023, 024, 025 | TC-026…033, 065…071, 140…141 | TR pending; tasks In progress |
+| BR-010 | FEAT-010, NFR-PERF-001 | SCR-004 | 013, 016, 019, 020, 032 | TC-054…060, 115 | TR pending; tasks In progress |
+| BR-011 | FEAT-010 | SCR-004 | 013, 016, 019, 020 | TC-054…060 | TR pending; tasks In progress |
+| BR-012 | FEAT-011 | SCR-004 | 019 | TC-061…064 | TR pending; tasks In progress |
+| BR-013 | FEAT-014, NFR-PERF-002 | SCR-004, 005 | 012, 013, 019, 020, 021, 032 | TC-080…085, 116 | TR pending; tasks In progress |
+| BR-014 | FEAT-013, NFR-PERF-003 | SCR-007, 008 | 014, 024, 025, 030, 032 | TC-072…079, 117 | TR pending; tasks In progress |
+| BR-015 | FEAT-016, NFR-PERF-004 | SCR-013 | 015, 029, 032 | TC-091…097, 118 | TR pending; tasks In progress |
+| BR-016 | FEAT-016 | SCR-013 | 015, 029 | TC-091…097 | TR pending; tasks In progress |
+| BR-017 | FEAT-016 | SCR-013 | 015, 029 | TC-091…097 | TR pending; tasks In progress |
+| BR-018 | FEAT-018, NFR-COMP-001 | SCR-003, 004, 007 | 001, 017, 019, 023, 024, 032 | TC-104…108, 130 | TR pending; tasks In progress |
+| BR-019 | FEAT-017, NFR-I18N-001 | SCR-001, 003, 006, 007 | 001, 004, 017, 018, 022, 024, 027, 028, 032 | TC-098…103, 127 | TR pending; tasks In progress |
+| BR-020 | FEAT-018, NFR-COMP-001 | SCR-003, 004, 007 | 017, 019, 023, 024, 032 | TC-104…108, 130 | TR pending; tasks In progress |
+| BR-021 | FEAT-012, FEAT-017, NFR-HOST-001 | SCR-001, 003, 006, 007 | 004, 016, 017, 018, 022, 023, 024, 025, 028, 030, 031, 032 | TC-065…071, 098…103, 131, 133 | TR pending; tasks In progress |
+| BR-022 | FEAT-019, NFR-CAP-001, NFR-PERF-001..004 | — (tooling/NFR; UI support via SCR-004/005/013) | 002, 012, 013, 014, 015, 019, 020, 021, 029, 030, 032 | TC-109…118 | TR pending; tasks In progress |
+| BR-023 | FEAT-018, NFR-USA-001, NFR-USA-002 | SCR-003, 004, 005, 006, 007, 008, 009, 013 | 017, 019, 020, 021, 022, 023, 024, 025, 026, 028, 029, 032 | TC-104…108, 128…129 | TR pending; tasks In progress |
+| BR-024 | FEAT-001, FEAT-002, FEAT-003, FEAT-007, NFR-SEC-001..008 | SCR-001, 003, 004, 006, 009, 012, 014 | 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 017, 018, 022, 026, 028, 030, 031, 032 | TC-001…018, 042…046, 119…126, 134…138 | TR pending; tasks In progress |
 
 **Coverage check:** all 24 BRs are covered by ≥1 active FEAT or NFR; all 18 active FEATs trace to ≥1 BR; all 20 NFRs are listed in §4; dropped FEAT-008 is excluded. TASK-032 provides cross-cutting verification for NFR evidence without replacing the planned implementing tasks.
 
@@ -86,26 +86,26 @@ Sources: [requirements/brief digest](../01-analysis/01-brief-digest.md) (BR-001�
 
 | NFR | Source | TASKs | TC | Result / state |
 |-----|--------|-------|----|----------------|
-| NFR-CAP-001 | BR-022, Q-028, Q-032 | 030, 032 | TC-114 | TR pending; tasks Planned |
-| NFR-PERF-001 | BR-010, BR-022, Q-028 | 013, 019, 032 | TC-115 | TR pending; tasks Planned |
-| NFR-PERF-002 | BR-013, BR-022, Q-028 | 012, 020, 032 | TC-116 | TR pending; tasks Planned |
-| NFR-PERF-003 | BR-014, Q-011 | 014, 032 | TC-117 | TR pending; tasks Planned |
-| NFR-PERF-004 | BR-015…017, Q-028 | 015, 029, 032 | TC-118 | TR pending; tasks Planned |
-| NFR-SEC-001 | BR-024 | 031, 032 | TC-119 | TR pending; tasks Planned |
-| NFR-SEC-002 | BR-024, Q-016, A-12 (resolved) | 004, 006, 032 | TC-120 | TR pending; tasks Planned |
-| NFR-SEC-003 | BR-024 | 005, 032 | TC-121 | TR pending; tasks Planned |
-| NFR-SEC-004 | BR-024, A-12 (resolved) | 004, 005, 006, 032 | TC-122 | TR pending; tasks Planned |
-| NFR-SEC-005 | BR-024, Q-024 | 008, 032 | TC-123 | TR pending; tasks Planned |
-| NFR-SEC-006 | BR-024 | 003, 032 | TC-124 | TR pending; tasks Planned |
-| NFR-SEC-007 | Q-019 | 003, 004, 006, 009, 010, 011, 032 | TC-125 | TR pending; tasks Planned |
-| NFR-SEC-008 | BR-024, Q-015 | 002, 030, 031, 032 | TC-126 | TR pending; tasks Planned |
-| NFR-I18N-001 | BR-019, Q-020, A-06 (resolved) | 001, 017, 027, 029, 032 | TC-127 | TR pending; tasks Planned |
-| NFR-USA-001 | BR-023 | 024, 032 | TC-128 | TR pending; tasks Planned |
-| NFR-USA-002 | BR-023, BR-020 | 017, 024, 032 | TC-129 | TR pending; tasks Planned |
-| NFR-COMP-001 | BR-018, BR-020, Q-029 | 032 | TC-130 | TR pending; tasks Planned |
-| NFR-HOST-001 | BR-021, BR-024, Q-015 | 016, 030, 031, 032 | TC-131 | TR pending; tasks Planned |
-| NFR-AVAIL-001 | Q-031 (no BR source in analysis) | 031 | TC-132 | TR pending; tasks Planned |
-| NFR-MAINT-001 | Q-011, A-09, A-12 (resolved) | 002, 003, 004, 014, 016, 031 | TC-133 | TR pending; tasks Planned |
+| NFR-CAP-001 | BR-022, Q-028, Q-032 | 030, 032 | TC-114 | TR pending; tasks In progress |
+| NFR-PERF-001 | BR-010, BR-022, Q-028 | 013, 019, 032 | TC-115 | TR pending; tasks In progress |
+| NFR-PERF-002 | BR-013, BR-022, Q-028 | 012, 020, 032 | TC-116 | TR pending; tasks In progress |
+| NFR-PERF-003 | BR-014, Q-011 | 014, 032 | TC-117 | TR pending; tasks In progress |
+| NFR-PERF-004 | BR-015…017, Q-028 | 015, 029, 032 | TC-118 | TR pending; tasks In progress |
+| NFR-SEC-001 | BR-024 | 031, 032 | TC-119 | TR pending; tasks In progress |
+| NFR-SEC-002 | BR-024, Q-016, A-12 (resolved) | 004, 006, 032 | TC-120 | TR pending; tasks In progress |
+| NFR-SEC-003 | BR-024 | 005, 032 | TC-121 | TR pending; tasks In progress |
+| NFR-SEC-004 | BR-024, A-12 (resolved) | 004, 005, 006, 032 | TC-122 | TR pending; tasks In progress |
+| NFR-SEC-005 | BR-024, Q-024 | 008, 032 | TC-123 | TR pending; tasks In progress |
+| NFR-SEC-006 | BR-024 | 003, 032 | TC-124 | TR pending; tasks In progress |
+| NFR-SEC-007 | Q-019 | 003, 004, 006, 009, 010, 011, 032 | TC-125 | TR pending; tasks In progress |
+| NFR-SEC-008 | BR-024, Q-015 | 002, 030, 031, 032 | TC-126 | TR pending; tasks In progress |
+| NFR-I18N-001 | BR-019, Q-020, A-06 (resolved) | 001, 017, 027, 029, 032 | TC-127 | TR pending; tasks In progress |
+| NFR-USA-001 | BR-023 | 024, 032 | TC-128 | TR pending; tasks In progress |
+| NFR-USA-002 | BR-023, BR-020 | 017, 024, 032 | TC-129 | TR pending; tasks In progress |
+| NFR-COMP-001 | BR-018, BR-020, Q-029 | 032 | TC-130 | TR pending; tasks In progress |
+| NFR-HOST-001 | BR-021, BR-024, Q-015 | 016, 030, 031, 032 | TC-131 | TR pending; tasks In progress |
+| NFR-AVAIL-001 | Q-031 (no BR source in analysis) | 031 | TC-132 | TR pending; tasks In progress |
+| NFR-MAINT-001 | Q-011, A-09, A-12 (resolved) | 002, 003, 004, 014, 016, 031 | TC-133 | TR pending; tasks In progress |
 
 ## 5. Reverse check: TASK → features/NFRs
 
@@ -120,29 +120,29 @@ Sources: [requirements/brief digest](../01-analysis/01-brief-digest.md) (BR-001�
 | TASK-007 | FEAT-004, FEAT-005, FEAT-006, FEAT-007 | NFR-I18N-001, MAINT-001 | In progress |
 | TASK-008 | FEAT-005, FEAT-006, FEAT-009 | NFR-SEC-005, 008 | In progress |
 | TASK-009 | FEAT-005, FEAT-009, FEAT-007 | NFR-SEC-003, 007, 008; MAINT-001 | In progress |
-| TASK-010 | FEAT-006, FEAT-007, FEAT-009 | NFR-SEC-007, MAINT-001 | Planned |
-| TASK-011 | FEAT-007, FEAT-009, FEAT-004 | Archive/NFR-SEC guard with TASK-005 | Planned |
-| TASK-012 | FEAT-014, FEAT-015, FEAT-005, FEAT-010 (shared filter) | NFR-PERF-002, SEC-006 | Planned |
-| TASK-013 | FEAT-010, FEAT-014, FEAT-007 (active visibility) | NFR-CAP-001, PERF-001 | Planned |
-| TASK-014 | FEAT-013, FEAT-005, FEAT-006, FEAT-012 | NFR-PERF-003, MAINT-001 | Planned |
-| TASK-015 | FEAT-016, FEAT-002, FEAT-007 | NFR-PERF-004 | Planned |
-| TASK-016 | FEAT-010, FEAT-012 | NFR-HOST-001, MAINT-001 | Planned |
-| TASK-017 | FEAT-001, FEAT-002, FEAT-017, FEAT-018, FEAT-016, FEAT-006, FEAT-007, FEAT-009 | NFR-I18N-001, USA-002, COMP-001, SEC-001/006 | Planned |
-| TASK-018 | FEAT-001, FEAT-017, FEAT-002 | NFR-I18N-001, SEC-002/004, USA-002 | Planned |
-| TASK-019 | FEAT-010, FEAT-011, FEAT-014, FEAT-018, FEAT-002 | NFR-PERF-001, CAP-001, USA-002 | Planned |
-| TASK-020 | FEAT-014, FEAT-010, FEAT-015 | NFR-PERF-002, I18N-001, USA-002 | Planned |
-| TASK-021 | FEAT-015, FEAT-014, FEAT-002 | NFR-PERF-002, I18N-001, COMP-001 | Planned |
-| TASK-022 | FEAT-009, FEAT-017, FEAT-006, FEAT-007 | NFR-I18N-001, USA-002, PERF-001 | Planned |
-| TASK-023 | FEAT-012, FEAT-005, FEAT-006, FEAT-018 | NFR-USA-002, I18N-001, COMP-001 | Planned |
-| TASK-024 | FEAT-005, FEAT-006, FEAT-013, FEAT-012, FEAT-017, FEAT-018 | NFR-I18N-001, USA-001/002, COMP-001, PERF-001 | Planned |
-| TASK-025 | FEAT-013, FEAT-005, FEAT-006, FEAT-012 | NFR-I18N-001, USA-002, COMP-001 | Planned |
-| TASK-026 | FEAT-007, FEAT-009 | NFR-I18N-001, USA-002 | Planned |
-| TASK-027 | FEAT-004, FEAT-007 | NFR-I18N-001, USA-002, COMP-001 | Planned |
-| TASK-028 | FEAT-003, FEAT-001, FEAT-002, FEAT-017 | NFR-I18N-001, USA-002, COMP-001, SEC-002/004 | Planned |
-| TASK-029 | FEAT-016, FEAT-002, FEAT-007 | NFR-PERF-004, I18N-001, USA-002, COMP-001 | Planned |
-| TASK-030 | FEAT-019, FEAT-013, FEAT-015, FEAT-016 (demo/perf dataset) | NFR-CAP-001, PERF-001–004, SEC-008, HOST-001 | Planned |
-| TASK-031 | Supporting: FEAT-001 (Secure session), FEAT-010 (map/CSP), FEAT-019 (demo stack) | NFR-SEC-001/005/006/008, AVAIL-001, HOST-001, MAINT-001 | Planned |
-| TASK-032 | Verification: FEAT-018.AC4 + all active features/NFR evidence | All NFR-SEC/PERF/CAP/USA/I18N/COMP/HOST/AVAIL/MAINT tests | Planned |
+| TASK-010 | FEAT-006, FEAT-007, FEAT-009 | NFR-SEC-007, MAINT-001 | In progress |
+| TASK-011 | FEAT-007, FEAT-009, FEAT-004 | Archive/NFR-SEC guard with TASK-005 | In progress |
+| TASK-012 | FEAT-014, FEAT-015, FEAT-005, FEAT-010 (shared filter) | NFR-PERF-002, SEC-006 | In progress |
+| TASK-013 | FEAT-010, FEAT-014, FEAT-007 (active visibility) | NFR-CAP-001, PERF-001 | In progress |
+| TASK-014 | FEAT-013, FEAT-005, FEAT-006, FEAT-012 | NFR-PERF-003, MAINT-001 | In progress |
+| TASK-015 | FEAT-016, FEAT-002, FEAT-007 | NFR-PERF-004 | In progress |
+| TASK-016 | FEAT-010, FEAT-012 | NFR-HOST-001, MAINT-001 | In progress |
+| TASK-017 | FEAT-001, FEAT-002, FEAT-017, FEAT-018, FEAT-016, FEAT-006, FEAT-007, FEAT-009 | NFR-I18N-001, USA-002, COMP-001, SEC-001/006 | In progress |
+| TASK-018 | FEAT-001, FEAT-017, FEAT-002 | NFR-I18N-001, SEC-002/004, USA-002 | In progress |
+| TASK-019 | FEAT-010, FEAT-011, FEAT-014, FEAT-018, FEAT-002 | NFR-PERF-001, CAP-001, USA-002 | In progress |
+| TASK-020 | FEAT-014, FEAT-010, FEAT-015 | NFR-PERF-002, I18N-001, USA-002 | In progress |
+| TASK-021 | FEAT-015, FEAT-014, FEAT-002 | NFR-PERF-002, I18N-001, COMP-001 | In progress |
+| TASK-022 | FEAT-009, FEAT-017, FEAT-006, FEAT-007 | NFR-I18N-001, USA-002, PERF-001 | In progress |
+| TASK-023 | FEAT-012, FEAT-005, FEAT-006, FEAT-018 | NFR-USA-002, I18N-001, COMP-001 | In progress |
+| TASK-024 | FEAT-005, FEAT-006, FEAT-013, FEAT-012, FEAT-017, FEAT-018 | NFR-I18N-001, USA-001/002, COMP-001, PERF-001 | In progress |
+| TASK-025 | FEAT-013, FEAT-005, FEAT-006, FEAT-012 | NFR-I18N-001, USA-002, COMP-001 | In progress |
+| TASK-026 | FEAT-007, FEAT-009 | NFR-I18N-001, USA-002 | In progress |
+| TASK-027 | FEAT-004, FEAT-007 | NFR-I18N-001, USA-002, COMP-001 | In progress |
+| TASK-028 | FEAT-003, FEAT-001, FEAT-002, FEAT-017 | NFR-I18N-001, USA-002, COMP-001, SEC-002/004 | In progress |
+| TASK-029 | FEAT-016, FEAT-002, FEAT-007 | NFR-PERF-004, I18N-001, USA-002, COMP-001 | In progress |
+| TASK-030 | FEAT-019, FEAT-013, FEAT-015, FEAT-016 (demo/perf dataset) | NFR-CAP-001, PERF-001–004, SEC-008, HOST-001 | In progress |
+| TASK-031 | Supporting: FEAT-001 (Secure session), FEAT-010 (map/CSP), FEAT-019 (demo stack) | NFR-SEC-001/005/006/008, AVAIL-001, HOST-001, MAINT-001 | In progress |
+| TASK-032 | Verification: FEAT-018.AC4 + all active features/NFR evidence | All NFR-SEC/PERF/CAP/USA/I18N/COMP/HOST/AVAIL/MAINT tests | In progress |
 
 ## 6. Dropped registry and change state
 

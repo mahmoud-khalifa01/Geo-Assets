@@ -1,6 +1,6 @@
 # TASK-022 – Asset details screen (SCR-006)
 
-**Type:** Frontend · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Frontend · **Wave:** S2 – Assets core · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 3.5 h · Human review/QA 1.5 h · Total 5.0 h
 **Dependencies:** TASK-009, TASK-010, TASK-017
 **Basis:** FEAT-009, FEAT-007.AC2, FEAT-017.AC4, design SCR-006, design system

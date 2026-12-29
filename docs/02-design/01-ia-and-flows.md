@@ -32,9 +32,9 @@ SCR-001 Login (username + password)
 
 | | Desktop (≥ 1200 px) | Phone (< 768 px) |
 |---|---|---|
-| Primary | Top bar with links: Map, Assets, Dashboard, Administration* | Bottom tab bar: Map, Assets, Dashboard, More |
+| Primary | Sidebar with links: Map, Assets, Dashboard, Administration*; can be hidden (CR-006) | The same sidebar, opened over the page (CR-006) |
 | Add asset | Primary button "Add asset"* on Map and Assets | Floating "+" button* on Map and Assets |
-| Language / user | Top bar, trailing side | "More" screen and header icon |
+| Language / user | Top bar, trailing side | Header icons (CR-006) |
 | Administration* | Top-bar menu: Categories, Users | "More" screen: Categories, Users |
 
 \* Admin only. Tablet (768–1199 px) uses the desktop pattern with a collapsible filter panel.

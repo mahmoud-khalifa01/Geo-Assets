@@ -1,6 +1,6 @@
 # TASK-031 – Local/demo deployment, TLS proxy, backups and restore drill
 
-**Type:** Ops / Enabler · **Wave:** S0 – Foundations · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Ops / Enabler · **Wave:** S0 – Foundations · **Status:** In progress — implementation complete; restore drill on Docker pending; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 5.0 h · Human review/QA 2.0 h · Total 7.0 h
 **Dependencies:** TASK-001, TASK-002, TASK-003, TASK-016 (CSP/map hosts), TASK-030
 **Basis:** ADR-010, ADR-006, [../03-security-and-compliance.md](../03-security-and-compliance.md), NFR-SEC-001, NFR-AVAIL-001, NFR-HOST-001, NFR-MAINT-001

@@ -1,6 +1,6 @@
 # TASK-018 – Login screen (SCR-001)
 
-**Type:** Frontend · **Wave:** S1 – Access and catalogue · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Frontend · **Wave:** S1 – Access and catalogue · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 3.0 h · Human review/QA 1.0 h · Total 4.0 h
 **Dependencies:** TASK-017, TASK-004
 **Basis:** FEAT-001, FEAT-017.AC6, design SCR-001, OpenAPI `/auth/login`

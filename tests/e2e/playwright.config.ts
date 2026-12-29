@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Set E2E_BASE_URL=https://localhost:8443 to test the Docker stack instead of the dev server.
+const baseURL = process.env.E2E_BASE_URL ?? 'http://localhost:5173';
+
 export default defineConfig({
   testDir: './src',
   fullyParallel: true,
@@ -8,7 +11,9 @@ export default defineConfig({
   workers: process.env.CI ? undefined : 1,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:5173',
+    baseURL,
+    // The Docker stack has a self-signed certificate.
+    ignoreHTTPSErrors: true,
     trace: 'on-first-retry',
   },
   projects: [
@@ -33,9 +38,11 @@ export default defineConfig({
       use: { ...devices['iPhone 12'] },
     },
   ],
-  webServer: {
-    command: 'pnpm --filter web dev',
-    url: 'http://localhost:5173',
-    reuseExistingServer: !process.env.CI,
-  },
+  ...(!process.env.E2E_BASE_URL && {
+    webServer: {
+      command: 'pnpm --filter web dev',
+      url: baseURL,
+      reuseExistingServer: !process.env.CI,
+    },
+  }),
 });

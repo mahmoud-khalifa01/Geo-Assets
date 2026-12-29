@@ -1,6 +1,6 @@
 # TASK-010 – Assets API: edit, optimistic concurrency and image replacement
 
-**Type:** Backend · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Backend · **Wave:** S2 – Assets core · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 5.5 h · Human review/QA 1.5 h · Total 7.0 h
 **Dependencies:** TASK-009
 **Basis:** OpenAPI `PATCH /assets/{id}`, FEAT-006, FEAT-007.AC5, ADR-007, RULE-010/029/031
@@ -23,11 +23,11 @@
 - **Rules/NFRs:** RULE-005, 007, 008, 010, 011, 016, 018, 019, 029, 030, 031; NFR-SEC-007, NFR-MAINT-001
 - **Screens:** SCR-007 edit form (API), SCR-006 details (API)
 - **Planned tests:** TC-034, TC-035, TC-036, TC-037, TC-038, TC-039, TC-041, TC-125, TC-137, TC-142, TC-143
-- **Code paths:** `apps/api/src/assets/update.ts`, shared asset patch schema, concurrency tests
+- **Code paths:** `apps/api/src/assets/asset-service.ts`, `apps/api/src/routes/assets.ts`, `packages/shared/src/schemas.ts`
 
 ## Definition of Done
-- [ ] Only allowed fields are mutable; number/date/stamps remain server-controlled; category change keeps number.
-- [ ] Stale version returns 409 with no overwrite; concurrent tests verify one update wins and the other reloads.
-- [ ] Location replacement/outside-Kingdom rejection, field limits and status overwrite verified; no history tables or endpoints touched.
-- [ ] Image replace/remove consistent with TASK-008 object cleanup and old URL 404.
-- [ ] Security event emitted; traceability/ledger updated; human review sign-off; commit `TASK-010: ...`.
+- [x] Only allowed fields are mutable; number/date/stamps remain server-controlled; category change keeps number.
+- [x] Stale version returns 409 with no overwrite; concurrent tests verify one update wins and the other reloads.
+- [x] Location replacement/outside-Kingdom rejection, field limits and status overwrite verified; no history tables or endpoints touched.
+- [x] Image replace/remove consistent with TASK-008 object cleanup and old URL 404.
+- [ ] Security event emitted; traceability/ledger updated; human review sign-off; commit `TASK-010: ...`. *(Traceability/ledger updated 2026-12-29; commit `36aa65a`; human review pending.)*

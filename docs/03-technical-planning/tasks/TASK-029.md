@@ -1,6 +1,6 @@
 # TASK-029 – Dashboard screen (SCR-013)
 
-**Type:** Frontend · **Wave:** S4 – Dashboard, demo and QA · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Frontend · **Wave:** S4 – Dashboard, demo and QA · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 3.5 h · Human review/QA 1.0 h · Total 4.5 h
 **Dependencies:** TASK-015, TASK-017
 **Basis:** FEAT-016, FEAT-002.AC3, design SCR-013, NFR-PERF-004

@@ -1,6 +1,6 @@
 # TASK-011 – Assets API: archive (soft delete) with no restore
 
-**Type:** Backend · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Backend · **Wave:** S2 – Assets core · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 3.0 h · Human review/QA 1.0 h · Total 4.0 h
 **Dependencies:** TASK-009
 **Basis:** OpenAPI `DELETE /assets/{id}`, FEAT-007, ADR-007, RULE-005/011/014

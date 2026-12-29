@@ -1,6 +1,6 @@
 # TASK-015 – Dashboard API: active asset counts for both roles
 
-**Type:** Backend · **Wave:** S4 – Dashboard, demo and QA · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Backend · **Wave:** S4 – Dashboard, demo and QA · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 3.0 h · Human review/QA 1.0 h · Total 4.0 h
 **Dependencies:** TASK-009
 **Basis:** OpenAPI `GET /dashboard`, FEAT-016, FEAT-002.AC3, RULE-024, NFR-PERF-004

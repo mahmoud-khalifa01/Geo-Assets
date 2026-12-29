@@ -1,6 +1,6 @@
 # TASK-019 – Map screen: MapLibre, clusters, status symbols, marker card and map states (SCR-004)
 
-**Type:** Frontend · **Wave:** S3 – Map and search · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Frontend · **Wave:** S3 – Map and search · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 8.0 h · Human review/QA 2.0 h · Total 10.0 h
 **Dependencies:** TASK-013, TASK-016, TASK-017, TASK-020 (filter integration)
 **Basis:** ADR-003, ADR-004, FEAT-010, FEAT-011, FEAT-018, design SCR-004, 05-design-system.md

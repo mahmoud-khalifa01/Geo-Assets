@@ -1,6 +1,6 @@
 # TASK-020 – Search and filter panel shared by map and list
 
-**Type:** Frontend · **Wave:** S3 – Map and search · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Frontend · **Wave:** S3 – Map and search · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 4.0 h · Human review/QA 1.5 h · Total 5.5 h
 **Dependencies:** TASK-012, TASK-017
 **Basis:** FEAT-014, RULE-021/022, OpenAPI `AssetQuery`, design SCR-004/005, NFR-PERF-002

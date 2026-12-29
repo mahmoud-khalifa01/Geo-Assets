@@ -1,6 +1,6 @@
 # TASK-027 – Categories administration screen (SCR-011)
 
-**Type:** Frontend · **Wave:** S1 – Access and catalogue · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Frontend · **Wave:** S1 – Access and catalogue · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 3.5 h · Human review/QA 1.0 h · Total 4.5 h
 **Dependencies:** TASK-007, TASK-017
 **Basis:** FEAT-004, RULE-013/014/019, design SCR-011, ADR-009

@@ -13,8 +13,25 @@ export { Limits } from './limits.js';
 export type { PageSize } from './limits.js';
 export { HttpStatus } from './errors.js';
 export type { Problem } from './errors.js';
+export { assetNumber } from './asset-number.js';
+export { isInsideBounds } from './geo.js';
+export type { GeoBounds } from './geo.js';
+export type {
+  AssetDto,
+  AssetPageDto,
+  CategoryDto,
+  CategoryRefDto,
+  ClientConfigDto,
+  DashboardDto,
+  MapPoint,
+  MapResultDto,
+  NearbyAssetDto,
+  NearbyResultDto,
+  UserDto,
+  UserPageDto,
+} from './dtos.js';
 export { defaultLocale, supportedLocales, translationKeys, t } from './i18n.js';
-export type { Locale, TranslationResources } from './i18n.js';
+export type { Locale, MessageKey, TranslationResources } from './i18n.js';
 export {
   usernameSchema,
   passwordSchema,
@@ -29,7 +46,11 @@ export {
   GeoPointSchema,
   AssetCreateSchema,
   AssetPatchSchema,
+  AssetFilterSchema,
   AssetQuerySchema,
+  ASSET_SORTS,
+  ASSET_SORT_FIELDS,
+  NearbyQuerySchema,
   AssetImageQuerySchema,
   UploadResponseSchema,
 } from './schemas.js';
@@ -43,7 +64,11 @@ export type {
   AssetImageQuery,
   AssetCreate,
   AssetPatch,
+  AssetFilter,
   AssetQuery,
+  AssetSort,
+  AssetSortField,
+  NearbyQuery,
   GeoPoint,
 } from './schemas.js';
 export { categorySelectionError, isCategorySelectable } from './categories.js';

@@ -34,12 +34,25 @@ const envSchema = z.object({
   TRUST_PROXY: z.string().optional(),
   PER_IP_LOGIN_LIMIT: z.coerce.number().int().positive().default(10),
   MAP_PROVIDER: z.enum(MapProvider).default('osm'),
-  MAP_STYLE_URL: z.string().default('https://tile.openstreetmap.org/{z}/{x}/{y}.png'),
-  MAP_ATTRIBUTION: z.string().default('&copy; OpenStreetMap contributors'),
+  /** Another MapLibre style; by default the web app's own style for MAP_PROVIDER is used. */
+  MAP_STYLE_URL: z.string().optional(),
+  MAP_ATTRIBUTION: z.string().trim().min(1).optional(),
   MAP_INITIAL_CENTER_LAT: z.coerce.number().min(-90).max(90).default(23.8859),
   MAP_INITIAL_CENTER_LNG: z.coerce.number().min(-180).max(180).default(45.0792),
   MAP_INITIAL_ZOOM: z.coerce.number().min(0).max(24).default(5),
 });
+
+/** Styles served by the web app (`apps/web/public/maps`) and the credit each provider requires. */
+const MAP_PRESETS = {
+  osm: {
+    styleUrl: '/maps/osm-raster-style.json',
+    attribution: '© OpenStreetMap contributors',
+  },
+  'esri-hybrid': {
+    styleUrl: '/maps/esri-hybrid-style.json',
+    attribution: 'Tiles © Esri, Maxar, Earthstar Geographics, and the GIS User Community',
+  },
+} as const;
 
 /** Local defaults above are demo credentials, so production must supply its own. */
 const REQUIRED_IN_PRODUCTION = ['DATABASE_URL', 'MINIO_ACCESS_KEY', 'MINIO_SECRET_KEY'] as const;
@@ -61,6 +74,13 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env) {
     }
   }
 
+  // Earlier .env files hold a tile template here, which is not a style document.
+  const customStyle = env.MAP_STYLE_URL?.includes('{z}') ? undefined : env.MAP_STYLE_URL;
+  if (customStyle && !env.MAP_ATTRIBUTION) {
+    throw new Error('Missing environment configuration: MAP_ATTRIBUTION');
+  }
+  const preset = MAP_PRESETS[env.MAP_PROVIDER];
+
   return {
     env: env.APP_ENV,
     apiPort: env.API_PORT,
@@ -79,12 +99,14 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env) {
     minioUseSsl: env.MINIO_USE_SSL === 'true',
     trustProxy: env.TRUST_PROXY,
     perIpLoginLimit: env.PER_IP_LOGIN_LIMIT,
-    mapProvider: env.MAP_PROVIDER,
-    mapStyleUrl: env.MAP_STYLE_URL,
-    mapAttribution: env.MAP_ATTRIBUTION,
-    mapInitialCenterLat: env.MAP_INITIAL_CENTER_LAT,
-    mapInitialCenterLng: env.MAP_INITIAL_CENTER_LNG,
-    mapInitialZoom: env.MAP_INITIAL_ZOOM,
+    map: {
+      provider: env.MAP_PROVIDER,
+      styleUrl: customStyle ?? preset.styleUrl,
+      // A preset always shows its own provider's credit; the setting belongs to a custom style.
+      attribution: (customStyle && env.MAP_ATTRIBUTION) || preset.attribution,
+      initialCenter: { lat: env.MAP_INITIAL_CENTER_LAT, lng: env.MAP_INITIAL_CENTER_LNG },
+      initialZoom: env.MAP_INITIAL_ZOOM,
+    },
   };
 }
 

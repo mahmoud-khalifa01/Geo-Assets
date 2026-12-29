@@ -32,3 +32,10 @@ pnpm-debug.log*
 # Test coverage
 coverage/
 .nyc_output/
+
+# Playwright output
+test-results/
+playwright-report/
+
+# Local backups (ops/backup.sh)
+backups/

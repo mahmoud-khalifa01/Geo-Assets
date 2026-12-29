@@ -1,6 +1,6 @@
 # 05 – Design System (POC visual rules)
 
-Phase: Design · Version: 1 · Date: 2026-12-23
+Phase: Design · Version: 3 (CR-003: DGA Platforms Code components; CR-005: GeoAssets brand; CR-006: Cairo, sidebar, dark mode) · Date: 2026-12-29
 Basis: Q-030 (simple, practical visual direction; Design System and interactive prototype for visual review), [04-ui-rules.md](04-ui-rules.md). Prototype: [wireframes/index.html](wireframes/index.html). This is a low-fidelity functional Design System; the prototype demonstrates layout, states, RTL/LTR and role differences, not pixel-final branding.
 
 ## 1. Design principles
@@ -13,24 +13,46 @@ Basis: Q-030 (simple, practical visual direction; Design System and interactive 
 
 ## 2. Foundations
 
+### Source of the visual language (CR-003)
+
+The UI follows the DGA Platforms Code (كود المنصات). Tokens and components come from `@dev-dga/css` and `@dev-dga/react` 1.9.1, an independent MIT implementation that is not affiliated with or endorsed by the DGA.
+
+- Use the library's components and `--ddga-*` variables. Add project CSS only for layout and for what the library lacks (phone tabs, status symbols); it lives in `apps/web/src/styles/app.css`.
+- The primary colour is the GeoAssets navy, not the DGA green (CR-005). `app.css` replaces the library's `--ddga-sa-*` ramp in one place.
+- Light and dark mode (CR-006). The device's setting applies until the user chooses with the button in the header; the choice is remembered on that device. `[data-theme='dark']` in `app.css` holds the brand's dark values, and every logo has a light-on-dark version. Map tiles are dimmed; markers keep their colours.
+- No government emblem, entity logo or DGA digital stamp: the POC is not an official or registered platform.
+- Values below were taken from the library, not checked against the DGA Figma file. That comparison is an open follow-up.
+- `wireframes/index.html` keeps its 2026-12-23 colours. It remains the reference for layout, content and flow, not for colour.
+
+### Logo and login illustration (CR-005)
+
+- Logo: "Parcel", land parcels that form a G around one gold asset. Sources, exports and usage rules are in `brand/`.
+- `apps/web/src/shell/Brand.tsx` shows the bilingual logo before sign-in, the logo in the interface language in the header, and only the symbol below 1200 px.
+- Gold belongs to the asset square; never use it for text (2.2:1 on white).
+- Login background: `apps/web/src/assets/login-background.svg`, an original drawing in brand colours. Decorative only, used on SCR-001 alone; the form stays on an opaque white card.
+
 ### Colour tokens
 
-| Token | Value | Use |
-|-------|-------|-----|
-| `--color-primary` | `#1D4E89` | Primary buttons, active nav, links, clusters |
-| `--color-primary-soft` | `#DBEAFE` | Active filter chip, selected row tint |
-| `--color-surface` | `#FFFFFF` | Cards, panels, dialogs |
-| `--color-bg` | `#F3F4F6` | App background |
-| `--color-ink` | `#1F2937` | Primary text |
-| `--color-muted` | `#6B7280` | Secondary text, hints |
-| `--color-border` | `#D1D5DB` | Inputs, cards, dividers |
-| `--color-good` | `#1B7F4B` | Good condition status |
-| `--color-maintenance` | `#9A5B00` | Needs maintenance status |
-| `--color-out` | `#B3261E` | Out of service / destructive actions / errors |
-| `--color-warning-bg` | `#FEF9C3` | Offline/info warning banner |
-| `--color-success-bg` | `#ECFDF5` | Success banner |
+| Role | Token | Value | Use |
+|------|-------|-------|-----|
+| Primary | `--ddga-color-primary` | `#17365D` | Primary buttons, active navigation, links (white text 12:1) |
+| Primary hover / active | `--ddga-color-primary-hover` / `-active` | `#122B4B` / `#0B1B2F` | Button states |
+| Surface | `--ddga-color-background` | `#FFFFFF` | Header, cards, panels, dialogs |
+| Accent | `--ga-teal` | `#168C88` | Selection markers and large graphics, not small text (4.1:1) |
+| Accent on navy | `--ga-teal-on-navy` | `#4FC1BC` | Marker of the selected header item |
+| App background | `--ga-bg` | `#F3F6FA` | Behind surfaces |
+| Text | `--ddga-text-primary` | `#161616` | Primary text |
+| Secondary text | `--ddga-text-secondary` | `#384250` | Hints, metadata |
+| Border | `--ddga-color-border` | `#E5E7EB` | Cards, dividers |
+| Good | `--ga-good` | `#067647` on `#ECFDF3` | Good condition (5.4:1) |
+| Needs maintenance | `--ga-maintenance` | `#B54708` on `#FFFAEB` | Needs maintenance (5.2:1) |
+| Out of service | `--ga-out` | `#B42318` on `#FEF3F2` | Out of service (6.0:1) |
+| Destructive / error | `--ddga-color-error` | `#D92D20` | Archive/Delete confirm, form errors |
+| Map cluster | `--ddga-color-primary` | `#17365D` | Cluster circles; clearly apart from the three status colours |
 
-Contrast requirements: body text ≥ 4.5:1; large text and UI components ≥ 3:1; status chips use dark text on a light tint of the status colour.
+Contrast requirements: body text ≥ 4.5:1; large text and UI components ≥ 3:1; status chips use the status colour on its light tint.
+
+Dark mode values: primary `#3D6EA5` (white text 5.2:1), surface `#111D2E`, app background `#0A1320`, border `#2B3D55`; status text uses the library's 400/300 steps on its 950 tints.
 
 ### Typography
 
@@ -42,15 +64,15 @@ Contrast requirements: body text ≥ 4.5:1; large text and UI components ≥ 3:1
 | Label | 14/20 px | 600 | Field labels, table headers |
 | Small | 12.5/18 px | 400 | Hints, metadata, counters |
 
-Font stack: `"IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif` (system fallback if webfont unavailable; self-host fonts in implementation to avoid third-party requests).
+Font stack: `"Cairo Variable", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif` (system fallback if webfont unavailable; self-host fonts in implementation to avoid third-party requests).
 
 ### Spacing, shape, elevation
 
 - 4 px base, 8 px spacing grid (4/8/12/16/24/32/48).
-- Radius: 8 px controls/cards; 12 px dialogs; 999 px chips/pills; 16 px top corners for phone bottom sheets.
+- Radius (Platforms Code): 4 px controls; 8 px menus; 16 px cards; 999 px chips/pills; 16 px top corners for phone bottom sheets.
 - Border: 1 px `--color-border`; inputs 1 px; focus ring 2 px primary with 2 px offset.
 - Elevation: flat surfaces; shadow only for map marker card, menu, dialog/bottom sheet.
-- Touch target: minimum 44×44 px; 8 px minimum gap.
+- Touch target: minimum 44×44 px on phones and touch devices; 8 px minimum gap. The library's largest control is 40 px, so `app.css` raises controls there.
 
 ### Motion
 
@@ -59,8 +81,8 @@ Font stack: `"IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Ari
 ## 3. Components (states and rules)
 
 ### Buttons
-- **Primary:** filled primary, white text, radius 8, min-height 40 px (44 on touch), full-width on phone forms.
-- **Secondary:** white fill, primary border/text.
+- **Primary:** filled primary, white text, radius 4, height 40 px (44 on touch), full-width on phone forms.
+- **Secondary:** the library's `outline` variant (white fill, grey border).
 - **Destructive:** red fill for Archive/Delete confirm, confirmation only.
 - **Text/link:** inline actions (View, Edit, Clear filters).
 - **States:** default, hover, focus-visible, active, disabled, loading (spinner + disabled, no double submit).
@@ -92,13 +114,13 @@ Font stack: `"IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Ari
 - Nearby warning: list of same-category matches (number, name, status chip, distance), highlight on map, *View*, *Cancel – adjust location*, *Continue anyway* disabled until confirmation tick.
 
 ### Navigation
-- Desktop top bar: brand, Map · Assets · Dashboard · Administration* (Categories, Users), language switch, user menu (name, role, Sign out).
-- Phone header + bottom tabs: Map · Assets · Dashboard · More; More contains Admin entries for Admin, language switch and Sign out; floating "+" for Admin on Map/Assets.
+- Header: sidebar button, brand, theme switch, language switch, user menu (name, role, Sign out).
+- Sidebar (CR-006): Map · Assets · Dashboard · Administration* (Categories, Users). Beside the page from 768 px, open by default from 1200 px, and its state is remembered; on a phone it opens over the page. Floating "+" for Admin on Map/Assets on phones.
 - Active state: primary colour + weight; Viewer never sees Admin entries.
 
 ### Map (MapLibre)
 - Base map style/attribution from server config (`/config`); OSM or Esri Hybrid acceptable; no paid service without prior approval.
-- Status marker symbols as defined in UI rules; clusters dark-blue circles with count; selected marker rings; nearby matches pulsing ring.
+- Status marker symbols as defined in UI rules; clusters navy (`--ddga-color-primary`) circles with count; selected marker rings; nearby matches pulsing ring.
 - Controls: zoom in/out, locate-me, legend (collapsible on phone), marker card (desktop side overlay / phone bottom card).
 - Base-map failure: non-blocking message with *Retry* and *View list* link.
 
@@ -129,7 +151,7 @@ Font stack: `"IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Ari
 Open `docs/02-design/wireframes/index.html` in a browser. Toolbar controls:
 - **Language:** العربية (RTL) / English (LTR) — verify mirroring and untranslated user-entered text.
 - **Role:** Admin / Viewer — verify Viewer has no Admin entries, no add/edit/archive controls, and can open Dashboard read-only.
-- **View:** Both / Desktop / Phone — verify layout, bottom tabs, sheets and 360 px usability.
+- **View:** Both / Desktop / Phone — verify layout, sheets and 360 px usability.
 - **Jump to screen:** active SCR screens; dropped SCRs are labelled accordingly.
 
 Prototype sample data are illustrative; names in Arabic/English demonstrate `dir=auto` and are not translated. Comments and issues from the visual review are recorded as change requests before the Design gate is closed.

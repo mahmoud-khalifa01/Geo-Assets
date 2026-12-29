@@ -1,6 +1,6 @@
 # TASK-026 – Archive confirmation dialog and archived-screen cleanup (SCR-009)
 
-**Type:** Frontend · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Frontend · **Wave:** S2 – Assets core · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 2.0 h · Human review/QA 0.5 h · Total 2.5 h
 **Dependencies:** TASK-011, TASK-022
 **Basis:** FEAT-007, ADR-007, design SCR-009, Q-004

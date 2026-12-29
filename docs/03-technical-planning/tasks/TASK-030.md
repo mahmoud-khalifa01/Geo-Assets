@@ -1,6 +1,6 @@
 # TASK-030 – Demo data seed and reset tooling
 
-**Type:** Tooling / Enabler · **Wave:** S4 – Dashboard, demo and QA · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Tooling / Enabler · **Wave:** S4 – Dashboard, demo and QA · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 4.0 h · Human review/QA 1.0 h · Total 5.0 h
 **Dependencies:** TASK-002, TASK-006, TASK-009
 **Basis:** FEAT-019, FEAT-013, RULE-005/009/018, NFR-CAP-001, ADR-010

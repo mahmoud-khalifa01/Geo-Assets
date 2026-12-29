@@ -13,14 +13,7 @@ const METHODS = ['get', 'post', 'put', 'patch', 'delete'];
  * Tasks whose operations are in the contract but not built yet. Remove a task here when its
  * routes are added; the inventory test fails until routes and list agree.
  */
-export const PENDING_TASKS = [
-  'TASK-011',
-  'TASK-012',
-  'TASK-013',
-  'TASK-014',
-  'TASK-015',
-  'TASK-016',
-];
+export const PENDING_TASKS: string[] = [];
 
 export interface Operation {
   /** Method and Fastify path, e.g. `GET /api/v1/assets/:id`. */

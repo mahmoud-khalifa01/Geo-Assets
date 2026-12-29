@@ -1,6 +1,6 @@
 # TASK-024 – Asset form: register and edit (SCR-007)
 
-**Type:** Frontend · **Wave:** S2 – Assets core · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Frontend · **Wave:** S2 – Assets core · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 8.0 h · Human review/QA 2.5 h · Total 10.5 h
 **Dependencies:** TASK-009, TASK-010, TASK-008, TASK-017, TASK-023
 **Basis:** FEAT-005, FEAT-006, FEAT-017, FEAT-018, FEAT-013 trigger, design SCR-007, NFR-USA-001

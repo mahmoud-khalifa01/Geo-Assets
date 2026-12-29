@@ -1,6 +1,6 @@
 # TASK-021 – Assets list screen (SCR-005)
 
-**Type:** Frontend · **Wave:** S3 – Map and search · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Frontend · **Wave:** S3 – Map and search · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 3.5 h · Human review/QA 1.0 h · Total 4.5 h
 **Dependencies:** TASK-012, TASK-020
 **Basis:** FEAT-015, FEAT-014, FEAT-002, design SCR-005, NFR-PERF-002/I18N-001

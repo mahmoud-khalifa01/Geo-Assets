@@ -34,4 +34,30 @@ describe('TASK-003 environment configuration', () => {
       }).apiDocsEnabled
     ).toBe(false);
   });
+
+  it('TC-060 TC-133 always pairs a base map with the credit of its provider', () => {
+    const osm = {
+      styleUrl: '/maps/osm-raster-style.json',
+      attribution: '© OpenStreetMap contributors',
+    };
+    expect(loadConfig({}).map).toMatchObject(osm);
+    // As written in earlier .env files.
+    expect(
+      loadConfig({
+        MAP_PROVIDER: 'esri-hybrid',
+        MAP_STYLE_URL: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        MAP_ATTRIBUTION: 'OpenStreetMap',
+      }).map
+    ).toMatchObject({
+      styleUrl: '/maps/esri-hybrid-style.json',
+      attribution: expect.stringContaining('Esri'),
+    });
+    const custom = { MAP_STYLE_URL: 'https://maps.test/style.json', MAP_ATTRIBUTION: '© Test' };
+    expect(loadConfig(custom).map).toMatchObject({
+      styleUrl: custom.MAP_STYLE_URL,
+      attribution: '© Test',
+    });
+    expect(() => loadConfig({ ...custom, MAP_ATTRIBUTION: ' ' })).toThrow(/MAP_ATTRIBUTION/);
+    expect(() => loadConfig({ MAP_PROVIDER: 'google' })).toThrow(/MAP_PROVIDER/);
+  });
 });

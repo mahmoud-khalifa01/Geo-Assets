@@ -289,3 +289,172 @@ No TR rows recorded: API portions of TC-027, TC-028, TC-030, TC-031, TC-043, TC-
 
 **Open:**
 - Human review sign-off.
+
+## 2026-12-29 — TASK-010: Assets API — edit, optimistic concurrency and image replacement
+
+**Status:** In progress — implementation complete; pending human review. **Code commit:** `36aa65a`.
+
+This entry was missing: the task file said the ledger was updated, but the log, ledger and matrix still showed the task as Planned. It was written afterwards from the committed code.
+
+**Done:**
+- `PATCH /assets/{id}` (Admin only): required `version` plus at least one change; strict body, so `number`, dates and stamps are rejected.
+- Row lock and version check in one transaction; a stale or losing edit gets `409 ASSET_VERSION_CONFLICT` with nothing overwritten; archived or missing gets the same `404`.
+- An unchanged inactive category is kept; changing to an inactive or missing one is refused. A point outside the Kingdom is refused and the old location stays.
+- Image replace or remove, with old objects deleted after commit. Security event `asset_update` logs field names only.
+
+**Choice for review:** a failed save, including a version conflict, discards the staged upload. The edit form (TASK-024) must therefore ask for the photo again after a conflict.
+
+**Verification run (2026-12-29, Linux, Node 22, PostgreSQL 16 + PostGIS):** `lint`, `typecheck`, `test` (74), `test:db` (209, 12 of them for this task) — pass.
+
+**Open:** human review sign-off.
+
+## 2026-12-29 — CR-003 and TASK-017: DGA visual language and web foundation
+
+**Status:** In progress — implementation complete; pending human review.
+
+**Done:**
+- CR-003: React 19, `@dev-dga/react` and `@dev-dga/css` 1.9.1, self-hosted IBM Plex Sans Arabic (no third-party font requests), `lucide-react` icons.
+- Routes for every active screen. Screens of later tasks show "not built yet" with their task number; `PendingScreen` goes away as they are built.
+- Shell: desktop header with an Administration menu for Admin only, phone tabs, "More" page, "+" for Admin, skip link, offline banner, page titles, focus moved to the new screen.
+- Session: `/auth/me` on load, CSRF token kept in memory, any `401` returns to login with the page remembered, plain login after signing out, retry screen when the server is down.
+- Language: device choice first (RULE-025), then the account's; switching keeps the page and typed data, and is saved to the account.
+- Message keys are type-checked (`MessageKey`), so a missing translation fails `typecheck`. Login messages now match the approved microcopy in `04-ui-rules.md`, with Arabic number forms added for the lockout minutes.
+- Status chip and symbol (colour + shape + glyph) ready for the asset screens.
+
+**Choices for review:**
+- Map clusters are dark grey instead of the primary colour, because the new green would read as "Good condition".
+- Controls are 44 px on phones and touch devices; the library's own maximum is 40 px.
+- Forms lose typed data if the session expires while saving, because the user is sent to login. TASK-024 has to keep the draft.
+
+**Open:**
+- Compare with the DGA Figma file; values currently come from the library only.
+- The library is maintained by the community, so its version is pinned exactly.
+- Human review sign-off.
+
+## 2026-12-29 — TASK-018: Login screen (SCR-001)
+
+**Status:** In progress — implementation complete; pending human review.
+
+**Done:** username and password form with show/hide, client checks from the shared schema, one generic error, lockout minutes, throttled and offline messages, session-expired notice, language switch, safe return to the requested page (same origin only), no double submit.
+
+**Choice for review:** SCR-001 says the password is cleared after a wrong login, while `04-ui-rules.md` §5.3 says never to clear only the password. SCR-001 was followed, as the more specific rule; the password stays after network, throttling and lockout errors.
+
+**Verification run for TASK-017 and TASK-018 (2026-12-29, Linux, Node 22, real API + PostgreSQL/PostGIS):**
+- `lint`, `typecheck`, `test` (109: shared 32, web 36, api 41), `i18n:check`, `build` — pass
+- `test:db` (209) — pass
+- Playwright, Chromium desktop and Pixel 5 emulation (8) — pass: widths 360, 390, 768, 1280 and 1920 in Arabic and English, no overflow or header overlap, 44 px targets on phones, no serious or critical axe findings on login, map, more, users and not-found pages
+
+- Viewer signed in through the browser — no Administration menu or "Add asset", `/admin/users` refused
+
+**Not run:** Firefox, WebKit/Safari and physical phones.
+
+No TR rows recorded: independent testing is still ahead.
+
+**Open:** human review sign-off.
+
+## 2026-12-29 — TASK-031 (S0 part): Docker Compose foundations
+
+**Status:** In progress — Compose foundations only. Requested by the Project Owner in chat, to open the screens locally.
+
+**Done:** `docker compose up -d --build` is meant to start PostGIS, MinIO, a one-off `setup` job (roles, migrations, first Admin), the compiled API and nginx with the built web app on `http://localhost:8080`. The README had described this command although no Compose file existed.
+
+**Verification run (2026-12-29, Linux):** the Docker images could not be downloaded in that environment, so **the containers themselves have not been started yet**. The same steps were run without containers: production install and build, `setup` commands twice (second run changes nothing), compiled API, nginx with `deploy/nginx.conf` (page fallback, caching, compression, Content-Security-Policy), and the 8 Playwright tests through nginx — pass. Real MinIO storage was not exercised.
+
+**First container start (2026-12-29, Windows, Docker Desktop 4.103.0):** `docker compose up -d --build` completed; `db` and `api` healthy, `setup` finished, `minio` and `web` started, and the login page and `/api/v1/health` opened at `http://localhost:8080`. The first attempt failed because MinIO had removed its images from Docker Hub, so the stack now uses Chainguard's build of MinIO (`cgr.dev/chainguard/minio:latest`, not version-pinned). Sign-in and image upload on this stack are not yet checked.
+
+**For review:** the MinIO project is archived, so its future as the storage server (ADR-006) needs a decision before anything beyond the POC.
+
+**Open:** HTTPS and HSTS; map hosts in the Content-Security-Policy (TASK-016); backup, restore drill and runbook; TC-119, 126, 131, 132, 133.
+
+## 2026-12-29 — CR-004: Logo and login background
+
+**Status:** Superseded by CR-005 the same day.
+
+**Done:** palm-in-pin mark in the header, login bar and favicon; illustrated login background (one SVG file, about 11 KB) with a shadow under the login card.
+
+**Verification run (2026-12-29, Linux, Node 22, real API + PostgreSQL/PostGIS):** `lint`, `typecheck`, `test`, `build`, and the 8 Playwright tests (Chromium desktop and Pixel 5 emulation) — pass; login viewed at 390, 768, 1440 and 1920 px.
+
+## 2026-12-29 — CR-005: GeoAssets brand identity in the web app
+
+**Status:** Implemented; approved by the Project Owner in chat.
+
+**Done:** Parcel logo in the login bar and header (symbol only below 1200 px), favicon and Apple touch icon, navy and teal palette, recoloured login illustration, Arabic name الأصول الجغرافية and the new descriptors. The colour ramp is replaced in one block of `app.css`, so library components follow without further rules.
+
+**Verification run (2026-12-29, Linux, Node 22, real API + PostgreSQL/PostGIS):** `lint`, `typecheck`, `test` (109), `i18n:check`, `build`, and the 8 Playwright tests (Chromium desktop and Pixel 5 emulation) — pass.
+
+**Open:** no trademark search has been made for the logo.
+
+## 2026-12-29 — CR-006: Cairo, sidebar and dark mode
+
+**Status:** Implemented; approved by the Project Owner in chat.
+
+**Done:** Cairo (self-hosted) for Arabic and Latin; all links in a sidebar with a show/hide button, over the page on phones; bottom tabs and the "More" screen removed; dark mode that follows the device until the user chooses; light-on-dark logos. Sidebar, theme and language are remembered on the device.
+
+**Note:** the Latin letters of the logo exist only for the word GEOASSETS, so they cannot serve as an interface font.
+
+## 2026-12-29 — TASK-011 to TASK-016: archive, list, map, nearby, dashboard and configuration API
+
+**Status:** In progress — implementation complete; pending human review.
+
+**Done:** the remaining six of the 24 contract operations. List and map share one filter, so they cannot differ. The dashboard counts come from one statement, so the sums always agree. The query parameters that the task files described are now written out in `openapi.yaml`.
+
+**For review:**
+- **The map payload misses its budget** (306 KB instead of 150 KB at 10,000 assets). CR-007 is open for a decision; the contract was not changed.
+- `MAP_ATTRIBUTION` only applies together with `MAP_STYLE_URL`. Otherwise a provider could be shown with another provider's credit.
+
+## 2026-12-29 — TASK-019 to TASK-029: screens
+
+**Status:** In progress — implementation complete; pending human review.
+
+**Done:** map, shared filter, list, details, location picker, register/edit form, nearby warning, archive dialog, categories, users and dashboard, in both languages and themes.
+
+**Choices within the specifications:**
+- The nearby check runs when the place or category changes and shows a notice; the dialog with the tick appears on *Save* (SCR-008 "warn before saving"), not after every move of the pin.
+- *View* in the nearby dialog opens a new tab, so the form stays as it is.
+- Unsaved form data is kept in memory when the session ends or the user leaves the form, with a button to discard it.
+- Cluster counts are drawn in the application's font; the raster base maps have no glyph server.
+- Tiles need a referrer: OpenStreetMap refuses requests without one, so the page sends its origin (no path) to other hosts.
+
+**Known limit:** the Kingdom check uses the approved bounding box, which also contains parts of neighbouring countries.
+
+## 2026-12-29 — TASK-030: demo data
+
+**Status:** In progress — implementation complete; pending human review.
+
+**Done:** `seed` and `seed:reset`. The specification asks for an empty database; the bootstrap Admin and categories are accepted as empty, because the Docker setup always creates them. Seeded categories are the bootstrap ones (light poles, trees, signs), not the examples of the task file.
+
+## 2026-12-29 — TASK-031: HTTPS, backup and restore
+
+**Status:** In progress — implementation complete; restore drill on Docker pending; pending human review.
+
+**Done:** HTTPS on port 8443 with a certificate created on the first start, redirect from 8080, HSTS (five minutes, see the runbook), Content-Security-Policy with the configured map host only, `seed`, `backup` and `restore` as Compose tools, runbook.
+
+**Docker run (2026-12-29, Windows, Docker Desktop 4.103.0):** `docker compose up -d --build` completed, all services up; `docker compose run --rm backup` saved a snapshot (3 categories, 1 user, no assets yet).
+
+**Not yet checked there:** signing in, photo upload to MinIO, seed, and restore.
+
+## 2026-12-29 — TASK-032: verification
+
+**Status:** In progress — see the open points.
+
+**Verification run (2026-12-29, Linux, Node 22, real API + PostgreSQL/PostGIS, S3 test server instead of MinIO, web build behind nginx with TLS and the Content-Security-Policy):**
+- `lint`, `typecheck`, `test` (149: shared 35, web 72, api 42), `i18n:check` (222 keys), `build` — pass
+- `test:db` (243) — pass
+- Playwright, 23 tests on Chromium desktop and Pixel 5 emulation (46 runs) — pass. Ten screens were checked at 360, 390, 768, 1280 and 1920 px in both languages and themes: no page overflow, no serious or critical axe finding, 44 px targets on phones
+- k6 profile and page timings — targets met except the map payload; [measurements](evidence/2026-12-29-nfr-measurements.md)
+
+**Dependencies updated** because of audit findings: MapLibre 5, React Router 7, Vite 6, Vitest 4. Two high findings remain and are explained in the measurements.
+
+No TR rows recorded: independent testing is still ahead.
+
+**Open:** Firefox, WebKit, Edge and physical phones; OWASP ZAP; ASVS checklist; usability test; nightly CI job for the E2E tests; CR-007; human review sign-off.
+
+## 2026-12-29 — CR-007: smaller map payload
+
+**Status:** Implemented; option A approved by the Project Owner in chat.
+
+**Done:** `/map/assets` sends the counter of the asset number instead of the id. A selected marker is loaded by its number through the list search, so no new operation was needed. The address of a selected asset is now `/map?asset=GA-00000007`. This closes the budget finding noted under TASK-013.
+
+**Result:** 112 KB at 10,000 assets (budget 150 KB) and 570 KB at 50,000 (budget 750 KB).
+
+**Verification run (2026-12-29, same environment as TASK-032):** `lint`, `typecheck`, `test` (149), `test:db` (243), `build` and Playwright (46 runs) — pass.

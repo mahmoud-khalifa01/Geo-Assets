@@ -1,19 +1,21 @@
 import { useState } from 'react';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { NotificationToast } from '@dev-dga/react';
+import { routes } from './app/routes';
+import { SessionProvider } from './app/session';
+import { LocaleProvider } from './i18n/LocaleProvider';
+import { ThemeProvider } from './theme/ThemeProvider';
 
-function App() {
-  const [count, setCount] = useState(0);
-
+export default function App({ router }: { router?: ReturnType<typeof createBrowserRouter> }) {
+  const [activeRouter] = useState(() => router ?? createBrowserRouter(routes));
   return (
-    <div className="app">
-      <header>
-        <h1 data-testid="app-title">GeoAssets POC</h1>
-      </header>
-      <main>
-        <p>عدد الأصول: {count}</p>
-        <button onClick={() => setCount((c) => c + 1)}>زيادة</button>
-      </main>
-    </div>
+    <ThemeProvider>
+      <LocaleProvider>
+        <SessionProvider>
+          <RouterProvider router={activeRouter} />
+          <NotificationToast position="top-center" />
+        </SessionProvider>
+      </LocaleProvider>
+    </ThemeProvider>
   );
 }
-
-export default App;

@@ -38,7 +38,7 @@ Active screens: 12. Dropped screens: 2 (IDs retained, never reused).
 Dropped 2026-12-23 (A-03, Q-016): there is no temporary password, no forced first-login password change and no self-service password change. The screen is not built or tested. ID retained, not reused.
 
 ### SCR-003 — App shell and navigation
-**Purpose:** frame for every signed-in screen. **Desktop:** top bar with product name, links Map · Assets · Dashboard · Administration* (menu: Categories, Users), language switch, user menu (name, role, *Sign out*). **Phone:** compact header (title, language, user) + bottom tab bar Map · Assets · Dashboard · More; floating "+" for Admin on Map/Assets; More shows Categories* / Users* and Sign out.
+**Purpose:** frame for every signed-in screen (navigation changed by CR-006). **Header:** button that shows or hides the sidebar, product name, theme switch (light/dark), language switch, user menu (name, role, *Sign out*). **Sidebar:** Map · Assets · Dashboard · Administration* (Categories, Users); beside the page from 768 px with its state remembered, over the page on a phone. **Phone:** floating "+" for Admin on Map/Assets.
 **Behaviour:** Viewer never sees Administration entries or create/edit/archive controls; active item highlighted; language switch flips direction and text in place without reloading data or losing form input. There is no Change password entry, no Deleted assets entry.
 **States:** default · offline banner ("No connection – changes are not saved").
 **Covers:** FEAT-001: AC4, AC5 · FEAT-002: AC1, AC5 · FEAT-007: AC2, AC4 · FEAT-017: AC1, AC2, AC3, AC5 · FEAT-018: AC1, AC2, AC4, AC5
