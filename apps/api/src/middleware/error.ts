@@ -3,6 +3,8 @@ import type { FastifyError, FastifyReply, FastifyRequest } from 'fastify';
 import { ErrorCode, HttpStatus, z, type ErrorCodeType, type Problem } from '@geo-assets/shared';
 import { AppError, type AppErrorOptions } from '../http/app-error.js';
 
+const PG_INVALID_CHARACTER = '22021';
+
 const CLIENT_ERROR_CODES: Record<number, ErrorCodeType> = {
   [HttpStatus.NotFound]: ErrorCode.NOT_FOUND,
   [HttpStatus.ImageTooLarge]: ErrorCode.PAYLOAD_TOO_LARGE,
@@ -59,6 +61,10 @@ export function errorHandler(
     return sendProblem(reply, HttpStatus.ValidationError, ErrorCode.VALIDATION_ERROR, {
       fields: fieldReasons(error),
     });
+  }
+  // PostgreSQL text cannot hold a NUL character, so this is bad input rather than a fault.
+  if ('code' in error && error.code === PG_INVALID_CHARACTER) {
+    return sendProblem(reply, HttpStatus.BadRequest, ErrorCode.BAD_REQUEST);
   }
   // Fastify's own rejections: malformed JSON, body too large, unsupported content type...
   const status = 'statusCode' in error ? error.statusCode : undefined;

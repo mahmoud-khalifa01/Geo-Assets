@@ -1,6 +1,6 @@
 # TASK-006 – Users API: manage, deactivate/reactivate and reset passwords
 
-**Type:** Backend · **Wave:** S1 – Access and catalogue · **Status:** Planned (not started; pending Technical Planning approval) · **Date:** 2026-12-23
+**Type:** Backend · **Wave:** S1 – Access and catalogue · **Status:** In progress — implementation complete; pending human review · **Date:** 2026-12-23 (updated 2026-12-29)
 **Estimate:** AI 6.0 h · Human review/QA 1.5 h · Total 7.5 h
 **Dependencies:** TASK-004, TASK-005
 **Basis:** OpenAPI `/users*`, [../03-security-and-compliance.md](../03-security-and-compliance.md), FEAT-003, RULE-003/023/026
@@ -28,7 +28,7 @@
 - **Code paths:** `apps/api/src/users/*`, `packages/shared/users.ts`
 
 ## Definition of Done
-- [ ] Operations match OpenAPI; no email field, no delete endpoint, no forced-change flag, no self-service password-change route.
-- [ ] Tests cover duplicate username any case, last-admin and self protections (including concurrent attempts), deactivation/session revocation, reactivation, password reset revoking sessions/clearing lockout/old password failing.
-- [ ] Security logs redacted and events emitted; API never returns hash.
-- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-006: ...`.
+- [x] Operations match OpenAPI; no email field, no delete endpoint, no forced-change flag, no self-service password-change route.
+- [x] Tests cover duplicate username any case, last-admin and self protections (including concurrent attempts), deactivation/session revocation, reactivation, password reset revoking sessions/clearing lockout/old password failing.
+- [x] Security logs redacted and events emitted; API never returns hash.
+- [ ] Traceability/ledger updated; human review sign-off; commit `TASK-006: ...`. *(Traceability/ledger updated 2026-12-29; commit `3ac437e`; human review pending.)*

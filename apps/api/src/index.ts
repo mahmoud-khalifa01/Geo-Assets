@@ -14,7 +14,9 @@ import { loggerOptions } from './logging/logger.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
 import { authRoutes } from './routes/auth.js';
 import { healthRoutes } from './routes/health.js';
+import { userRoutes } from './routes/users.js';
 import { SettingsStore } from './settings/settings.js';
+import { UserService } from './users/user-service.js';
 
 export const API_PREFIX = '/api/v1';
 
@@ -100,6 +102,7 @@ export async function buildApp({
     }),
     { prefix: API_PREFIX }
   );
+  await app.register(userRoutes(new UserService(db, sessions, now)), { prefix: API_PREFIX });
 
   return app;
 }

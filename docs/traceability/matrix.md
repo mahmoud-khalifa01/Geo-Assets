@@ -1,6 +1,6 @@
 # Traceability Matrix (Live)
 
-Last updated: 2026-12-28 (Implementation in progress: TASK-001 to TASK-005 implemented and verified; pending human review; no TR rows recorded).
+Last updated: 2026-12-28 (Implementation in progress: TASK-001 to TASK-006 implemented and verified; pending human review; no TR rows recorded).
 
 Sources: [requirements/brief digest](../01-analysis/01-brief-digest.md) (BR-001â€¦BR-024), [features/rules/ACs](../01-analysis/03-features.md), [NFRs](../01-analysis/04-nfr.md), [screens](../02-design/02-screens.md), [tasks](../03-technical-planning/tasks/README.md), [Quality Matrix](../03-technical-planning/quality-matrix.md). Live test results/bugs/fixes/retests/release links are in [ledger.md](ledger.md).
 
@@ -116,7 +116,7 @@ Sources: [requirements/brief digest](../01-analysis/01-brief-digest.md) (BR-001â
 | TASK-003 | Enabler: all backend features (API config/errors/validation/logging/OpenAPI) | NFR-SEC-006, 007, 008; MAINT-001 | In progress |
 | TASK-004 | FEAT-001, FEAT-017 | NFR-SEC-001, 002, 004, 007; MAINT-001 | In progress |
 | TASK-005 | FEAT-002, FEAT-006, FEAT-007 | NFR-SEC-003, 004 | In progress |
-| TASK-006 | FEAT-003, FEAT-001, FEAT-002 | NFR-SEC-002, 004, 007, 008 | Planned |
+| TASK-006 | FEAT-003, FEAT-001, FEAT-002 | NFR-SEC-002, 004, 007, 008 | In progress |
 | TASK-007 | FEAT-004, FEAT-005, FEAT-006, FEAT-007 | NFR-I18N-001, MAINT-001 | Planned |
 | TASK-008 | FEAT-005, FEAT-006, FEAT-009 | NFR-SEC-005, 008 | Planned |
 | TASK-009 | FEAT-005, FEAT-009, FEAT-007 | NFR-SEC-003, 007, 008; MAINT-001 | Planned |

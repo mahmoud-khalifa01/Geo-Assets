@@ -22,6 +22,7 @@ export {
   LanguagePreferenceSchema,
   UserCreateSchema,
   UserPatchSchema,
+  UserQuerySchema,
   PasswordResetSchema,
   CategoryCreateSchema,
   CategoryPatchSchema,
@@ -30,4 +31,5 @@ export {
   AssetQuerySchema,
   UploadResponseSchema,
 } from './schemas.js';
+export type { UserCreate, UserPatch, UserQuery } from './schemas.js';
 export { z };

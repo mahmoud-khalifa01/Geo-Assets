@@ -165,3 +165,26 @@ PR #2 (`4de9f4f`) and PR #3 (`dcada83`) merged to `main` at the user's request. 
 No TR rows recorded, for the reason under Limits.
 
 **Open:** human review sign-off.
+
+## 2026-12-29 — TASK-006: Users API
+
+**Status:** In progress — implementation complete; pending human review. **Code commit:** `3ac437e`. TASK-005 was merged first (PR #4, `9b4945e`) at the user's request.
+
+**Done:**
+- The four `/users` operations, with real routes in the role matrix. 9 of the 24 operations are now built.
+- Text that PostgreSQL cannot store (a NUL character) now answers `400` on every route instead of `500`.
+
+**Choices for review:**
+- The list is sorted by name; the plan does not give an order.
+- Reactivating a user also clears failed attempts and lockout. Otherwise attempts made while the account was off could keep it locked after its return.
+- For the only active Admin acting on their own account, the self-protection code is returned; `LAST_ADMIN` appears when two Admins remove each other at the same time.
+- Spaces around a person's name are removed.
+- Schemas stay in `packages/shared/src/schemas.ts` with the others, not in a separate `users.ts`.
+
+**Verification run (2026-12-29, Linux cloud workspace, Node 22, PostgreSQL 16 + PostGIS):**
+- `lint`, `typecheck`, `test` (47), `i18n:check`, `build` — pass; `test:db` (153) — pass, four runs
+- Fault injection: without the row lock, both concurrent last-Admin tests fail
+
+No TR rows recorded: these test cases also need the web screens (TASK-028).
+
+**Open:** human review sign-off.
