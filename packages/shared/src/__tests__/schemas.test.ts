@@ -142,8 +142,37 @@ describe('shared schemas', () => {
     it('rejects empty patch', () => {
       expect(() => AssetPatchSchema.parse({ version: 1 })).toThrow();
     });
-    it('accepts valid patch', () => {
+    it('accepts valid patch and preserves editable fields', () => {
       expect(() => AssetPatchSchema.parse({ version: 1, name: 'اسم جديد' })).not.toThrow();
+      const parsed = AssetPatchSchema.parse({
+        version: 3,
+        name: '  اسم  ',
+        location: { lat: 24.7, lng: 46.6 },
+        notes: 'ملاحظة',
+        removeImage: true,
+      });
+      expect(parsed.name).toBe('  اسم  ');
+      expect(parsed.location).toEqual({ lat: 24.7, lng: 46.6 });
+      expect(parsed.notes).toBe('ملاحظة');
+    });
+    it('rejects malformed, server-only and unknown patch fields', () => {
+      for (const bad of [
+        { version: 0, name: 'x' },
+        { version: 1, name: '' },
+        { version: 1, name: '   ' },
+        { version: 1, name: 'a'.repeat(101) },
+        { version: 1, notes: 'n'.repeat(1001) },
+        { version: 1, location: { lat: 91, lng: 46 } },
+        { version: 1, location: { lat: 24 } },
+        { version: 1, number: 'GA-99999999' },
+        { version: 1, registeredAt: '2020-01-01T00:00:00Z' },
+        { version: 1, createdAt: '2020-01-01T00:00:00Z' },
+        { version: 1, createdBy: 'x' },
+        { version: 1, history: [] },
+        { version: 1, entityRef: 'X-1' },
+      ]) {
+        expect(AssetPatchSchema.safeParse(bad).success, JSON.stringify(bad)).toBe(false);
+      }
     });
   });
 

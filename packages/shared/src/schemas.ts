@@ -124,15 +124,18 @@ export const AssetCreateSchema = z.strictObject({
   imageUploadId: z.uuid('معرف الصورة المرفوعة غير صالح').optional(),
 });
 
-export const AssetPatchSchema = z.object({
-  version: z.number().int().positive('الإصدار مطلوب'),
-  name: z.string().min(1).max(100).optional(),
-  categoryId: z.uuid().optional(),
-  status: z.enum(AssetStatus).optional(),
-  notes: z.string().max(1000).optional().nullable(),
-  imageUploadId: z.uuid().optional(),
-  removeImage: z.boolean().optional(),
-}).refine((data) => Object.keys(data).length > 1, 'يجب تحديد حقل واحد على الأقل للتعديل');
+export const AssetPatchSchema = z
+  .strictObject({
+    version: z.number().int().positive('الإصدار مطلوب'),
+    name: assetNameSchema.optional(),
+    categoryId: z.uuid('معرف التصنيف غير صالح').optional(),
+    status: z.enum(AssetStatus).optional(),
+    location: GeoPointSchema.optional(),
+    notes: z.string().max(1000, 'الملاحظات طويلة جداً').optional().nullable(),
+    imageUploadId: z.uuid('معرف الصورة المرفوعة غير صالح').optional(),
+    removeImage: z.boolean().optional(),
+  })
+  .refine((data) => Object.keys(data).length > 1, 'يجب تحديد حقل واحد على الأقل للتعديل');
 
 // Asset query params
 export const AssetQuerySchema = z.object({

@@ -14,7 +14,6 @@ const METHODS = ['get', 'post', 'put', 'patch', 'delete'];
  * routes are added; the inventory test fails until routes and list agree.
  */
 export const PENDING_TASKS = [
-  'TASK-010',
   'TASK-011',
   'TASK-012',
   'TASK-013',

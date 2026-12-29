@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { AssetCreateSchema, HttpStatus } from '@geo-assets/shared';
+import { AssetCreateSchema, AssetPatchSchema, HttpStatus } from '@geo-assets/shared';
 import type { AssetService } from '../assets/asset-service.js';
 import { currentUser } from '../auth/guard.js';
 import { IdParamsSchema } from '../http/params.js';
@@ -33,6 +33,29 @@ export function assetRoutes(assets: AssetService) {
       '/assets/:id',
       { config: SIGNED_IN, schema: { params: IdParamsSchema } },
       (request) => assets.get(request.params.id)
+    );
+
+    app.patch(
+      '/assets/:id',
+      {
+        config: ADMIN,
+        schema: { params: IdParamsSchema, body: AssetPatchSchema },
+      },
+      async (request) => {
+        const { id: actorId } = currentUser(request);
+        const { asset, changedFields } = await assets.update(
+          actorId,
+          request.params.id,
+          request.body
+        );
+        // Only field names are logged: never values, notes, names or image bytes.
+        logSecurityEvent(request.log, 'asset_update', {
+          actorId,
+          targetId: asset.id,
+          reason: changedFields.join(','),
+        });
+        return asset;
+      }
     );
   };
 }

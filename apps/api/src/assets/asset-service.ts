@@ -5,7 +5,9 @@ import {
   HttpStatus,
   normaliseSearchText,
   type AssetCreate,
+  type AssetPatch,
   type AssetStatusType,
+  type GeoPoint,
   type RecordStateType,
 } from '@geo-assets/shared';
 import type { Clock } from '../clock.js';
@@ -78,6 +80,29 @@ const DTO_COLUMNS = [
 
 const assetNotFound = () => new AppError(HttpStatus.NotFound, ErrorCode.ASSET_NOT_FOUND);
 
+const versionConflict = () =>
+  new AppError(HttpStatus.Conflict, ErrorCode.ASSET_VERSION_CONFLICT);
+
+const outsideKingdom = () =>
+  new AppError(HttpStatus.ValidationError, ErrorCode.OUTSIDE_KINGDOM, {
+    fields: { location: ErrorCode.OUTSIDE_KINGDOM },
+  });
+
+function assertInsideKingdom(
+  location: GeoPoint,
+  bounds: { minLat: number; maxLat: number; minLng: number; maxLng: number }
+): void {
+  const { lat, lng } = location;
+  const outside =
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lng) ||
+    lat < bounds.minLat ||
+    lat > bounds.maxLat ||
+    lng < bounds.minLng ||
+    lng > bounds.maxLng;
+  if (outside) throw outsideKingdom();
+}
+
 function toAsset(row: AssetRow): AssetDto {
   return {
     id: row.id,
@@ -135,18 +160,7 @@ export class AssetService {
     try {
       const { kingdomBounds } = await this.settings.get();
       const { lat, lng } = input.location;
-      const outside =
-        !Number.isFinite(lat) ||
-        !Number.isFinite(lng) ||
-        lat < kingdomBounds.minLat ||
-        lat > kingdomBounds.maxLat ||
-        lng < kingdomBounds.minLng ||
-        lng > kingdomBounds.maxLng;
-      if (outside) {
-        throw new AppError(HttpStatus.ValidationError, ErrorCode.OUTSIDE_KINGDOM, {
-          fields: { location: ErrorCode.OUTSIDE_KINGDOM },
-        });
-      }
+      assertInsideKingdom(input.location, kingdomBounds);
 
       return await inTransaction(this.db, async (trx) => {
         const category = await trx
@@ -209,6 +223,125 @@ export class AssetService {
     } catch (error) {
       if (imageUploadId) {
         // Best-effort cleanup of the actor's own staged upload; never masks the original error.
+        await this.uploads.discardStagedUpload(imageUploadId, actorId).catch(() => undefined);
+      }
+      throw error;
+    }
+  }
+
+  /**
+   * Edits an active asset with optimistic concurrency (`version`). Validation and the
+   * write happen in one transaction; a stale version or a racing edit returns
+   * `409 ASSET_VERSION_CONFLICT` without overwriting. Number, registration date and
+   * created stamps never change. Image replacement/removal deletes old storage objects
+   * only after the transaction commits.
+   */
+  async update(
+    actorId: string,
+    id: string,
+    patch: AssetPatch
+  ): Promise<{ asset: AssetDto; changedFields: string[] }> {
+    const { imageUploadId, removeImage, version: expectedVersion } = patch;
+    if (removeImage && imageUploadId) {
+      throw new AppError(HttpStatus.ValidationError, ErrorCode.VALIDATION_ERROR, {
+        fields: { removeImage: 'cannot_replace_and_remove' },
+      });
+    }
+
+    const changedFields = Object.keys(patch)
+      .filter((key) => key !== 'version' && patch[key as keyof AssetPatch] !== undefined)
+      .sort();
+
+    try {
+      if (patch.location) {
+        const { kingdomBounds } = await this.settings.get();
+        assertInsideKingdom(patch.location, kingdomBounds);
+      }
+
+      const updated = await inTransaction(this.db, async (trx) => {
+        // Lock the active row so concurrent edits serialize on the same version.
+        const current = await trx
+          .selectFrom('assets')
+          .select(['id', 'category_id', 'image_key', 'thumb_key', 'version'])
+          .where('id', '=', id)
+          .where('archived_at', 'is', null)
+          .forUpdate()
+          .executeTakeFirst();
+        if (!current) throw assetNotFound();
+        if (current.version !== expectedVersion) throw versionConflict();
+
+        if (patch.categoryId !== undefined && patch.categoryId !== current.category_id) {
+          const category = await trx
+            .selectFrom('categories')
+            .select(['id', 'state'])
+            .where('id', '=', patch.categoryId)
+            .forShare()
+            .executeTakeFirst();
+          if (!category) {
+            throw new AppError(HttpStatus.ValidationError, ErrorCode.VALIDATION_ERROR, {
+              fields: { categoryId: 'not_found' },
+            });
+          }
+          const categoryError = categorySelectionError(category);
+          if (categoryError) {
+            throw new AppError(HttpStatus.ValidationError, categoryError, {
+              fields: { categoryId: categoryError },
+            });
+          }
+        }
+
+        const now = this.now();
+        const changes: Record<string, unknown> = {
+          version: current.version + 1,
+          updated_at: now,
+          updated_by: actorId,
+        };
+
+        if (patch.name !== undefined) {
+          changes.name = patch.name;
+          changes.name_norm = normaliseSearchText(patch.name);
+        }
+        if (patch.categoryId !== undefined) changes.category_id = patch.categoryId;
+        if (patch.status !== undefined) changes.status = patch.status;
+        if (patch.location !== undefined) {
+          changes.location = sql`ST_SetSRID(ST_MakePoint(${patch.location.lng}, ${patch.location.lat}), 4326)::geography`;
+        }
+        if (patch.notes !== undefined) changes.notes = patch.notes;
+
+        if (removeImage) {
+          changes.image_key = null;
+          changes.thumb_key = null;
+        } else if (imageUploadId) {
+          const attached = await this.uploads.claimForAsset(trx, {
+            uploadId: imageUploadId,
+            actorId,
+            assetId: id,
+          });
+          changes.image_key = attached.imageKey;
+          changes.thumb_key = attached.thumbKey;
+        }
+
+        const result = await trx
+          .updateTable('assets')
+          .set(changes)
+          .where('id', '=', id)
+          .where('version', '=', expectedVersion)
+          .where('archived_at', 'is', null)
+          .returning('id')
+          .executeTakeFirst();
+        if (!result) throw versionConflict();
+
+        return findAsset(trx, id);
+      });
+
+      if (removeImage || imageUploadId) {
+        await this.uploads
+          .releaseAssetImage(id, imageUploadId)
+          .catch(() => undefined);
+      }
+      return { asset: updated, changedFields };
+    } catch (error) {
+      if (imageUploadId) {
         await this.uploads.discardStagedUpload(imageUploadId, actorId).catch(() => undefined);
       }
       throw error;
