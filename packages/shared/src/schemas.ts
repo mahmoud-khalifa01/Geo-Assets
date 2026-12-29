@@ -142,3 +142,10 @@ export const UploadResponseSchema = z.object({
   height: z.number().int().positive().max(Limits.imageMaxHeight),
   expiresAt: z.iso.datetime(),
 });
+export type UploadResponse = z.output<typeof UploadResponseSchema>;
+
+// Asset image request (`size` defaults to the full re-encoded image)
+export const AssetImageQuerySchema = z.object({
+  size: z.enum(['full', 'thumb']).default('full'),
+});
+export type AssetImageQuery = z.output<typeof AssetImageQuerySchema>;

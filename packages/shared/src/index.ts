@@ -29,6 +29,7 @@ export {
   AssetCreateSchema,
   AssetPatchSchema,
   AssetQuerySchema,
+  AssetImageQuerySchema,
   UploadResponseSchema,
 } from './schemas.js';
 export type {
@@ -37,6 +38,8 @@ export type {
   UserQuery,
   CategoryCreate,
   CategoryPatch,
+  UploadResponse,
+  AssetImageQuery,
 } from './schemas.js';
 export { categorySelectionError, isCategorySelectable } from './categories.js';
 export type { CategorySelection } from './categories.js';

@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import Fastify, { LogController, type FastifyInstance } from 'fastify';
 import fastifyCookie from '@fastify/cookie';
+import fastifyMultipart from '@fastify/multipart';
+import { Limits } from '@geo-assets/shared';
 import { PasswordAuthenticator } from './auth/authenticator.js';
 import { installAuthGuard } from './auth/guard.js';
 import { RateLimiter } from './auth/rate-limiter.js';
@@ -18,8 +20,12 @@ import { CategoryService } from './categories/category-service.js';
 import { authRoutes } from './routes/auth.js';
 import { categoryRoutes } from './routes/categories.js';
 import { healthRoutes } from './routes/health.js';
+import { uploadRoutes } from './routes/uploads.js';
 import { userRoutes } from './routes/users.js';
 import { SettingsStore } from './settings/settings.js';
+import { MemoryStorage } from './storage/memory.js';
+import type { StorageAdapter } from './storage/types.js';
+import { UploadService } from './uploads/upload-service.js';
 import { UserService } from './users/user-service.js';
 
 export { API_PREFIX };
@@ -30,12 +36,15 @@ const JSON_BODY_LIMIT_BYTES = 64 * 1024;
 declare module 'fastify' {
   interface FastifyInstance {
     settings: SettingsStore;
+    uploads: UploadService;
   }
 }
 
 export interface AppDependencies {
   config: Pick<AppConfig, 'logLevel' | 'perIpLoginLimit' | 'trustProxy' | 'apiDocsEnabled'>;
   db: Db;
+  /** Required in the running API (`server.ts` passes MinIO); defaults to memory for tests. */
+  storage?: StorageAdapter;
   now?: Clock;
   logStream?: { write(line: string): void };
 }
@@ -43,6 +52,7 @@ export interface AppDependencies {
 export async function buildApp({
   config,
   db,
+  storage = new MemoryStorage(),
   now = systemClock,
   logStream,
 }: AppDependencies): Promise<FastifyInstance> {
@@ -61,7 +71,9 @@ export async function buildApp({
 
   const settings = new SettingsStore(db, () => now().getTime());
   const sessions = new SessionService(db, settings, now);
+  const uploads = new UploadService(db, storage, now);
   app.decorate('settings', settings);
+  app.decorate('uploads', uploads);
   app.setValidatorCompiler(zodValidatorCompiler);
   app.setErrorHandler(errorHandler);
   app.setNotFoundHandler(notFoundHandler);
@@ -94,6 +106,18 @@ export async function buildApp({
 
   // The cookie plugin parses in its own onRequest hook, so it must come before the guard.
   await app.register(fastifyCookie);
+  // Only routes that consume multipart bodies request image parts; limits apply to them.
+  await app.register(fastifyMultipart, {
+    limits: {
+      fileSize: Limits.imageMaxBytes,
+      files: 1,
+      fields: 0,
+      parts: 1,
+      fieldNameSize: 100,
+      headerPairs: 200,
+    },
+    throwFileSizeLimit: true,
+  });
   installAuthGuard(app, sessions);
 
   await app.register(healthRoutes(db), { prefix: API_PREFIX });
@@ -109,6 +133,7 @@ export async function buildApp({
   );
   await app.register(userRoutes(new UserService(db, sessions, now)), { prefix: API_PREFIX });
   await app.register(categoryRoutes(new CategoryService(db, now)), { prefix: API_PREFIX });
+  await app.register(uploadRoutes(uploads), { prefix: API_PREFIX });
   if (config.apiDocsEnabled) await registerApiDocs(app);
 
   return app;

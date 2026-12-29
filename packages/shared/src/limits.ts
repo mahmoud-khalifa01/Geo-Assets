@@ -21,6 +21,8 @@ export const Limits = {
   imageMaxBytes: 5_242_880, // 5 MB
   imageMaxWidth: 4_000,
   imageMaxHeight: 4_000,
+  imageMaxInputPixels: 50_000_000, // decompression-bomb guard
+  imageQuality: 85,
   imageThumbnailSize: 256,
   allowedImageMimeTypes: ['image/jpeg', 'image/png'],
 
