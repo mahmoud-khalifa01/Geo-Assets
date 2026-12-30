@@ -1,6 +1,6 @@
 # Live Traceability Ledger (Implementation, Test Results, Bugs, Fixes, Retests, Release)
 
-Owner: Technical Planning / future Implementation & Testing · Last updated: 2026-12-29 · Status: **Implementation in progress — TASK-001 to TASK-030 implemented; TASK-031 awaits its Docker drill; TASK-032 partly done; pending human review; no TR rows recorded yet.**
+Owner: Technical Planning / future Implementation & Testing · Last updated: 2026-12-30 · Status: **Implementation in progress — all 32 tasks implemented; TASK-032 still needs the usability test and physical phones; pending human review; no TR rows recorded yet.**
 
 This append-only ledger is the live record of what was actually built and verified. It complements [matrix.md](matrix.md), which holds the planned requirement→FEAT/NFR→SCR→TASK→TC chain. Rules are defined in [PROCESS.md](../process/PROCESS.md) and [project-profile.md](../process/project-profile.md).
 
@@ -45,8 +45,8 @@ TASK-001 and TASK-002 are **In progress (implementation complete; pending human 
 | TASK-028 | S1 | In progress — implementation complete; pending human review | see git log `TASK-028` | `apps/web/src/features/users/*` | `admin.test.tsx`, `admin.spec.ts`; UI parts of TC-013…018, 135 | Pending |
 | TASK-029 | S4 | In progress — implementation complete; pending human review | see git log `TASK-029` | `apps/web/src/features/dashboard/DashboardPage.tsx` | `admin.test.tsx`, `assets.spec.ts`; UI parts of TC-009, 091…096 | Pending |
 | TASK-030 | S4 | In progress — implementation complete; pending human review | see git log `TASK-030` | `apps/api/src/seed/*` | `apps/api/src/__tests__/seed.integration.test.ts` (6); TC-109…113, seed parts of TC-126, 131 | Pending |
-| TASK-031 | S0 start → S4 finish | In progress — implementation complete; restore drill on Docker pending; pending human review | see git log `TASK-031` | `Dockerfile`, `docker-compose.yml`, `deploy/*`, `ops/{backup,restore}.sh`, `docs/runbooks/local-operations.md` | All Playwright tests through nginx with TLS and the Content-Security-Policy; scripts drilled without containers (see the runbook); parts of TC-119, 131, 132, 133 | Pending |
-| TASK-032 | S4 continuous | In progress — suites, load profile and first measurements done; other browsers, devices, ZAP, ASVS and usability open | see git log `TASK-032` | `tests/e2e/*`, `tests/perf/read-profile.js` | `tests/e2e/src/*.spec.ts` (23 tests, 10 of them over 5 widths, 2 languages and 2 themes); [measurements](../04-implementation/evidence/2026-12-29-nfr-measurements.md) | Pending |
+| TASK-031 | S0 start → S4 finish | In progress — implementation complete; restore drill passed on Docker 2026-12-30; pending human review | see git log `TASK-031` | `Dockerfile`, `docker-compose.yml`, `deploy/*`, `ops/{backup,restore}.sh`, `docs/runbooks/local-operations.md` | All Playwright tests through nginx with TLS and the Content-Security-Policy; scripts drilled without containers (see the runbook); parts of TC-119, 131, 132, 133 | Pending |
+| TASK-032 | S4 continuous | In progress — automated part complete ([verification](../04-implementation/evidence/2026-12-30-verification.md)); usability test and physical phones open | see git log `TASK-032` | `tests/e2e/*`, `tests/perf/read-profile.js` | `tests/e2e/src/*.spec.ts` (23 tests, 10 of them over 5 widths, 2 languages and 2 themes); [measurements](../04-implementation/evidence/2026-12-29-nfr-measurements.md) | Pending |
 
 ## 2. Test results (append-only TR rows)
 

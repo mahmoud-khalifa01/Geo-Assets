@@ -23,11 +23,19 @@ export default defineConfig({
     },
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      use: {
+        ...devices['Desktop Firefox'],
+        // Without a decision Firefox leaves its location question open; answer "block" instead.
+        launchOptions: { firefoxUserPrefs: { 'permissions.default.geo': 2 } },
+      },
     },
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
+    },
+    {
+      name: 'edge',
+      use: { ...devices['Desktop Edge'], channel: 'msedge' },
     },
     {
       name: 'mobile-chrome',

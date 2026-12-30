@@ -21,6 +21,7 @@ import { categoriesQuery } from '../../api/resources';
 import { categoryName } from '../../components/category-name';
 import { StatusSymbol } from '../../components/StatusChip';
 import { PHONE, useMediaQuery } from '../../hooks/useMediaQuery';
+import { useReturnFocus } from '../../hooks/useReturnFocus';
 import { formatDate } from '../../i18n/format';
 import { useText } from '../../i18n/useText';
 import {
@@ -113,6 +114,7 @@ function FilterPanel({ filters, onChange }: { filters: AssetFilters; onChange: C
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(filters);
   const active = countFilters(filters);
+  const returnFocus = useReturnFocus();
 
   const show = (next: boolean) => {
     if (next) setDraft(filters);
@@ -136,6 +138,7 @@ function FilterPanel({ filters, onChange }: { filters: AssetFilters; onChange: C
         {button}
         <Drawer open={open} onOpenChange={show}>
           <DrawerContent
+            {...returnFocus}
             side="bottom"
             size="full"
             className="ga-sheet"

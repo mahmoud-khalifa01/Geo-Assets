@@ -98,6 +98,4 @@ Then check by hand: sign in, the asset count on the dashboard, the map, and one 
 | Date | Snapshot | Environment | Result | Operator |
 |------|----------|-------------|--------|----------|
 | 2026-12-29 | scripts only | Linux, PostgreSQL 16 without containers, 10,095 assets, a stand-in image folder | Counts, image file and role privileges restored; damaged snapshot, running application, missing `--confirm` and production all refused; pruning kept 14 | AI |
-
-A backup was also taken on the Docker stack (Windows, 2026-12-29). Restoring it there, with real
-image objects, is still to be done and recorded here.
+| 2026-12-30 | 20261229-225224 | Docker stack on Windows (separate project), 10,001 assets, one photo in MinIO | Counts and photo identical after the restore; the asset added after the backup was gone | AI |

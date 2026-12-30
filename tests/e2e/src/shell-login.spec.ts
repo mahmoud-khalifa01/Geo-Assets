@@ -100,11 +100,14 @@ for (const [name, path] of SCREENS) {
 test('TC-105 TC-129 CR-006 the phone sidebar and filter sheet are accessible', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await signIn(page, '/login?next=/assets');
-  await page.getByRole('button', { name: 'إظهار القائمة الجانبية' }).click();
+  const menu = page.getByRole('button', { name: 'إظهار القائمة الجانبية' });
+  await menu.focus();
+  await page.keyboard.press('Enter');
   await expect(page.getByRole('dialog', { name: 'القائمة' })).toBeVisible();
   await expectFits(page);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(menu).toBeFocused();
   await page.getByRole('button', { name: 'التصفية' }).click();
   await expect(page.getByRole('dialog', { name: 'التصفية' })).toBeVisible();
   await expectNoOverflow(page);

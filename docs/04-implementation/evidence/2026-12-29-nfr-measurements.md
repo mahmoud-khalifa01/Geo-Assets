@@ -57,5 +57,5 @@ Router 6 → 7, Vite 5 → 6 and Vitest 2 → 4, none is critical and two are hi
 
 ## Not done
 
-Firefox, WebKit and Edge; physical phones; OWASP ZAP; ASVS checklist; usability test with five
+Continued in the [verification of 2026-12-30](2026-12-30-verification.md). Still open: physical phones; usability test with five
 people; moderated check of the 2-minute registration on a phone.

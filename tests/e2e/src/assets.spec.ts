@@ -16,7 +16,7 @@ const canvas = '.maplibregl-canvas';
 
 test.beforeEach(async ({ page }) => startIn(page, 'en'));
 
-test('TC-026 TC-027 TC-034 TC-039 TC-042 TC-065 TC-095 TC-106 an asset from registration to archive', async ({
+test('TC-026 TC-027 TC-034 TC-039 TC-042 TC-052 TC-065 TC-066 TC-095 TC-106 an asset from registration to archive', async ({
   page,
 }) => {
   await signIn(page, '/login?next=/assets/new');

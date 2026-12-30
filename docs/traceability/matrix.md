@@ -1,6 +1,6 @@
 # Traceability Matrix (Live)
 
-Last updated: 2026-12-29 (Implementation in progress: TASK-001 to TASK-030 implemented; TASK-031 awaits its Docker drill; TASK-032 partly done; pending human review; no TR rows recorded).
+Last updated: 2026-12-30 (Implementation in progress: all 32 tasks implemented; TASK-032 still needs the usability test and physical phones; pending human review; no TR rows recorded).
 
 Sources: [requirements/brief digest](../01-analysis/01-brief-digest.md) (BR-001…BR-024), [features/rules/ACs](../01-analysis/03-features.md), [NFRs](../01-analysis/04-nfr.md), [screens](../02-design/02-screens.md), [tasks](../03-technical-planning/tasks/README.md), [Quality Matrix](../03-technical-planning/quality-matrix.md). Live test results/bugs/fixes/retests/release links are in [ledger.md](ledger.md).
 

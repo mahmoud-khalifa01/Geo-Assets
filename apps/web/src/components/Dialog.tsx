@@ -1,6 +1,7 @@
 import type { FormEvent, ReactNode } from 'react';
 import { CircleAlert } from 'lucide-react';
 import { Button, InlineAlert, Modal, ModalContent } from '@dev-dga/react';
+import { useReturnFocus } from '../hooks/useReturnFocus';
 import { useText } from '../i18n/useText';
 import { errorText } from './error-text';
 
@@ -36,6 +37,7 @@ export function Dialog({
   children,
 }: DialogProps) {
   const { t } = useText();
+  const returnFocus = useReturnFocus();
   const submit = (event: FormEvent) => {
     event.preventDefault();
     // A dialog is outside its opener's markup, but React still bubbles events to that form.
@@ -45,6 +47,7 @@ export function Dialog({
   return (
     <Modal open onOpenChange={(open) => !open && !pending && onClose()}>
       <ModalContent
+        {...returnFocus}
         className="ga-dialog"
         title={title}
         description={description}

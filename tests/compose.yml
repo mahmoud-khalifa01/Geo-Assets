@@ -24,16 +24,41 @@ services:
 
   # `create` registers an asset with a photo, `check` proves that a restore brought it back.
   drill:
-    <<: *test
-    entrypoint: [node, drill.mjs]
-
-  zap:
-    image: ghcr.io/zaproxy/zaproxy:stable
+    image: geo-assets-api
     profiles: [tools]
     user: root
-    command: zap-baseline.py -t https://web -I -J zap.json -w zap.md
+    environment:
+      E2E_BASE_URL: https://web
+      E2E_ADMIN_USERNAME: ${BOOTSTRAP_ADMIN_USERNAME:-admin}
+      E2E_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD}
+      NODE_TLS_REJECT_UNAUTHORIZED: '0'
+    entrypoint: [node, /drill/drill.mjs]
+    volumes:
+      - ./tests/e2e:/drill:ro
+      - ./backups/e2e:/results
+
+  k6:
+    image: grafana/k6:1.4.0
+    profiles: [tools]
+    environment:
+      BASE_URL: https://web
+      USERNAME: ${BOOTSTRAP_ADMIN_USERNAME:-admin}
+      PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD}
+    command: run --quiet /perf/read-profile.js
+    volumes:
+      - ./tests/perf:/perf:ro
+
+  # Scans the pages and, with the session that `drill zap` signs in, every GET of the contract.
+  # Give it this throwaway database only: the active scan sends attacks.
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:bare
+    profiles: [tools]
+    user: root
+    command: sh -c '. /zap/wrk/zap.env && zap.sh -cmd -autorun /plan/zap.yaml'
     volumes:
       - ./backups/e2e:/zap/wrk
+      - ./tests/security:/plan:ro
+      - ./docs/03-technical-planning/api:/api:ro
 
   backup:
     volumes:

@@ -1,4 +1,7 @@
-/** Restore drill (TC-132): `create` before the backup, `later` after it, `check` after the restore. */
+/**
+ * Restore drill (TC-132): `create` before the backup, `later` after it, `check` after the restore.
+ * `zap` signs in for the security scan (TC-124).
+ */
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 
@@ -64,6 +67,12 @@ if (mode === 'create') {
   console.log('created', state);
 } else if (mode === 'later') {
   console.log('added after the backup', (await create('Not in the backup')).number);
+} else if (mode === 'zap') {
+  const site = new URL(BASE).host;
+  await writeFile(
+    '/results/zap.env',
+    `export ZAP_AUTH_HEADER=Cookie ZAP_AUTH_HEADER_VALUE='${cookie}' ZAP_AUTH_HEADER_SITE=${site}\n`
+  );
 } else {
   const before = JSON.parse(await readFile(STATE, 'utf8'));
   const after = { total: await total(), photo: await photoHash(before.id) };

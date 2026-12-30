@@ -162,13 +162,22 @@ export async function expectHeaderFits(page: Page) {
 }
 
 export async function expectAccessible(page: Page) {
-  // Wait out hover/focus transitions: axe would measure a half-way colour.
+  // Wait out hover, focus and theme transitions: axe would measure a half-way colour.
   await page.waitForTimeout(300);
+  await page.evaluate(() =>
+    Promise.allSettled(
+      document
+        .getAnimations()
+        .filter(({ effect }) => effect?.getComputedTiming().endTime !== Infinity)
+        .map(({ finished }) => finished)
+    )
+  );
   const { violations } = await new AxeBuilder({ page }).analyze();
   const serious = violations.filter(({ impact }) => impact === 'serious' || impact === 'critical');
-  expect(serious.map(({ id, nodes }) => `${id}: ${nodes.map((n) => n.html).join(' | ')}`)).toEqual(
-    []
+  const findings = serious.flatMap(({ id, nodes }) =>
+    nodes.map(({ html, failureSummary }) => `${id}: ${html} ${failureSummary}`)
   );
+  expect(findings).toEqual([]);
 }
 
 /** Real hit area of every visible control, counting a control's own `::after` extension. */

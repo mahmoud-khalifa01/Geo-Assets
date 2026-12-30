@@ -1,6 +1,6 @@
 # Process Status
 
-Updated: 2026-12-23 (Project Owner / Team Lead approved Analysis v2, Design direction and Engineering Planning, and authorised immediate implementation; Implementation **In progress**; Testing and Release not started)
+Updated: 2026-12-30 (Project Owner approved Implementation; Testing not started)
 
 ## Phase gates
 
@@ -9,7 +9,7 @@ Updated: 2026-12-23 (Project Owner / Team Lead approved Analysis v2, Design dire
 | 1 | Analysis | **Approved** — Analysis v2: 18 active features + FEAT-008 dropped, 28 active rules, 20 NFRs, 121 active ACs; all 33 questions answered and 12 assumptions resolved; traceability check clean | Project Owner / Team Lead (relayed review) | 2026-12-23 | Analysis v2 — `52a9760` |
 | 2 | Design | **Approved** — Design v2: functional direction and design system approved; 12 active screens, SCR-002/SCR-010 dropped; AR/EN RTL/LTR, mobile, accessibility, data model, UI rules and prototype. Follow-up: complete visual review of prototype/screens during implementation (non-blocking) | Project Owner / Team Lead (relayed review) | 2026-12-23 | Design v2 — `52a9760` |
 | 3 | Technical Planning | **Approved** — v1: architecture + ADR-001…011, data, OpenAPI (24 operations, lint-valid), security/NFR plans, Quality Matrix (141 active TCs + 3 dropped), 32 task specs, risks, AI-assisted execution plan (158.5 AI + 47.5 human review/QA = 206.0 h), live matrix/ledger initialized; explicit instruction: begin implementation directly without resubmitting the execution plan | Project Owner / Team Lead (relayed review) | 2026-12-23 | Technical Planning v1 — `52a9760` |
-| 4 | Implementation | **In progress** — started 2026-12-23 under approved Engineering Planning; all 32 tasks initially Planned; actuals and re-estimation recorded as work proceeds | — | — | — |
+| 4 | Implementation | **Approved** — all 32 tasks implemented. Moved to Testing: usability test with five people (TC-128) and physical phones (TC-107, TC-130). CR-008 (public demo) stays open and is not deployed | Project Owner (chat) | 2026-12-30 | Branch `task-011-032`, the commit that records this approval |
 | 5 | Testing | **Not started** — no test executions recorded yet; independent testing/report follows implementation | — | — | — |
 | 6 | Release | **Not started** — final runnable local/demo release package, deployment/setup instructions and final lessons-learned report required | — | — | — |
 
@@ -44,5 +44,6 @@ Resolved items:
   - **Skills & Process:** approved reusable process/skills and traceability/change control; continue improving from actual implementation challenges.
   - **Testing & Release:** complete implementation, testing and delivery of a final runnable release with a clear Deployment/Publish package and setup/run steps; GitHub Release or production deployment not required; deliver a final report on actual time, AI/skills/workflow benefit, errors, challenges, improvements and lessons learned.
   - Recorded gates 1–3 **Approved** and gate 4 **In progress**; no Testing/Release approval is claimed before actual evidence exists.
+- 2026-12-30 — **Project Owner approved Implementation** in chat, after being asked to review the running application and approve closing the phase, and told that the usability test and physical phones were still open. No written review findings were given. Testing and Release are not approved or started.
 
 No gate approval has been claimed yet for Testing or Release.

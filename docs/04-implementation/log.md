@@ -489,3 +489,17 @@ No TR rows recorded: independent testing is still ahead.
 **Done:** the dashboard shows an icon beside each category. The demo data now has 47% light poles, 34% trees and 19% signs. An existing demo database keeps its old numbers until `seed reset --confirm` and `seed seed` are run again.
 
 **Verification run (2026-12-30, same environment as CR-009):** `lint`, `typecheck`, `test` (149), `test:db` (244), `build`, and the Playwright checks of the dashboard on desktop and Pixel 5 emulation — pass.
+
+## 2026-12-30 — TASK-031, TASK-032: remaining verification
+
+**Status:** TASK-031 complete. TASK-032: automated part complete. Implementation approved by the Project Owner in chat, 2026-12-30.
+
+**Done:** Firefox, WebKit and Edge; OWASP ZAP; ASVS level 1 checklist; restore drill and load profile on the Docker stack; tests for TC-010, 032, 052, 059, 066, 067, 119 and the keyboard part of TC-129; protocol for the manual checks.
+
+**Defect fixed:** the focus now returns to the opening button when a dialog or drawer closes.
+
+**Results and limits:** [verification](evidence/2026-12-30-verification.md).
+
+No TR rows recorded: independent testing is still ahead.
+
+**Open:** usability test, physical phones. The nightly CI run is not wanted for now (Project Owner, 2026-12-30).

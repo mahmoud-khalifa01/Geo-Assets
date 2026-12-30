@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Drawer, DrawerBody, DrawerContent, DrawerHeader, DrawerTitle } from '@dev-dga/react';
 import { useCurrentUser } from '../app/session';
 import { sharedSearch } from '../features/assets/filters';
+import { useReturnFocus } from '../hooks/useReturnFocus';
 import { useText } from '../i18n/useText';
 import { ADMIN_NAV, isCurrent, MAIN_NAV, type NavItem } from './navigation';
 
@@ -52,10 +53,12 @@ interface SidebarProps {
 /** Every link of the application (CR-006): beside the page, or over it on a phone. */
 export function Sidebar({ open, onOpenChange, isPhone }: SidebarProps) {
   const { t } = useText();
+  const returnFocus = useReturnFocus();
   if (isPhone) {
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
         <DrawerContent
+          {...returnFocus}
           side="start"
           size="sm"
           id={SIDEBAR_ID}
