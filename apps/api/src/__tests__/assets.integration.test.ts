@@ -363,17 +363,17 @@ describe('TASK-009 assets create and read API', () => {
     expect(await sequenceValue()).toBe(2);
   });
 
-  it('TC-141 accepts inclusive Kingdom bounds and rejects outside locations using configured bounds', async () => {
-    const atEdge = await createOk({ location: { lat: 16, lng: 34.5 } });
-    expect(atEdge.location).toEqual({ lat: 16, lng: 34.5 });
-    const atOtherEdge = await createOk({ location: { lat: 32.5, lng: 56 } });
-    expect(atOtherEdge.location).toEqual({ lat: 32.5, lng: 56 });
+  it('TC-141 accepts places in the Kingdom, refuses neighbours and follows the configured bounds', async () => {
+    const khafji = { lat: 28.4342, lng: 48.4989 };
+    expect((await createOk({ location: khafji })).location).toEqual(khafji);
+    const farasan = { lat: 16.7029, lng: 42.1185 };
+    expect((await createOk({ location: farasan })).location).toEqual(farasan);
 
     for (const location of [
-      { lat: 15.999999, lng: 46 },
+      { lat: 29.3759, lng: 47.9774 }, // Kuwait City
+      { lat: 25.2854, lng: 51.531 }, // Doha
+      { lat: 31.9539, lng: 35.9106 }, // Amman
       { lat: 32.500001, lng: 46 },
-      { lat: 24, lng: 34.499999 },
-      { lat: 24, lng: 56.000001 },
       { lat: 0, lng: 0 },
     ]) {
       const res = await createAsset(payload({ location }));
@@ -386,7 +386,7 @@ describe('TASK-009 assets create and read API', () => {
     }
     expect(await assetRows()).toHaveLength(2);
 
-    // The bounds come from settings, not a hard-coded polygon in the service.
+    // The settings can narrow the area further.
     await database.db
       .updateTable('settings')
       .set({ value: { minLat: 25, maxLat: 26, minLng: 40, maxLng: 42 } })

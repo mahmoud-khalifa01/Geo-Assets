@@ -3,7 +3,7 @@ import {
   categorySelectionError,
   ErrorCode,
   HttpStatus,
-  isInsideBounds,
+  isInsideKingdom,
   normaliseSearchText,
   type AssetCreate,
   type AssetDto,
@@ -73,7 +73,7 @@ const outsideKingdom = () =>
   });
 
 function assertInsideKingdom(location: GeoPoint, bounds: GeoBounds): void {
-  if (!isInsideBounds(location, bounds)) throw outsideKingdom();
+  if (!isInsideKingdom(location, bounds)) throw outsideKingdom();
 }
 
 export function toAsset(row: AssetRow): AssetDto {

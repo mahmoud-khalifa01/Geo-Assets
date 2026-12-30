@@ -415,7 +415,7 @@ No TR rows recorded: independent testing is still ahead.
 - Cluster counts are drawn in the application's font; the raster base maps have no glyph server.
 - Tiles need a referrer: OpenStreetMap refuses requests without one, so the page sends its origin (no path) to other hosts.
 
-**Known limit:** the Kingdom check uses the approved bounding box, which also contains parts of neighbouring countries.
+**Known limit:** the Kingdom check uses the approved bounding box, which also contains parts of neighbouring countries. *(Resolved by CR-011, 2026-12-30.)*
 
 ## 2026-12-29 — TASK-030: demo data
 
@@ -503,3 +503,9 @@ No TR rows recorded: independent testing is still ahead.
 No TR rows recorded: independent testing is still ahead.
 
 **Open:** usability test, physical phones. The nightly CI run is not wanted for now (Project Owner, 2026-12-30).
+
+## CR-011: check the real border of the Kingdom (2026-12-30)
+
+- The location check uses an outline of the Kingdom (Natural Earth 1:10m, 1 km tolerance on land, 12 km of sea) instead of the bounding box. The configured bounds can still narrow it.
+- Tiran and Sanafir are outside the outline (Project Owner decision, 2026-12-30).
+- Checks: lint, typecheck, build, i18n, 175 unit tests and 244 database tests pass. The Chromium tests of the assets and platform specs passed (23 passed, 1 skipped) before the two islands were taken out; they were not run again after that.

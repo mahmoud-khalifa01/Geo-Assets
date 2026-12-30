@@ -181,7 +181,7 @@ create table image_objects (
 | Category inactive use | API rejects choosing an inactive category on create/re-categorise with `CATEGORY_INACTIVE`; unchanged category on edit is allowed |
 | Asset number unique/immutable/never reused | `number unique` covers archived rows; sequence only increments; `PATCH` never accepts `number`; category change does not touch it |
 | Asset name/notes limits | `varchar(100)` + check; `varchar(1000)`; zod validation mirrors in `packages/shared` |
-| Location required and inside Saudi Arabia | `not null` geography; service validates `ST_Within`/bounds polygon before write and returns `422 OUTSIDE_KINGDOM`; client mirrors with config bounds |
+| Location required and inside Saudi Arabia | `not null` geography; service checks the outline of the Kingdom and the configured bounds before write and returns `422 OUTSIDE_KINGDOM`; the client uses the same shared function (CR-011) |
 | One optional image | `image_key`/`thumb_key` single pair; `uploads` staging rows cleaned after 1 h and removed after commit on replace/remove/archive-not-needed (archive keeps image object for operator retention) |
 | Archive only | `archived_at/by` set by `DELETE /assets/{id}` (archive); all normal reads through `assets_visible` return 404 for archived rows; no restore/delete-list code |
 | Optimistic concurrency | `UPDATE assets SET ..., version = version + 1 WHERE id=$1 AND version=$2 AND archived_at IS NULL`; 0 rows → `409 ASSET_VERSION_CONFLICT` |

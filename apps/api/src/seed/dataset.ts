@@ -4,7 +4,7 @@ import {
   normaliseSearchText,
   type AssetStatusType,
   type GeoBounds,
-  isInsideBounds,
+  isInsideKingdom,
 } from '@geo-assets/shared';
 import { BOOTSTRAP_CATEGORIES } from '../db/bootstrap.js';
 
@@ -163,7 +163,7 @@ export function buildDataset({
     }
     lat = round6(lat);
     lng = round6(lng);
-    if (!isInsideBounds({ lat, lng }, bounds)) {
+    if (!isInsideKingdom({ lat, lng }, bounds)) {
       throw new Error(`Seed point ${lat},${lng} is outside the configured Kingdom bounds`);
     }
 

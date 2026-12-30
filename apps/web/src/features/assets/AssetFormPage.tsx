@@ -18,7 +18,7 @@ import {
   AssetStatus,
   ErrorCode,
   isCategorySelectable,
-  isInsideBounds,
+  isInsideKingdom,
   Limits,
   type AssetDto,
   type AssetStatusType,
@@ -135,7 +135,7 @@ function AssetForm({ asset: loaded, onReload }: AssetFormProps) {
       wantsNearby &&
       values.categoryId !== '' &&
       point !== null &&
-      (!bounds || isInsideBounds(point, bounds)),
+      (!bounds || isInsideKingdom(point, bounds)),
   });
   const matches = wantsNearby && values.location ? nearby.data : undefined;
 
@@ -154,7 +154,7 @@ function AssetForm({ asset: loaded, onReload }: AssetFormProps) {
   };
   const place = (location: { lat: number; lng: number }) => {
     change({ location });
-    if (bounds && !isInsideBounds(location, bounds)) {
+    if (bounds && !isInsideKingdom(location, bounds)) {
       setErrors((current) => ({ ...current, location: 'location.outside' }));
     }
   };

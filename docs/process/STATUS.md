@@ -1,6 +1,6 @@
 # Process Status
 
-Updated: 2026-12-30 (Project Owner approved Implementation; Testing not started)
+Updated: 2026-12-30 (Implementation approved; Testing: cases and coverage designed, nothing executed)
 
 ## Phase gates
 
@@ -10,7 +10,7 @@ Updated: 2026-12-30 (Project Owner approved Implementation; Testing not started)
 | 2 | Design | **Approved** — Design v2: functional direction and design system approved; 12 active screens, SCR-002/SCR-010 dropped; AR/EN RTL/LTR, mobile, accessibility, data model, UI rules and prototype. Follow-up: complete visual review of prototype/screens during implementation (non-blocking) | Project Owner / Team Lead (relayed review) | 2026-12-23 | Design v2 — `52a9760` |
 | 3 | Technical Planning | **Approved** — v1: architecture + ADR-001…011, data, OpenAPI (24 operations, lint-valid), security/NFR plans, Quality Matrix (141 active TCs + 3 dropped), 32 task specs, risks, AI-assisted execution plan (158.5 AI + 47.5 human review/QA = 206.0 h), live matrix/ledger initialized; explicit instruction: begin implementation directly without resubmitting the execution plan | Project Owner / Team Lead (relayed review) | 2026-12-23 | Technical Planning v1 — `52a9760` |
 | 4 | Implementation | **Approved** — all 32 tasks implemented. Moved to Testing: usability test with five people (TC-128) and physical phones (TC-107, TC-130). CR-008 (public demo) stays open and is not deployed | Project Owner (chat) | 2026-12-30 | Branch `task-011-032`, the commit that records this approval |
-| 5 | Testing | **Not started** — no test executions recorded yet; independent testing/report follows implementation | — | — | — |
+| 5 | Testing | **In progress** — 141 detailed test cases and the coverage matrix are designed ([test plan](../05-testing/README.md)); no test executed. TQ-01 to TQ-04 are answered (2026-12-30); CR-011 is implemented; waiting for the start of execution | — | — | — |
 | 6 | Release | **Not started** — final runnable local/demo release package, deployment/setup instructions and final lessons-learned report required | — | — | — |
 
 States: `Not started` · `In progress` · `Waiting for approval` · `Approved` · `Changes required`

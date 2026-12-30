@@ -14,7 +14,7 @@ export type { PageSize } from './limits.js';
 export { HttpStatus } from './errors.js';
 export type { Problem } from './errors.js';
 export { assetNumber } from './asset-number.js';
-export { isInsideBounds } from './geo.js';
+export { isInsideKingdom } from './geo.js';
 export type { GeoBounds } from './geo.js';
 export type {
   AssetDto,

@@ -391,10 +391,9 @@ describe('TASK-010 assets edit API', () => {
     const created = await createOk({ location: { lat: 24.7136, lng: 46.6753 } });
     clockNow = START + 60_000;
     for (const location of [
-      { lat: 15.999999, lng: 46 },
+      { lat: 26.2285, lng: 50.586 }, // Manama
+      { lat: 24.4539, lng: 54.3773 }, // Abu Dhabi
       { lat: 32.500001, lng: 46 },
-      { lat: 24, lng: 34.499999 },
-      { lat: 24, lng: 56.000001 },
       { lat: 0, lng: 0 },
     ]) {
       const res = await patch(created.id, { version: 1, location, name: 'لن يحفظ' });
