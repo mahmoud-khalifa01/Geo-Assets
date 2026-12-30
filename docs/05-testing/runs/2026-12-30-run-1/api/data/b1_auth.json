@@ -1,0 +1,1141 @@
+{
+ "checks": [
+  {
+   "tc": "TC-001",
+   "check": "admin 200",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-001",
+   "check": "role",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-001",
+   "check": "cookie flags",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-001",
+   "check": "me works",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-001",
+   "check": "me = login body",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-001",
+   "check": "token stored hashed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-001",
+   "check": "last sign-in set",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-001",
+   "check": "viewer 200",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-001",
+   "check": "role",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-001",
+   "check": "cookie flags",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-001",
+   "check": "me works",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-001",
+   "check": "me = login body",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-001",
+   "check": "token stored hashed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-001",
+   "check": "last sign-in set",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "wrong password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "unknown user",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "same body",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "same headers",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "no cookie",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "broken pattern \"a b\"",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "empty username",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "empty password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "both missing",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "null",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "types",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "no session row",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "assets still closed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-002",
+   "check": "malformed JSON",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-003",
+   "check": "sessions gone",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-003",
+   "check": "refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-003",
+   "check": "same body",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-003",
+   "check": "no cookie",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-003",
+   "check": "no session row",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-003",
+   "check": "log reason inactive_account",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-004",
+   "check": "logout 204",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-004",
+   "check": "replay 401",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-004",
+   "check": "replay write 401",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-004",
+   "check": "other session lives",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-004",
+   "check": "cookie cleared",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-004",
+   "check": "second logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-004",
+   "check": "logout 204",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-004",
+   "check": "replay 401",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-004",
+   "check": "replay write 401",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-004",
+   "check": "other session lives",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-004",
+   "check": "cookie cleared",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-004",
+   "check": "second logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-006",
+   "check": "signed out /assets?status=good&q=شجرة",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-006",
+   "check": "signed out /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-006",
+   "check": "signed out /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-006",
+   "check": "signed out /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-006",
+   "check": "signed out /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-006",
+   "check": "signed out /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-006",
+   "check": "signed out /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-006",
+   "check": "viewer /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-006",
+   "check": "viewer query works",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-134",
+   "check": "'QA.CaseB25B36' 'Abcdefgh12'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-134",
+   "check": "'  qa.caseb25b36 ' 'Abcdefgh12'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-134",
+   "check": "'qa.caseb25b36' 'abcdefgh12'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-134",
+   "check": "'qa.caseb25b36' 'Abcdefgh12 '",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-134",
+   "check": "'qa.caseb25b36' ' Abcdefgh12'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-134",
+   "check": "'qa.caseb25b36' 'ABCDEFGH12'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-005",
+   "check": "P1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-005",
+   "check": "no change flag",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-005",
+   "check": "reset",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-005",
+   "check": "P2",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-005",
+   "check": "assets open",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-100",
+   "check": "new account ar",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-100",
+   "check": "set en",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-100",
+   "check": "body",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-100",
+   "check": "en after new sign-in",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-100",
+   "check": "refuse {}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-100",
+   "check": "refuse {'lang': 'fr'}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-100",
+   "check": "refuse {'lang': 'EN'}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-100",
+   "check": "refuse {'lang': None}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-100",
+   "check": "refuse {'lang': ['en']}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-100",
+   "check": "still en",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-100",
+   "check": "other user unaffected",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "idle 29 min alive",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "touch refreshed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "last_seen refreshed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "idle 31 min ended",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "still ended",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "11:59 active alive",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "12:01 active ended",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "absolute 12 h",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "five failures",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "waiting time",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "right password while locked",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "open session survives lock",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "unknown name same sequence",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "unknown name same body",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "unknown name upper case same lock",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "free after 15 min",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "counter reset",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "4 failures then right",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "4 more failures",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "and right again",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "parallel failures lock",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF missing POST /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF missing PATCH /categories/19",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF missing DELETE /categories/19",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF missing POST /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF missing PUT /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF missing POST /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF missing POST /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF missing PATCH /assets/7eb32e",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF missing DELETE /assets/6fd572",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF missing POST /uploads/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF missing POST /users/9c6cd02",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF missing PATCH /users/9c6cd02",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF wrong POST /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF wrong PATCH /categories/19",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF wrong DELETE /categories/19",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF wrong POST /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF wrong PUT /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF wrong POST /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF wrong POST /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF wrong PATCH /assets/94b827",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF wrong DELETE /assets/1c47d0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF wrong POST /uploads/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF wrong POST /users/9c6cd02",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF wrong PATCH /users/9c6cd02",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF empty POST /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF empty PATCH /categories/19",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF empty DELETE /categories/19",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF empty POST /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF empty PUT /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF empty POST /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF empty POST /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF empty PATCH /assets/de580f",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF empty DELETE /assets/1b38a7",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF empty POST /uploads/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF empty POST /users/9c6cd02",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF empty PATCH /users/9c6cd02",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF other session POST /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF other session PATCH /categories/19",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF other session DELETE /categories/19",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF other session POST /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF other session PUT /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF other session POST /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF other session POST /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF other session PATCH /assets/aca9d4",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF other session DELETE /assets/a97f67",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF other session POST /uploads/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF other session POST /users/9c6cd02",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "CSRF other session PATCH /users/9c6cd02",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "nothing changed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "still signed in",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "garbage cookies",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "create 'Abcdefg12' len 9",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "reset 'Abcdefg12'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "create 'Abcdefgh12' len 10",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "reset 'Abcdefgh12'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "create 'Ab1xxxxxxxxxxx' len 128",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "reset 'Ab1xxxxxxxxxxx'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "create 'Ab1xxxxxxxxxxx' len 129",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "reset 'Ab1xxxxxxxxxxx'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "create 'abcdefghijkl' len 12",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "reset 'abcdefghijkl'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "create '123456789012' len 12",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "reset '123456789012'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "create 'كلمةمرورسرية1' len 13",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "reset 'كلمةمرورسرية1'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "create 'كلمةمرورسريةa1' len 14",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "reset 'كلمةمرورسريةa1'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "create '' len 0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "reset ''",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "create '          ' len 10",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "reset '          '",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "create '' len 0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "reset ''",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "argon2id params",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "own salt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-120",
+   "check": "median difference < 20%",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "drift": {
+  "POST /auth/login | undocumented-status | 415": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/auth/login",
+    "status": 415,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Unsupported Media Type\",\"status\":415,\"code\":\"UNSUPPORTED_MEDIA_TYPE\"}"
+   }
+  }
+ },
+ "seen": {
+  "POST /auth/login": {
+   "200": 29,
+   "401": 98,
+   "422": 6,
+   "400": 1,
+   "415": 1,
+   "423": 19
+  },
+  "GET /auth/me": {
+   "200": 13,
+   "401": 9
+  },
+  "POST /users": {
+   "201": 40,
+   "403": 4,
+   "422": 9
+  },
+  "GET /assets": {
+   "401": 3,
+   "200": 2
+  },
+  "PATCH /users/{id}": {
+   "200": 1,
+   "403": 4
+  },
+  "POST /auth/logout": {
+   "204": 5,
+   "401": 2,
+   "403": 4
+  },
+  "PUT /auth/language": {
+   "401": 2,
+   "200": 1,
+   "422": 5,
+   "403": 4
+  },
+  "GET /dashboard": {
+   "401": 1
+  },
+  "GET /users": {
+   "401": 1,
+   "403": 1
+  },
+  "GET /config": {
+   "401": 1
+  },
+  "GET /categories": {
+   "401": 1,
+   "200": 1
+  },
+  "GET /map/assets": {
+   "401": 1
+  },
+  "POST /users/{id}/password": {
+   "204": 4,
+   "403": 4,
+   "422": 8
+  },
+  "POST /categories": {
+   "403": 4
+  },
+  "PATCH /categories/{id}": {
+   "403": 4
+  },
+  "DELETE /categories/{id}": {
+   "403": 4
+  },
+  "POST /assets": {
+   "403": 4
+  },
+  "PATCH /assets/{id}": {
+   "403": 4
+  },
+  "DELETE /assets/{id}": {
+   "403": 4
+  },
+  "POST /uploads/images": {
+   "403": 4
+  }
+ },
+ "slow": [],
+ "calls": 313
+}

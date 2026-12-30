@@ -35,6 +35,8 @@ const ASSET: AssetDto = {
   registeredAt: '2026-05-09T21:30:00.000Z',
   version: 3,
   createdAt: '2026-05-09T21:30:00.000Z',
+  createdBy: 'Sara',
+  updatedBy: 'Omar',
   updatedAt: '2026-05-10T10:00:00.000Z',
 };
 const NEARBY = {

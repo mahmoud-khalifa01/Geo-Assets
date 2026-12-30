@@ -1,0 +1,16 @@
+[
+ {
+  "id": "S101",
+  "screen": "User menu",
+  "priority": "Low",
+  "observation": "Since the fix of BUG-031 a click beside the open menu also acts on what is under it, for example it opens an asset in the list.",
+  "recommendation": "Let the first click only close the menu."
+ },
+ {
+  "id": "S102",
+  "screen": "Nearby warning, Arabic, desktop",
+  "priority": "Low",
+  "observation": "An English name stands to the left, away from its number and category, because it now has a line of its own.",
+  "recommendation": "Align it with the other lines."
+ }
+]

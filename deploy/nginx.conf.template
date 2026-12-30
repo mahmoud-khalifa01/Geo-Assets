@@ -12,6 +12,9 @@ server {
   add_header Strict-Transport-Security "max-age=300" always;
   add_header X-Content-Type-Options nosniff always;
 
+  # Behind a published port or another proxy, nginx does not know its own address.
+  absolute_redirect off;
+
   # 5 MB image plus multipart overhead; the API enforces the exact limit.
   client_max_body_size 6m;
   client_body_timeout 30s;
@@ -32,6 +35,22 @@ server {
     proxy_connect_timeout 5s;
     proxy_read_timeout 30s;
     add_header Strict-Transport-Security "max-age=300" always;
+    error_page 413 @too_large;
+  }
+
+  # Only a photo can be this large. The same answer as the API gives just above 5 MB.
+  location @too_large {
+    internal;
+    default_type application/problem+json;
+    add_header Strict-Transport-Security "max-age=300" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Cache-Control no-store always;
+    return 413 '{"type":"about:blank","title":"Payload Too Large","status":413,"code":"IMAGE_TOO_LARGE"}';
+  }
+
+  # The app has one entrance, the one with the security headers below.
+  location = /index.html {
+    return 301 /;
   }
 
   location /assets/ {

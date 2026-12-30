@@ -1,0 +1,640 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "i-map.spec.ts",
+      "-g",
+      "TC-065|TC-054|touch: card"
+    ],
+    "configFile": "/home/claude/qa-output/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func-out/i-map-2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func-out/i-map-2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "args": [
+              "--disable-background-networking",
+              "--disable-component-update"
+            ],
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/func/scripts/../runs/i-map-2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "i-map.spec.ts",
+      "file": "i-map.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-054 TC-056 [ar] whole Kingdom in view; clusters; zoom",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 16373,
+                  "error": {
+                    "message": "Error: 1280px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: 1280px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                      "column": 401,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m       \u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mlocator(canvas))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m settle(p)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m       \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m raw(p\u001b[33m,\u001b[39m \u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/config'\u001b[39m))\u001b[33m.\u001b[39mbody\u001b[33m.\u001b[39mmap\u001b[33m,\u001b[39m b \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m box(p)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m       \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m [name\u001b[33m,\u001b[39m lat\u001b[33m,\u001b[39m lng] \u001b[36mof\u001b[39m [[\u001b[32m'north'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m32.15\u001b[39m\u001b[33m,\u001b[39m \u001b[35m39.2\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'south'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m16.4\u001b[39m\u001b[33m,\u001b[39m \u001b[35m42.8\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'west'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m28.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m34.6\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'east'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m \u001b[35m55.6\u001b[39m]] \u001b[36mas\u001b[39m \u001b[36mconst\u001b[39m) { \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m px(b\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialCenter\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialZoom\u001b[33m,\u001b[39m { lat\u001b[33m,\u001b[39m lng })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(q\u001b[33m.\u001b[39mx)\u001b[33m,\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(q\u001b[33m.\u001b[39my)\u001b[33m,\u001b[39m \u001b[32m'of'\u001b[39m\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39mwidth\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39mheight)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(q\u001b[33m.\u001b[39mx \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39mx \u001b[33m<\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m<\u001b[39m b\u001b[33m.\u001b[39mheight\u001b[33m,\u001b[39m \u001b[32m`${w}px: ${name} end of the Kingdom in view`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m       \u001b[36mawait\u001b[39m shot(p\u001b[33m,\u001b[39m \u001b[32m`TC-054-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m       \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'map.zoom_out'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m settle(p)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(p\u001b[33m,\u001b[39m \u001b[32m`TC-054-${w}-${l}-zoomed-out`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'map.zoom_in'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m settle(p)\u001b[33m;\u001b[39m\n \u001b[90m 26 |\u001b[39m       \u001b[36mif\u001b[39m (w \u001b[33m===\u001b[39m \u001b[35m1280\u001b[39m) { \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) { \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(canvas)\u001b[33m.\u001b[39mdispatchEvent(\u001b[32m'wheel'\u001b[39m\u001b[33m,\u001b[39m {})\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'map.zoom_in'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m settle(p)\u001b[33m;\u001b[39m } \u001b[36mawait\u001b[39m shot(p\u001b[33m,\u001b[39m \u001b[32m`TC-056-zoomed-${l}`\u001b[39m)\u001b[33m;\u001b[39m }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 1280px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       await p.getByRole('button', { name: t('map.zoom_out') }).click(); await settle(p); await shot(p, `TC-054-${w}-${l}-zoomed-out`); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p);\n  26 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 1280px: south end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       await p.getByRole('button', { name: t('map.zoom_out') }).click(); await settle(p); await shot(p, `TC-054-${w}-${l}-zoomed-out`); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p);\n  26 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       await p.getByRole('button', { name: t('map.zoom_out') }).click(); await settle(p); await shot(p, `TC-054-${w}-${l}-zoomed-out`); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p);\n  26 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: south end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       await p.getByRole('button', { name: t('map.zoom_out') }).click(); await settle(p); await shot(p, `TC-054-${w}-${l}-zoomed-out`); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p);\n  26 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: west end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       await p.getByRole('button', { name: t('map.zoom_out') }).click(); await settle(p); await shot(p, `TC-054-${w}-${l}-zoomed-out`); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p);\n  26 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: east end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       await p.getByRole('button', { name: t('map.zoom_out') }).click(); await settle(p); await shot(p, `TC-054-${w}-${l}-zoomed-out`); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p);\n  26 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "\u001b[33m1280\u001b[39m north \u001b[33m252\u001b[39m \u001b[33m-95\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m1280\u001b[39m south \u001b[33m416\u001b[39m \u001b[33m695\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m1280\u001b[39m west \u001b[33m43\u001b[39m \u001b[33m118\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m1280\u001b[39m east \u001b[33m999\u001b[39m \u001b[33m522\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m north \u001b[33m-88\u001b[39m \u001b[33m-148\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m south \u001b[33m76\u001b[39m \u001b[33m642\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m west \u001b[33m-297\u001b[39m \u001b[33m65\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m east \u001b[33m659\u001b[39m \u001b[33m469\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:44:30.147Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map-2/i-map-TC-054-TC-056-ar-whole-Kingdom-in-view-clusters-zoom-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map-2/i-map-TC-054-TC-056-ar-whole-Kingdom-in-view-clusters-zoom-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/i-map-2/i-map-TC-054-TC-056-ar-whole-Kingdom-in-view-clusters-zoom-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                    "column": 401,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-d73eab7a53c34097b63f",
+          "file": "i-map.spec.ts",
+          "line": 16,
+          "column": 3
+        },
+        {
+          "title": "TC-061 TC-062 TC-063 TC-064 [ar] touch: card, cluster, change and close",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20499,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:44:47.252Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-5cd00621dfd91696ec80",
+          "file": "i-map.spec.ts",
+          "line": 54,
+          "column": 38
+        },
+        {
+          "title": "TC-065 TC-066 TC-069 [ar] mouse: place, move and drag the pin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10462,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "initial zoom \u001b[33m5\u001b[39m\n"
+                    },
+                    {
+                      "text": "outside places clicked: \u001b[33m6\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:45:07.962Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-2b52f88e4a2ae896c459",
+          "file": "i-map.spec.ts",
+          "line": 98,
+          "column": 38
+        },
+        {
+          "title": "TC-065 TC-066 TC-069 [ar] touch: place, move and drag the pin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10380,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "initial zoom \u001b[33m5\u001b[39m\n"
+                    },
+                    {
+                      "text": "outside places clicked: \u001b[33m5\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:45:18.431Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-e110b3bd60561b38ffb4",
+          "file": "i-map.spec.ts",
+          "line": 98,
+          "column": 38
+        },
+        {
+          "title": "TC-054 TC-056 [en] whole Kingdom in view; clusters; zoom",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 17024,
+                  "error": {
+                    "message": "Error: 1280px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: 1280px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                      "column": 401,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m       \u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mlocator(canvas))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m settle(p)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m       \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m raw(p\u001b[33m,\u001b[39m \u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/config'\u001b[39m))\u001b[33m.\u001b[39mbody\u001b[33m.\u001b[39mmap\u001b[33m,\u001b[39m b \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m box(p)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m       \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m [name\u001b[33m,\u001b[39m lat\u001b[33m,\u001b[39m lng] \u001b[36mof\u001b[39m [[\u001b[32m'north'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m32.15\u001b[39m\u001b[33m,\u001b[39m \u001b[35m39.2\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'south'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m16.4\u001b[39m\u001b[33m,\u001b[39m \u001b[35m42.8\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'west'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m28.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m34.6\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'east'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m \u001b[35m55.6\u001b[39m]] \u001b[36mas\u001b[39m \u001b[36mconst\u001b[39m) { \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m px(b\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialCenter\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialZoom\u001b[33m,\u001b[39m { lat\u001b[33m,\u001b[39m lng })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(q\u001b[33m.\u001b[39mx)\u001b[33m,\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(q\u001b[33m.\u001b[39my)\u001b[33m,\u001b[39m \u001b[32m'of'\u001b[39m\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39mwidth\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39mheight)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(q\u001b[33m.\u001b[39mx \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39mx \u001b[33m<\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m<\u001b[39m b\u001b[33m.\u001b[39mheight\u001b[33m,\u001b[39m \u001b[32m`${w}px: ${name} end of the Kingdom in view`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m       \u001b[36mawait\u001b[39m shot(p\u001b[33m,\u001b[39m \u001b[32m`TC-054-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m       \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'map.zoom_out'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m settle(p)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(p\u001b[33m,\u001b[39m \u001b[32m`TC-054-${w}-${l}-zoomed-out`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'map.zoom_in'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m settle(p)\u001b[33m;\u001b[39m\n \u001b[90m 26 |\u001b[39m       \u001b[36mif\u001b[39m (w \u001b[33m===\u001b[39m \u001b[35m1280\u001b[39m) { \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) { \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(canvas)\u001b[33m.\u001b[39mdispatchEvent(\u001b[32m'wheel'\u001b[39m\u001b[33m,\u001b[39m {})\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'map.zoom_in'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m settle(p)\u001b[33m;\u001b[39m } \u001b[36mawait\u001b[39m shot(p\u001b[33m,\u001b[39m \u001b[32m`TC-056-zoomed-${l}`\u001b[39m)\u001b[33m;\u001b[39m }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 1280px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       await p.getByRole('button', { name: t('map.zoom_out') }).click(); await settle(p); await shot(p, `TC-054-${w}-${l}-zoomed-out`); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p);\n  26 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 1280px: south end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       await p.getByRole('button', { name: t('map.zoom_out') }).click(); await settle(p); await shot(p, `TC-054-${w}-${l}-zoomed-out`); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p);\n  26 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       await p.getByRole('button', { name: t('map.zoom_out') }).click(); await settle(p); await shot(p, `TC-054-${w}-${l}-zoomed-out`); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p);\n  26 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: south end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       await p.getByRole('button', { name: t('map.zoom_out') }).click(); await settle(p); await shot(p, `TC-054-${w}-${l}-zoomed-out`); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p);\n  26 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: west end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       await p.getByRole('button', { name: t('map.zoom_out') }).click(); await settle(p); await shot(p, `TC-054-${w}-${l}-zoomed-out`); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p);\n  26 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: east end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       await p.getByRole('button', { name: t('map.zoom_out') }).click(); await settle(p); await shot(p, `TC-054-${w}-${l}-zoomed-out`); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p);\n  26 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "\u001b[33m1280\u001b[39m north \u001b[33m252\u001b[39m \u001b[33m-95\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m1280\u001b[39m south \u001b[33m416\u001b[39m \u001b[33m695\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m1280\u001b[39m west \u001b[33m43\u001b[39m \u001b[33m118\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m1280\u001b[39m east \u001b[33m999\u001b[39m \u001b[33m522\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m north \u001b[33m-88\u001b[39m \u001b[33m-148\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m south \u001b[33m76\u001b[39m \u001b[33m642\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m west \u001b[33m-297\u001b[39m \u001b[33m65\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m east \u001b[33m659\u001b[39m \u001b[33m469\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:45:28.819Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map-2/i-map-TC-054-TC-056-en-whole-Kingdom-in-view-clusters-zoom-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map-2/i-map-TC-054-TC-056-en-whole-Kingdom-in-view-clusters-zoom-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/i-map-2/i-map-TC-054-TC-056-en-whole-Kingdom-in-view-clusters-zoom-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                    "column": 401,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-2009e784f229f6efd9bc",
+          "file": "i-map.spec.ts",
+          "line": 16,
+          "column": 3
+        },
+        {
+          "title": "TC-061 TC-062 TC-063 TC-064 [en] touch: card, cluster, change and close",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20542,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:45:46.373Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-8ca3d52008a5c31274f0",
+          "file": "i-map.spec.ts",
+          "line": 54,
+          "column": 38
+        },
+        {
+          "title": "TC-065 TC-066 TC-069 [en] mouse: place, move and drag the pin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10805,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "initial zoom \u001b[33m5\u001b[39m\n"
+                    },
+                    {
+                      "text": "outside places clicked: \u001b[33m6\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:46:07.101Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-785c0613f985142ec978",
+          "file": "i-map.spec.ts",
+          "line": 98,
+          "column": 38
+        },
+        {
+          "title": "TC-065 TC-066 TC-069 [en] touch: place, move and drag the pin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10583,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "initial zoom \u001b[33m5\u001b[39m\n"
+                    },
+                    {
+                      "text": "outside places clicked: \u001b[33m5\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:46:17.912Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-876f8544454cfd4e84f7",
+          "file": "i-map.spec.ts",
+          "line": 98,
+          "column": 38
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T01:44:29.296Z",
+    "duration": 119320.59000000001,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

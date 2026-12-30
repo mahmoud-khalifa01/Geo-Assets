@@ -1,0 +1,13 @@
+asset_number_sequence|id, last_value
+assets|id, number, name, name_norm, category_id, status, location, notes, image_key, thumb_key, registered_at, version, created_at, created_by, updated_at, updated_by, archived_at, archived_by
+assets_visible|id, number, name, name_norm, category_id, status, location, notes, image_key, thumb_key, registered_at, version, created_at, created_by, updated_at, updated_by, archived_at, archived_by
+categories|id, name_ar, name_en, state, created_at, created_by, updated_at, updated_by
+geography_columns|f_table_catalog, f_table_schema, f_table_name, f_geography_column, coord_dimension, srid, type
+geometry_columns|f_table_catalog, f_table_schema, f_table_name, f_geometry_column, coord_dimension, srid, type
+image_objects|key, content_type, body, created_at
+schema_migrations|name, checksum, applied_at
+sessions|token_hash, user_id, csrf_token, created_at, last_seen_at, absolute_expires_at
+settings|key, value, updated_at, updated_by
+spatial_ref_sys|srid, auth_name, auth_srid, srtext, proj4text
+uploads|id, object_key, thumb_key, original_name, mime, bytes, width, height, uploaded_by, asset_id, created_at, expires_at
+users|id, name, username, password_hash, role, state, failed_login_count, locked_until, last_sign_in_at, preferred_lang, created_at, created_by, updated_at, updated_by

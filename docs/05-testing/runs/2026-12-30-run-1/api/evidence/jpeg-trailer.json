@@ -1,0 +1,112 @@
+[
+ {
+  "file": "plain",
+  "bytes": 14489,
+  "decodes": [
+   800,
+   600
+  ],
+  "answers": [
+   [
+    201,
+    null
+   ],
+   [
+    201,
+    null
+   ],
+   [
+    201,
+    null
+   ]
+  ]
+ },
+ {
+  "file": "Samsung-style trailer (SEFT)",
+  "bytes": 14560,
+  "decodes": [
+   800,
+   600
+  ],
+  "answers": [
+   [
+    415,
+    "IMAGE_TYPE_NOT_ALLOWED"
+   ],
+   [
+    415,
+    "IMAGE_TYPE_NOT_ALLOWED"
+   ],
+   [
+    415,
+    "IMAGE_TYPE_NOT_ALLOWED"
+   ]
+  ]
+ },
+ {
+  "file": "motion photo (MP4 after the picture)",
+  "bytes": 15521,
+  "decodes": [
+   800,
+   600
+  ],
+  "answers": [
+   [
+    415,
+    "IMAGE_TYPE_NOT_ALLOWED"
+   ],
+   [
+    415,
+    "IMAGE_TYPE_NOT_ALLOWED"
+   ],
+   [
+    415,
+    "IMAGE_TYPE_NOT_ALLOWED"
+   ]
+  ]
+ },
+ {
+  "file": "second picture after the first (MPF)",
+  "bytes": 28978,
+  "decodes": [
+   800,
+   600
+  ],
+  "answers": [
+   [
+    201,
+    null
+   ],
+   [
+    201,
+    null
+   ],
+   [
+    201,
+    null
+   ]
+  ]
+ },
+ {
+  "file": "zero padding",
+  "bytes": 14553,
+  "decodes": [
+   800,
+   600
+  ],
+  "answers": [
+   [
+    201,
+    null
+   ],
+   [
+    201,
+    null
+   ],
+   [
+    201,
+    null
+   ]
+  ]
+ }
+]

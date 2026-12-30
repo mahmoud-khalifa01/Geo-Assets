@@ -1,0 +1,731 @@
+[
+ {
+  "tc": "TC-001",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Admin and Viewer: 200, role, cookie __Host-ga_session HttpOnly Secure SameSite=Lax Path=/, token stored hashed [14 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-002",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Wrong password and unknown name: same status, body and headers, no cookie, no session row; empty, null and wrong types 422; malformed JSON 400 [14 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-003",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Same 401 body, no session row, log reason inactive_account [6 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-004",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Both roles: replay after sign-out 401, other session lives, cookie cleared [12 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-005",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "P1 and P2 work directly [5 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-006",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "API part: protected addresses 401 signed out, Viewer 403 on /users [9 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-008",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "All 12 Admin operations as Viewer 403 FORBIDDEN, row counts and updated_at unchanged; logout and language allowed [16 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-009",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "viewer = admin; 200 [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-011",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "upload; GET /auth/me; GET /config; GET /categories; GET /assets; GET /map/assets; GET /dashboard; GET /users; GET /health; GET /assets/cae572c8-748; GET /assets/nearby?lat=2; edit; image; archive; cat patch; cat delete; user patch; pw; lang; own role; own state; own name allowed; logout [23 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-012",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "before; promote; granted; me shows role; write granted; refused read; refused write; same session [8 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-014",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "All variants on create and rename; 3 races of 10 creations and 3 of 4 renames: one winner [21 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-015",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "promote; role; own role; mixed patch; nothing saved [5 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-016",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Two sessions ended, reactivation; also sign-in racing with deactivation [13 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-017",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Only Admin, two Admins, 24 simultaneous attempts (deactivate and demote) and 5 rings of three Admins: always one active Admin left [35 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "evidence/TC-017-race.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-019",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "create; active, 0 assets; usable; listed; 1 character; 80 characters; 81 ar; 81 ar field; 81 en; 81 en field; no ar; no ar field; no en; no en field; spaces ar; spaces ar field; spaces en; spaces en field; null; null field; number; number field; nothing created [23 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-020",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "create same ar; edit same ar; create same en; edit same en; create upper en; edit upper en; create spaces ar; edit spaces ar; create spaces en; edit spaces en; create inactive ar; edit inactive ar; create inactive en; edit inactive en; other unchanged; cross language; own name; race [20 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-021",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "edit; asset; no code field; list; dashboard; map; updated_at moved; one name only; empty; missing; null name [14 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-022",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "delete; gone; again; event logged [4 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-023",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Active and archived use; 20 races of delete against first use stay consistent [37 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "evidence/TC-023-race.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-026",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "refuse number; refuse registeredAt; refuse createdBy; refuse id; refuse version; no number used [6 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-027",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "min; number; fields; registered now; stamps; reads same; counts +1; first in list; search name; search number; map; JPEG; image type; PNG; first number [36 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-028",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "empty; names every field; no name; names name; null name; no categoryId; names categoryId; null categoryId; no status; names status; null status; no location; names location; null location; spaces; tabs; nbsp; bad status; status case; no lng; text lat; lat; lat -91; lng; extra in location; array location; bad category id; bad upload id; missing upl [35 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-029",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "All variants, also WebP, BMP, TIFF, PDF, empty and truncated PNG; exactly 5 MB accepted; nothing stored for refused files. See API-02 and API-06 for files outside the listed variants [24 checks, 1 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "evidence/upload-6_5MB.json",
+  "finding": "API-02, API-06"
+ },
+ {
+  "tc": "TC-030",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "3 runs of 20 parallel registrations: 20 consecutive numbers; failed saves use no number [7 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-031",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "11 texts (diacritics, HTML, SQL, emoji, spaces, bidi, line breaks) unchanged in details and list, on create and edit [57 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-034",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "all fields; values; dates kept; updatedAt later; by; only one field; version only; no real change; search follows rename [9 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-035",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "refuse number; refuse registeredAt; refuse createdAt; refuse createdBy; refuse id; refuse archivedAt; unchanged [7 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-036",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "number kept; counts move [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-037",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "needs_maintenance; good; no history field; no history/audit table; no history path [5 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-039",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "two objects; remove; hasImage; old address; objects gone; keys gone; replace; new served; old objects gone; new objects there; one upload, one asset; parallel use of one upload; refused save; stale edit with photo; asset unchanged [15 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b5_uploads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-040",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "viewer PATCH /assets/482b8221-eff; database unchanged; asset same [3 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-041",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Stale edit 409, 10 races of 6 edits: one winner; edit against archive [52 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-043",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "archived=true; archived=true total; includeArchived=1; includeArchived=1 total; state=archived; state=archived total; deleted=true; deleted=true total; PATCH; PATCH v1; DELETE; status=archived; parallel archive once [13 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-044",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "archived; same body; image archived; image same body; malformed is client error [10 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-045",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "number greater [1 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-046",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "viewer DELETE /assets/482b8221-eff; database unchanged; asset still active [3 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-050",
+  "levels": "I",
+  "outcome": "Fail",
+  "checked": "All other fields present, no history or entity reference [2 checks, 1 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "evidence/TC-050-asset.json",
+  "finding": "API-05"
+ },
+ {
+  "tc": "TC-061",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "lookup by number; card fields; no thumbnail [3 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-068",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "manual pin saved [1 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-069",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "API side of the same rule for all points of TC-141 [109 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "evidence/TC-141-points.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-072",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "Fields, distance, nearest first, 12 matches: ten and more=true. The number \"+2\" is not in the contract (SQ-04) [18 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-074",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "nothing near; other category not compared; sign at 3 m ignored; pole 50 m away [4 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-075",
+  "levels": "U,I",
+  "outcome": "Fail",
+  "checked": "9.9 and 10.1 m right in 4 directions; 10.0 m in 72 directions [8 checks, 1 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "evidence/TC-075-boundary.json",
+  "finding": "API-04"
+ },
+ {
+  "tc": "TC-076",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "archived ignored; only archived near [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-077",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "excludes itself; others still listed [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-079",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "direct registration not blocked; distance [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-080",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "28 searches including all listed variants, 100 and 101 characters, notes word [38 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-081",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Riyadh day limits at 23:59 and 00:01, open ranges, combined filters equal to database counts, wrong order 422 [31 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-087",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Five columns, both directions, complete result across pages, ties by number; Arabic and English category order [56 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-091",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "viewer same; total; generatedAt now; empty system; empty list; empty map [6 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-092",
+  "levels": "U",
+  "outcome": "Pass",
+  "checked": "active with zero; inactive with asset; inactive without asset hidden; inactive with only archived hidden; database [5 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-093",
+  "levels": "U",
+  "outcome": "Pass",
+  "checked": "three statuses with zero; missing status [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b7_empty_seed.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-094",
+  "levels": "U",
+  "outcome": "Pass",
+  "checked": "sums; out of service counted; 10K sums [3 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-095",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "register; status; category; archive [4 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-100",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "new account ar; set en; body; en after new sign-in; refuse {}; refuse {'lang': 'fr'}; refuse {'lang': 'EN'}; refuse {'lang': None}; refuse {'lang': ['en']}; still en; other user unaffected [11 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-102",
+  "levels": "U",
+  "outcome": "Pass",
+  "checked": "Level U: date and count formatting at 20:59 and 21:01 UTC with 4 time zones and 2 system languages [8 checks, 0 failed]",
+  "not_checked": "Browser part",
+  "evidence": "data/b12_unit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-109",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "10,000 assets in 1.2 s, accounts sign in, none in another country, second run refused without a change [13 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b7_empty_seed.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-110",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "7000/2000/1000; 47/34/19%; 36 pairs [4 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b7_empty_seed.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-111",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "With and without --confirm; handmade data kept; photo objects removed [16 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b7_empty_seed.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-112",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "production, not set, empty, staging, PRODUCTION: seed and reset refused, no change [15 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b7_empty_seed.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-113",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "consecutive unique numbers; sequence; dates and stamps; dates rise with numbers; no history or audit table; next number after the seed [6 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b7_empty_seed.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-120",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "11 passwords on create and reset; Argon2id m=19456,t=2,p=1, own salt; medians 56.0 and 56.8 ms [25 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-121",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "24 operations as anonymous, Viewer and Admin; undocumented methods and addresses; 1,328 fuzz requests without a 5xx [499 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "evidence/contract-report.json",
+  "finding": "API-07"
+ },
+ {
+  "tc": "TC-122",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Idle 29/31 min and 12 h by changing the session row in the database; lockout incl. unknown name and reset after 4 failures; 11th sign-in 429 and 4 false headers (own stack, limit 10); CSRF missing, wrong, empty and foreign on 12 writes [81 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-123",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "GPS, camera name and comment removed, upright, 4,000 px, 256 px thumbnail, headers, 50 MP limit, 401/200/404, expired photo deleted by the running server after 71 s, clean-up after a failed save [47 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b11_cleanup.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-125",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "13 events with ids; 12 secret or personal values not in the log; no audit table [29 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-126",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "keys are random; no email, phone, tracking column; no analytics [3 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b5_uploads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-127",
+  "levels": "U",
+  "outcome": "Pass",
+  "checked": "Level U: 221 keys complete in both languages, same placeholders, all literal keys used in the code exist [4 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b9_misc.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-131",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Read CI, Compose, render.yaml and packages: nothing deploys by itself, public demo not automatic, no paid service; seed guard passed [5 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b12_unit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-132",
+  "levels": "I",
+  "outcome": "Partial",
+  "checked": "backup; refused while running; damaged refused; no --confirm refused; production refused; restore; asset and photo back; later asset gone; media folder back; writes work after restore [10 checks, 0 failed]",
+  "not_checked": "Docker stack and MinIO: no Docker daemon here. The scripts ran on the tester's own PostgreSQL stack with the photo in the database and a stand-in media folder",
+  "evidence": "data/b10_env.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-133",
+  "levels": "I",
+  "outcome": "Fail",
+  "checked": "Works: radius 20 m, idle 5 min, lockout, bounds, all within 60 s; esri-hybrid after restart; 4 invalid environment values stop the start and are named. Fails: see findings [23 checks, 5 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "evidence/TC-133-invalid-repeats.json",
+  "finding": "API-01, API-03"
+ },
+ {
+  "tc": "TC-134",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "All 4 variants and 2 more [6 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-135",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "locked; reset; session ended; P2 at once; old fails; own reset; must sign in again; other own session; new works; reset of inactive; inactive still refused; missing user; bad id [13 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-136",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "same person; listed; reactivate; no delete; row still there; no delete in contract [6 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-138",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "refused; count above zero [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-139",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "viewer reads notes; 1000 characters [12 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-140",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "name 101 a; field; nothing used; name 100 a; stored; notes 1001 a; notes 1000 a; name 101 ع; name 100 ع; notes 1001 ع; notes 1000 ع [20 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-141",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "47 Saudi places accepted; 62 places outside refused with 422 OUTSIDE_KINGDOM and no number used (all neighbours, border towns on both sides, Tiran, Sanafir, open sea); tolerance measured at 6 borders: 0.97 to 1.14 km [181 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "evidence/TC-141-points.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-142",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "The same places by PATCH, previous location kept, and 895 random points compared with Natural Earth [1066 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "evidence/TC-141-points.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-143",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "name 101 a; unchanged; name 100 a; notes 1001 a; notes 1000 a; name 101 ع; name 100 ع; notes 1001 ع; notes 1000 ع [12 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-144",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "never on any page; by q; by categoryId+q; by status+q [5 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ }
+]

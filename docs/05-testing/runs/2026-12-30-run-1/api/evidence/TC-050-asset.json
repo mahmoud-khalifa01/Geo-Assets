@@ -1,0 +1,27 @@
+{
+ "request": "GET /api/v1/assets/{id}",
+ "status": 200,
+ "body": {
+  "id": "dd295b14-19c2-4fce-bc40-d16cff286190",
+  "number": "GA-00000645",
+  "name": "png",
+  "category": {
+   "id": "199f4724-9404-4177-b0f1-bd7115d06fd0",
+   "nameAr": "أعمدة الإنارة",
+   "nameEn": "Light poles",
+   "state": "active"
+  },
+  "status": "good",
+  "location": {
+   "lat": 24.7,
+   "lng": 46.7
+  },
+  "notes": null,
+  "hasImage": true,
+  "registeredAt": "2026-12-30T01:34:57.989Z",
+  "version": 1,
+  "createdAt": "2026-12-30T01:34:57.989Z",
+  "updatedAt": "2026-12-30T01:34:57.989Z"
+ },
+ "note": "SCR-006 also asks for created by and updated by"
+}

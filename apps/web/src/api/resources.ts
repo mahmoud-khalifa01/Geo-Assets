@@ -54,9 +54,12 @@ export const ASSETS_KEY = ['assets'] as const;
 export const assetQuery = (id: Id) =>
   queryOptions({ queryKey: [...ASSETS_KEY, 'one', id], ...read<AssetDto>(`/assets/${id}`) });
 
+/** Sorted by the server in the language of the user. */
+export const ASSET_LIST_KEY = [...ASSETS_KEY, 'list'] as const;
+
 export const assetListQuery = (search: string) =>
   queryOptions({
-    queryKey: [...ASSETS_KEY, 'list', search],
+    queryKey: [...ASSET_LIST_KEY, search],
     ...read<AssetPageDto>(`/assets?${search}`),
   });
 
@@ -83,6 +86,9 @@ export const nearbyQuery = (values: {
   const search = toSearch({ ...values, lat: String(values.lat), lng: String(values.lng) });
   return queryOptions({
     queryKey: [...ASSETS_KEY, 'nearby', search],
+    // Saving waits for it, so without a connection it has to fail at once.
+    networkMode: 'always',
+    retry: false,
     ...read<NearbyResultDto>(`/assets/nearby?${search}`),
   });
 };

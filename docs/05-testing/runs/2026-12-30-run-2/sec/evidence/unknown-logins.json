@@ -1,0 +1,187 @@
+{
+ "parallel known": [
+  {
+   "401": 4,
+   "423": 6
+  },
+  {
+   "423": 6,
+   "401": 4
+  },
+  {
+   "401": 4,
+   "423": 6
+  },
+  {
+   "401": 4,
+   "423": 6
+  },
+  {
+   "401": 4,
+   "423": 6
+  }
+ ],
+ "parallel unknown": [
+  {
+   "401": 4,
+   "423": 6,
+   "stored": "10|t"
+  },
+  {
+   "423": 6,
+   "401": 4,
+   "stored": "10|t"
+  },
+  {
+   "401": 4,
+   "423": 6,
+   "stored": "10|t"
+  },
+  {
+   "401": 4,
+   "423": 6,
+   "stored": "10|t"
+  },
+  {
+   "401": 4,
+   "423": 6,
+   "stored": "10|t"
+  }
+ ],
+ "mixed": [
+  {
+   "right": [
+    423,
+    423
+   ],
+   "wrong": [
+    423,
+    423,
+    423,
+    423,
+    423,
+    423
+   ],
+   "same shape": true
+  },
+  {
+   "right": [
+    423,
+    423
+   ],
+   "wrong": [
+    423,
+    423,
+    423,
+    423,
+    423,
+    423
+   ],
+   "same shape": true
+  },
+  {
+   "right": [
+    423,
+    423
+   ],
+   "wrong": [
+    423,
+    423,
+    423,
+    423,
+    423,
+    423
+   ],
+   "same shape": true
+  },
+  {
+   "right": [
+    423,
+    423
+   ],
+   "wrong": [
+    423,
+    423,
+    423,
+    423,
+    423,
+    423
+   ],
+   "same shape": true
+  },
+  {
+   "right": [
+    200,
+    423
+   ],
+   "wrong": [
+    401,
+    401,
+    401,
+    401,
+    423,
+    423
+   ],
+   "same shape": true
+  }
+ ],
+ "locked timing ms": [
+  {
+   "known": 1.53,
+   "unknown": 1.92,
+   "quartiles": {
+    "known": [
+     1.38,
+     1.53,
+     1.73
+    ],
+    "unknown": [
+     1.71,
+     1.92,
+     2.1
+    ]
+   },
+   "difference_percent": 25.5
+  },
+  {
+   "known": 1.46,
+   "unknown": 1.8,
+   "quartiles": {
+    "known": [
+     1.31,
+     1.46,
+     1.58
+    ],
+    "unknown": [
+     1.58,
+     1.8,
+     2.0
+    ]
+   },
+   "difference_percent": 22.9
+  },
+  {
+   "known": 1.36,
+   "unknown": 1.6,
+   "quartiles": {
+    "known": [
+     1.2,
+     1.36,
+     1.64
+    ],
+    "unknown": [
+     1.41,
+     1.6,
+     1.86
+    ]
+   },
+   "difference_percent": 17.5
+  }
+ ],
+ "after the owner signed in": [
+  401,
+  423
+ ],
+ "bytes per row": 241,
+ "MB for one address, 10 a minute for 30 days": 104
+}

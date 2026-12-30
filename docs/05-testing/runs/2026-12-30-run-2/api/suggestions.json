@@ -1,0 +1,18 @@
+[
+ {
+  "id": "S-101",
+  "text": "A cut JPEG is accepted when an end marker follows the cut (a second whole picture, or data that ends with FF D9). Such files are artificial; plain cut files, also with an embedded preview, are refused."
+ },
+ {
+  "id": "S-102",
+  "text": "A JSON body above 6 MB gets the code IMAGE_TOO_LARGE on every address, because the proxy answers; between 64 KB and 6 MB the code is PAYLOAD_TOO_LARGE."
+ },
+ {
+  "id": "S-103",
+  "text": "A JSON body above 64 KB got a 502 page instead of 413 in 4 of about 500 requests through the proxy. No browser page sends such a body; 100 photos of 5.3 MB all got 413."
+ },
+ {
+  "id": "S-104",
+  "text": "The contract could list 413 and 415 for POST /auth/logout, DELETE /assets/{id} and DELETE /categories/{id}, which answer so when a body is sent."
+ }
+]

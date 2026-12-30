@@ -22,6 +22,7 @@ import {
   Limits,
   type AssetDto,
   type AssetStatusType,
+  type MessageKey,
   type NearbyResultDto,
 } from '@geo-assets/shared';
 import { ApiError, isUnauthenticated } from '../../api/client';
@@ -49,6 +50,7 @@ import {
   initialValues,
   isChanged,
   needsNearbyCheck,
+  isCompletePhoto,
   photoError,
   serverErrors,
   toPatch,
@@ -63,6 +65,14 @@ import { PhotoField } from './PhotoField';
 
 const STATUSES = [AssetStatus.good, AssetStatus.needsMaintenance, AssetStatus.outOfService];
 const NEARBY_DELAY_MS = 400;
+const FIELD_LABELS: Record<AssetField, MessageKey> = {
+  location: 'common.location',
+  name: 'common.name',
+  categoryId: 'common.category',
+  status: 'common.status',
+  photo: 'asset.photo',
+  notes: 'common.notes',
+};
 
 function useDebounced<T>(value: T, delay: number): T {
   const [settled, setSettled] = useState(value);
@@ -93,10 +103,18 @@ function AssetForm({ asset: loaded, onReload }: AssetFormProps) {
   const [values, setValues] = useState<AssetValues>(() => draft?.values ?? initialValues(loaded));
   const [errors, setErrors] = useState<AssetErrors>({});
   const [failure, setFailure] = useState<unknown>(null);
+  /** After a save with invalid fields: they are also listed above the form. */
+  const [refused, setRefused] = useState(false);
   const [saving, setSaving] = useState(false);
   const [warning, setWarning] = useState<NearbyResultDto | null>(null);
 
   const form = useRef<HTMLFormElement>(null);
+  const failureAlert = useRef<HTMLDivElement>(null);
+  // Save is at the end of a long form and the message at its top: bring the user to it.
+  useEffect(() => {
+    if (failure !== null) failureAlert.current?.focus();
+  }, [failure]);
+
   const latest = useRef({ values, asset });
   const finished = useRef(false);
   useEffect(() => {
@@ -158,12 +176,23 @@ function AssetForm({ asset: loaded, onReload }: AssetFormProps) {
       setErrors((current) => ({ ...current, location: 'location.outside' }));
     }
   };
+  const pickPhoto = async (file: File) => {
+    const refuse = (error: MessageKey) => setErrors((current) => ({ ...current, photo: error }));
+    const obvious = photoError(file);
+    if (obvious) return refuse(obvious);
+    // Taken at once, so that saving before the file has been read does not lose it.
+    change({ photo: file, removeImage: false });
+    if (await isCompletePhoto(file)) return;
+    setValues((current) => (current.photo === file ? { ...current, photo: null } : current));
+    refuse('image.invalid');
+  };
   const { locate, pending: locating } = useLocate(({ lat, lng }) =>
     place({ lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6 })
   );
 
   const showErrors = (found: AssetErrors) => {
     setErrors(found);
+    setRefused(true);
     const first = FIELD_ORDER.find((field) => found[field]);
     form.current
       ?.querySelector<HTMLElement>(`[data-field=${first}] :is(input, textarea, button, [tabindex])`)
@@ -227,10 +256,13 @@ function AssetForm({ asset: loaded, onReload }: AssetFormProps) {
       return;
     }
     setErrors({});
+    setRefused(false);
     if (wantsNearby) {
       setSaving(true);
       try {
-        const result = await client.fetchQuery(nearbyFor(values.location));
+        // Never from the cache: someone may have registered the same asset a moment ago, or an
+        // earlier attempt went through although its answer was lost.
+        const result = await client.fetchQuery({ ...nearbyFor(values.location), staleTime: 0 });
         if (result.count > 0) {
           setSaving(false);
           setWarning(result);
@@ -255,6 +287,7 @@ function AssetForm({ asset: loaded, onReload }: AssetFormProps) {
     void navigate(asset ? `/assets/${asset.id}` : '/assets', { replace: true });
   };
 
+  const invalid = FIELD_ORDER.filter((field) => errors[field]);
   const message = (field: AssetField) => errors[field] && t(errors[field]);
   const isConflict =
     failure instanceof ApiError && failure.code === ErrorCode.ASSET_VERSION_CONFLICT;
@@ -275,28 +308,41 @@ function AssetForm({ asset: loaded, onReload }: AssetFormProps) {
           actions={<InlineAlertAction onClick={discard}>{t('form.discard')}</InlineAlertAction>}
         />
       )}
-      {failure !== null && (
+      {refused && invalid.length > 0 && (
         <InlineAlert
           type="destructive"
-          live="assertive"
           icon={<CircleAlert aria-hidden="true" />}
-          title={
-            isConflict ? t('asset.conflict') : isGone ? t('asset.gone') : errorText(t, failure)
-          }
-          actions={
-            isConflict &&
-            onReload && (
-              <InlineAlertAction
-                onClick={() => {
-                  finished.current = true;
-                  onReload();
-                }}
-              >
-                {t('asset.reload')}
-              </InlineAlertAction>
-            )
-          }
+          title={t('form.errors_summary', {
+            fields: invalid
+              .map((field) => t(FIELD_LABELS[field]))
+              .join(locale === 'ar' ? '، ' : ', '),
+          })}
         />
+      )}
+      {failure !== null && (
+        <div ref={failureAlert} tabIndex={-1} className="ga-alert">
+          <InlineAlert
+            type="destructive"
+            live="assertive"
+            icon={<CircleAlert aria-hidden="true" />}
+            title={
+              isConflict ? t('asset.conflict') : isGone ? t('asset.gone') : errorText(t, failure)
+            }
+            actions={
+              isConflict &&
+              onReload && (
+                <InlineAlertAction
+                  onClick={() => {
+                    finished.current = true;
+                    onReload();
+                  }}
+                >
+                  {t('asset.reload')}
+                </InlineAlertAction>
+              )
+            }
+          />
+        </div>
       )}
       {categories.isError && !categories.data && (
         <LoadError error={categories.error} onRetry={() => void categories.refetch()} />
@@ -310,6 +356,7 @@ function AssetForm({ asset: loaded, onReload }: AssetFormProps) {
         <section className="ga-asset-form__location ga-panel" data-field="location">
           <h2>{t('common.location')} *</h2>
           <p className="ga-muted">{t('location.hint')}</p>
+          <p className="ga-muted ga-desktop-only">{t('location.keyboard_hint')}</p>
           <div className="ga-picker" tabIndex={-1}>
             <LocationPicker
               value={values.location}
@@ -437,11 +484,7 @@ function AssetForm({ asset: loaded, onReload }: AssetFormProps) {
               photo={values.photo}
               removed={values.removeImage}
               error={message('photo')}
-              onPick={(file) => {
-                const error = photoError(file);
-                if (error) setErrors((current) => ({ ...current, photo: error }));
-                else change({ photo: file, removeImage: false });
-              }}
+              onPick={(file) => void pickPhoto(file)}
               onRemove={() => change({ photo: null, removeImage: asset?.hasImage ?? false })}
             />
           </div>
@@ -475,10 +518,7 @@ function AssetForm({ asset: loaded, onReload }: AssetFormProps) {
           result={warning}
           category={category}
           onContinue={() => void save()}
-          onAdjust={() => {
-            setWarning(null);
-            form.current?.querySelector<HTMLElement>('.maplibregl-canvas')?.focus();
-          }}
+          onAdjust={() => setWarning(null)}
         />
       )}
     </div>

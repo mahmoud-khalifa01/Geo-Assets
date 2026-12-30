@@ -8,9 +8,6 @@ const count = z.number().int().positive();
 /** Upper limits match the column sizes and checks in migrations/0001_schema.sql. */
 const settingsSchema = z.strictObject({
   nearby_radius_m: z.number().min(1),
-  name_max_length: count.max(100),
-  notes_max_length: count.max(1000),
-  image_max_bytes: count.max(5_242_880),
   session_idle_minutes: count,
   session_absolute_minutes: count,
   lock_after_failures: count,
@@ -39,9 +36,6 @@ function parseSettings(rows: { key: string; value: unknown }[]) {
   const s = parsed.data;
   return {
     nearbyRadiusMeters: s.nearby_radius_m,
-    nameMaxLength: s.name_max_length,
-    notesMaxLength: s.notes_max_length,
-    imageMaxBytes: s.image_max_bytes,
     sessionIdleMinutes: s.session_idle_minutes,
     sessionAbsoluteMinutes: s.session_absolute_minutes,
     lockAfterFailures: s.lock_after_failures,
@@ -55,13 +49,18 @@ function parseSettings(rows: { key: string; value: unknown }[]) {
 
 export type Settings = Readonly<ReturnType<typeof parseSettings>>;
 
-/** Reads the `settings` table and caches it for 60 s, so changes apply without a restart. */
+/**
+ * Reads the `settings` table and caches it for 60 s, so changes apply without a restart. A wrong
+ * value must not stop a running system: it is reported and the last valid settings stay in use.
+ */
 export class SettingsStore {
   private cached?: { value: Promise<Settings>; expiresAt: number };
+  private lastValid?: Settings;
 
   constructor(
     private readonly db: Db,
-    private readonly now: () => number = Date.now
+    private readonly now: () => number = Date.now,
+    private readonly onError: (error: unknown) => void = () => undefined
   ) {}
 
   get(): Promise<Settings> {
@@ -78,6 +77,13 @@ export class SettingsStore {
   }
 
   private async load(): Promise<Settings> {
-    return parseSettings(await this.db.selectFrom('settings').select(['key', 'value']).execute());
+    try {
+      const rows = await this.db.selectFrom('settings').select(['key', 'value']).execute();
+      this.lastValid = parseSettings(rows);
+    } catch (error) {
+      if (!this.lastValid) throw error;
+      this.onError(error);
+    }
+    return this.lastValid;
   }
 }

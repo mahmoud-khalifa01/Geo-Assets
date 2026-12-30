@@ -1,10 +1,10 @@
 # Traceability Matrix (Live)
 
-Last updated: 2026-12-30 (Implementation in progress: all 32 tasks implemented; TASK-032 still needs the usability test and physical phones; pending human review; no TR rows recorded).
+Last updated: 2026-12-30 (Implementation approved; Testing: [run 2](../05-testing/report.md) recorded).
 
 Sources: [requirements/brief digest](../01-analysis/01-brief-digest.md) (BR-001…BR-024), [features/rules/ACs](../01-analysis/03-features.md), [NFRs](../01-analysis/04-nfr.md), [screens](../02-design/02-screens.md), [tasks](../03-technical-planning/tasks/README.md), [Quality Matrix](../03-technical-planning/quality-matrix.md). Live test results/bugs/fixes/retests/release links are in [ledger.md](ledger.md).
 
-**State legend:** `Planned` = specified, not implemented; `Stale` = upstream changed, needs re-approval; `Dropped` = removed, excluded from active counts; `TR pending` = no test result recorded yet. **No TR rows exist yet**, so no test is claimed passed.
+**State legend:** `Planned` = specified, not implemented; `Stale` = upstream changed, needs re-approval; `Dropped` = removed, excluded from active counts; `TR pending` = no test result recorded yet. Counts come from the last TR row of each case in the ledger.
 
 **Active inventory check:** 24 BR · 18 FEAT (`FEAT-001…007`, `009…019`) · 28 RULE · 121 AC · 20 NFR · 12 SCR (`001`, `003…009`, `011…014`) · 32 TASK · 24 OpenAPI operations · 141 active TC (`001…046`, `050…113`, `134…144`). **Dropped:** FEAT-008, RULE-006/012/028, SCR-002/SCR-010, TC-047/048/049.
 
@@ -12,30 +12,30 @@ Sources: [requirements/brief digest](../01-analysis/01-brief-digest.md) (BR-001�
 
 | BR | FEAT / NFR | SCR | Primary TASKs | Planned TC coverage | Result / state |
 |----|-----------|-----|---------------|---------------------|----------------|
-| BR-001 | FEAT-001, FEAT-002, FEAT-003 | SCR-001, 003, 004, 005, 012, 013, 014 | 002, 004, 005, 006, 015, 017, 018, 019, 021, 028, 029, 031 | TC-001…018, 134…136 | TR pending; tasks In progress |
-| BR-002 | FEAT-002, FEAT-003, FEAT-004, FEAT-016 | SCR-003, 004, 005, 011, 012, 013, 014 | 002, 005, 006, 007, 015, 017, 018, 019, 021, 027, 028, 029 | TC-007…025, 091…097, 135…136 | TR pending; tasks In progress |
-| BR-003 | FEAT-002, FEAT-009, FEAT-014, FEAT-015 | SCR-003, 004, 005, 006, 012, 014 | 005, 006, 008, 009, 010, 012, 013, 015, 017, 018, 019, 020, 021, 022, 026, 028, 029 | TC-007…012, 044, 050…053, 080…090, 139, 144 | TR pending; tasks In progress |
-| BR-004 | FEAT-005, FEAT-006, FEAT-015 | SCR-005, 006, 007, 008 | 002, 005, 007, 008, 009, 010, 012, 014, 017, 020, 021, 022, 023, 024, 025 | TC-026…041, 086…090, 140…144 | TR pending; tasks In progress |
-| BR-005 | FEAT-005, FEAT-006, FEAT-009, FEAT-015 | SCR-005, 006, 007, 008 | 002, 005, 007, 008, 009, 010, 012, 014, 017, 020, 021, 022, 023, 024, 025, 026 | TC-026…041, 044, 050…053, 086…090, 139…144 | TR pending; tasks In progress |
-| BR-006 | FEAT-005, FEAT-006, FEAT-016 | SCR-006, 007, 008, 013 | 002, 007, 008, 009, 010, 012, 014, 015, 017, 023, 024, 025, 029 | TC-026…041, 091…097, 140…143 | TR pending; tasks In progress |
-| BR-007 | FEAT-005, FEAT-006, FEAT-007 | SCR-003, 006, 007, 008, 009 | 002, 005, 007, 008, 009, 010, 011, 012, 013, 014, 015, 017, 022, 023, 024, 025, 026, 027, 029 | TC-026…046, 137…143 | TR pending; tasks In progress |
-| BR-008 | FEAT-004 | SCR-011 | 002, 007, 027 | TC-019…025 | TR pending; tasks In progress |
-| BR-009 | FEAT-005, FEAT-012 | SCR-007, 008 | 002, 007, 008, 009, 012, 014, 016, 023, 024, 025 | TC-026…033, 065…071, 140…141 | TR pending; tasks In progress |
-| BR-010 | FEAT-010, NFR-PERF-001 | SCR-004 | 013, 016, 019, 020, 032 | TC-054…060, 115 | TR pending; tasks In progress |
-| BR-011 | FEAT-010 | SCR-004 | 013, 016, 019, 020 | TC-054…060 | TR pending; tasks In progress |
-| BR-012 | FEAT-011 | SCR-004 | 019 | TC-061…064 | TR pending; tasks In progress |
-| BR-013 | FEAT-014, NFR-PERF-002 | SCR-004, 005 | 012, 013, 019, 020, 021, 032 | TC-080…085, 116 | TR pending; tasks In progress |
-| BR-014 | FEAT-013, NFR-PERF-003 | SCR-007, 008 | 014, 024, 025, 030, 032 | TC-072…079, 117 | TR pending; tasks In progress |
-| BR-015 | FEAT-016, NFR-PERF-004 | SCR-013 | 015, 029, 032 | TC-091…097, 118 | TR pending; tasks In progress |
-| BR-016 | FEAT-016 | SCR-013 | 015, 029 | TC-091…097 | TR pending; tasks In progress |
-| BR-017 | FEAT-016 | SCR-013 | 015, 029 | TC-091…097 | TR pending; tasks In progress |
-| BR-018 | FEAT-018, NFR-COMP-001 | SCR-003, 004, 007 | 001, 017, 019, 023, 024, 032 | TC-104…108, 130 | TR pending; tasks In progress |
-| BR-019 | FEAT-017, NFR-I18N-001 | SCR-001, 003, 006, 007 | 001, 004, 017, 018, 022, 024, 027, 028, 032 | TC-098…103, 127 | TR pending; tasks In progress |
-| BR-020 | FEAT-018, NFR-COMP-001 | SCR-003, 004, 007 | 017, 019, 023, 024, 032 | TC-104…108, 130 | TR pending; tasks In progress |
-| BR-021 | FEAT-012, FEAT-017, NFR-HOST-001 | SCR-001, 003, 006, 007 | 004, 016, 017, 018, 022, 023, 024, 025, 028, 030, 031, 032 | TC-065…071, 098…103, 131, 133 | TR pending; tasks In progress |
-| BR-022 | FEAT-019, NFR-CAP-001, NFR-PERF-001..004 | — (tooling/NFR; UI support via SCR-004/005/013) | 002, 012, 013, 014, 015, 019, 020, 021, 029, 030, 032 | TC-109…118 | TR pending; tasks In progress |
-| BR-023 | FEAT-018, NFR-USA-001, NFR-USA-002 | SCR-003, 004, 005, 006, 007, 008, 009, 013 | 017, 019, 020, 021, 022, 023, 024, 025, 026, 028, 029, 032 | TC-104…108, 128…129 | TR pending; tasks In progress |
-| BR-024 | FEAT-001, FEAT-002, FEAT-003, FEAT-007, NFR-SEC-001..008 | SCR-001, 003, 004, 006, 009, 012, 014 | 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 017, 018, 022, 026, 028, 030, 031, 032 | TC-001…018, 042…046, 119…126, 134…138 | TR pending; tasks In progress |
+| BR-001 | FEAT-001, FEAT-002, FEAT-003 | SCR-001, 003, 004, 005, 012, 013, 014 | 002, 004, 005, 006, 015, 017, 018, 019, 021, 028, 029, 031 | TC-001…018, 134…136 | After run 2: 21 Pass, 0 Fail, 0 Blocked |
+| BR-002 | FEAT-002, FEAT-003, FEAT-004, FEAT-016 | SCR-003, 004, 005, 011, 012, 013, 014 | 002, 005, 006, 007, 015, 017, 018, 019, 021, 027, 028, 029 | TC-007…025, 091…097, 135…136 | After run 2: 28 Pass, 0 Fail, 0 Blocked |
+| BR-003 | FEAT-002, FEAT-009, FEAT-014, FEAT-015 | SCR-003, 004, 005, 006, 012, 014 | 005, 006, 008, 009, 010, 012, 013, 015, 017, 018, 019, 020, 021, 022, 026, 028, 029 | TC-007…012, 044, 050…053, 080…090, 139, 144 | After run 2: 24 Pass, 0 Fail, 0 Blocked |
+| BR-004 | FEAT-005, FEAT-006, FEAT-015 | SCR-005, 006, 007, 008 | 002, 005, 007, 008, 009, 010, 012, 014, 017, 020, 021, 022, 023, 024, 025 | TC-026…041, 086…090, 140…144 | After run 2: 25 Pass, 0 Fail, 1 Blocked |
+| BR-005 | FEAT-005, FEAT-006, FEAT-009, FEAT-015 | SCR-005, 006, 007, 008 | 002, 005, 007, 008, 009, 010, 012, 014, 017, 020, 021, 022, 023, 024, 025, 026 | TC-026…041, 044, 050…053, 086…090, 139…144 | After run 2: 31 Pass, 0 Fail, 1 Blocked |
+| BR-006 | FEAT-005, FEAT-006, FEAT-016 | SCR-006, 007, 008, 013 | 002, 007, 008, 009, 010, 012, 014, 015, 017, 023, 024, 025, 029 | TC-026…041, 091…097, 140…143 | After run 2: 26 Pass, 0 Fail, 1 Blocked |
+| BR-007 | FEAT-005, FEAT-006, FEAT-007 | SCR-003, 006, 007, 008, 009 | 002, 005, 007, 008, 009, 010, 011, 012, 013, 014, 015, 017, 022, 023, 024, 025, 026, 027, 029 | TC-026…046, 137…143 | After run 2: 27 Pass, 0 Fail, 1 Blocked |
+| BR-008 | FEAT-004 | SCR-011 | 002, 007, 027 | TC-019…025 | After run 2: 7 Pass, 0 Fail, 0 Blocked |
+| BR-009 | FEAT-005, FEAT-012 | SCR-007, 008 | 002, 007, 008, 009, 012, 014, 016, 023, 024, 025 | TC-026…033, 065…071, 140…141 | After run 2: 15 Pass, 0 Fail, 2 Blocked |
+| BR-010 | FEAT-010, NFR-PERF-001 | SCR-004 | 013, 016, 019, 020, 032 | TC-054…060, 115 | After run 2: 7 Pass, 0 Fail, 1 Blocked |
+| BR-011 | FEAT-010 | SCR-004 | 013, 016, 019, 020 | TC-054…060 | After run 2: 6 Pass, 0 Fail, 1 Blocked |
+| BR-012 | FEAT-011 | SCR-004 | 019 | TC-061…064 | After run 2: 4 Pass, 0 Fail, 0 Blocked |
+| BR-013 | FEAT-014, NFR-PERF-002 | SCR-004, 005 | 012, 013, 019, 020, 021, 032 | TC-080…085, 116 | After run 2: 7 Pass, 0 Fail, 0 Blocked |
+| BR-014 | FEAT-013, NFR-PERF-003 | SCR-007, 008 | 014, 024, 025, 030, 032 | TC-072…079, 117 | After run 2: 9 Pass, 0 Fail, 0 Blocked |
+| BR-015 | FEAT-016, NFR-PERF-004 | SCR-013 | 015, 029, 032 | TC-091…097, 118 | After run 2: 8 Pass, 0 Fail, 0 Blocked |
+| BR-016 | FEAT-016 | SCR-013 | 015, 029 | TC-091…097 | After run 2: 7 Pass, 0 Fail, 0 Blocked |
+| BR-017 | FEAT-016 | SCR-013 | 015, 029 | TC-091…097 | After run 2: 7 Pass, 0 Fail, 0 Blocked |
+| BR-018 | FEAT-018, NFR-COMP-001 | SCR-003, 004, 007 | 001, 017, 019, 023, 024, 032 | TC-104…108, 130 | After run 2: 3 Pass, 0 Fail, 3 Blocked |
+| BR-019 | FEAT-017, NFR-I18N-001 | SCR-001, 003, 006, 007 | 001, 004, 017, 018, 022, 024, 027, 028, 032 | TC-098…103, 127 | After run 2: 7 Pass, 0 Fail, 0 Blocked |
+| BR-020 | FEAT-018, NFR-COMP-001 | SCR-003, 004, 007 | 017, 019, 023, 024, 032 | TC-104…108, 130 | After run 2: 3 Pass, 0 Fail, 3 Blocked |
+| BR-021 | FEAT-012, FEAT-017, NFR-HOST-001 | SCR-001, 003, 006, 007 | 004, 016, 017, 018, 022, 023, 024, 025, 028, 030, 031, 032 | TC-065…071, 098…103, 131, 133 | After run 2: 14 Pass, 0 Fail, 1 Blocked |
+| BR-022 | FEAT-019, NFR-CAP-001, NFR-PERF-001..004 | — (tooling/NFR; UI support via SCR-004/005/013) | 002, 012, 013, 014, 015, 019, 020, 021, 029, 030, 032 | TC-109…118 | After run 2: 10 Pass, 0 Fail, 0 Blocked |
+| BR-023 | FEAT-018, NFR-USA-001, NFR-USA-002 | SCR-003, 004, 005, 006, 007, 008, 009, 013 | 017, 019, 020, 021, 022, 023, 024, 025, 026, 028, 029, 032 | TC-104…108, 128…129 | After run 2: 4 Pass, 0 Fail, 3 Blocked |
+| BR-024 | FEAT-001, FEAT-002, FEAT-003, FEAT-007, NFR-SEC-001..008 | SCR-001, 003, 004, 006, 009, 012, 014 | 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 017, 018, 022, 026, 028, 030, 031, 032 | TC-001…018, 042…046, 119…126, 134…138 | After run 2: 34 Pass, 0 Fail, 2 Blocked |
 
 **Coverage check:** all 24 BRs are covered by ≥1 active FEAT or NFR; all 18 active FEATs trace to ≥1 BR; all 20 NFRs are listed in §4; dropped FEAT-008 is excluded. TASK-032 provides cross-cutting verification for NFR evidence without replacing the planned implementing tasks.
 
@@ -86,26 +86,26 @@ Sources: [requirements/brief digest](../01-analysis/01-brief-digest.md) (BR-001�
 
 | NFR | Source | TASKs | TC | Result / state |
 |-----|--------|-------|----|----------------|
-| NFR-CAP-001 | BR-022, Q-028, Q-032 | 030, 032 | TC-114 | TR pending; tasks In progress |
-| NFR-PERF-001 | BR-010, BR-022, Q-028 | 013, 019, 032 | TC-115 | TR pending; tasks In progress |
-| NFR-PERF-002 | BR-013, BR-022, Q-028 | 012, 020, 032 | TC-116 | TR pending; tasks In progress |
-| NFR-PERF-003 | BR-014, Q-011 | 014, 032 | TC-117 | TR pending; tasks In progress |
-| NFR-PERF-004 | BR-015…017, Q-028 | 015, 029, 032 | TC-118 | TR pending; tasks In progress |
-| NFR-SEC-001 | BR-024 | 031, 032 | TC-119 | TR pending; tasks In progress |
-| NFR-SEC-002 | BR-024, Q-016, A-12 (resolved) | 004, 006, 032 | TC-120 | TR pending; tasks In progress |
-| NFR-SEC-003 | BR-024 | 005, 032 | TC-121 | TR pending; tasks In progress |
-| NFR-SEC-004 | BR-024, A-12 (resolved) | 004, 005, 006, 032 | TC-122 | TR pending; tasks In progress |
-| NFR-SEC-005 | BR-024, Q-024 | 008, 032 | TC-123 | TR pending; tasks In progress |
-| NFR-SEC-006 | BR-024 | 003, 032 | TC-124 | TR pending; tasks In progress |
-| NFR-SEC-007 | Q-019 | 003, 004, 006, 009, 010, 011, 032 | TC-125 | TR pending; tasks In progress |
-| NFR-SEC-008 | BR-024, Q-015 | 002, 030, 031, 032 | TC-126 | TR pending; tasks In progress |
-| NFR-I18N-001 | BR-019, Q-020, A-06 (resolved) | 001, 017, 027, 029, 032 | TC-127 | TR pending; tasks In progress |
-| NFR-USA-001 | BR-023 | 024, 032 | TC-128 | TR pending; tasks In progress |
-| NFR-USA-002 | BR-023, BR-020 | 017, 024, 032 | TC-129 | TR pending; tasks In progress |
-| NFR-COMP-001 | BR-018, BR-020, Q-029 | 032 | TC-130 | TR pending; tasks In progress |
-| NFR-HOST-001 | BR-021, BR-024, Q-015 | 016, 030, 031, 032 | TC-131 | TR pending; tasks In progress |
-| NFR-AVAIL-001 | Q-031 (no BR source in analysis) | 031 | TC-132 | TR pending; tasks In progress |
-| NFR-MAINT-001 | Q-011, A-09, A-12 (resolved) | 002, 003, 004, 014, 016, 031 | TC-133 | TR pending; tasks In progress |
+| NFR-CAP-001 | BR-022, Q-028, Q-032 | 030, 032 | TC-114 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-PERF-001 | BR-010, BR-022, Q-028 | 013, 019, 032 | TC-115 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-PERF-002 | BR-013, BR-022, Q-028 | 012, 020, 032 | TC-116 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-PERF-003 | BR-014, Q-011 | 014, 032 | TC-117 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-PERF-004 | BR-015…017, Q-028 | 015, 029, 032 | TC-118 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-SEC-001 | BR-024 | 031, 032 | TC-119 | After run 2: 0 Pass, 0 Fail, 1 Blocked |
+| NFR-SEC-002 | BR-024, Q-016, A-12 (resolved) | 004, 006, 032 | TC-120 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-SEC-003 | BR-024 | 005, 032 | TC-121 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-SEC-004 | BR-024, A-12 (resolved) | 004, 005, 006, 032 | TC-122 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-SEC-005 | BR-024, Q-024 | 008, 032 | TC-123 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-SEC-006 | BR-024 | 003, 032 | TC-124 | After run 2: 0 Pass, 0 Fail, 1 Blocked |
+| NFR-SEC-007 | Q-019 | 003, 004, 006, 009, 010, 011, 032 | TC-125 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-SEC-008 | BR-024, Q-015 | 002, 030, 031, 032 | TC-126 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-I18N-001 | BR-019, Q-020, A-06 (resolved) | 001, 017, 027, 029, 032 | TC-127 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-USA-001 | BR-023 | 024, 032 | TC-128 | After run 2: 0 Pass, 0 Fail, 1 Blocked |
+| NFR-USA-002 | BR-023, BR-020 | 017, 024, 032 | TC-129 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-COMP-001 | BR-018, BR-020, Q-029 | 032 | TC-130 | After run 2: 0 Pass, 0 Fail, 1 Blocked |
+| NFR-HOST-001 | BR-021, BR-024, Q-015 | 016, 030, 031, 032 | TC-131 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
+| NFR-AVAIL-001 | Q-031 (no BR source in analysis) | 031 | TC-132 | After run 2: 0 Pass, 0 Fail, 1 Blocked |
+| NFR-MAINT-001 | Q-011, A-09, A-12 (resolved) | 002, 003, 004, 014, 016, 031 | TC-133 | After run 2: 1 Pass, 0 Fail, 0 Blocked |
 
 ## 5. Reverse check: TASK → features/NFRs
 

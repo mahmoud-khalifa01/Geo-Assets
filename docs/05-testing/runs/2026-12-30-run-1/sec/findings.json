@@ -1,0 +1,136 @@
+[
+ {
+  "id": "SEC-01",
+  "tc": "TC-119",
+  "title": "The app is also served at /index.html without Content-Security-Policy, frame protection and Referrer-Policy",
+  "severity": "Minor",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N 4.3",
+  "spec_ref": "NFR-SEC-001; ASVS 14.4.3, 14.4.6, 14.4.7",
+  "steps": [
+   "Request / and /index.html and compare the headers",
+   "Show both inside a frame on a page of another origin",
+   "Add an inline script to both pages"
+  ],
+  "expected": "Every address that delivers the app has the same policy",
+  "actual": "/index.html has only HSTS and nosniff. Another origin can frame it: signed in from the same site, the sign-in page from any site. Inline scripts run there. The app then works under any address without the policy",
+  "impact": "The second line of defence against script injection and click deception can be avoided with a link. No script injection was found, so it is not directly exploitable",
+  "fix": "In deploy/nginx.conf.template send /index.html through @app (for example an exact location for it), or set the headers at server level",
+  "repeats": "3/3",
+  "evidence": "evidence/t10-repeat.json; evidence/t07-browser.json; evidence/framed-indexhtml-cross-site.png",
+  "confidence": "High"
+ },
+ {
+  "id": "SEC-02",
+  "tc": "TC-124",
+  "title": "Open high advisory in the dependencies, five moderate ones, no written acceptance and no audit in CI",
+  "severity": "Minor",
+  "cvss": "not scored: the vulnerable code was not found to be reachable",
+  "spec_ref": "NFR-SEC-006, 04-nfr-plan.md (CI dependency audit, no high finding unresolved), TC-124",
+  "steps": [
+   "pnpm audit --prod",
+   "Search the repository for an acceptance",
+   "Read .github/workflows/ci.yml"
+  ],
+  "expected": "No open high or critical finding; moderate ones accepted in writing by the Project Owner; audit runs in CI",
+  "actual": "High: decode-uri-component 0.2.2 (GHSA-qr28-fpjm-wq7f) through minio 8.0.7. Moderate: decode-uri-component, stream-json 1.9.1 (three), i18next 23.16.8 (fixed in 26.3.4). No CI job runs an audit",
+  "impact": "By inspection minio only calls stringify of query-string and uses stream-json only for notifications, which the app does not use, so the risk today is low. The acceptance rule of the case is still not met, and new advisories would go unnoticed",
+  "fix": "Override decode-uri-component and stream-json with fixed versions if minio works with them, update i18next, record an acceptance for the rest, add pnpm audit to CI",
+  "repeats": "deterministic",
+  "evidence": "evidence/pnpm-audit-prod.json",
+  "confidence": "High"
+ },
+ {
+  "id": "SEC-03",
+  "tc": "TC-122",
+  "title": "After a restart of the API the lockout shows which usernames exist",
+  "severity": "Minor",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N 3.7",
+  "spec_ref": "FEAT-001.AC2, NFR-SEC-002, NFR-SEC-004, TC-122 (unknown username locks too)",
+  "steps": [
+   "Four failures for an existing and for an unknown name",
+   "Restart the API",
+   "One more failure for both"
+  ],
+  "expected": "Same answer for both names",
+  "actual": "Existing name 423, unknown name 401. A lock that already exists is likewise kept only for the existing name. Cause: failures of unknown names live in memory, those of accounts in the database. By reading the code, the same happens when more than 10,000 unknown names push out older ones",
+  "impact": "Usernames can be confirmed. A free host that sleeps when idle restarts often, which makes the condition common on the public demo",
+  "fix": "Keep the counters of unknown names in the database, stored as a keyed hash and with an end time",
+  "repeats": "3/3",
+  "evidence": "evidence/t10-repeat.json; evidence/lock-after-restart.json",
+  "confidence": "High"
+ },
+ {
+  "id": "SEC-04",
+  "tc": "TC-122",
+  "title": "While an account is being locked, parallel sign-ins tell a correct password from a wrong one",
+  "severity": "Minor",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N 3.7",
+  "spec_ref": "NFR-SEC-004 (5 failures lock), FEAT-001.AC2",
+  "steps": [
+   "Four failures for an account",
+   "Five sign-ins at the same time, one of them with the correct password"
+  ],
+  "expected": "Once locked, every attempt gets the same answer",
+  "actual": "Wrong ones 423, the correct one 401, in every run. Sign-in itself is refused correctly",
+  "impact": "More than five passwords can be tested before the lock takes effect, and a hit is recognisable and usable after the lock ends. The limit of 10 a minute for each address keeps this small",
+  "fix": "Return the 423 answer when the final account update finds the account locked, and limit parallel checks for one account",
+  "repeats": "3/3",
+  "evidence": "evidence/lockout-parallel.json",
+  "confidence": "High"
+ },
+ {
+  "id": "SEC-05",
+  "tc": "",
+  "title": "A prepared sign-in link leaves the user on a raw error page with a stack trace",
+  "severity": "Minor",
+  "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L 4.3",
+  "spec_ref": "ASVS 7.4.1, 5.1.5; FEAT-017 (interface in both languages)",
+  "steps": [
+   "Open /login?next=%2F..%2F%2Fevil.example%2F",
+   "Sign in"
+  ],
+  "expected": "The app opens its start page, as with the other hostile values",
+  "actual": "\"Unexpected Application Error! External navigation is not allowed\" with a stack trace and a hint for developers, English only. 3 of 15 hostile values do this: those whose resolved path starts with //. None of the 15 leads to another site. The same page would appear for any other display error, as no route has an error element",
+  "impact": "The user is signed in but thinks the system is broken; internal file names are shown",
+  "fix": "safeReturnTo: also refuse a resolved path that starts with //. Add a translated error element to the root route",
+  "repeats": "3/3 in each language",
+  "evidence": "evidence/t12-next.json; evidence/next-dotdot-ar.png; evidence/next-dotdot-en.png",
+  "confidence": "High"
+ },
+ {
+  "id": "SEC-06",
+  "tc": "TC-124",
+  "title": "The ASVS checklist states more than the system does (4 of 24 sampled rows)",
+  "severity": "Minor",
+  "cvss": "not scored",
+  "spec_ref": "TC-124 step 3; ASVS 9.1.2, 14.4.1-14.4.7, 7.4.1, 14.2.1",
+  "steps": [
+   "Check the sampled rows against the running system"
+  ],
+  "expected": "\"Yes\" only where it is met",
+  "actual": "9.1.2 \"strong ciphers\": TLS 1.2 also accepts AES128-SHA and AES256-SHA256 without forward secrecy and ECDHE-RSA-AES128-SHA. 14.4 headers: missing on /index.html (SEC-01), and HSTS lasts five minutes. 7.4.1 generic messages: true for the API, not for the web app (SEC-05). 14.2.1: names one high advisory but not the five moderate ones",
+  "impact": "A reader relies on protection that is not there. Modern browsers do choose strong ciphers",
+  "fix": "Set ssl_ciphers to ECDHE suites with GCM or ChaCha20, fix SEC-01 and SEC-05, correct the checklist",
+  "repeats": "3/3",
+  "evidence": "evidence/asvs-sample.json; evidence/tls-weak-ciphers.txt",
+  "confidence": "High"
+ },
+ {
+  "id": "SEC-07",
+  "tc": "TC-123",
+  "title": "Uploads above 6 MB get an HTML page instead of the documented error",
+  "severity": "Trivial",
+  "cvss": "0",
+  "spec_ref": "openapi.yaml, POST /uploads/images 413 (application/problem+json, IMAGE_TOO_LARGE)",
+  "steps": [
+   "Send 7 MB to POST /uploads/images"
+  ],
+  "expected": "413 problem+json with IMAGE_TOO_LARGE",
+  "actual": "413 from nginx as text/html, without a code. Between 5 and 6 MB the answer is correct",
+  "impact": "A client cannot show the right message. No security effect",
+  "fix": "error_page 413 with a small problem+json answer in the /api/ location",
+  "repeats": "3/3",
+  "evidence": "evidence/t10-repeat.json",
+  "confidence": "High"
+ }
+]

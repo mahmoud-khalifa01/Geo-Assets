@@ -73,5 +73,7 @@ export type {
 } from './schemas.js';
 export { categorySelectionError, isCategorySelectable } from './categories.js';
 export type { CategorySelection } from './categories.js';
+export { detectImageType } from './image-file.js';
+export type { ImageMime } from './image-file.js';
 export { normaliseSearchText } from './normalise.js';
 export { z };

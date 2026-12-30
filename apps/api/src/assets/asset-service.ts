@@ -36,7 +36,9 @@ export interface AssetRow {
   registeredAt: Date;
   version: number;
   createdAt: Date;
+  createdBy: string;
   updatedAt: Date;
+  updatedBy: string;
   lat: number;
   lng: number;
 }
@@ -59,6 +61,8 @@ export const DTO_COLUMNS = [
   'a.version',
   'a.created_at as createdAt',
   'a.updated_at as updatedAt',
+  sql<string>`(select name from users where id = a.created_by)`.as('createdBy'),
+  sql<string>`(select name from users where id = a.updated_by)`.as('updatedBy'),
   sql<number>`round(ST_Y(a.location::geometry)::numeric, 6)::float8`.as('lat'),
   sql<number>`round(ST_X(a.location::geometry)::numeric, 6)::float8`.as('lng'),
 ] as const;
@@ -94,7 +98,9 @@ export function toAsset(row: AssetRow): AssetDto {
     registeredAt: new Date(row.registeredAt).toISOString(),
     version: row.version,
     createdAt: new Date(row.createdAt).toISOString(),
+    createdBy: row.createdBy,
     updatedAt: new Date(row.updatedAt).toISOString(),
+    updatedBy: row.updatedBy,
   };
 }
 

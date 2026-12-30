@@ -1,0 +1,50 @@
+[
+ {
+  "id": "SQ-01",
+  "tc": "TC-141",
+  "question": "Should Saudi islands farther than 12 km from the mapped coast be accepted?",
+  "detail": "Refused with 422: Karan, Jana, Jurayd, Kurayn, Harqus and Arabiyah in the Gulf; Jabal Hassan, Marka and Jabal as Sabaya in the Red Sea. The coordinates come from the tester's general knowledge. CR-011 allows only 12 km of sea. Farasan, Dumsuk, Zufaf, Shura, Sindalah and Numan are accepted."
+ },
+ {
+  "id": "SQ-02",
+  "tc": "TC-141",
+  "question": "May sea next to a neighbour's coast be accepted?",
+  "detail": "The 12 km strip of sea also covers water closer to Kuwait, Qatar, the UAE, Yemen, Jordan, Israel or Egypt than to Saudi land, up to about 12 km from Saudi land. Foreign land is refused beyond the 1 km tolerance, except for strips along the shore narrower than about 250 m in five countries, together about 3 km2 (Natural Earth outline)."
+ },
+ {
+  "id": "SQ-03",
+  "tc": "TC-123",
+  "question": "May PNG photos be reduced to 256 colours?",
+  "detail": "A photo-like PNG (1600x1200, 3.4 MB) is stored with 256 colours at 0.5 MB, which is visible in gradients, and the upload takes 9 to 15 s on this shared machine; the proxy stops at 30 s. The specification only says \"re-encoded\". Evidence: evidence/png-uploads.json."
+ },
+ {
+  "id": "SQ-04",
+  "tc": "TC-072",
+  "question": "How can the warning show \"+2\"?",
+  "detail": "Design and TC-072 ask for \"+n more\", but the contract has only the flag `more` and a count of at most 10. The API follows the contract, so the number is unknown to the page."
+ },
+ {
+  "id": "SQ-05",
+  "tc": "TC-133",
+  "question": "Are the name, notes and image limits settings or constants?",
+  "detail": "NFR-MAINT-001 and TC-133 say settings; openapi.yaml ClientConfig and TASK-016 fix them (const 100, 1000, 5242880). See API-03."
+ },
+ {
+  "id": "SQ-06",
+  "tc": "TC-120",
+  "question": "Is an Arabic letter \"a letter\" in the password policy?",
+  "detail": "Arabic letters with a digit are refused; at least one of A-Z or a-z is needed. The policy says only \"at least one letter and one digit\"."
+ },
+ {
+  "id": "SQ-07",
+  "tc": "TC-044",
+  "question": "Should a malformed asset id answer 404 or 422?",
+  "detail": "It answers 422 VALIDATION_ERROR; the contract lists neither for this case. Archived and missing ids give an identical 404."
+ },
+ {
+  "id": "SQ-08",
+  "tc": "TC-123",
+  "question": "Should a staged photo survive a refused save?",
+  "detail": "After a 409 or 422 from the service the photo is deleted at once (the NFR plan says \"cleanup after failed save\"), while the contract says it is staged for one hour. Clients must upload again."
+ }
+]

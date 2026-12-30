@@ -1,0 +1,437 @@
+[
+ {
+  "name": "TC-002 wrong password / unknown / broken name: identical 401",
+  "ok": true,
+  "info": "['{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"INVALID_CREDENTIALS\"}', '{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"INVALID_CREDENTIALS\"}']"
+ },
+ {
+  "name": "TC-002 identical headers",
+  "ok": true,
+  "info": "[('cache-control', 'no-store'), ('connection', 'keep-alive'), ('content-length', '87'), ('content-security-policy', \"default-src 'none'; frame-ancestors 'none'\"), ('content-type', 'application/problem+json; charset=utf-8'), ('referrer-policy', 'same-origin'), ('server', 'nginx'), ('strict-transport-security', 'max-age=300'), ('x-content-type-options', 'nosniff')]"
+ },
+ {
+  "name": "TC-002 no cookie set",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-002 no session row",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "login body {\"username\": \"\", \"password\": \"\"} refused",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"username\":\"too_small\",\"password\":\"too_small\"}}')"
+ },
+ {
+  "name": "login body {\"username\": \"qa.sec.8ced6360\", \"password\": \"\"} refused",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"password\":\"too_small\"}}')"
+ },
+ {
+  "name": "login body {\"username\": \"qa.sec.8ced6360\"} refused",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"password\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "login body {} refused",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"username\":\"invalid_type\",\"password\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "login body [] refused",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"_\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "login body {\"username\": [\"qa.sec.8ced6360\"], \"password\": {\"$ne\": \"\"}} refused",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"username\":\"invalid_type\",\"password\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "TC-134 [NAME] pw variant -> 200",
+  "ok": true,
+  "info": "200"
+ },
+ {
+  "name": "TC-134 [  name ] pw variant -> 200",
+  "ok": true,
+  "info": "200"
+ },
+ {
+  "name": "TC-134 [name] pw variant -> 401",
+  "ok": true,
+  "info": "401"
+ },
+ {
+  "name": "TC-134 [name] pw variant -> 401",
+  "ok": true,
+  "info": "401"
+ },
+ {
+  "name": "TC-134 [name] pw variant -> 401",
+  "ok": true,
+  "info": "401"
+ },
+ {
+  "name": "TC-003 deactivated: same 401 body",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-003 no session",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-003 log reason inactive_account",
+  "ok": true,
+  "info": "[{'level': 30, 'time': 1798593217338, 'pid': 21822, 'hostname': 'vm', 'reqId': '0e8c62d7-1b5b-4dcf-bc33-2a5fba500ea9', 'event': 'security', 'type': 'login_failure', 'targetId': '9c774c4f-9640-45b8-b118-a7f41a8e9a72', 'reason': 'inactive_account', 'msg': 'security: login_failure'}]"
+ },
+ {
+  "name": "TC-004 admin logout 204 and cookie cleared",
+  "ok": true,
+  "info": "__Host-ga_session=; Max-Age=0; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax"
+ },
+ {
+  "name": "TC-004 admin replay 401",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-004 admin other session of same user stays",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-004 demo.viewer logout 204 and cookie cleared",
+  "ok": true,
+  "info": "__Host-ga_session=; Max-Age=0; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax"
+ },
+ {
+  "name": "TC-004 demo.viewer replay 401",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-004 demo.viewer other session of same user stays",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-016 both sessions end",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-016 generic error",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-016 old sessions stay dead after reactivation",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-016 old password works again",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "fixation: chosen token not adopted",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "fixation: new token and csrf at every sign-in",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "earlier session revoked at new sign-in",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "token stored only as SHA-256",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "cookie flags",
+  "ok": true,
+  "info": "__Host-ga_session=***; Path=/; HttpOnly; Secure; SameSite=Lax"
+ },
+ {
+  "name": "new admin reads users",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "demotion acts on next request",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "promotion acts on next request",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "reset ends every session",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "old password refused, new accepted",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "own reset ends own session",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "self demotion / deactivation refused",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "absolute lifetime 12 h",
+  "ok": true,
+  "info": "12.0000000000000000"
+ },
+ {
+  "name": "idle 29 min lives",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "activity extends idle time",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "idle 31 min ends",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "active use at 11:59 lives, limit not extended",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "active use after 12 h ends",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "expired rows removed at next sign-in",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "lockout sequence 401x4 then 423, same for unknown name",
+  "ok": true,
+  "info": "{'known': [(401, 'INVALID_CREDENTIALS'), (401, 'INVALID_CREDENTIALS'), (401, 'INVALID_CREDENTIALS'), (401, 'INVALID_CREDENTIALS'), (423, 'ACCOUNT_LOCKED'), (423, 'ACCOUNT_LOCKED')], 'unknown': [(401, 'INVALID_CREDENTIALS'), (401, 'INVALID_CREDENTIALS'), (401, 'INVALID_CREDENTIALS'), (401, 'INVALID_CREDENTIALS'), (423, 'ACCOUNT_LOCKED'), (423, 'ACCOUNT_LOCKED')]}"
+ },
+ {
+  "name": "correct password refused while locked; same shape",
+  "ok": true,
+  "info": "('{\"type\":\"about:blank\",\"title\":\"Locked\",\"status\":423,\"code\":\"ACCOUNT_LOCKED\",\"retryAfterSeconds\":900}', '{\"type\":\"about:blank\",\"title\":\"Locked\",\"status\":423,\"code\":\"ACCOUNT_LOCKED\",\"retryAfterSeconds\":900}')"
+ },
+ {
+  "name": "free again after the lock ends",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "sign-in after 4 failures",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "counter restarted: 4 more failures do not lock",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "locked",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "admin reset lifts lock",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "lock does not end open sessions",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "30 attempts allowed, 31st 429 despite false headers",
+  "ok": true,
+  "info": "[401, 401, 429]"
+ },
+ {
+  "name": "limit also stops a correct sign-in, with retry-after",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Too Many Requests\",\"status\":429,\"code\":\"TOO_MANY_REQUESTS\",\"retryAfterSeconds\":59}"
+ },
+ {
+  "name": "another address is not affected",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "malformed attempts are limited too",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "CSRF: 12 writes x 6 variants all 403 INVALID_CSRF_TOKEN",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "sign-in with a form-type body (login CSRF) refused",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"_\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "no CORS headers",
+  "ok": true,
+  "info": "404"
+ },
+ {
+  "name": "policy create 9 chars",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "policy reset 9 chars",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "policy create 10 chars",
+  "ok": true,
+  "info": "201"
+ },
+ {
+  "name": "policy reset 10 chars",
+  "ok": true,
+  "info": "204"
+ },
+ {
+  "name": "signs in with 10 chars",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "policy create 128",
+  "ok": true,
+  "info": "201"
+ },
+ {
+  "name": "policy reset 128",
+  "ok": true,
+  "info": "204"
+ },
+ {
+  "name": "signs in with 128",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "policy create 129",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "policy reset 129",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "policy create no digit",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "policy reset no digit",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "policy create no letter",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "policy reset no letter",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "policy create symbols",
+  "ok": true,
+  "info": "201"
+ },
+ {
+  "name": "policy reset symbols",
+  "ok": true,
+  "info": "204"
+ },
+ {
+  "name": "signs in with symbols",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "policy create spaces",
+  "ok": true,
+  "info": "201"
+ },
+ {
+  "name": "policy reset spaces",
+  "ok": true,
+  "info": "204"
+ },
+ {
+  "name": "signs in with spaces",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "no truncation: 127 of 128 refused",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Arabic letters + digit (observed)",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "Argon2id v19 m=19456 t=2 p=1",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "own salt for the same password",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "all stored hashes have these parameters",
+  "ok": true,
+  "info": ""
+ }
+]

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { LockKeyhole, SearchX, WifiOff, type LucideIcon } from 'lucide-react';
+import { LockKeyhole, SearchX, TriangleAlert, WifiOff, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
   Button,
@@ -80,6 +80,27 @@ export function LoadFailed({ onRetry }: { onRetry: () => void }) {
     <SystemMessage icon={WifiOff} title="error.load_failed" description="error.network" isError>
       <Button size="lg" onClick={onRetry}>
         {t('common.retry')}
+      </Button>
+    </SystemMessage>
+  );
+}
+
+/** Any display error: the router would otherwise show its own page for developers. */
+export function CrashPage() {
+  const { t } = useText();
+  return (
+    <SystemMessage
+      icon={TriangleAlert}
+      title="error.crashed"
+      description="error.crashed_hint"
+      isError
+    >
+      <Button size="lg" onClick={() => window.location.reload()}>
+        {t('common.reload')}
+      </Button>
+      <Button asChild size="lg" variant="outline">
+        {/* A full load, so that nothing of the broken state stays. */}
+        <a href={HOME_PATH}>{t('page.back_to_map')}</a>
       </Button>
     </SystemMessage>
   );

@@ -6,7 +6,10 @@
 # test.env needs BOOTSTRAP_ADMIN_PASSWORD (any throwaway value), PER_IP_LOGIN_LIMIT=1000 and free
 # ports: WEB_HTTPS_PORT=18443, WEB_PORT=18080.
 x-test: &test
-  build: ./tests/e2e
+  build:
+    context: ./tests/e2e
+    additional_contexts:
+      shared: ./packages/shared/src
   image: geo-assets-e2e
   profiles: [tools]
   ipc: host

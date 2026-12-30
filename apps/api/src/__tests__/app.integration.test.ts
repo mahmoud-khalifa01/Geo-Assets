@@ -41,9 +41,6 @@ describe('TASK-003 API with a database', () => {
   it('TC-133 loads the seeded defaults', async () => {
     expect(await new SettingsStore(database.db).get()).toEqual({
       nearbyRadiusMeters: 10,
-      nameMaxLength: 100,
-      notesMaxLength: 1000,
-      imageMaxBytes: 5242880,
       sessionIdleMinutes: 30,
       sessionAbsoluteMinutes: 720,
       lockAfterFailures: 5,
@@ -64,6 +61,25 @@ describe('TASK-003 API with a database', () => {
     expect((await settings.get()).nearbyRadiusMeters).toBe(10);
     now = 60_000;
     expect((await settings.get()).nearbyRadiusMeters).toBe(25);
+  });
+
+  it('TC-133 BUG-005 keeps the last valid settings and reports a wrong one', async () => {
+    let now = 0;
+    const errors: unknown[] = [];
+    const settings = new SettingsStore(
+      database.db,
+      () => now,
+      (error) => errors.push(error)
+    );
+    const { lockMinutes } = await settings.get();
+    await setValue('lock_minutes', 0);
+    now = 60_000;
+    expect((await settings.get()).lockMinutes).toBe(lockMinutes);
+    expect(String(errors[0])).toMatch(/lock_minutes/);
+    await setValue('lock_minutes', 7);
+    now = 120_000;
+    expect((await settings.get()).lockMinutes).toBe(7);
+    await setValue('lock_minutes', lockMinutes);
   });
 
   it('TC-133 rejects missing, unknown and invalid settings, then recovers', async () => {

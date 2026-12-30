@@ -1,0 +1,57 @@
+[
+ {
+  "name": "unknown name locked 23 min ago",
+  "ok": true,
+  "info": "401"
+ },
+ {
+  "name": "expired staged photo and its objects are gone after 22 min",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "no stored object without a row",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "one Admin always remains (1)",
+  "ok": true,
+  "info": "([200, 401], '1')"
+ },
+ {
+  "name": "one Admin always remains (2)",
+  "ok": true,
+  "info": "([409, 200], '1')"
+ },
+ {
+  "name": "one Admin always remains (3)",
+  "ok": true,
+  "info": "([200, 409], '1')"
+ },
+ {
+  "name": "lock looks the same for existing and unknown names after a restart",
+  "ok": false,
+  "info": "((423, 423), (423, 401))"
+ },
+ {
+  "name": "sessions survive a restart",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "shipped default: 10 allowed, 11th 429 with false X-Forwarded-For",
+  "ok": true,
+  "info": "[401, 401, 401, 401, 401, 401, 401, 401, 401, 401, 429]"
+ },
+ {
+  "name": "free again after retryAfterSeconds",
+  "ok": true,
+  "info": "60"
+ },
+ {
+  "name": "stack back with limit 30",
+  "ok": true,
+  "info": ""
+ }
+]

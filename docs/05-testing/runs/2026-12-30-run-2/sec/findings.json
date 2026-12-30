@@ -1,0 +1,59 @@
+[
+ {
+  "id": "SEC-101",
+  "tc": "TC-122",
+  "title": "Names typed at sign-in are kept for 30 days as an unsalted SHA-256, although people type passwords into that field",
+  "severity": "Minor",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:L/I:N/A:N 2.2",
+  "spec_ref": "NFR-SEC-002, NFR-SEC-008; comment in migration 0005",
+  "steps": [
+   "Sign in with a word in the name field that is not an account",
+   "Compare unknown_logins.username_hash with the plain SHA-256 of the lower-case word"
+  ],
+  "expected": "A value that cannot be guessed back from a copy of the database",
+  "actual": "The plain SHA-256. Before the fix nothing of it was stored",
+  "impact": "Whoever gets a database copy or backup can test word lists against it very fast and may recover passwords typed by mistake",
+  "fix": "HMAC with a secret from the environment, and keep rows for days instead of 30",
+  "repeats": "3/3",
+  "evidence": "evidence/t20-unknown.json",
+  "confidence": "High"
+ },
+ {
+  "id": "SEC-102",
+  "tc": "TC-120",
+  "title": "For locked names the answer takes about a fifth longer when the name does not exist",
+  "severity": "Trivial",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N 3.7",
+  "spec_ref": "FEAT-001.AC2, NFR-SEC-002; limit of 20 % from TQ-02, which was set for unsuccessful passwords, not for locked names",
+  "steps": [
+   "Lock an existing and an unknown name",
+   "Compare the times of 423 answers, 6 x 100 pairs"
+  ],
+  "expected": "No clear difference",
+  "actual": "Unknown names are 20.0 to 26.8 % slower (0.26 to 0.43 ms of about 1.4 ms); two existing names differ by 4 % at most. Cause: a second query for unknown names, new since the fix of BUG-024",
+  "impact": "Very small: the difference is far below normal network variation, and an address gets 10 attempts a minute",
+  "fix": "Read unknown_logins also for existing names",
+  "repeats": "6/6 rounds at 20 % or more; an earlier script measured 13 to 26 %",
+  "evidence": "evidence/locked-timing.json; evidence/unknown-logins.json",
+  "confidence": "High"
+ },
+ {
+  "id": "SEC-103",
+  "tc": "TC-122",
+  "title": "The table of unknown names grows without a limit",
+  "severity": "Minor",
+  "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L 3.7",
+  "spec_ref": "NFR-SEC-004; run 1 kept at most 10,000 names",
+  "steps": [
+   "Try 60 different names without a session",
+   "Count the rows"
+  ],
+  "expected": "An upper limit, as before",
+  "actual": "One row for each name, about 241 bytes with indexes, removed only after 30 days. Calculated, not run: one address at 10 a minute gives about 104 MB in 30 days, more addresses give a multiple",
+  "impact": "Someone without an account can fill the small database of a free host over time",
+  "fix": "Delete the oldest rows above a limit such as 100,000, and shorten the 30 days",
+  "repeats": "3/3",
+  "evidence": "evidence/unknown-logins.json",
+  "confidence": "High"
+ }
+]

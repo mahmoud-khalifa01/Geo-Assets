@@ -1,0 +1,944 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "r-axe.spec.ts"
+    ],
+    "configFile": "/home/claude/qa-output/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func-out/r-axe-2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func-out/r-axe-2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "args": [
+              "--disable-background-networking",
+              "--disable-component-update"
+            ],
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/func/scripts/../runs/r-axe-2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "r-axe.spec.ts",
+      "file": "r-axe.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AXE [ar] light 1280px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 60575,
+                  "error": {
+                    "message": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">انتقل إلى المحتوى</a>\"\u001b[39m",
+                    "stack": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">انتقل إلى المحتوى</a>\"\u001b[39m\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:24:50",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                      "column": 408,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'html'\u001b[39m)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-theme'\u001b[39m)\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(theme)\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mAxeBuilder\u001b[39m({ page\u001b[33m:\u001b[39m p })\u001b[33m.\u001b[39manalyze()\u001b[33m;\u001b[39m tot\u001b[33m.\u001b[39mstates \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mviolations) { \u001b[36mconst\u001b[39m bad \u001b[33m=\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m||\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'critical'\u001b[39m\u001b[33m;\u001b[39m tot[bad \u001b[33m?\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'other'\u001b[39m] \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mimpact\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m200\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mfailureSummary\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (bad) expect\u001b[33m.\u001b[39msoft(\u001b[32m`${v.id}: ${v.nodes[0].html.slice(0, 140)}`\u001b[39m\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mincomplete) appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m \u001b[32m'incomplete'\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39many\u001b[33m?.\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m?.\u001b[39mmessage\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 14 |\u001b[39m   }\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m   \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m second(browser\u001b[33m,\u001b[39m { viewport\u001b[33m:\u001b[39m { width\u001b[33m:\u001b[39m w\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m800\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m startIn(x\u001b[33m.\u001b[39mpage\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39maddInitScript((th) \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39msetItem(\u001b[32m'qa'\u001b[39m\u001b[33m,\u001b[39m th)\u001b[33m,\u001b[39m theme)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgoto(\u001b[32m'/login'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (theme \u001b[33m===\u001b[39m \u001b[32m'dark'\u001b[39m) \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'theme.dark'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">انتقل إلى المحتوى</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:24:50"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: category list open\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">انتقل إلى المحتوى</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:26:180"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "{\"states\":41,\"serious\":2,\"other\":9}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:49:10.305Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-light-1280px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-light-1280px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-light-1280px-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-light-1280px-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                    "column": 408,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "140189feb7d7c9c4504b-948a517fc0b4d611f1df",
+          "file": "r-axe.spec.ts",
+          "line": 6,
+          "column": 101
+        },
+        {
+          "title": "AXE [ar] light 360px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 58932,
+                  "error": {
+                    "message": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">انتقل إلى المحتوى</a>\"\u001b[39m",
+                    "stack": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">انتقل إلى المحتوى</a>\"\u001b[39m\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:24:50",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                      "column": 408,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'html'\u001b[39m)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-theme'\u001b[39m)\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(theme)\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mAxeBuilder\u001b[39m({ page\u001b[33m:\u001b[39m p })\u001b[33m.\u001b[39manalyze()\u001b[33m;\u001b[39m tot\u001b[33m.\u001b[39mstates \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mviolations) { \u001b[36mconst\u001b[39m bad \u001b[33m=\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m||\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'critical'\u001b[39m\u001b[33m;\u001b[39m tot[bad \u001b[33m?\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'other'\u001b[39m] \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mimpact\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m200\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mfailureSummary\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (bad) expect\u001b[33m.\u001b[39msoft(\u001b[32m`${v.id}: ${v.nodes[0].html.slice(0, 140)}`\u001b[39m\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mincomplete) appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m \u001b[32m'incomplete'\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39many\u001b[33m?.\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m?.\u001b[39mmessage\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 14 |\u001b[39m   }\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m   \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m second(browser\u001b[33m,\u001b[39m { viewport\u001b[33m:\u001b[39m { width\u001b[33m:\u001b[39m w\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m800\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m startIn(x\u001b[33m.\u001b[39mpage\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39maddInitScript((th) \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39msetItem(\u001b[32m'qa'\u001b[39m\u001b[33m,\u001b[39m th)\u001b[33m,\u001b[39m theme)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgoto(\u001b[32m'/login'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (theme \u001b[33m===\u001b[39m \u001b[32m'dark'\u001b[39m) \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'theme.dark'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">انتقل إلى المحتوى</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:24:50"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: category list open\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">انتقل إلى المحتوى</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:26:180"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "{\"states\":42,\"serious\":2,\"other\":9}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:50:11.532Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-light-360px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-light-360px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-light-360px-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-light-360px-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                    "column": 408,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "140189feb7d7c9c4504b-f7b8133ea2d75850fddc",
+          "file": "r-axe.spec.ts",
+          "line": 6,
+          "column": 101
+        },
+        {
+          "title": "AXE [ar] dark 1280px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 59322,
+                  "error": {
+                    "message": "Error: login field errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">دخول</span>\"\u001b[39m",
+                    "stack": "Error: login field errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">دخول</span>\"\u001b[39m\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:16:85",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                      "column": 408,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'html'\u001b[39m)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-theme'\u001b[39m)\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(theme)\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mAxeBuilder\u001b[39m({ page\u001b[33m:\u001b[39m p })\u001b[33m.\u001b[39manalyze()\u001b[33m;\u001b[39m tot\u001b[33m.\u001b[39mstates \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mviolations) { \u001b[36mconst\u001b[39m bad \u001b[33m=\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m||\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'critical'\u001b[39m\u001b[33m;\u001b[39m tot[bad \u001b[33m?\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'other'\u001b[39m] \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mimpact\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m200\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mfailureSummary\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (bad) expect\u001b[33m.\u001b[39msoft(\u001b[32m`${v.id}: ${v.nodes[0].html.slice(0, 140)}`\u001b[39m\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mincomplete) appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m \u001b[32m'incomplete'\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39many\u001b[33m?.\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m?.\u001b[39mmessage\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 14 |\u001b[39m   }\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m   \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m second(browser\u001b[33m,\u001b[39m { viewport\u001b[33m:\u001b[39m { width\u001b[33m:\u001b[39m w\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m800\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m startIn(x\u001b[33m.\u001b[39mpage\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39maddInitScript((th) \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39msetItem(\u001b[32m'qa'\u001b[39m\u001b[33m,\u001b[39m th)\u001b[33m,\u001b[39m theme)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgoto(\u001b[32m'/login'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (theme \u001b[33m===\u001b[39m \u001b[32m'dark'\u001b[39m) \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'theme.dark'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: login field errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">دخول</span>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:16:85"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">انتقل إلى المحتوى</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:24:50"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: category list open\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">انتقل إلى المحتوى</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:26:180"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "{\"states\":41,\"serious\":3,\"other\":9}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:51:11.106Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-dark-1280px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-dark-1280px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-dark-1280px-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-dark-1280px-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                    "column": 408,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "140189feb7d7c9c4504b-b62b2f420b176ff0f0bd",
+          "file": "r-axe.spec.ts",
+          "line": 6,
+          "column": 101
+        },
+        {
+          "title": "AXE [ar] dark 360px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 59432,
+                  "error": {
+                    "message": "Error: login field errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">دخول</span>\"\u001b[39m",
+                    "stack": "Error: login field errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">دخول</span>\"\u001b[39m\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:16:85",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                      "column": 408,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'html'\u001b[39m)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-theme'\u001b[39m)\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(theme)\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mAxeBuilder\u001b[39m({ page\u001b[33m:\u001b[39m p })\u001b[33m.\u001b[39manalyze()\u001b[33m;\u001b[39m tot\u001b[33m.\u001b[39mstates \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mviolations) { \u001b[36mconst\u001b[39m bad \u001b[33m=\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m||\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'critical'\u001b[39m\u001b[33m;\u001b[39m tot[bad \u001b[33m?\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'other'\u001b[39m] \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mimpact\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m200\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mfailureSummary\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (bad) expect\u001b[33m.\u001b[39msoft(\u001b[32m`${v.id}: ${v.nodes[0].html.slice(0, 140)}`\u001b[39m\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mincomplete) appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m \u001b[32m'incomplete'\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39many\u001b[33m?.\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m?.\u001b[39mmessage\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 14 |\u001b[39m   }\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m   \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m second(browser\u001b[33m,\u001b[39m { viewport\u001b[33m:\u001b[39m { width\u001b[33m:\u001b[39m w\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m800\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m startIn(x\u001b[33m.\u001b[39mpage\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39maddInitScript((th) \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39msetItem(\u001b[32m'qa'\u001b[39m\u001b[33m,\u001b[39m th)\u001b[33m,\u001b[39m theme)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgoto(\u001b[32m'/login'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (theme \u001b[33m===\u001b[39m \u001b[32m'dark'\u001b[39m) \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'theme.dark'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: login field errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">دخول</span>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:16:85"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">انتقل إلى المحتوى</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:24:50"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: category list open\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">انتقل إلى المحتوى</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:26:180"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "{\"states\":42,\"serious\":3,\"other\":9}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:52:11.080Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-dark-360px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-dark-360px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-dark-360px-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-ar-dark-360px-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                    "column": 408,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "140189feb7d7c9c4504b-ec6edb3587134b1dcad1",
+          "file": "r-axe.spec.ts",
+          "line": 6,
+          "column": 101
+        },
+        {
+          "title": "AXE [en] light 1280px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 61147,
+                  "error": {
+                    "message": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m",
+                    "stack": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:24:50",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                      "column": 408,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'html'\u001b[39m)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-theme'\u001b[39m)\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(theme)\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mAxeBuilder\u001b[39m({ page\u001b[33m:\u001b[39m p })\u001b[33m.\u001b[39manalyze()\u001b[33m;\u001b[39m tot\u001b[33m.\u001b[39mstates \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mviolations) { \u001b[36mconst\u001b[39m bad \u001b[33m=\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m||\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'critical'\u001b[39m\u001b[33m;\u001b[39m tot[bad \u001b[33m?\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'other'\u001b[39m] \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mimpact\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m200\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mfailureSummary\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (bad) expect\u001b[33m.\u001b[39msoft(\u001b[32m`${v.id}: ${v.nodes[0].html.slice(0, 140)}`\u001b[39m\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mincomplete) appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m \u001b[32m'incomplete'\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39many\u001b[33m?.\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m?.\u001b[39mmessage\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 14 |\u001b[39m   }\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m   \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m second(browser\u001b[33m,\u001b[39m { viewport\u001b[33m:\u001b[39m { width\u001b[33m:\u001b[39m w\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m800\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m startIn(x\u001b[33m.\u001b[39mpage\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39maddInitScript((th) \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39msetItem(\u001b[32m'qa'\u001b[39m\u001b[33m,\u001b[39m th)\u001b[33m,\u001b[39m theme)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgoto(\u001b[32m'/login'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (theme \u001b[33m===\u001b[39m \u001b[32m'dark'\u001b[39m) \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'theme.dark'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:24:50"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: category list open\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:26:180"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "{\"states\":41,\"serious\":2,\"other\":9}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:53:11.194Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-light-1280px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-light-1280px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-light-1280px-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-light-1280px-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                    "column": 408,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "140189feb7d7c9c4504b-428d0fc063f1cd854901",
+          "file": "r-axe.spec.ts",
+          "line": 6,
+          "column": 101
+        },
+        {
+          "title": "AXE [en] light 360px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 61072,
+                  "error": {
+                    "message": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m",
+                    "stack": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:24:50",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                      "column": 408,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'html'\u001b[39m)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-theme'\u001b[39m)\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(theme)\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mAxeBuilder\u001b[39m({ page\u001b[33m:\u001b[39m p })\u001b[33m.\u001b[39manalyze()\u001b[33m;\u001b[39m tot\u001b[33m.\u001b[39mstates \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mviolations) { \u001b[36mconst\u001b[39m bad \u001b[33m=\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m||\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'critical'\u001b[39m\u001b[33m;\u001b[39m tot[bad \u001b[33m?\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'other'\u001b[39m] \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mimpact\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m200\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mfailureSummary\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (bad) expect\u001b[33m.\u001b[39msoft(\u001b[32m`${v.id}: ${v.nodes[0].html.slice(0, 140)}`\u001b[39m\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mincomplete) appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m \u001b[32m'incomplete'\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39many\u001b[33m?.\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m?.\u001b[39mmessage\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 14 |\u001b[39m   }\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m   \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m second(browser\u001b[33m,\u001b[39m { viewport\u001b[33m:\u001b[39m { width\u001b[33m:\u001b[39m w\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m800\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m startIn(x\u001b[33m.\u001b[39mpage\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39maddInitScript((th) \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39msetItem(\u001b[32m'qa'\u001b[39m\u001b[33m,\u001b[39m th)\u001b[33m,\u001b[39m theme)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgoto(\u001b[32m'/login'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (theme \u001b[33m===\u001b[39m \u001b[32m'dark'\u001b[39m) \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'theme.dark'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:24:50"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: category list open\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:26:180"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "{\"states\":42,\"serious\":2,\"other\":9}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:54:13.017Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-light-360px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-light-360px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-light-360px-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-light-360px-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                    "column": 408,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "140189feb7d7c9c4504b-dc493725e04725641ac6",
+          "file": "r-axe.spec.ts",
+          "line": 6,
+          "column": 101
+        },
+        {
+          "title": "AXE [en] dark 1280px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 63003,
+                  "error": {
+                    "message": "Error: login field errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">Sign in</span>\"\u001b[39m",
+                    "stack": "Error: login field errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">Sign in</span>\"\u001b[39m\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:16:85",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                      "column": 408,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'html'\u001b[39m)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-theme'\u001b[39m)\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(theme)\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mAxeBuilder\u001b[39m({ page\u001b[33m:\u001b[39m p })\u001b[33m.\u001b[39manalyze()\u001b[33m;\u001b[39m tot\u001b[33m.\u001b[39mstates \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mviolations) { \u001b[36mconst\u001b[39m bad \u001b[33m=\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m||\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'critical'\u001b[39m\u001b[33m;\u001b[39m tot[bad \u001b[33m?\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'other'\u001b[39m] \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mimpact\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m200\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mfailureSummary\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (bad) expect\u001b[33m.\u001b[39msoft(\u001b[32m`${v.id}: ${v.nodes[0].html.slice(0, 140)}`\u001b[39m\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mincomplete) appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m \u001b[32m'incomplete'\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39many\u001b[33m?.\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m?.\u001b[39mmessage\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 14 |\u001b[39m   }\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m   \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m second(browser\u001b[33m,\u001b[39m { viewport\u001b[33m:\u001b[39m { width\u001b[33m:\u001b[39m w\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m800\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m startIn(x\u001b[33m.\u001b[39mpage\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39maddInitScript((th) \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39msetItem(\u001b[32m'qa'\u001b[39m\u001b[33m,\u001b[39m th)\u001b[33m,\u001b[39m theme)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgoto(\u001b[32m'/login'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (theme \u001b[33m===\u001b[39m \u001b[32m'dark'\u001b[39m) \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'theme.dark'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: login field errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">Sign in</span>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:16:85"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:24:50"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: register errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">Save</span>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:26:69"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: category list open\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:26:180"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: edit conflict\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">Save</span>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:28:264"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: category dialog errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">Save</span>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:29:209"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: user dialog errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">Save</span>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:30:191"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "{\"states\":41,\"serious\":7,\"other\":9}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:55:14.736Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-dark-1280px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-dark-1280px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-dark-1280px-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-dark-1280px-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                    "column": 408,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "140189feb7d7c9c4504b-2f13ee941850515672a9",
+          "file": "r-axe.spec.ts",
+          "line": 6,
+          "column": 101
+        },
+        {
+          "title": "AXE [en] dark 360px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 61711,
+                  "error": {
+                    "message": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m",
+                    "stack": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:24:50",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                      "column": 408,
+                      "line": 12
+                    },
+                    "snippet": " \u001b[90m 10 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'html'\u001b[39m)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'data-theme'\u001b[39m)\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(theme)\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mAxeBuilder\u001b[39m({ page\u001b[33m:\u001b[39m p })\u001b[33m.\u001b[39manalyze()\u001b[33m;\u001b[39m tot\u001b[33m.\u001b[39mstates \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mviolations) { \u001b[36mconst\u001b[39m bad \u001b[33m=\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m||\u001b[39m v\u001b[33m.\u001b[39mimpact \u001b[33m===\u001b[39m \u001b[32m'critical'\u001b[39m\u001b[33m;\u001b[39m tot[bad \u001b[33m?\u001b[39m \u001b[32m'serious'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'other'\u001b[39m] \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mimpact\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m200\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mfailureSummary\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m250\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (bad) expect\u001b[33m.\u001b[39msoft(\u001b[32m`${v.id}: ${v.nodes[0].html.slice(0, 140)}`\u001b[39m\u001b[33m,\u001b[39m name)\u001b[33m.\u001b[39mtoBe(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m r\u001b[33m.\u001b[39mincomplete) appendFileSync(\u001b[33mOUTF\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ l\u001b[33m,\u001b[39m theme\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m impact\u001b[33m:\u001b[39m \u001b[32m'incomplete'\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m html\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mhtml\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m)\u001b[33m,\u001b[39m why\u001b[33m:\u001b[39m v\u001b[33m.\u001b[39mnodes[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39many\u001b[33m?.\u001b[39m[\u001b[35m0\u001b[39m]\u001b[33m?.\u001b[39mmessage\u001b[33m?.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m160\u001b[39m) }) \u001b[33m+\u001b[39m \u001b[32m'\\n'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 14 |\u001b[39m   }\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m   \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m second(browser\u001b[33m,\u001b[39m { viewport\u001b[33m:\u001b[39m { width\u001b[33m:\u001b[39m w\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m800\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m startIn(x\u001b[33m.\u001b[39mpage\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39maddInitScript((th) \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39msetItem(\u001b[32m'qa'\u001b[39m\u001b[33m,\u001b[39m th)\u001b[33m,\u001b[39m theme)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgoto(\u001b[32m'/login'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (theme \u001b[33m===\u001b[39m \u001b[32m'dark'\u001b[39m) \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'theme.dark'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: user menu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:24:50"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: register errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">Save</span>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:26:69"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: category list open\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"aria-hidden-focus: <a class=\\\"ga-skip\\\" href=\\\"#main\\\" data-aria-hidden=\\\"true\\\" aria-hidden=\\\"true\\\">Skip to content</a>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:26:180"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: edit conflict\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">Save</span>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:28:264"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: category dialog errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">Save</span>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:29:209"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                        "column": 408,
+                        "line": 12
+                      },
+                      "message": "Error: user dialog errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: \u001b[31m\"color-contrast: <span class=\\\"ddga-button__text\\\">Save</span>\"\u001b[39m\n\n  10 |     expect.soft(await p.locator('html').getAttribute('data-theme'), name).toBe(theme);\n  11 |     const r = await new AxeBuilder({ page: p }).analyze(); tot.states += 1;\n> 12 |     for (const v of r.violations) { const bad = v.impact === 'serious' || v.impact === 'critical'; tot[bad ? 'serious' : 'other'] += 1; appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: v.impact, n: v.nodes.length, html: v.nodes[0].html.slice(0, 200), why: v.nodes[0].failureSummary?.slice(0, 250) }) + '\\n'); if (bad) expect.soft(`${v.id}: ${v.nodes[0].html.slice(0, 140)}`, name).toBe(''); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n  13 |     for (const v of r.incomplete) appendFileSync(OUTF, JSON.stringify({ l, theme, w, name, id: v.id, impact: 'incomplete', n: v.nodes.length, html: v.nodes[0].html.slice(0, 160), why: v.nodes[0].any?.[0]?.message?.slice(0, 160) }) + '\\n');\n  14 |   };\n  15 |   const x = await second(browser, { viewport: { width: w, height: 800 } }); await startIn(x.page, l); await x.page.addInitScript((th) => localStorage.setItem('qa', th), theme); await x.page.goto('/login'); if (theme === 'dark') await x.page.getByRole('button', { name: t('theme.dark') }).click();\n    at scan (/home/claude/qa-output/func/scripts/r-axe.spec.ts:12:408)\n    at /home/claude/qa-output/func/scripts/r-axe.spec.ts:30:191"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "{\"states\":42,\"serious\":6,\"other\":9}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:56:18.472Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-dark-360px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-dark-360px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-dark-360px-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/r-axe-2/r-axe-AXE-en-dark-360px-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/r-axe.spec.ts",
+                    "column": 408,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "140189feb7d7c9c4504b-026a8584deb99302a734",
+          "file": "r-axe.spec.ts",
+          "line": 6,
+          "column": 101
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T02:49:09.561Z",
+    "duration": 490889.45900000003,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

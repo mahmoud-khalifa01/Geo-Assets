@@ -1,0 +1,35 @@
+[
+ {
+  "id": "FUN-101",
+  "tc": "TC-053",
+  "title": "[All long pages] Moving to the header with the keyboard throws the page back to the top",
+  "severity": "Minor",
+  "spec_ref": "04-ui-rules 1.7 (language switch keeps the scroll position); TC-053",
+  "steps": [
+   "Open details with long notes and scroll down 300 px",
+   "Move with Tab or Shift+Tab to the language switch in the fixed header",
+   "Press Enter"
+  ],
+  "expected": "Language changes, scroll position kept",
+  "actual": "The page jumps to the top (0 to 42 px) as soon as a header button gets the focus, and stays there after the switch. With the mouse the position is kept. Caused by the fix of BUG-015: without the new scroll-padding in the page style the position stays at 300.",
+  "repeats": "18/18 (3 window sizes, 2 languages)",
+  "evidence": "runs/x-scroll.json, runs/zz-causes.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-102",
+  "tc": "TC-029",
+  "title": "[Asset form] Save before the chosen photo is read registers the asset without the photo and without a message",
+  "severity": "Minor",
+  "spec_ref": "FEAT-005.AC2; SCR-007",
+  "steps": [
+   "Fill the registration form",
+   "Choose a photo and choose Save before its preview appears"
+  ],
+  "expected": "Save waits for the photo, or the user is told",
+  "actual": "The asset is saved without the photo and nothing says so; the field shows no sign that the file is being read. Normal computer: only within about 50 ms. Slow processor (6 times): up to about 150 ms. With a file that needs 3 s to be read, Save after 1 s loses it every time. New since the check of the file content (BUG-013); before it, the photo joined the form at once.",
+  "repeats": "6/6 with the slow file, 10/10 with an immediate Save",
+  "evidence": "runs/zz-causes.json, runs/z-more.json, runs/y-fixes.json, evidence/slow-photo-ar.png",
+  "confidence": "Medium: the slow file was simulated; how long a photo from a real phone or its cloud storage takes was not measured"
+ }
+]

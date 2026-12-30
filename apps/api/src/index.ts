@@ -45,7 +45,10 @@ declare module 'fastify' {
 }
 
 export interface AppDependencies {
-  config: Pick<AppConfig, 'logLevel' | 'perIpLoginLimit' | 'trustProxy' | 'apiDocsEnabled' | 'map'>;
+  config: Pick<
+    AppConfig,
+    'databaseUrl' | 'logLevel' | 'perIpLoginLimit' | 'trustProxy' | 'apiDocsEnabled' | 'map'
+  >;
   db: Db;
   /** Required in the running API (`server.ts` passes MinIO); defaults to memory for tests. */
   storage?: StorageAdapter;
@@ -73,7 +76,11 @@ export async function buildApp({
     frameworkErrors: errorHandler,
   });
 
-  const settings = new SettingsStore(db, () => now().getTime());
+  const settings = new SettingsStore(
+    db,
+    () => now().getTime(),
+    (err) => app.log.error({ err }, 'settings not reloaded, the last valid ones stay in use')
+  );
   const sessions = new SessionService(db, settings, now);
   const uploads = new UploadService(db, storage, now);
   const assets = new AssetService(db, uploads, settings, now);
@@ -129,7 +136,7 @@ export async function buildApp({
   await app.register(
     authRoutes({
       db,
-      authenticator: new PasswordAuthenticator(db, settings, now),
+      authenticator: new PasswordAuthenticator(db, settings, now, config.databaseUrl),
       sessions,
       loginLimiter: new RateLimiter(config.perIpLoginLimit, now),
       now,

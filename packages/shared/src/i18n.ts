@@ -114,6 +114,8 @@ const messages = {
   'common.notes': { ar: 'ملاحظات', en: 'Notes' },
   'common.createdAt': { ar: 'تاريخ الإنشاء', en: 'Created at' },
   'common.updatedAt': { ar: 'تاريخ التعديل', en: 'Updated at' },
+  'common.createdBy': { ar: 'أنشأه', en: 'Created by' },
+  'common.updatedBy': { ar: 'عدّله', en: 'Updated by' },
   'status.good': { ar: 'بحالة جيدة', en: 'Good condition' },
   'status.needs_maintenance': { ar: 'يحتاج إلى صيانة', en: 'Needs maintenance' },
   'status.out_of_service': { ar: 'خارج الخدمة', en: 'Out of service' },
@@ -134,6 +136,12 @@ const messages = {
     ar: 'تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.',
     en: 'Could not reach the server. Check your connection and try again.',
   },
+  'error.crashed': { ar: 'تعذّر عرض هذه الصفحة', en: 'This page could not be shown' },
+  'error.crashed_hint': {
+    ar: 'حدث خطأ غير متوقع. أعد تحميل الصفحة أو ارجع إلى الخريطة.',
+    en: 'Something unexpected happened. Reload the page or go back to the map.',
+  },
+  'common.reload': { ar: 'إعادة تحميل', en: 'Reload' },
   'error.load_failed': { ar: 'تعذّر تحميل الصفحة', en: 'This page could not be loaded' },
   'nav.menu': {
     ar: 'القائمة',
@@ -186,6 +194,10 @@ const messages = {
   'form.required_hint': {
     ar: 'الحقول المميزة بعلامة * مطلوبة.',
     en: 'Fields marked with * are required.',
+  },
+  'form.errors_summary': {
+    ar: 'راجع هذه الحقول: {fields}',
+    en: 'Check these fields: {fields}',
   },
   'form.restored': {
     ar: 'استعدنا بياناتك التي لم تُحفظ.',
@@ -395,6 +407,10 @@ const messages = {
     ar: 'اضغط على الخريطة لوضع الدبوس، واسحبه لتعديل مكانه.',
     en: 'Tap the map to place the pin, then drag it to adjust.',
   },
+  'location.keyboard_hint': {
+    ar: 'لوحة المفاتيح: الأسهم تحرك الخريطة، ومع Shift بخطوات صغيرة. يضع Enter الدبوس في المنتصف.',
+    en: 'Keyboard: arrows move the map, with Shift in small steps. Enter places the pin at the centre.',
+  },
   'location.map_label': {
     ar: 'خريطة اختيار الموقع',
     en: 'Map for choosing the location',
@@ -427,6 +443,9 @@ const messages = {
     ar: 'تعذّر تحديد موقعك الآن. استخدم الخريطة بدلًا منه.',
     en: 'Your position is not available now. Use the map instead.',
   },
+  'map.attribution': { ar: 'إظهار مصدر الخريطة', en: 'Show the source of the map' },
+  'toast.label': { ar: 'إشعار', en: 'Notification' },
+  'toast.region': { ar: 'الإشعارات ({hotkey})', en: 'Notifications ({hotkey})' },
   'map.unavailable': {
     ar: 'تعذّر تحميل خلفية الخريطة. ما زالت الأصول والقائمة متاحة.',
     en: 'The base map could not be loaded. Assets and the list still work.',
@@ -693,11 +712,11 @@ const messages = {
   },
   'user.password_hint': {
     ar: 'من 10 إلى 128 حرفًا، منها حرف إنجليزي ورقم على الأقل. سلّمها للمستخدم؛ لن تظهر مرة أخرى.',
-    en: '10 to 128 characters with at least one letter and one digit. Give it to the user; it is not shown again.',
+    en: '10 to 128 characters with at least one English letter and one digit. Give it to the user; it is not shown again.',
   },
   'user.password_invalid': {
     ar: 'استخدم من 10 إلى 128 حرفًا، منها حرف إنجليزي ورقم على الأقل.',
-    en: 'Use 10 to 128 characters with at least one letter and one digit.',
+    en: 'Use 10 to 128 characters with at least one English letter and one digit.',
   },
   'user.generate': {
     ar: 'إنشاء كلمة مرور',

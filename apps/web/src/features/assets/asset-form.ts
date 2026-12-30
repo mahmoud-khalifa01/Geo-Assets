@@ -1,4 +1,5 @@
 import {
+  detectImageType,
   isInsideKingdom,
   Limits,
   type AssetDto,
@@ -48,11 +49,17 @@ export function photoError(file: Pick<File, 'type' | 'size'>): MessageKey | unde
     : 'image.invalid';
 }
 
+/** Looks inside: a file may have the wrong name, or have been cut off while copying. */
+export const isCompletePhoto = async (file: File): Promise<boolean> =>
+  detectImageType(new Uint8Array(await file.arrayBuffer().catch(() => new ArrayBuffer(0)))) !==
+  null;
+
 /** The rules of `AssetCreateSchema`, with a message per field. The API checks them again. */
 export function validateAsset(values: AssetValues, bounds: GeoBounds | undefined): AssetErrors {
   const errors: AssetErrors = {};
   if (!values.location) errors.location = 'location.required';
-  else if (bounds && !isInsideKingdom(values.location, bounds)) errors.location = 'location.outside';
+  else if (bounds && !isInsideKingdom(values.location, bounds))
+    errors.location = 'location.outside';
   if (!values.name.trim()) errors.name = 'field.required';
   else if (values.name.length > Limits.assetNameMaxLength) errors.name = 'asset.name_too_long';
   if (!values.categoryId) errors.categoryId = 'field.required';

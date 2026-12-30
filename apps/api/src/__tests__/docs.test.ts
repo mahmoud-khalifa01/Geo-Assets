@@ -42,7 +42,7 @@ describe('Swagger UI API documentation', () => {
     const published = json.json() as { info: Record<string, unknown>; paths: Record<string, unknown> };
     const { document } = await loadContract();
     expect(Object.keys(published.paths).sort()).toEqual(Object.keys(document.paths).sort());
-    expect(published.info).toMatchObject({ title: 'GeoAssets API', version: '0.2.0' });
+    expect(published.info).toMatchObject({ title: 'GeoAssets API', version: document.info.version });
 
     const yaml = await app!.inject({ url: `${API_DOCS_PREFIX}/yaml` });
     expect(yaml.statusCode).toBe(200);

@@ -1,0 +1,154 @@
+== tls1: 8090A056CC7F0000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:1599:SSL alert number 70 New, (NONE), Cipher is (NONE) 
+== tls1_1: 8040505F157F0000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:1599:SSL alert number 70 New, (NONE), Cipher is (NONE) 
+== tls1_2: New, TLSv1.2, Cipher is ECDHE-RSA-AES256-GCM-SHA384     Protocol  : TLSv1.2 
+== tls1_3: New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384 
+== weak ciphers over TLS 1.2
+RC4: refused
+3DES: refused
+NULL: refused
+aNULL: refused
+EXPORT: refused
+AES128-SHA: accepted
+AES256-SHA256: accepted
+ECDHE-RSA-AES128-SHA: accepted
+ECDHE-RSA-AES128-GCM-SHA256: accepted
+== plain HTTP on the TLS port
+400
+== /
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: text/html
+Content-Length: 662
+Cache-Control: no-store
+Strict-Transport-Security: max-age=300
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://tile.openstreetmap.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+== /login
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: text/html
+Content-Length: 662
+Cache-Control: no-store
+Strict-Transport-Security: max-age=300
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://tile.openstreetmap.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+== /index.html
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: text/html
+Content-Length: 662
+Strict-Transport-Security: max-age=300
+X-Content-Type-Options: nosniff
+
+== /favicon.svg
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: image/svg+xml
+Content-Length: 386
+Strict-Transport-Security: max-age=300
+X-Content-Type-Options: nosniff
+
+== /manifest.webmanifest
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: text/html
+Content-Length: 662
+Cache-Control: no-store
+Strict-Transport-Security: max-age=300
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://tile.openstreetmap.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+== /robots.txt
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: text/html
+Content-Length: 662
+Cache-Control: no-store
+Strict-Transport-Security: max-age=300
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://tile.openstreetmap.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+== /maps/osm-raster-style.json
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: application/json
+Content-Length: 342
+Strict-Transport-Security: max-age=300
+X-Content-Type-Options: nosniff
+
+== /assets/index-Ds7sODN9.js
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: application/javascript
+Content-Length: 863166
+Cache-Control: public, max-age=31536000, immutable
+Strict-Transport-Security: max-age=300
+X-Content-Type-Options: nosniff
+
+== /assets/index-DM81bSk3.css
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: text/css
+Content-Length: 348048
+Cache-Control: public, max-age=31536000, immutable
+Strict-Transport-Security: max-age=300
+X-Content-Type-Options: nosniff
+
+== /assets/none.js.map
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: text/html
+Content-Length: 662
+Cache-Control: no-store
+Strict-Transport-Security: max-age=300
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://tile.openstreetmap.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+== /api/v1/health
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: application/json; charset=utf-8
+Content-Length: 25
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-security-policy: default-src 'none'; frame-ancestors 'none'
+cache-control: no-store
+Strict-Transport-Security: max-age=300
+
+== /api/v1/assets
+HTTP/1.1 401 Unauthorized
+Server: nginx
+Content-Type: application/problem+json; charset=utf-8
+Content-Length: 83
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-security-policy: default-src 'none'; frame-ancestors 'none'
+cache-control: no-store
+Strict-Transport-Security: max-age=300
+
+== /api/v1/none
+HTTP/1.1 404 Not Found
+Server: nginx
+Content-Type: application/problem+json; charset=utf-8
+Content-Length: 74
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-security-policy: default-src 'none'; frame-ancestors 'none'
+cache-control: no-store
+Strict-Transport-Security: max-age=300
+
+== /api
+HTTP/1.1 301 Moved Permanently
+Server: nginx
+Content-Type: text/html
+Content-Length: 162
+Location: https://localhost:9113/api/
+Strict-Transport-Security: max-age=300
+

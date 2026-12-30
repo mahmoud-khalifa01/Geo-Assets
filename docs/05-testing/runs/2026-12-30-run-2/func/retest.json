@@ -1,0 +1,170 @@
+[
+ {
+  "bug": "BUG-001",
+  "finding": "FUN-01",
+  "status": "Fixed",
+  "how": "Original steps, conflict, server error and no connection, 1280 and 360 px: message on screen.",
+  "repeats": "20/20",
+  "evidence": "runs/f-visible.json"
+ },
+ {
+  "bug": "BUG-002",
+  "finding": "FUN-02",
+  "status": "Fixed",
+  "how": "Another Admin 2, 20 and 40 s before Save; lost answer and second Save: warned, no duplicate.",
+  "repeats": "10/10 and 6/6",
+  "evidence": "runs/o-nearby-stale.json"
+ },
+ {
+  "bug": "BUG-003",
+  "finding": "FUN-03",
+  "status": "Fixed",
+  "how": "Whole Kingdom in the first view of map and location picker at 7 window sizes.",
+  "repeats": "2/2 per size, both languages",
+  "evidence": "runs/y-fixes.json"
+ },
+ {
+  "bug": "BUG-007",
+  "finding": "FUN-04",
+  "status": "Fixed",
+  "how": "Save without a connection gives an error at once; nothing is saved later; dialog can be closed.",
+  "repeats": "6/6 form, 6/6 dialog",
+  "evidence": "runs/o-nearby-stale.json, runs/n-explore-6.json"
+ },
+ {
+  "bug": "BUG-008",
+  "finding": "FUN-05",
+  "status": "Fixed",
+  "how": "Order follows the language, also page 3, phone, switched twice.",
+  "repeats": "12/12",
+  "evidence": "runs/h-list-oldscripts.json, runs/y-fixes.json"
+ },
+ {
+  "bug": "BUG-009",
+  "finding": "FUN-06",
+  "status": "Fixed",
+  "how": "Names of creator and editor in page and API.",
+  "repeats": "6/6",
+  "evidence": "runs/e-edit.json, runs/g-read.json"
+ },
+ {
+  "bug": "BUG-010",
+  "finding": "FUN-07",
+  "status": "Fixed",
+  "how": "Names of 20 to 100 characters without spaces and a web address: all buttons visible.",
+  "repeats": "4/4 (2 widths, 2 languages)",
+  "evidence": "runs/m-dialogs.json"
+ },
+ {
+  "bug": "BUG-011",
+  "finding": "FUN-08",
+  "status": "Fixed",
+  "how": "Labels take a second line, nothing is cut off.",
+  "repeats": "4/4",
+  "evidence": "runs/m-dialogs.json, evidence/nearby-words-360-ar.png"
+ },
+ {
+  "bug": "BUG-012",
+  "finding": "FUN-09",
+  "status": "Fixed",
+  "how": "No English text left for screen readers in Arabic.",
+  "repeats": "full sweep, 2 widths",
+  "evidence": "runs/j-lang.json"
+ },
+ {
+  "bug": "BUG-013",
+  "finding": "FUN-10",
+  "status": "Fixed",
+  "how": "Wrong content refused when chosen.",
+  "repeats": "6/6, and 3 more file kinds",
+  "evidence": "runs/q-photo.json, runs/d-form.json"
+ },
+ {
+  "bug": "BUG-014",
+  "finding": "FUN-11",
+  "status": "Fixed",
+  "how": "\"There are more\" is the specified text now (CR-012).",
+  "repeats": "2/2",
+  "evidence": "runs/e-edit.json"
+ },
+ {
+  "bug": "BUG-028",
+  "finding": "FUN-12",
+  "status": "Fixed",
+  "how": "Repeated spaces shown on details, list, card and dialog.",
+  "repeats": "3/3",
+  "evidence": "runs/d-form.json, runs/q-photo.json"
+ },
+ {
+  "bug": "BUG-029",
+  "finding": "FUN-13",
+  "status": "Fixed",
+  "how": "Name on its own line.",
+  "repeats": "4/4",
+  "evidence": "evidence/TC-072-one-ar.png"
+ },
+ {
+  "bug": "BUG-030",
+  "finding": "FUN-14",
+  "status": "Fixed",
+  "how": "List of the wrong fields above the form.",
+  "repeats": "4/4",
+  "evidence": "runs/p-misc.json, evidence/summary-360-ar.png"
+ },
+ {
+  "bug": "BUG-004",
+  "finding": "FUN-15",
+  "status": "Fixed",
+  "how": "Pin placed, moved in fine steps, refused outside, saved and moved again on edit, by keyboard only.",
+  "repeats": "6/6",
+  "evidence": "runs/v-a11y3.json, runs/y-fixes-pin.json"
+ },
+ {
+  "bug": "BUG-015",
+  "finding": "FUN-16",
+  "status": "Fixed",
+  "how": "Sort buttons and Use my location are fully visible with the focus.",
+  "repeats": "6/6",
+  "evidence": "runs/t-a11y.json"
+ },
+ {
+  "bug": "BUG-016",
+  "finding": "FUN-17",
+  "status": "Fixed",
+  "how": "Focus after nearby warning (6/6), filter chip (6/6) and category deletion (2/2) is on a sensible place.",
+  "repeats": "14/14",
+  "evidence": "runs/v-a11y3.json, runs/t-a11y.json"
+ },
+ {
+  "bug": "BUG-017",
+  "finding": "FUN-18",
+  "status": "Fixed",
+  "how": "Button under the pointer is #4474ac now; axe has no contrast finding in dark mode.",
+  "repeats": "4 dark runs",
+  "evidence": "runs/r-axe.json"
+ },
+ {
+  "bug": "BUG-018",
+  "finding": "FUN-19",
+  "status": "Fixed",
+  "how": "Text field and category list 3.49:1, notes, buttons and radio ring above 3:1.",
+  "repeats": "2/2, fixed colours",
+  "evidence": "runs/t-a11y.json, runs/y-fixes.json"
+ },
+ {
+  "bug": "BUG-031",
+  "finding": "FUN-20",
+  "status": "Partially fixed",
+  "how": "User menu: gone in all 8 combinations. Category list: axe still reports aria-hidden-focus. Tab does not reach a hidden part.",
+  "repeats": "8/8 still there for the list",
+  "evidence": "runs/r-axe.json, runs/w-menu.json"
+ },
+ {
+  "bug": "BUG-032",
+  "finding": "FUN-21",
+  "status": "Fixed",
+  "how": "At least 8 px between the header buttons on 8 screens.",
+  "repeats": "8/8 screens, both languages",
+  "evidence": "runs/t-a11y.json"
+ }
+]

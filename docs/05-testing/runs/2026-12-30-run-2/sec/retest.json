@@ -1,0 +1,58 @@
+[
+ {
+  "bug": "BUG-022",
+  "finding": "SEC-01",
+  "status": "Fixed",
+  "how": "/index.html answers 301 to /; ten spellings checked; not frameable from two other origins; inline script stopped",
+  "repeats": "3/3",
+  "evidence": "evidence/t10-repeat.json; evidence/headers.json; evidence/t07-browser.json"
+ },
+ {
+  "bug": "BUG-023",
+  "finding": "SEC-02",
+  "status": "Partially fixed",
+  "how": "i18next updated, remaining 1 high and 4 moderate accepted in writing in CR-012. The audit job in .github/workflows/ci.yml is still missing, as CR-012 says itself",
+  "repeats": "deterministic",
+  "evidence": "evidence/pnpm-audit-prod.json"
+ },
+ {
+  "bug": "BUG-024",
+  "finding": "SEC-03",
+  "status": "Fixed",
+  "how": "Four failures, restart, fifth failure: 423 for both names; a lock set before the restart stays for both. Side effects: SEC-101 to SEC-103",
+  "repeats": "3/3",
+  "evidence": "evidence/t10-repeat.json; evidence/lock-after-restart.json"
+ },
+ {
+  "bug": "BUG-025",
+  "finding": "SEC-04",
+  "status": "Fixed",
+  "how": "Correct password among parallel wrong ones gives 423 like the others, same fields",
+  "repeats": "3/3, and 5/5 with 8 at once",
+  "evidence": "evidence/lockout-parallel.json; evidence/unknown-logins.json"
+ },
+ {
+  "bug": "BUG-026",
+  "finding": "SEC-05",
+  "status": "Fixed",
+  "how": "All 15 hostile next values stay inside the app and lead to a normal page, both languages; forced display errors show a translated page without details",
+  "repeats": "30/30 values; 4/4 forced errors",
+  "evidence": "evidence/t12-next.json; evidence/t23-toast-crash.json"
+ },
+ {
+  "bug": "BUG-027",
+  "finding": "SEC-06",
+  "status": "Fixed",
+  "how": "Weak TLS 1.2 ciphers refused, checklist rows 7.4.1, 9.1.2, 14.2.1 and 14.4 corrected and true",
+  "repeats": "deterministic",
+  "evidence": "evidence/t06-transport.txt"
+ },
+ {
+  "bug": "BUG-021",
+  "finding": "SEC-07",
+  "status": "Fixed",
+  "how": "7 MB: 413 problem+json, IMAGE_TOO_LARGE, same body as from the API",
+  "repeats": "3/3",
+  "evidence": "evidence/t10-repeat.json; evidence/t21-headers.json"
+ }
+]

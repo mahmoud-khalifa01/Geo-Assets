@@ -1,0 +1,322 @@
+[
+ {
+  "name": "upload valid JPEG -> 201",
+  "ok": true,
+  "info": "(201, None, 0.05, '{\"id\":\"f9a6e6c7-fb61-4b81-9546-3c28aff231b5\",\"mime\":\"image/jpeg\",\"bytes\":286,\"width\":50,\"height\":40,\"expiresAt\":\"2026-12-30T02:14:44.378Z\"}')"
+ },
+ {
+  "name": "upload valid PNG -> 201",
+  "ok": true,
+  "info": "(201, None, 0.06, '{\"id\":\"8f330d19-992c-4fed-8bac-b589d349a45d\",\"mime\":\"image/png\",\"bytes\":129,\"width\":50,\"height\":40,\"expiresAt\":\"2026-12-30T02:14:44.472Z\"}')"
+ },
+ {
+  "name": "upload JPEG named .png -> 201",
+  "ok": true,
+  "info": "(201, None, 0.05, '{\"id\":\"7b50e11e-0978-44d1-a429-1c57c97bab1c\",\"mime\":\"image/jpeg\",\"bytes\":286,\"width\":50,\"height\":40,\"expiresAt\":\"2026-12-30T02:14:44.568Z\"}')"
+ },
+ {
+  "name": "upload JPEG named .html -> 201",
+  "ok": true,
+  "info": "(201, None, 0.06, '{\"id\":\"0a1494c0-3034-419c-900b-f489b7d7a1dd\",\"mime\":\"image/jpeg\",\"bytes\":286,\"width\":50,\"height\":40,\"expiresAt\":\"2026-12-30T02:14:44.664Z\"}')"
+ },
+ {
+  "name": "upload SVG as .png -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload SVG as svg -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload GIF -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload GIF as jpg -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload WebP -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload TIFF -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload text as .jpg -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload PHP/HTML as jpg -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload empty -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload JPEG magic only + HTML -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload PNG magic + SVG -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload JPEG + appended HTML -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload PNG + appended zip -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload truncated JPEG -> 415",
+  "ok": true,
+  "info": "(415, 'IMAGE_TYPE_NOT_ALLOWED', 0.05, '')"
+ },
+ {
+  "name": "upload cut JPEG with end marker added (decodable, re-encoded) -> 201",
+  "ok": true,
+  "info": "(201, None, 0.06, '{\"id\":\"d7e35cf4-f725-47b5-957f-61a1dce98b75\",\"mime\":\"image/jpeg\",\"bytes\":22635,\"width\":400,\"height\":400,\"expiresAt\":\"2026-12-30T02:14:46.080Z\"}')"
+ },
+ {
+  "name": "upload exactly 5 MB -> 201",
+  "ok": true,
+  "info": "(201, None, 0.08, '{\"id\":\"439766e7-fe7c-46e2-99f3-62f8c97a8225\",\"mime\":\"image/jpeg\",\"bytes\":286,\"width\":50,\"height\":40,\"expiresAt\":\"2026-12-30T02:14:46.194Z\"}')"
+ },
+ {
+  "name": "upload 5 MB + 1 byte -> 413",
+  "ok": true,
+  "info": "(413, 'IMAGE_TOO_LARGE', 0.08, '')"
+ },
+ {
+  "name": "upload 5.9 MB -> 413",
+  "ok": true,
+  "info": "(413, 'IMAGE_TOO_LARGE', 0.07, '')"
+ },
+ {
+  "name": "upload 7 MB -> 413",
+  "ok": true,
+  "info": "(413, None, 0.05, '')"
+ },
+ {
+  "name": "upload 50 MP exactly 10000x5000 -> 201",
+  "ok": true,
+  "info": "(201, None, 0.85, '{\"id\":\"d49a9ea8-649f-4df6-842b-042228ee1d10\",\"mime\":\"image/png\",\"bytes\":7882,\"width\":4000,\"height\":2000,\"expiresAt\":\"2026-12-30T02:14:47.411Z\"}')"
+ },
+ {
+  "name": "upload 51 MP -> 413",
+  "ok": true,
+  "info": "(413, 'IMAGE_TOO_LARGE', 0.07, '')"
+ },
+ {
+  "name": "upload 900 MP small file -> 413",
+  "ok": true,
+  "info": "(413, 'IMAGE_TOO_LARGE', 0.05, '')"
+ },
+ {
+  "name": "upload 6000 px wide -> 201",
+  "ok": true,
+  "info": "(201, None, 0.12, '{\"id\":\"952484bb-3e97-4bc5-9c7c-7bb93e70b0b4\",\"mime\":\"image/jpeg\",\"bytes\":23895,\"width\":4000,\"height\":1000,\"expiresAt\":\"2026-12-30T02:14:47.804Z\"}')"
+ },
+ {
+  "name": "upload one pixel -> 201",
+  "ok": true,
+  "info": "(201, None, 0.06, '{\"id\":\"63bc8073-fa9e-45be-a12c-5c1808c1baf6\",\"mime\":\"image/png\",\"bytes\":103,\"width\":1,\"height\":1,\"expiresAt\":\"2026-12-30T02:14:47.914Z\"}')"
+ },
+ {
+  "name": "6000 px limited to 4000",
+  "ok": true,
+  "info": "{'id': '952484bb-3e97-4bc5-9c7c-7bb93e70b0b4', 'mime': 'image/jpeg', 'bytes': 23895, 'width': 4000, 'height': 1000, 'expiresAt': '2026-12-30T02:14:47.804Z'}"
+ },
+ {
+  "name": "50 MP limited to 4000",
+  "ok": true,
+  "info": "{'id': 'd49a9ea8-649f-4df6-842b-042228ee1d10', 'mime': 'image/png', 'bytes': 7882, 'width': 4000, 'height': 2000, 'expiresAt': '2026-12-30T02:14:47.411Z'}"
+ },
+ {
+  "name": "mime from content, not name",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "staged for 1 h",
+  "ok": true,
+  "info": "59.9999417"
+ },
+ {
+  "name": "file name '../../etc/passwd.jpg' never a key",
+  "ok": true,
+  "info": "['images/cd03c6ed-8541-42da-aae2-45e22281c909.jpg', 'thumbs/50da8fc6-4a3b-4254-9152-0272cad266ed.jpg', 'passwd.jpg']"
+ },
+ {
+  "name": "file name '..\\\\..\\\\x.jpg' never a key",
+  "ok": true,
+  "info": "['images/42ba817b-ce52-4644-aeb5-6af7910c09b9.jpg', 'thumbs/071ce0ca-d7b4-41ea-baed-cace6bcedefe.jpg', 'x.jpg']"
+ },
+ {
+  "name": "file name '/etc/x.jpg' never a key",
+  "ok": true,
+  "info": "['images/34427bf6-3343-41f5-a111-0615dbc9166c.jpg', 'thumbs/8b9cfeb5-492e-4735-8ee7-699770619051.jpg', 'x.jpg']"
+ },
+ {
+  "name": "file name '<img src=x>.jpg' never a key",
+  "ok": true,
+  "info": "['images/dba02b41-2217-4698-a26b-2f53b5c34bba.jpg', 'thumbs/62e77a51-4e03-419d-87f8-119b87f7e23d.jpg', '<img src=x>.jpg']"
+ },
+ {
+  "name": "file name 'aaaaaaaaaaaaaaaaaaaa' never a key",
+  "ok": true,
+  "info": "['images/5b1be1f5-0c82-4b58-acb7-ebdf112694bf.jpg', 'thumbs/49c8c3aa-01c6-4b7d-883f-08f779890431.jpg', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']"
+ },
+ {
+  "name": "file name 'صورة.jpg' never a key",
+  "ok": true,
+  "info": "['images/adaeba3e-aaf7-44f6-8042-193cc8fc1207.jpg', 'thumbs/87348a10-d707-4a3d-968b-c20877357b27.jpg', 'صورة.jpg']"
+ },
+ {
+  "name": "full: no metadata",
+  "ok": true,
+  "info": "({}, [])"
+ },
+ {
+  "name": "full: upright and size",
+  "ok": true,
+  "info": "((200, 300), (0, 0, 254))"
+ },
+ {
+  "name": "full: headers",
+  "ok": true,
+  "info": "[('Server', 'nginx'), ('Date', 'Wed, 30 Dec 2026 01:14:48 GMT'), ('Content-Type', 'image/jpeg'), ('Content-Length', '1007'), ('Connection', 'keep-alive'), ('x-request-id', 'dc1650bd-6e2d-437b-843c-b567fb5f5073'), ('x-content-type-options', 'nosniff'), ('referrer-policy', 'same-origin'), ('content-security-policy', \"default-src 'none'; frame-ancestors 'none'\"), ('cache-control', 'private, no-store'), ('Strict-Transport-Security', 'max-age=300')]"
+ },
+ {
+  "name": "thumb: no metadata",
+  "ok": true,
+  "info": "({}, [])"
+ },
+ {
+  "name": "thumb: upright and size",
+  "ok": true,
+  "info": "((171, 256), (0, 0, 254))"
+ },
+ {
+  "name": "thumb: headers",
+  "ok": true,
+  "info": "[('Server', 'nginx'), ('Date', 'Wed, 30 Dec 2026 01:14:48 GMT'), ('Content-Type', 'image/jpeg'), ('Content-Length', '786'), ('Connection', 'keep-alive'), ('x-request-id', '285695bd-df97-48b2-9cd4-1866d131dce9'), ('x-content-type-options', 'nosniff'), ('referrer-policy', 'same-origin'), ('content-security-policy', \"default-src 'none'; frame-ancestors 'none'\"), ('cache-control', 'private, no-store'), ('Strict-Transport-Security', 'max-age=300')]"
+ },
+ {
+  "name": "PNG text, XMP and EXIF removed",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "no stored object keeps metadata",
+  "ok": true,
+  "info": "0"
+ },
+ {
+  "name": "image 401 without session",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "image 200 as Viewer",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "bad size refused",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "asset without photo 404",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "photo of archived asset 404 for both roles, both sizes",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "another Admin's staged photo refused",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"imageUploadId\":\"not_owner\"}}"
+ },
+ {
+  "name": "owner uses it",
+  "ok": true,
+  "info": "201"
+ },
+ {
+  "name": "not usable twice, first photo kept",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"imageUploadId\":\"already_attached\"}}"
+ },
+ {
+  "name": "expired staged photo refused",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"imageUploadId\":\"expired\"}}"
+ },
+ {
+  "name": "removed photo is deleted from storage",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "multipart two files: 4xx, nothing stored",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"file\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "multipart wrong field: 4xx, nothing stored",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"file\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "multipart __proto__ field: 4xx, nothing stored",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"file\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "multipart text field: 4xx, nothing stored",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"file\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "multipart no end: 4xx, nothing stored",
+  "ok": true,
+  "info": "(400, '{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}')"
+ },
+ {
+  "name": "multipart empty: 4xx, nothing stored",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"file\":\"required\"}}')"
+ },
+ {
+  "name": "multipart garbage: 4xx, nothing stored",
+  "ok": true,
+  "info": "(400, '{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}')"
+ },
+ {
+  "name": "JSON body refused",
+  "ok": true,
+  "info": "400"
+ }
+]

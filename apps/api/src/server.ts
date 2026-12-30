@@ -1,3 +1,4 @@
+import { forgetUnknownLogins } from './auth/authenticator.js';
 import { config } from './config.js';
 import { createDatabase } from './db/database.js';
 import { buildApp } from './index.js';
@@ -15,12 +16,13 @@ async function main(): Promise<void> {
     storage: createStorage(config, db),
   });
 
-  const cleanupExpiredUploads = async (): Promise<void> => {
+  const cleanUp = async (): Promise<void> => {
     try {
       const removed = await app.uploads.cleanupExpiredStaged();
       if (removed > 0) app.log.info({ removed }, 'expired staged uploads cleaned');
+      await forgetUnknownLogins(db, new Date());
     } catch (err) {
-      app.log.error({ err }, 'staged upload cleanup failed');
+      app.log.error({ err }, 'cleanup failed');
     }
   };
 
@@ -47,8 +49,8 @@ async function main(): Promise<void> {
     // Fail at startup, not on the first request, when settings are missing or invalid.
     await app.settings.get();
     await app.listen({ port: config.apiPort, host: '0.0.0.0' });
-    await cleanupExpiredUploads();
-    cleanupTimer = setInterval(() => void cleanupExpiredUploads(), CLEANUP_INTERVAL_MS);
+    await cleanUp();
+    cleanupTimer = setInterval(() => void cleanUp(), CLEANUP_INTERVAL_MS);
     cleanupTimer.unref();
   } catch (err) {
     app.log.fatal({ err }, 'API failed to start');

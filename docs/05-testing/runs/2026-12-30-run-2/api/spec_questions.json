@@ -1,0 +1,8 @@
+[
+ {
+  "id": "SQ-101",
+  "tc": "TC-123",
+  "question": "What should happen to a PNG that would pass 5 MB after storing?",
+  "detail": "Options: compress it better, allow a larger stored file, refuse it with a message, or accept the exception and write it into CR-012. See API-101."
+ }
+]

@@ -22,6 +22,8 @@
   --ga-teal-on-navy: #4fc1bc;
   --ga-bg: #f3f6fa;
   --ga-header-height: 64px;
+  /* 3:1 on white, for the borders of controls (NFR-USA-002). */
+  --ddga-color-input: #828a96;
   --ga-sidebar-width: 240px;
 
   /* The lettering of the logo is drawn to match Cairo, so the interface uses it too (CR-006). */
@@ -40,12 +42,13 @@
 /* Dark theme (CR-006). The library changes its own surfaces; these are the brand's. */
 [data-theme='dark'] {
   --ddga-color-primary: #3d6ea5;
-  --ddga-color-primary-hover: #4a7db7;
+  --ddga-color-primary-hover: #4474ac;
   --ddga-color-primary-active: #335f91;
   --ddga-text-brand: #97b1ce;
   --ddga-color-background: #111d2e;
   --ddga-color-card: #111d2e;
   --ddga-color-border: #2b3d55;
+  --ddga-color-input: var(--ddga-gray-500);
   --ddga-text-placeholder: var(--ddga-gray-400);
 
   --ga-teal: var(--ga-teal-on-navy);
@@ -62,6 +65,19 @@
 
 body {
   background: var(--ga-bg);
+}
+
+/* A focused control must not stop behind the fixed header or the bar with Save. */
+.ga-main :is(a, button, input, textarea, [tabindex]) {
+  scroll-margin-block: calc(var(--ga-header-height) + 16px) 16px;
+}
+
+html:has(.ga-asset-form) {
+  scroll-padding-block-end: 96px;
+}
+
+:root:not([data-theme='dark']) :is(.ddga-text-input:not(.ddga-text-input--error), .ddga-textarea) {
+  border-color: var(--ddga-color-input);
 }
 
 h1 {
@@ -291,6 +307,12 @@ fieldset {
 }
 
 .ga-wrap {
+  overflow-wrap: anywhere;
+}
+
+/* As typed (RULE-019), and never wider than its place. */
+.ga-name {
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
@@ -622,6 +644,25 @@ fieldset {
 
 /* Dialogs ----------------------------------------------------------------- */
 
+.ga-dialog .ga-form,
+.ga-dialog .ga-form > * {
+  min-inline-size: 0;
+}
+
+.ga-dialog .ga-form {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Long labels take a second line instead of being cut off. */
+.ga-dialog .ddga-button {
+  block-size: auto;
+  min-block-size: 40px;
+}
+
+.ga-dialog .ddga-button__text {
+  white-space: normal;
+}
+
 .ga-dialog__actions {
   display: flex;
   flex-wrap: wrap;
@@ -645,6 +686,18 @@ fieldset {
   overflow-y: auto;
 }
 
+.ga-nearby li > div {
+  min-inline-size: 0;
+}
+
+.ga-nearby li > .ddga-button {
+  flex: none;
+}
+
+.ga-nearby strong {
+  display: block;
+}
+
 .ga-nearby li {
   display: flex;
   align-items: center;
@@ -652,6 +705,22 @@ fieldset {
   gap: var(--ddga-space-3);
   padding-block: var(--ddga-space-3);
   border-block-end: 1px solid var(--ddga-color-border);
+}
+
+/* Keyboard: Enter places the pin here. */
+.ga-picker .ga-map__canvas:has(.maplibregl-canvas:focus-visible)::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 14px);
+  background:
+    linear-gradient(#17365d, #17365d) center / 2px 100% no-repeat,
+    linear-gradient(#17365d, #17365d) center / 100% 2px no-repeat;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+  pointer-events: none;
+}
+
+.ga-alert {
+  border-radius: var(--ddga-radius-md);
 }
 
 /* Map --------------------------------------------------------------------- */
@@ -1082,12 +1151,12 @@ fieldset {
   }
 
   .ga-header {
-    gap: 0;
+    gap: var(--ddga-space-2);
     padding-inline: var(--ddga-space-2);
   }
 
   .ga-header__actions {
-    gap: 0;
+    gap: var(--ddga-space-2);
   }
 
   .ga-page {

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "SQ-01",
+  "tc": "TC-120",
+  "question": "A password of Arabic letters and a digit is refused (422), while the policy and the hint on screen only say \"at least one letter\". Does \"letter\" mean A-Z only?",
+  "recommended": "Accept letters of any script, or say \"one English letter\" in the hint and the policy"
+ },
+ {
+  "id": "SQ-02",
+  "tc": "TC-122",
+  "question": "Anyone who knows a username can keep that account locked with five wrong passwords every 15 minutes, also the only Admin. Is this accepted?",
+  "recommended": "Accept for the POC; before real use, combine account and address or slow down instead of locking"
+ },
+ {
+  "id": "SQ-03",
+  "tc": "TC-126",
+  "question": "The original file name of a photo is stored but never shown. NFR-SEC-008 lists the allowed data and does not name it; such names can contain names of people.",
+  "recommended": "Do not store it"
+ },
+ {
+  "id": "SQ-04",
+  "tc": "TC-119",
+  "question": "HSTS lasts five minutes on purpose for localhost, but the same template serves the public demo. Which duration applies there?",
+  "recommended": "One year on the public host, five minutes only for localhost"
+ }
+]

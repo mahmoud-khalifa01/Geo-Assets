@@ -1,6 +1,6 @@
 # Non-functional test cases
 
-Phase: Testing · Version 1 · 2026-12-30 · **Designed, not executed.** Conditions and targets: [NFR plan](../../03-technical-planning/04-nfr-plan.md). Test data and rules: [test plan](../README.md).
+Phase: Testing · Version 1 · 2026-12-30 · Results: [ledger](../../traceability/ledger.md). Conditions and targets: [NFR plan](../../03-technical-planning/04-nfr-plan.md). Test data and rules: [test plan](../README.md).
 
 ### TC-114 — Load with 20 users
 
@@ -349,7 +349,7 @@ Phase: Testing · Version 1 · 2026-12-30 · **Designed, not executed.** Conditi
 
 **Steps**
 
-1. Set the nearby radius to 20 m; idle time to 5 minutes; name limit to 50; map provider to `esri-hybrid`.
+1. Set the nearby radius to 20 m; idle time to 5 minutes; map provider to `esri-hybrid`.
 2. Set an invalid value.
 
 **Expected**

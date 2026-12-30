@@ -1,0 +1,170 @@
+[
+ {
+  "row": "2.1.2",
+  "claim": "64 to 128 characters",
+  "how": "128 accepted, 129 refused, sign-in works",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "2.1.3",
+  "claim": "No truncation",
+  "how": "127 of 128 characters refused at sign-in",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "2.1.4",
+  "claim": "Any printable character",
+  "how": "Spaces, umlauts, markup accepted",
+  "verdict": "confirmed",
+  "note": "but needs a Latin letter, SQ-01"
+ },
+ {
+  "row": "2.1.11",
+  "claim": "Paste and autocomplete",
+  "how": "Read from the page",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "2.1.12",
+  "claim": "Show password",
+  "how": "Button changes the field to text",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "2.2.1",
+  "claim": "5 failures lock, 10 a minute",
+  "how": "Both measured with the shipped limit",
+  "verdict": "confirmed",
+  "note": "weaknesses SEC-03, SEC-04"
+ },
+ {
+  "row": "2.3.1",
+  "claim": "Random initial password",
+  "how": "20 generated: all different, 16 characters, policy met; crypto.getRandomValues",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "3.2.1",
+  "claim": "New token at sign-in",
+  "how": "Chosen token not adopted, earlier session ends",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "3.2.2",
+  "claim": "32 random bytes, only SHA-256 stored",
+  "how": "43 characters base64url, hash found in the database",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "3.3.1",
+  "claim": "Sign-out ends the session",
+  "how": "Copied cookie 401",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "3.3.2",
+  "claim": "30 min, 12 h",
+  "how": "29/31 min, 11:59/12:01 h",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "3.4.1-3.4.5",
+  "claim": "Cookie flags",
+  "how": "Read from Set-Cookie",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "4.1.1-4.1.3",
+  "claim": "Role checked on the server for 24 operations",
+  "how": "144 cells, no violation; role change acts on the next request",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "4.2.2",
+  "claim": "CSRF",
+  "how": "72 refused variants; 8 requests and 4 forms from two other origins changed nothing",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "5.1.1-5.1.5",
+  "claim": "Unknown fields dropped or refused, next stays inside",
+  "how": "18 mass assignment probes, 15 values of next",
+  "verdict": "confirmed",
+  "note": "3 values break the page, SEC-05"
+ },
+ {
+  "row": "5.3.3",
+  "claim": "XSS",
+  "how": "Payloads in all text fields on 16 pages, map panel and 6 dialogs in both languages; nothing injected",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "5.3.4",
+  "claim": "SQL injection",
+  "how": "18 probes in 21 parameters",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "7.1.1",
+  "claim": "No secrets in logs",
+  "how": "Used values searched in the log",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "7.4.1",
+  "claim": "Generic error messages",
+  "how": "API yes; web app shows a stack trace",
+  "verdict": "not supported",
+  "note": "SEC-05"
+ },
+ {
+  "row": "8.2.2",
+  "claim": "Browser storage",
+  "how": "localStorage: ga.lang only",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "9.1.2, 9.1.3",
+  "claim": "Strong ciphers, 1.2 and 1.3 only",
+  "how": "Versions yes; CBC and static RSA suites accepted",
+  "verdict": "not supported",
+  "note": "SEC-06"
+ },
+ {
+  "row": "12.x",
+  "claim": "Uploads",
+  "how": "28 files, 6 names, 7 malformed bodies",
+  "verdict": "confirmed",
+  "note": ""
+ },
+ {
+  "row": "14.2.1",
+  "claim": "One high advisory left",
+  "how": "Audit: 1 high and 5 moderate",
+  "verdict": "not supported",
+  "note": "SEC-02"
+ },
+ {
+  "row": "14.4.1-14.4.7",
+  "claim": "Security headers",
+  "how": "Missing on /index.html; HSTS five minutes",
+  "verdict": "not supported",
+  "note": "SEC-01"
+ }
+]

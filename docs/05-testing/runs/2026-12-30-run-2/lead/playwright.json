@@ -1,0 +1,758 @@
+[
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "BUG-021 BUG-022 TC-119 TC-123 one entrance with its headers; a problem for a huge photo",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-001 TC-041 a refused save shows its message on the screen",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-002 TC-072 warns about an asset registered a moment ago",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-003 TC-054 the first view shows the whole Kingdom at 360 px",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-003 TC-054 the first view shows the whole Kingdom at 1280 px",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-004 TC-129 the pin is placed and moved with the keyboard",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-007 saving offline fails at once and is not sent later",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-008 TC-087 sorting by category follows the language",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-009 TC-050 shows who registered and who changed the asset",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-010 BUG-011 BUG-028 BUG-029 TC-104 dialogs keep names and buttons whole",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-012 TC-127 screen readers hear the language of the interface",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-013 BUG-030 TC-029 TC-028 a wrong file is refused at once; errors are summed up",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-015 TC-129 the focused control is not behind a fixed bar",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-016 TC-129 the focus never gets lost",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-017 BUG-018 BUG-031 BUG-032 TC-129 contrast, menus and spacing",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-034 TC-053 reaching the header by keyboard does not move the page",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-035 TC-029 saving at once does not lose the photo",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-026 TC-006 a prepared sign-in link opens the start page",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-001 TC-041 a refused save shows its message on the screen",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-002 TC-072 warns about an asset registered a moment ago",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-003 TC-054 the first view shows the whole Kingdom at 360 px",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-003 TC-054 the first view shows the whole Kingdom at 1280 px",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-004 TC-129 the pin is placed and moved with the keyboard",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-007 saving offline fails at once and is not sent later",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-008 TC-087 sorting by category follows the language",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-009 TC-050 shows who registered and who changed the asset",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-010 BUG-011 BUG-028 BUG-029 TC-104 dialogs keep names and buttons whole",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-012 TC-127 screen readers hear the language of the interface",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-013 BUG-030 TC-029 TC-028 a wrong file is refused at once; errors are summed up",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-015 TC-129 the focused control is not behind a fixed bar",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-016 TC-129 the focus never gets lost",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-017 BUG-018 BUG-031 BUG-032 TC-129 contrast, menus and spacing",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-034 TC-053 reaching the header by keyboard does not move the page",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-035 TC-029 saving at once does not lose the photo",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-026 TC-006 a prepared sign-in link opens the start page",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "admin.spec.ts",
+"test": "TC-019 TC-020 TC-021 TC-022 TC-023 TC-138 manages a category",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "admin.spec.ts",
+"test": "TC-007 TC-013 TC-016 TC-025 TC-040 TC-063 TC-096 TC-135 a Viewer from creation to deactivation",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "assets.spec.ts",
+"test": "TC-026 TC-027 TC-034 TC-039 TC-042 TC-052 TC-065 TC-066 TC-095 TC-106 an asset from registration to archive",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "assets.spec.ts",
+"test": "TC-033 TC-071 TC-073 TC-079 warns about a similar asset nearby, without blocking",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "assets.spec.ts",
+"test": "TC-068 TC-069 TC-070 blocks a missing or foreign place; the map works without GPS",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "assets.spec.ts",
+"test": "TC-041 does not overwrite a newer version",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "assets.spec.ts",
+"test": "TC-054 TC-055 TC-056 TC-061 TC-062 TC-063 TC-064 clusters split and markers open a card",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "assets.spec.ts",
+"test": "TC-060 keeps the assets and the list when the base map is unreachable",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "assets.spec.ts",
+"test": "TC-080 TC-081 TC-082 TC-083 the list and the map show the same filtered assets",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "platform.spec.ts",
+"test": "TC-119 TLS 1.2 or later, security headers and session cookie",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "platform.spec.ts",
+"test": "TC-010 a Viewer sees the same assets as an Admin",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "platform.spec.ts",
+"test": "TC-032 the photo field leaves camera or gallery to the phone",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "platform.spec.ts",
+"test": "TC-059 TC-067 the map follows touch and goes to the position of the phone",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "platform.spec.ts",
+"test": "TC-129 signs in, switches language, filters and archives with the keyboard only",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-001 TC-004 TC-006 signs in to the requested page and signs out",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-002 TC-103 shows the same generic error in both languages",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-100 CR-006 keeps the language, the theme and the sidebar after a reload",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 login fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 map fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 list fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 details fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 register fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 edit fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 dashboard fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 categories fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 users fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 not found fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "chromium",
+"file": "shell-login.spec.ts",
+"test": "TC-105 TC-129 CR-006 the phone sidebar and filter sheet are accessible",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "BUG-021 BUG-022 TC-119 TC-123 one entrance with its headers; a problem for a huge photo",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-001 TC-041 a refused save shows its message on the screen",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-002 TC-072 warns about an asset registered a moment ago",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-003 TC-054 the first view shows the whole Kingdom at 360 px",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-003 TC-054 the first view shows the whole Kingdom at 1280 px",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-004 TC-129 the pin is placed and moved with the keyboard",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-007 saving offline fails at once and is not sent later",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-008 TC-087 sorting by category follows the language",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-009 TC-050 shows who registered and who changed the asset",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-010 BUG-011 BUG-028 BUG-029 TC-104 dialogs keep names and buttons whole",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-012 TC-127 screen readers hear the language of the interface",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-013 BUG-030 TC-029 TC-028 a wrong file is refused at once; errors are summed up",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-015 TC-129 the focused control is not behind a fixed bar",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-016 TC-129 the focus never gets lost",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-017 BUG-018 BUG-031 BUG-032 TC-129 contrast, menus and spacing",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-034 TC-053 reaching the header by keyboard does not move the page",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-035 TC-029 saving at once does not lose the photo",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[ar] BUG-026 TC-006 a prepared sign-in link opens the start page",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-001 TC-041 a refused save shows its message on the screen",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-002 TC-072 warns about an asset registered a moment ago",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-003 TC-054 the first view shows the whole Kingdom at 360 px",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-003 TC-054 the first view shows the whole Kingdom at 1280 px",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-004 TC-129 the pin is placed and moved with the keyboard",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-007 saving offline fails at once and is not sent later",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-008 TC-087 sorting by category follows the language",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-009 TC-050 shows who registered and who changed the asset",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-010 BUG-011 BUG-028 BUG-029 TC-104 dialogs keep names and buttons whole",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-012 TC-127 screen readers hear the language of the interface",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-013 BUG-030 TC-029 TC-028 a wrong file is refused at once; errors are summed up",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-015 TC-129 the focused control is not behind a fixed bar",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-016 TC-129 the focus never gets lost",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-017 BUG-018 BUG-031 BUG-032 TC-129 contrast, menus and spacing",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-034 TC-053 reaching the header by keyboard does not move the page",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-035 TC-029 saving at once does not lose the photo",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "run-1-bugs.spec.ts",
+"test": "[en] BUG-026 TC-006 a prepared sign-in link opens the start page",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "admin.spec.ts",
+"test": "TC-019 TC-020 TC-021 TC-022 TC-023 TC-138 manages a category",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "admin.spec.ts",
+"test": "TC-007 TC-013 TC-016 TC-025 TC-040 TC-063 TC-096 TC-135 a Viewer from creation to deactivation",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "assets.spec.ts",
+"test": "TC-026 TC-027 TC-034 TC-039 TC-042 TC-052 TC-065 TC-066 TC-095 TC-106 an asset from registration to archive",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "assets.spec.ts",
+"test": "TC-033 TC-071 TC-073 TC-079 warns about a similar asset nearby, without blocking",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "assets.spec.ts",
+"test": "TC-068 TC-069 TC-070 blocks a missing or foreign place; the map works without GPS",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "assets.spec.ts",
+"test": "TC-041 does not overwrite a newer version",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "assets.spec.ts",
+"test": "TC-054 TC-055 TC-056 TC-061 TC-062 TC-063 TC-064 clusters split and markers open a card",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "assets.spec.ts",
+"test": "TC-060 keeps the assets and the list when the base map is unreachable",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "assets.spec.ts",
+"test": "TC-080 TC-081 TC-082 TC-083 the list and the map show the same filtered assets",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "platform.spec.ts",
+"test": "TC-119 TLS 1.2 or later, security headers and session cookie",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "platform.spec.ts",
+"test": "TC-010 a Viewer sees the same assets as an Admin",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "platform.spec.ts",
+"test": "TC-032 the photo field leaves camera or gallery to the phone",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "platform.spec.ts",
+"test": "TC-059 TC-067 the map follows touch and goes to the position of the phone",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "platform.spec.ts",
+"test": "TC-129 signs in, switches language, filters and archives with the keyboard only",
+"status": "skipped"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-001 TC-004 TC-006 signs in to the requested page and signs out",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-002 TC-103 shows the same generic error in both languages",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-100 CR-006 keeps the language, the theme and the sidebar after a reload",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 login fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 map fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 list fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 details fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 register fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 edit fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 dashboard fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 categories fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 users fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-104 TC-105 TC-127 TC-129 not found fits every width, language and theme",
+"status": "expected"
+},
+{
+"project": "mobile-chrome",
+"file": "shell-login.spec.ts",
+"test": "TC-105 TC-129 CR-006 the phone sidebar and filter sheet are accessible",
+"status": "expected"
+}
+]

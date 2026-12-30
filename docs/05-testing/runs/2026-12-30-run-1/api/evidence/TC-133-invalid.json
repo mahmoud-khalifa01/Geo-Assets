@@ -1,0 +1,39 @@
+{
+ "change": "settings.nearby_radius_m = \"abc\"",
+ "answers": {
+  "/config": [
+   500,
+   61,
+   "{\"type\":\"about:blank\",\"title\":\"Internal Server Error\",\"status\":500,\"code\":\"INTERNAL_ERROR\"}"
+  ],
+  "/auth/me": [
+   500,
+   61,
+   "{\"type\":\"about:blank\",\"title\":\"Internal Server Error\",\"status\":500,\"code\":\"INTERNAL_ERROR\"}"
+  ],
+  "/assets": [
+   500,
+   61,
+   "{\"type\":\"about:blank\",\"title\":\"Internal Server Error\",\"status\":500,\"code\":\"INTERNAL_ERROR\"}"
+  ],
+  "/dashboard": [
+   500,
+   61,
+   "{\"type\":\"about:blank\",\"title\":\"Internal Server Error\",\"status\":500,\"code\":\"INTERNAL_ERROR\"}"
+  ],
+  "/assets/nearby": [
+   500,
+   73,
+   "{\"type\":\"about:blank\",\"title\":\"Internal Server Error\",\"status\":500,\"code\":\"INTERNAL_ERROR\"}"
+  ],
+  "login": [
+   500,
+   "{\"type\":\"about:blank\",\"title\":\"Internal Server Error\",\"status\":500,\"code\":\"INTERNAL_ERROR\"}"
+  ],
+  "POST /assets": [
+   500,
+   "{\"type\":\"about:blank\",\"title\":\"Internal Server Error\",\"status\":500,\"code\":\"INTERNAL_ERROR\"}"
+  ]
+ },
+ "log": "Invalid settings in database: nearby_radius_m: Invalid input: expected number, received string"
+}

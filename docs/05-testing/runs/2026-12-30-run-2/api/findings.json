@@ -1,0 +1,18 @@
+[
+ {
+  "id": "API-101",
+  "tc": "TC-123",
+  "title": "PNG photos from about 3.5 MB upwards are still reduced to 256 colours",
+  "severity": "Minor",
+  "spec_ref": "CR-012 TQ-12 (\"PNG photos keep all colours\"), approved 2026-12-30; TC-123 is listed there as affected",
+  "steps": [
+   "Make a photo-like PNG of 1952x1464 pixels, 5.1 MB (below the 5 MB limit of 5,242,880 bytes).",
+   "Upload it, attach it to an asset and read /assets/{id}/image."
+  ],
+  "expected": "The picture keeps all its colours.",
+  "actual": "201, but the stored picture has 256 colours instead of about 2 million and only 0.8 MB, without a message; the upload takes 5 to 10 s. The API stores PNG files larger than they came; when the result passes 5 MB it switches to a palette. A PNG of 3.45 MB just stays below (5.12 MB stored) and keeps every pixel in 0.3 s. A 4000x3000 gradient of 4.3 MB is reduced as well.",
+  "repeats": "3/3 for each of 4 pictures",
+  "evidence": "evidence/png-colours.json",
+  "confidence": "High for the behaviour; the pictures are synthetic. The comment in the source says it is deliberate (\"fewer colours rather than a refusal\"), but CR-012 does not mention an exception."
+ }
+]

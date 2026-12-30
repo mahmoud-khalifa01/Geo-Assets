@@ -1,0 +1,407 @@
+[
+ {
+  "name": "SQL probes (18 x 21 parameters): no 5xx, no error text, no delay, no extra rows",
+  "ok": true,
+  "info": "([], [])"
+ },
+ {
+  "name": "% is not a wildcard",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "_ is literal",
+  "ok": true,
+  "info": "(293, '293')"
+ },
+ {
+  "name": "hostile ids refused on 4 operations",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "asset create ignores/refuses id",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset create ignores/refuses number",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset create ignores/refuses version",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset create ignores/refuses registeredAt",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset create ignores/refuses createdAt",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset create ignores/refuses created_by",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset create ignores/refuses archivedAt",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset create ignores/refuses image_key",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset create ignores/refuses hasImage",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset create ignores/refuses __proto__x",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset edit refuses number",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset edit refuses registeredAt",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset edit refuses createdAt",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset edit refuses created_by",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset edit refuses archivedAt",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset edit refuses archived_by",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset edit refuses image_key",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset edit refuses id",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "asset unchanged by refused edits",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "user create ignores extra fields",
+  "ok": true,
+  "info": "(201, 't|active|t|0|ar|t')"
+ },
+ {
+  "name": "user edit cannot set password or stamps",
+  "ok": true,
+  "info": "200"
+ },
+ {
+  "name": "Viewer cannot raise the role through language",
+  "ok": true,
+  "info": "(200, 'viewer')"
+ },
+ {
+  "name": "category create ignores id, state, count",
+  "ok": true,
+  "info": "{'id': '083e91dd-8117-4734-9802-fe8996c7ed60', 'nameAr': 'QA_SEC_974951', 'nameEn': 'QA_SEC_49271c', 'state': 'active', 'createdAt': '2026-12-30T01:15:48.971Z', 'updatedAt': '2026-12-30T01:15:48.971Z', 'assetCount': 0}"
+ },
+ {
+  "name": "__proto__ in JSON refused",
+  "ok": true,
+  "info": "(400, '{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}')"
+ },
+ {
+  "name": "constructor.prototype refused",
+  "ok": true,
+  "info": "400"
+ },
+ {
+  "name": "answer has only the fields of User",
+  "ok": true,
+  "info": "set()"
+ },
+ {
+  "name": "answer has only the fields of Asset",
+  "ok": true,
+  "info": "set()"
+ },
+ {
+  "name": "answer has only the fields of ClientConfig",
+  "ok": true,
+  "info": "set()"
+ },
+ {
+  "name": "answer has only the fields of Me",
+  "ok": true,
+  "info": "set()"
+ },
+ {
+  "name": "answer has only the fields of Category",
+  "ok": true,
+  "info": "set()"
+ },
+ {
+  "name": "answer has only the fields of NearbyAsset",
+  "ok": true,
+  "info": "set()"
+ },
+ {
+  "name": "no hash or storage key in any answer",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "malformed: broken JSON",
+  "ok": true,
+  "info": "(400, '{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}')"
+ },
+ {
+  "name": "malformed: empty JSON body",
+  "ok": true,
+  "info": "(400, '{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}')"
+ },
+ {
+  "name": "malformed: null",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"_\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "malformed: array",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"_\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "malformed: number",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"_\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "malformed: deep",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"_\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "malformed: big 2 MB",
+  "ok": true,
+  "info": "(413, '{\"type\":\"about:blank\",\"title\":\"Payload Too Large\",\"status\":413,\"code\":\"PAYLOAD_TOO_LARGE\"}')"
+ },
+ {
+  "name": "malformed: xml",
+  "ok": true,
+  "info": "(415, '{\"type\":\"about:blank\",\"title\":\"Unsupported Media Type\",\"status\":415,\"code\":\"UNSUPPORTED_MEDIA_TYPE\"}')"
+ },
+ {
+  "name": "malformed: form",
+  "ok": true,
+  "info": "(415, '{\"type\":\"about:blank\",\"title\":\"Unsupported Media Type\",\"status\":415,\"code\":\"UNSUPPORTED_MEDIA_TYPE\"}')"
+ },
+ {
+  "name": "malformed: no type",
+  "ok": true,
+  "info": "(415, '{\"type\":\"about:blank\",\"title\":\"Unsupported Media Type\",\"status\":415,\"code\":\"UNSUPPORTED_MEDIA_TYPE\"}')"
+ },
+ {
+  "name": "malformed: odd charset",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"name\":\"invalid_type\",\"categoryId\":\"invalid_type\",\"status\":\"invalid_value\",\"location\":\"invalid_typ')"
+ },
+ {
+  "name": "malformed: NUL in name",
+  "ok": true,
+  "info": "(400, '{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}')"
+ },
+ {
+  "name": "malformed: lone surrogate",
+  "ok": true,
+  "info": "(201, '{\"id\":\"f603ef4a-46b9-4ea0-88c1-7d23dd382a71\",\"number\":\"GA-00002301\",\"name\":\"�\",\"category\":{\"id\":\"003658e4-791f-4595-962c-865de470d70b\",\"nameAr\":\"أعمدة الإنارة\",\"nameEn\":\"Light poles\",\"state\":\"active\"}')"
+ },
+ {
+  "name": "malformed: lat string",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"location.lat\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "malformed: lat 1e400",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"location.lat\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "malformed: invalid utf8",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"categoryId\":\"invalid_type\",\"status\":\"invalid_value\",\"location\":\"invalid_type\"}}')"
+ },
+ {
+  "name": "NUL in /users",
+  "ok": true,
+  "info": "(400, '{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}')"
+ },
+ {
+  "name": "NUL in /categories",
+  "ok": true,
+  "info": "(400, '{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}')"
+ },
+ {
+  "name": "hostile cookie is 401",
+  "ok": true,
+  "info": "401"
+ },
+ {
+  "name": "huge page refused",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "pageSize 10000 refused",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "300 repeated filters refused",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "repeated q refused",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\"')"
+ },
+ {
+  "name": "object in query has no effect or refused",
+  "ok": true,
+  "info": "200"
+ },
+ {
+  "name": "false Host and request id not reflected",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "page does not reflect Host",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-141 Cairo",
+  "ok": true,
+  "info": "(422, 'OUTSIDE_KINGDOM')"
+ },
+ {
+  "name": "TC-141 London",
+  "ok": true,
+  "info": "(422, 'OUTSIDE_KINGDOM')"
+ },
+ {
+  "name": "TC-141 Sana'a",
+  "ok": true,
+  "info": "(422, 'OUTSIDE_KINGDOM')"
+ },
+ {
+  "name": "TC-141 Kuwait City",
+  "ok": true,
+  "info": "(422, 'OUTSIDE_KINGDOM')"
+ },
+ {
+  "name": "TC-141 Doha",
+  "ok": true,
+  "info": "(422, 'OUTSIDE_KINGDOM')"
+ },
+ {
+  "name": "TC-141 Manama",
+  "ok": true,
+  "info": "(422, 'OUTSIDE_KINGDOM')"
+ },
+ {
+  "name": "TC-141 Abu Dhabi",
+  "ok": true,
+  "info": "(422, 'OUTSIDE_KINGDOM')"
+ },
+ {
+  "name": "TC-141 Amman",
+  "ok": true,
+  "info": "(422, 'OUTSIDE_KINGDOM')"
+ },
+ {
+  "name": "TC-141 Al Khafji",
+  "ok": true,
+  "info": "(201, None)"
+ },
+ {
+  "name": "TC-141 Al Batha",
+  "ok": true,
+  "info": "(201, None)"
+ },
+ {
+  "name": "TC-141 Haql",
+  "ok": true,
+  "info": "(201, None)"
+ },
+ {
+  "name": "TC-141 Najran",
+  "ok": true,
+  "info": "(201, None)"
+ },
+ {
+  "name": "TC-141 Farasan",
+  "ok": true,
+  "info": "(201, None)"
+ },
+ {
+  "name": "TC-141 the edit cannot move it outside either",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-079 saved in spite of neighbours",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-068 a manual pin is saved as sent, no position from the client address",
+  "ok": true,
+  "info": "{'lat': 24.123456, 'lng': 45.654321}"
+ },
+ {
+  "name": "TC-021 Viewer 403; new names in asset, list, dashboard, map; no code field",
+  "ok": true,
+  "info": "[{'id': '445f95a1-3a9a-48a4-b9dc-b9cba5afc999', 'nameAr': 'QA_SEC_ جديدeed70e', 'nameEn': 'QA_SEC_ new7fcf6a', 'state': 'active'}, {'id': '445f95a1-3a9a-48a4-b9dc-b9cba5afc999', 'nameAr': 'QA_SEC_ جديدeed70e', 'nameEn': 'QA_SEC_ new7fcf6a', 'state': 'active', 'createdAt': '2026-12-30T01:15:50.673Z', 'updatedAt': '2026-12-30T01:15:50.696Z', 'assetCount': 1}, {'categoryId': '445f95a1-3a9a-48a4-b9dc-b9cba5afc999', 'nameAr': 'QA_SEC_ جديدeed70e', 'nameEn': 'QA_SEC_ new7fcf6a', 'state': 'active', 'count': 1}, {'id': '445f95a1-3a9a-48a4-b9dc-b9cba5afc999', 'nameAr': 'QA_SEC_ جديدeed70e', 'nameEn': '"
+ },
+ {
+  "name": "TC-100 new account Arabic; choice kept for the next sign-in; other users unaffected",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-100 other languages refused",
+  "ok": true,
+  "info": "[422, 422, 422, 422]"
+ }
+]

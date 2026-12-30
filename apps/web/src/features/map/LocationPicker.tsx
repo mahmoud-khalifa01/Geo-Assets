@@ -9,6 +9,12 @@ export type Point = { lat: number; lng: number };
 
 const PIN_ZOOM = 18;
 const NEARBY = 'nearby';
+const FINE_STEPS: Partial<Record<string, [number, number]>> = {
+  ArrowLeft: [-8, 0],
+  ArrowRight: [8, 0],
+  ArrowUp: [0, -8],
+  ArrowDown: [0, 8],
+};
 
 const round = ({ lat, lng }: Point): Point => ({
   lat: Math.round(lat * 1e6) / 1e6,
@@ -31,6 +37,21 @@ function DraggablePin({ map, value, onChange, label }: PinProps) {
     const place = ({ lngLat }: { lngLat: Point }) => change.current(round(lngLat));
     map.on('click', place);
     return () => void map.off('click', place);
+  }, [map]);
+
+  // The same without a mouse: MapLibre moves the map with the arrows, in steps of 100 px.
+  useEffect(() => {
+    const canvas = map.getCanvas();
+    const onKeyDown = (event: KeyboardEvent) => {
+      const step = event.shiftKey ? FINE_STEPS[event.key] : undefined;
+      if (step) map.panBy(step, { duration: 0 });
+      else if (event.key === 'Enter' || event.key === ' ') change.current(round(map.getCenter()));
+      else return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    canvas.addEventListener('keydown', onKeyDown);
+    return () => canvas.removeEventListener('keydown', onKeyDown);
   }, [map]);
 
   const lat = value?.lat;
@@ -98,7 +119,7 @@ interface LocationPickerProps {
   nearby: readonly NearbyAssetDto[];
 }
 
-/** Tap or click to place the pin, drag it to adjust. Rules and messages belong to the form. */
+/** Tap or click to place the pin, drag it to adjust, or use the keyboard. Rules and messages belong to the form. */
 export default function LocationPicker({ value, onChange, nearby }: LocationPickerProps) {
   const { t } = useText();
   return (

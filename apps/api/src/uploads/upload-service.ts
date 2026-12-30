@@ -12,11 +12,6 @@ import { AppError } from '../http/app-error.js';
 import { processImage } from '../media/image.js';
 import type { StorageAdapter } from '../storage/types.js';
 
-export interface StagedFile {
-  buffer: Buffer;
-  filename?: string;
-}
-
 export interface AttachedImage {
   uploadId: string;
   imageKey: string;
@@ -47,12 +42,6 @@ function extensionFor(mime: 'image/jpeg' | 'image/png'): string {
   return mime === 'image/jpeg' ? 'jpg' : 'png';
 }
 
-function safeOriginalName(filename: string | undefined): string | null {
-  if (!filename) return null;
-  const base = filename.replace(/\0/g, '').split(/[\\/]/).pop()?.trim();
-  return base ? base.slice(0, 255) : null;
-}
-
 export class UploadService {
   constructor(
     private readonly db: Db,
@@ -64,10 +53,10 @@ export class UploadService {
    * Validates, re-encodes and stores one image, then inserts its 1-hour staging row.
    * Objects written before a failure are removed so a failed upload leaves nothing behind.
    */
-  async stage(actorId: string, file: StagedFile): Promise<UploadResponse> {
-    const image = await processImage(file.buffer);
+  async stage(actorId: string, file: Buffer): Promise<UploadResponse> {
+    const image = await processImage(file);
     const extension = extensionFor(image.mime);
-    // Random keys only: the uploaded file name never appears in a key or a URL.
+    // Random keys only: the name of the uploaded file is not kept.
     const objectKey = `images/${randomUUID()}.${extension}`;
     const thumbKey = `thumbs/${randomUUID()}.${extension}`;
     const now = this.now();
@@ -85,7 +74,6 @@ export class UploadService {
         .values({
           object_key: objectKey,
           thumb_key: thumbKey,
-          original_name: safeOriginalName(file.filename),
           mime: image.mime,
           bytes: image.full.length,
           width: image.width,
@@ -278,7 +266,9 @@ export class UploadService {
       }
       return rows;
     });
-    await this.deleteObjects(expired.flatMap((row: StoredUpload) => [row.object_key, row.thumb_key]));
+    await this.deleteObjects(
+      expired.flatMap((row: StoredUpload) => [row.object_key, row.thumb_key])
+    );
     return expired.length;
   }
 }

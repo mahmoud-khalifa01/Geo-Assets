@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Navigate, Outlet, useMatches, type RouteObject } from 'react-router-dom';
 import type { MessageKey } from '@geo-assets/shared';
-import { NotFoundPage } from '../components/SystemPages';
+import { CrashPage, NotFoundPage } from '../components/SystemPages';
 import { AssetDetailsPage } from '../features/assets/AssetDetailsPage';
 import { EditAssetPage, NewAssetPage } from '../features/assets/AssetFormPage';
 import { AssetsPage } from '../features/assets/AssetsPage';
@@ -34,6 +34,7 @@ function DocumentTitle() {
 export const routes: RouteObject[] = [
   {
     element: <DocumentTitle />,
+    errorElement: <CrashPage />,
     children: [
       { path: LOGIN_PATH, element: <LoginPage />, ...titled('login.title') },
       {

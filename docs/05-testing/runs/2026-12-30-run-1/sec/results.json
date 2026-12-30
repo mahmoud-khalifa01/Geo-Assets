@@ -1,0 +1,227 @@
+[
+ {
+  "tc": "TC-002",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Existing name + wrong password, unknown name and broken name pattern: identical 401 body and headers, no cookie, no session row; empty and mistyped bodies 422. The steps pass, but SEC-03 shows another way to learn whether a name exists",
+  "not_checked": "Page behaviour belongs to level E",
+  "evidence": "evidence/t02-auth.json",
+  "finding": "SEC-03"
+ },
+ {
+  "tc": "TC-003",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Deactivated user with correct password: same 401 body, no session row, log reason inactive_account",
+  "not_checked": "",
+  "evidence": "evidence/t02-auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-004",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Admin and Viewer: 204, cookie cleared, copied cookie gets 401 on three addresses; other sessions of the user stay",
+  "not_checked": "Back button and second tab belong to level E",
+  "evidence": "evidence/t02-auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-008",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "All write operations as Viewer with a valid CSRF token: 403 FORBIDDEN, hashes of all rows unchanged; logout and language allowed",
+  "not_checked": "",
+  "evidence": "evidence/access-matrix.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-009",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Same dashboard numbers for both roles",
+  "not_checked": "",
+  "evidence": "evidence/t01-matrix.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-016",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Two open sessions end at once, generic error, sessions stay dead and old password works after reactivation",
+  "not_checked": "",
+  "evidence": "evidence/t02-auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-021",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "PATCH as Viewer 403; as Admin both names change in asset, list, dashboard and map; an added code field is dropped and never returned",
+  "not_checked": "Screens belong to level E",
+  "evidence": "evidence/t04-inject.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-029",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "API part: SVG, GIF, WebP, TIFF, text, polyglots, truncated 415; 5 MB accepted, 5 MB + 1 byte 413 IMAGE_TOO_LARGE; nothing stored",
+  "not_checked": "Messages in the form belong to level E",
+  "evidence": "evidence/t03-uploads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-040",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "PATCH as Viewer 403, asset unchanged",
+  "not_checked": "",
+  "evidence": "evidence/access-matrix.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-043",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "8 invented parameters and addresses leak nothing; archived number not found in list, map, nearby; PATCH and DELETE 404 as Admin",
+  "not_checked": "",
+  "evidence": "evidence/t01-matrix.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-044",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Details, photo and thumbnail of archived and missing ids: identical 404 for both roles; malformed id 422",
+  "not_checked": "",
+  "evidence": "evidence/t01-matrix.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-046",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "DELETE as Viewer 403, asset stays active",
+  "not_checked": "",
+  "evidence": "evidence/access-matrix.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-068",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "API part: a manual point is saved exactly as sent",
+  "not_checked": "Denied, missing and slow position in the browser belong to level E",
+  "evidence": "evidence/t04-inject.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-079",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Direct POST next to existing assets of the same category is saved with a number",
+  "not_checked": "Dialog flow belongs to level E",
+  "evidence": "evidence/t04-inject.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-100",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "New account Arabic; English kept over sign-out for the account; other accounts unchanged; other values 422; the browser stores only ga.lang",
+  "not_checked": "Device behaviour belongs to level E",
+  "evidence": "evidence/t04-inject.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-119",
+  "levels": "S",
+  "outcome": "Fail",
+  "checked": "TLS 1.0 and 1.1 refused, 1.2 and 1.3 accepted; cookie flags; HSTS, CSP, nosniff on app pages and API; only own host and tile server, HTTPS only, both languages. FAIL: /index.html serves the same app without CSP, frame protection and Referrer-Policy",
+  "not_checked": "Redirect of the HTTP port: this stack has none; only read in deploy/redirect.conf.template",
+  "evidence": "evidence/t06-transport.txt; evidence/t07-browser.json",
+  "finding": "SEC-01"
+ },
+ {
+  "tc": "TC-120",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "9/10/128/129 characters, no digit, no letter, spaces, symbols on create and reset; no truncation; Argon2id m=19456 t=2 p=1, own salt; timing 3 x 60 pairs: medians differ 3.7 %, 12.2 %, 1.7 % (load average about 3.5)",
+  "not_checked": "Arabic letters + digit gives 422: see spec question SQ-01. Lead repeats the timing on a quiet machine",
+  "evidence": "evidence/t02-auth.json; evidence/tc120-timing.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-121",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "24 operations x 6 callers (anonymous, forged cookie, deactivated Admin and Viewer, Viewer, Admin) = 144 cells, no violation; undocumented methods, addresses and path tricks closed",
+  "not_checked": "",
+  "evidence": "evidence/access-matrix.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-122",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Idle 29/31 min, 12 h limit with active use, lock after 5 (known and unknown name, 15 min really waited for the unknown name), reset after 4, 12 writes x 6 CSRF variants, 10 allowed and 11th 429 with the shipped limit, false forwarding headers useless. Two weaknesses found outside the written steps",
+  "not_checked": "Session times and the end of the lock of an existing name were simulated by moving timestamps in the database",
+  "evidence": "evidence/t02-auth.json; evidence/t09-time-restart.json",
+  "finding": "SEC-03, SEC-04"
+ },
+ {
+  "tc": "TC-123",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "28 files, metadata of JPEG and PNG, rotation, 4000 px and 50 MP limits, thumbnail, headers, 401/200/404, archived photo 404, staged photo private to its owner, single use, expiry",
+  "not_checked": "",
+  "evidence": "evidence/t03-uploads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-124",
+  "levels": "S",
+  "outcome": "Fail",
+  "checked": "pnpm audit --prod: 1 high, 5 moderate advisories open, no written acceptance found in the repository. ASVS: 24 rows sampled, 4 not supported by the running system",
+  "not_checked": "ZAP not run: no Docker daemon and no ZAP here. Injection, headers and signed-in writes were tested by script instead",
+  "evidence": "evidence/pnpm-audit-prod.json; evidence/asvs-sample.json",
+  "finding": "SEC-02, SEC-06"
+ },
+ {
+  "tc": "TC-125",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "12 event types with ids and actor; passwords, cookies, CSRF token, username, names, notes, search text and addresses not in the log; stamps filled; no history or audit table",
+  "not_checked": "",
+  "evidence": "evidence/t05-logs.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-126",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Columns of all tables: no e-mail, phone or tracking field; requests of a whole session in both languages: own host and tile server, which receives only the origin; repository and its history (9 commits): no real data, e-mail, phone or secret; seed refuses production",
+  "not_checked": "File name of an uploaded photo is kept: see SQ-03",
+  "evidence": "evidence/t07-browser.json; evidence/pg-schema.txt",
+  "finding": ""
+ },
+ {
+  "tc": "TC-134",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Upper case and surrounding spaces in the name sign in; changed case, leading or trailing space in the password 401",
+  "not_checked": "",
+  "evidence": "evidence/t02-auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-141",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "13 places through the API: 8 outside 422 OUTSIDE_KINGDOM with nothing created, 5 inside 201; an edit cannot move an asset outside either",
+  "not_checked": "Message in the form belongs to level E",
+  "evidence": "evidence/t04-inject.json",
+  "finding": ""
+ }
+]

@@ -38,8 +38,6 @@ const EMPTY_SYSTEM: Record<string, Handler> = {
       provider: 'osm',
       styleUrl: '/maps/osm-raster-style.json',
       attribution: 'x',
-      initialCenter: { lat: 24, lng: 45 },
-      initialZoom: 5,
     },
   }),
   'GET /categories': ok([]),

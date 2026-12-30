@@ -70,7 +70,9 @@ function Details({ asset }: { asset: AssetDto }) {
             <p className="ga-muted">
               <Code>{asset.number}</Code>
             </p>
-            <h1 dir="auto">{asset.name}</h1>
+            <h1 dir="auto" className="ga-name">
+              {asset.name}
+            </h1>
           </div>
           <StatusChip status={asset.status} />
         </div>
@@ -108,7 +110,9 @@ function Details({ asset }: { asset: AssetDto }) {
               )
             )}
             {row(t('common.createdAt'), <Code>{formatDateTime(asset.createdAt)}</Code>)}
+            {row(t('common.createdBy'), <bdi>{asset.createdBy}</bdi>)}
             {row(t('common.updatedAt'), <Code>{formatDateTime(asset.updatedAt)}</Code>)}
+            {row(t('common.updatedBy'), <bdi>{asset.updatedBy}</bdi>)}
           </dl>
         </section>
         <section className="ga-panel" aria-label={t('common.location')}>

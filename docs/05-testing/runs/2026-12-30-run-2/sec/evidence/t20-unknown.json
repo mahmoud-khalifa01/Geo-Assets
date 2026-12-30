@@ -1,0 +1,77 @@
+[
+ {
+  "name": "one row for each name, trimmed and in lower case, SHA-256 without a key",
+  "ok": true,
+  "info": "3|f"
+ },
+ {
+  "name": "columns",
+  "ok": true,
+  "info": "username_hash text, failures integer, locked_until timestamp with time zone, updated_at timestamp with time zone"
+ },
+ {
+  "name": "text typed into the name field is not stored readable",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "broken, hostile and Arabic names are counted too",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "NUL in the name: no 5xx",
+  "ok": true,
+  "info": "401"
+ },
+ {
+  "name": "existing accounts leave no row",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "privileges: ga_app has read, insert, update, delete only",
+  "ok": true,
+  "info": "ga_app:DELETE ga_app:INSERT ga_app:SELECT ga_app:UPDATE"
+ },
+ {
+  "name": "no more than that; earlier restrictions unchanged",
+  "ok": true,
+  "info": "{'truncate unknown_logins': 'ERROR:  permission denied for table unknown_logins', 'alter table unknown_logins add x int': 'ERROR:  must be owner of table unknown_logins', 'drop table unknown_logins': 'ERROR:  must be owner of table unknown_logins', 'delete from users where false': 'ERROR:  permission denied for table users', 'delete from assets where false': 'ERROR:  permission denied for table assets'}"
+ },
+ {
+  "name": "no operation returns the table",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "10 parallel failures for known names: four 401, six 423, no 5xx",
+  "ok": true,
+  "info": "[{401: 4, 423: 6}, {423: 6, 401: 4}, {401: 4, 423: 6}, {401: 4, 423: 6}, {401: 4, 423: 6}]"
+ },
+ {
+  "name": "10 parallel failures for unknown names: four 401, six 423, no 5xx",
+  "ok": true,
+  "info": "[{401: 4, 423: 6, 'stored': '10|t'}, {423: 6, 401: 4, 'stored': '10|t'}, {401: 4, 423: 6, 'stored': '10|t'}, {401: 4, 423: 6, 'stored': '10|t'}, {401: 4, 423: 6, 'stored': '10|t'}]"
+ },
+ {
+  "name": "8 parallel, 2 right after 4 failures: right gives 200 (before the lock) or 423, never 401",
+  "ok": true,
+  "info": "[{'right': [423, 423], 'wrong': [423, 423, 423, 423, 423, 423], 'same shape': True}, {'right': [423, 423], 'wrong': [423, 423, 423, 423, 423, 423], 'same shape': True}, {'right': [423, 423], 'wrong': [423, 423, 423, 423, 423, 423], 'same shape': True}, {'right': [423, 423], 'wrong': [423, 423, 423, 423, 423, 423], 'same shape': True}, {'right': [200, 423], 'wrong': [401, 401, 401, 401, 423, 423], 'same shape': True}]"
+ },
+ {
+  "name": "locked names: medians differ by less than 20 %",
+  "ok": false,
+  "info": "[25.5, 22.9, 17.5]"
+ },
+ {
+  "name": "account created with a name that was locked as unknown signs in",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "growth: one new row for every new name, no upper limit in the code",
+  "ok": true,
+  "info": ""
+ }
+]

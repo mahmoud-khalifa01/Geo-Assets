@@ -39,9 +39,6 @@ const envSchema = z.object({
   /** Another MapLibre style; by default the web app's own style for MAP_PROVIDER is used. */
   MAP_STYLE_URL: z.string().optional(),
   MAP_ATTRIBUTION: z.string().trim().min(1).optional(),
-  MAP_INITIAL_CENTER_LAT: z.coerce.number().min(-90).max(90).default(23.8859),
-  MAP_INITIAL_CENTER_LNG: z.coerce.number().min(-180).max(180).default(45.0792),
-  MAP_INITIAL_ZOOM: z.coerce.number().min(0).max(24).default(5),
 });
 
 /** Styles served by the web app (`apps/web/public/maps`) and the credit each provider requires. */
@@ -107,8 +104,6 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env) {
       styleUrl: customStyle ?? preset.styleUrl,
       // A preset always shows its own provider's credit; the setting belongs to a custom style.
       attribution: (customStyle && env.MAP_ATTRIBUTION) || preset.attribution,
-      initialCenter: { lat: env.MAP_INITIAL_CENTER_LAT, lng: env.MAP_INITIAL_CENTER_LNG },
-      initialZoom: env.MAP_INITIAL_ZOOM,
     },
   };
 }

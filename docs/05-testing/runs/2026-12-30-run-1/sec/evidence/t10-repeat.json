@@ -1,0 +1,95 @@
+{
+ "restart": [
+  {
+   "4 failures before restart": [
+    [
+     401,
+     401,
+     401,
+     401
+    ],
+    [
+     401,
+     401,
+     401,
+     401
+    ]
+   ],
+   "next failure, existing name": 423,
+   "next failure, unknown name": 401
+  },
+  {
+   "4 failures before restart": [
+    [
+     401,
+     401,
+     401,
+     401
+    ],
+    [
+     401,
+     401,
+     401,
+     401
+    ]
+   ],
+   "next failure, existing name": 423,
+   "next failure, unknown name": 401
+  },
+  {
+   "4 failures before restart": [
+    [
+     401,
+     401,
+     401,
+     401
+    ],
+    [
+     401,
+     401,
+     401,
+     401
+    ]
+   ],
+   "next failure, existing name": 423,
+   "next failure, unknown name": 401
+  }
+ ],
+ "oversize": [
+  [
+   413,
+   "text/html",
+   "<html><head><title>413 Request Entity Too Large</title></head><body><center><h1>"
+  ],
+  [
+   413,
+   "text/html",
+   "<html><head><title>413 Request Entity Too Large</title></head><body><center><h1>"
+  ],
+  [
+   413,
+   "text/html",
+   "<html><head><title>413 Request Entity Too Large</title></head><body><center><h1>"
+  ]
+ ],
+ "index": [
+  [
+   200,
+   null,
+   null,
+   null
+  ],
+  [
+   200,
+   null,
+   null,
+   null
+  ],
+  [
+   200,
+   null,
+   null,
+   null
+  ]
+ ]
+}

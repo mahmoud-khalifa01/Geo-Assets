@@ -1,0 +1,765 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "n-explore.spec.ts",
+      "-g",
+      "EXP-3|EXP-4|EXP-6"
+    ],
+    "configFile": "/home/claude/qa-output/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func-out/n-explore-2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func-out/n-explore-2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "args": [
+              "--disable-background-networking",
+              "--disable-component-update"
+            ],
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/func/scripts/../runs/n-explore-2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "n-explore.spec.ts",
+      "file": "n-explore.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "EXP-3 [ar] the session ends while a form is dirty",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7759,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:01:36.041Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ed5a74787a03bd1a3e3-d6484d811f79cbdeafe0",
+          "file": "n-explore.spec.ts",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "EXP-4 [ar] offline and slow network",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28694,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "answer lost, second Save: nearby warning shown = \u001b[33mfalse\u001b[39m records = \u001b[33m2\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:01:43.996Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ed5a74787a03bd1a3e3-dea842c8623956909357",
+          "file": "n-explore.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "EXP-6 [ar] #1 Save while the device is offline",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 38338,
+                  "error": {
+                    "message": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:45:132",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                      "column": 132,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m     \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkCat(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[32m'QA_FT_ off '\u001b[39m \u001b[33m+\u001b[39m rid()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m start(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'offline.message'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m \u001b[33m?\u001b[39m \u001b[35m20000\u001b[39m \u001b[33m:\u001b[39m \u001b[35m8000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m busy \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'aria-busy'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m cancel \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-asset-form__actions'\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.cancel'\u001b[39m) })\u001b[33m.\u001b[39misDisabled()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m msg \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'error.network'\u001b[39m))\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`EXP-6-offline-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m4000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m saved \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*)::int c from assets where name=$1'\u001b[39m\u001b[33m,\u001b[39m [n]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'asset form: spinner'\u001b[39m\u001b[33m,\u001b[39m busy\u001b[33m,\u001b[39m \u001b[32m'| Cancel disabled'\u001b[39m\u001b[33m,\u001b[39m cancel\u001b[33m,\u001b[39m \u001b[32m'| error message'\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m,\u001b[39m \u001b[32m'| records after reconnecting, without a click:'\u001b[39m\u001b[33m,\u001b[39m saved)\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m     \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[32m'zz off '\u001b[39m \u001b[33m+\u001b[39m rid()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/admin/categories'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'category.add'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=nameAr]'\u001b[39m)\u001b[33m.\u001b[39mfill(x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=nameEn]'\u001b[39m)\u001b[33m.\u001b[39mfill(x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.save'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m8000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m dis \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.cancel'\u001b[39m) })\u001b[33m.\u001b[39misDisabled()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m open \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39misVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'category dialog: Cancel disabled'\u001b[39m\u001b[33m,\u001b[39m dis\u001b[33m,\u001b[39m \u001b[32m'| still open after Escape'\u001b[39m\u001b[33m,\u001b[39m open\u001b[33m,\u001b[39m \u001b[32m'| records after reconnecting:'\u001b[39m\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*)::int c from categories where name_en=$1'\u001b[39m\u001b[33m,\u001b[39m [x]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(busy\u001b[33m,\u001b[39m \u001b[32m'endless spinner while offline'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[32m'true'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(dis\u001b[33m,\u001b[39m \u001b[32m'dialog cannot be closed while offline'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m }\n \u001b[90m 48 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                        "column": 132,
+                        "line": 45
+                      },
+                      "message": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  43 |     await login(page, l); const c = await mkCat(page); const n = 'QA_FT_ off ' + rid(); await start(page, l, c, n); await page.waitForTimeout(800); await context.setOffline(true); await expect.soft(page.getByText(t('offline.message'))).toBeVisible(); await save(page, l).click(); await page.waitForTimeout(k === 1 ? 20000 : 8000); const busy = await save(page, l).getAttribute('aria-busy'); const cancel = await page.locator('.ga-asset-form__actions').getByRole('button', { name: t('common.cancel') }).isDisabled(); const msg = await page.getByText(t('error.network')).count(); if (k === 1) await shot(page, `EXP-6-offline-${l}`); await context.setOffline(false); await page.waitForTimeout(4000); const saved = (await db('select count(*)::int c from assets where name=$1', [n]))[0].c; console.log('asset form: spinner', busy, '| Cancel disabled', cancel, '| error message', msg, '| records after reconnecting, without a click:', saved);\n  44 |     const x = 'zz off ' + rid(); await page.goto('/admin/categories'); await page.getByRole('button', { name: t('category.add') }).click(); await page.locator('[name=nameAr]').fill(x); await page.locator('[name=nameEn]').fill(x); await context.setOffline(true); const d = page.getByRole('dialog'); await d.getByRole('button', { name: t('common.save') }).click(); await page.waitForTimeout(8000); const dis = await d.getByRole('button', { name: t('common.cancel') }).isDisabled(); await page.keyboard.press('Escape'); const open = await d.isVisible(); await context.setOffline(false); await page.waitForTimeout(3000); console.log('category dialog: Cancel disabled', dis, '| still open after Escape', open, '| records after reconnecting:', (await db('select count(*)::int c from categories where name_en=$1', [x]))[0].c);\n> 45 |     expect.soft(busy, 'endless spinner while offline').not.toBe('true'); expect.soft(dis, 'dialog cannot be closed while offline').toBe(false);\n     |                                                                                                                                    ^\n  46 |   });\n  47 | }\n  48 |\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:45:132"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "asset form: spinner \u001b[1mnull\u001b[22m | Cancel disabled \u001b[33mfalse\u001b[39m | error message \u001b[33m1\u001b[39m | records after reconnecting, without a click: \u001b[33m0\u001b[39m\n"
+                    },
+                    {
+                      "text": "category dialog: Cancel disabled \u001b[33mtrue\u001b[39m | still open after Escape \u001b[33mtrue\u001b[39m | records after reconnecting: \u001b[33m1\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:02:12.703Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-6-ar-1-Save-while-the-device-is-offline-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-6-ar-1-Save-while-the-device-is-offline-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                    "column": 132,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4ed5a74787a03bd1a3e3-b253ac372f8d5f98bad0",
+          "file": "n-explore.spec.ts",
+          "line": 42,
+          "column": 35
+        },
+        {
+          "title": "EXP-6 [ar] #2 Save while the device is offline",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 26724,
+                  "error": {
+                    "message": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:45:132",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                      "column": 132,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m     \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkCat(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[32m'QA_FT_ off '\u001b[39m \u001b[33m+\u001b[39m rid()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m start(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'offline.message'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m \u001b[33m?\u001b[39m \u001b[35m20000\u001b[39m \u001b[33m:\u001b[39m \u001b[35m8000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m busy \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'aria-busy'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m cancel \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-asset-form__actions'\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.cancel'\u001b[39m) })\u001b[33m.\u001b[39misDisabled()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m msg \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'error.network'\u001b[39m))\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`EXP-6-offline-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m4000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m saved \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*)::int c from assets where name=$1'\u001b[39m\u001b[33m,\u001b[39m [n]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'asset form: spinner'\u001b[39m\u001b[33m,\u001b[39m busy\u001b[33m,\u001b[39m \u001b[32m'| Cancel disabled'\u001b[39m\u001b[33m,\u001b[39m cancel\u001b[33m,\u001b[39m \u001b[32m'| error message'\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m,\u001b[39m \u001b[32m'| records after reconnecting, without a click:'\u001b[39m\u001b[33m,\u001b[39m saved)\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m     \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[32m'zz off '\u001b[39m \u001b[33m+\u001b[39m rid()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/admin/categories'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'category.add'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=nameAr]'\u001b[39m)\u001b[33m.\u001b[39mfill(x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=nameEn]'\u001b[39m)\u001b[33m.\u001b[39mfill(x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.save'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m8000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m dis \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.cancel'\u001b[39m) })\u001b[33m.\u001b[39misDisabled()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m open \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39misVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'category dialog: Cancel disabled'\u001b[39m\u001b[33m,\u001b[39m dis\u001b[33m,\u001b[39m \u001b[32m'| still open after Escape'\u001b[39m\u001b[33m,\u001b[39m open\u001b[33m,\u001b[39m \u001b[32m'| records after reconnecting:'\u001b[39m\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*)::int c from categories where name_en=$1'\u001b[39m\u001b[33m,\u001b[39m [x]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(busy\u001b[33m,\u001b[39m \u001b[32m'endless spinner while offline'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[32m'true'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(dis\u001b[33m,\u001b[39m \u001b[32m'dialog cannot be closed while offline'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m }\n \u001b[90m 48 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                        "column": 132,
+                        "line": 45
+                      },
+                      "message": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  43 |     await login(page, l); const c = await mkCat(page); const n = 'QA_FT_ off ' + rid(); await start(page, l, c, n); await page.waitForTimeout(800); await context.setOffline(true); await expect.soft(page.getByText(t('offline.message'))).toBeVisible(); await save(page, l).click(); await page.waitForTimeout(k === 1 ? 20000 : 8000); const busy = await save(page, l).getAttribute('aria-busy'); const cancel = await page.locator('.ga-asset-form__actions').getByRole('button', { name: t('common.cancel') }).isDisabled(); const msg = await page.getByText(t('error.network')).count(); if (k === 1) await shot(page, `EXP-6-offline-${l}`); await context.setOffline(false); await page.waitForTimeout(4000); const saved = (await db('select count(*)::int c from assets where name=$1', [n]))[0].c; console.log('asset form: spinner', busy, '| Cancel disabled', cancel, '| error message', msg, '| records after reconnecting, without a click:', saved);\n  44 |     const x = 'zz off ' + rid(); await page.goto('/admin/categories'); await page.getByRole('button', { name: t('category.add') }).click(); await page.locator('[name=nameAr]').fill(x); await page.locator('[name=nameEn]').fill(x); await context.setOffline(true); const d = page.getByRole('dialog'); await d.getByRole('button', { name: t('common.save') }).click(); await page.waitForTimeout(8000); const dis = await d.getByRole('button', { name: t('common.cancel') }).isDisabled(); await page.keyboard.press('Escape'); const open = await d.isVisible(); await context.setOffline(false); await page.waitForTimeout(3000); console.log('category dialog: Cancel disabled', dis, '| still open after Escape', open, '| records after reconnecting:', (await db('select count(*)::int c from categories where name_en=$1', [x]))[0].c);\n> 45 |     expect.soft(busy, 'endless spinner while offline').not.toBe('true'); expect.soft(dis, 'dialog cannot be closed while offline').toBe(false);\n     |                                                                                                                                    ^\n  46 |   });\n  47 | }\n  48 |\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:45:132"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "asset form: spinner \u001b[1mnull\u001b[22m | Cancel disabled \u001b[33mfalse\u001b[39m | error message \u001b[33m1\u001b[39m | records after reconnecting, without a click: \u001b[33m0\u001b[39m\n"
+                    },
+                    {
+                      "text": "category dialog: Cancel disabled \u001b[33mtrue\u001b[39m | still open after Escape \u001b[33mtrue\u001b[39m | records after reconnecting: \u001b[33m1\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:02:51.609Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-6-ar-2-Save-while-the-device-is-offline-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-6-ar-2-Save-while-the-device-is-offline-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                    "column": 132,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4ed5a74787a03bd1a3e3-89deda7f1ee1d737f4c6",
+          "file": "n-explore.spec.ts",
+          "line": 42,
+          "column": 35
+        },
+        {
+          "title": "EXP-6 [ar] #3 Save while the device is offline",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 26590,
+                  "error": {
+                    "message": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:45:132",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                      "column": 132,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m     \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkCat(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[32m'QA_FT_ off '\u001b[39m \u001b[33m+\u001b[39m rid()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m start(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'offline.message'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m \u001b[33m?\u001b[39m \u001b[35m20000\u001b[39m \u001b[33m:\u001b[39m \u001b[35m8000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m busy \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'aria-busy'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m cancel \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-asset-form__actions'\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.cancel'\u001b[39m) })\u001b[33m.\u001b[39misDisabled()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m msg \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'error.network'\u001b[39m))\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`EXP-6-offline-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m4000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m saved \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*)::int c from assets where name=$1'\u001b[39m\u001b[33m,\u001b[39m [n]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'asset form: spinner'\u001b[39m\u001b[33m,\u001b[39m busy\u001b[33m,\u001b[39m \u001b[32m'| Cancel disabled'\u001b[39m\u001b[33m,\u001b[39m cancel\u001b[33m,\u001b[39m \u001b[32m'| error message'\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m,\u001b[39m \u001b[32m'| records after reconnecting, without a click:'\u001b[39m\u001b[33m,\u001b[39m saved)\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m     \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[32m'zz off '\u001b[39m \u001b[33m+\u001b[39m rid()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/admin/categories'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'category.add'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=nameAr]'\u001b[39m)\u001b[33m.\u001b[39mfill(x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=nameEn]'\u001b[39m)\u001b[33m.\u001b[39mfill(x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.save'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m8000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m dis \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.cancel'\u001b[39m) })\u001b[33m.\u001b[39misDisabled()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m open \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39misVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'category dialog: Cancel disabled'\u001b[39m\u001b[33m,\u001b[39m dis\u001b[33m,\u001b[39m \u001b[32m'| still open after Escape'\u001b[39m\u001b[33m,\u001b[39m open\u001b[33m,\u001b[39m \u001b[32m'| records after reconnecting:'\u001b[39m\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*)::int c from categories where name_en=$1'\u001b[39m\u001b[33m,\u001b[39m [x]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(busy\u001b[33m,\u001b[39m \u001b[32m'endless spinner while offline'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[32m'true'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(dis\u001b[33m,\u001b[39m \u001b[32m'dialog cannot be closed while offline'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m }\n \u001b[90m 48 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                        "column": 132,
+                        "line": 45
+                      },
+                      "message": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  43 |     await login(page, l); const c = await mkCat(page); const n = 'QA_FT_ off ' + rid(); await start(page, l, c, n); await page.waitForTimeout(800); await context.setOffline(true); await expect.soft(page.getByText(t('offline.message'))).toBeVisible(); await save(page, l).click(); await page.waitForTimeout(k === 1 ? 20000 : 8000); const busy = await save(page, l).getAttribute('aria-busy'); const cancel = await page.locator('.ga-asset-form__actions').getByRole('button', { name: t('common.cancel') }).isDisabled(); const msg = await page.getByText(t('error.network')).count(); if (k === 1) await shot(page, `EXP-6-offline-${l}`); await context.setOffline(false); await page.waitForTimeout(4000); const saved = (await db('select count(*)::int c from assets where name=$1', [n]))[0].c; console.log('asset form: spinner', busy, '| Cancel disabled', cancel, '| error message', msg, '| records after reconnecting, without a click:', saved);\n  44 |     const x = 'zz off ' + rid(); await page.goto('/admin/categories'); await page.getByRole('button', { name: t('category.add') }).click(); await page.locator('[name=nameAr]').fill(x); await page.locator('[name=nameEn]').fill(x); await context.setOffline(true); const d = page.getByRole('dialog'); await d.getByRole('button', { name: t('common.save') }).click(); await page.waitForTimeout(8000); const dis = await d.getByRole('button', { name: t('common.cancel') }).isDisabled(); await page.keyboard.press('Escape'); const open = await d.isVisible(); await context.setOffline(false); await page.waitForTimeout(3000); console.log('category dialog: Cancel disabled', dis, '| still open after Escape', open, '| records after reconnecting:', (await db('select count(*)::int c from categories where name_en=$1', [x]))[0].c);\n> 45 |     expect.soft(busy, 'endless spinner while offline').not.toBe('true'); expect.soft(dis, 'dialog cannot be closed while offline').toBe(false);\n     |                                                                                                                                    ^\n  46 |   });\n  47 | }\n  48 |\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:45:132"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "asset form: spinner \u001b[1mnull\u001b[22m | Cancel disabled \u001b[33mfalse\u001b[39m | error message \u001b[33m1\u001b[39m | records after reconnecting, without a click: \u001b[33m0\u001b[39m\n"
+                    },
+                    {
+                      "text": "category dialog: Cancel disabled \u001b[33mtrue\u001b[39m | still open after Escape \u001b[33mtrue\u001b[39m | records after reconnecting: \u001b[33m1\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:03:19.043Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-6-ar-3-Save-while-the-device-is-offline-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-6-ar-3-Save-while-the-device-is-offline-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                    "column": 132,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4ed5a74787a03bd1a3e3-f6d13137d6a837cded6a",
+          "file": "n-explore.spec.ts",
+          "line": 42,
+          "column": 35
+        },
+        {
+          "title": "EXP-3 [en] the session ends while a form is dirty",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12325,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.ga-asset-form__actions').getByRole('button', { name: 'Save' })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" data-slot=\"button\" class=\"ddga-button ddga-button--primary ddga-button--lg\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.ga-asset-form__actions').getByRole('button', { name: 'Save' })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" data-slot=\"button\" class=\"ddga-button ddga-button--primary ddga-button--lg\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:23:461",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                      "column": 461,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m   test(\u001b[32m`EXP-3 [${l}] the session ends while a form is dirty`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m adm \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkUser(page\u001b[33m,\u001b[39m \u001b[32m'admin'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkCat(page)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mcontext()\u001b[33m.\u001b[39mclearCookies()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/dashboard'\u001b[39m\u001b[33m,\u001b[39m adm)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m start(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[32m'QA_FT_ sess'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=notes]'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'unsaved'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles({ name\u001b[33m:\u001b[39m \u001b[32m'p.png'\u001b[39m\u001b[33m,\u001b[39m mimeType\u001b[33m:\u001b[39m \u001b[32m'image/png'\u001b[39m\u001b[33m,\u001b[39m buffer\u001b[33m:\u001b[39m png(\u001b[35m64\u001b[39m) })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m db(\u001b[32m'delete from sessions where user_id=$1'\u001b[39m\u001b[33m,\u001b[39m [adm\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'login.session_expired'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/login\\?next=%2Fassets%2Fnew/\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=username]'\u001b[39m)\u001b[33m.\u001b[39mfill(adm\u001b[33m.\u001b[39musername)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=password]'\u001b[39m)\u001b[33m.\u001b[39mfill(adm\u001b[33m.\u001b[39mpassword)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=submit]'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=name]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=name]'\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'QA_FT_ sess'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=notes]'\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m'unsaved'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-photo-field img'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.maplibregl-marker'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'form.restored'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1[dir=auto]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m     \u001b[90m// another person signs in on the same tab: no draft of the first one\u001b[39m\n \u001b[90m 25 |\u001b[39m     \u001b[36mawait\u001b[39m start(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m \u001b[32m'QA_FT_ private'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m db(\u001b[32m'delete from sessions where user_id=$1'\u001b[39m\u001b[33m,\u001b[39m [adm\u001b[33m.\u001b[39mid])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick({ timeout\u001b[33m:\u001b[39m \u001b[35m3000\u001b[39m })\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=username]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=username]'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'admin'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=password]'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'<test password>'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'button[type=submit]'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=name]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=name]'\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 26 |\u001b[39m     \u001b[90m// dialogs\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                        "column": 461,
+                        "line": 23
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.ga-asset-form__actions').getByRole('button', { name: 'Save' })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" data-slot=\"button\" class=\"ddga-button ddga-button--primary ddga-button--lg\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m  - element was detached from the DOM, retrying\u001b[22m\n\n\n  21 |   });\n  22 |   test(`EXP-3 [${l}] the session ends while a form is dirty`, async ({ page }) => {\n> 23 |     await login(page, l); const adm = await mkUser(page, 'admin'); const c = await mkCat(page); await page.context().clearCookies(); await login(page, l, '/dashboard', adm); await start(page, l, c, 'QA_FT_ sess'); await page.locator('[name=notes]').fill('unsaved'); await page.locator('input[type=file]').setInputFiles({ name: 'p.png', mimeType: 'image/png', buffer: png(64) }); await db('delete from sessions where user_id=$1', [adm.id]); await save(page, l).click(); await expect.soft(page.getByText(t('login.session_expired'))).toBeVisible(); await expect.soft(page).toHaveURL(/login\\?next=%2Fassets%2Fnew/); await page.locator('[name=username]').fill(adm.username); await page.locator('[name=password]').fill(adm.password); await page.locator('button[type=submit]').click(); await expect(page.locator('[name=name]')).toBeVisible(); await expect.soft(page.locator('[name=name]')).toHaveValue('QA_FT_ sess'); await expect.soft(page.locator('[name=notes]')).toHaveValue('unsaved'); await expect.soft(page.locator('.ga-photo-field img')).toBeVisible(); await expect.soft(page.locator('.maplibregl-marker')).toHaveCount(1); await expect.soft(page.getByText(t('form.restored'))).toBeVisible(); await save(page, l).click(); await expect.soft(page.locator('h1[dir=auto]')).toBeVisible();\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^\n  24 |     // another person signs in on the same tab: no draft of the first one\n  25 |     await start(page, l, c, 'QA_FT_ private'); await db('delete from sessions where user_id=$1', [adm.id]); await save(page, l).click({ timeout: 3000 }).catch(() => 0); await expect(page.locator('[name=username]')).toBeVisible(); await page.locator('[name=username]').fill('admin'); await page.locator('[name=password]').fill('<test password>'); await page.locator('button[type=submit]').click(); await expect(page.locator('[name=name]')).toBeVisible(); await expect.soft(page.locator('[name=name]')).toHaveValue('');\n  26 |     // dialogs\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:23:461"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:03:46.376Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-3-en-the-session-ends-while-a-form-is-dirty-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-3-en-the-session-ends-while-a-form-is-dirty-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                    "column": 461,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4ed5a74787a03bd1a3e3-d6a664dca78084669758",
+          "file": "n-explore.spec.ts",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "EXP-4 [en] offline and slow network",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 26086,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "answer lost, second Save: nearby warning shown = \u001b[33mfalse\u001b[39m records = \u001b[33m2\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:03:59.438Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ed5a74787a03bd1a3e3-f5e951bebd1052e7dc5a",
+          "file": "n-explore.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "EXP-6 [en] #1 Save while the device is offline",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 38526,
+                  "error": {
+                    "message": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:45:132",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                      "column": 132,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m     \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkCat(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[32m'QA_FT_ off '\u001b[39m \u001b[33m+\u001b[39m rid()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m start(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'offline.message'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m \u001b[33m?\u001b[39m \u001b[35m20000\u001b[39m \u001b[33m:\u001b[39m \u001b[35m8000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m busy \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'aria-busy'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m cancel \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-asset-form__actions'\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.cancel'\u001b[39m) })\u001b[33m.\u001b[39misDisabled()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m msg \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'error.network'\u001b[39m))\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`EXP-6-offline-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m4000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m saved \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*)::int c from assets where name=$1'\u001b[39m\u001b[33m,\u001b[39m [n]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'asset form: spinner'\u001b[39m\u001b[33m,\u001b[39m busy\u001b[33m,\u001b[39m \u001b[32m'| Cancel disabled'\u001b[39m\u001b[33m,\u001b[39m cancel\u001b[33m,\u001b[39m \u001b[32m'| error message'\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m,\u001b[39m \u001b[32m'| records after reconnecting, without a click:'\u001b[39m\u001b[33m,\u001b[39m saved)\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m     \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[32m'zz off '\u001b[39m \u001b[33m+\u001b[39m rid()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/admin/categories'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'category.add'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=nameAr]'\u001b[39m)\u001b[33m.\u001b[39mfill(x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=nameEn]'\u001b[39m)\u001b[33m.\u001b[39mfill(x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.save'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m8000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m dis \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.cancel'\u001b[39m) })\u001b[33m.\u001b[39misDisabled()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m open \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39misVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'category dialog: Cancel disabled'\u001b[39m\u001b[33m,\u001b[39m dis\u001b[33m,\u001b[39m \u001b[32m'| still open after Escape'\u001b[39m\u001b[33m,\u001b[39m open\u001b[33m,\u001b[39m \u001b[32m'| records after reconnecting:'\u001b[39m\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*)::int c from categories where name_en=$1'\u001b[39m\u001b[33m,\u001b[39m [x]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(busy\u001b[33m,\u001b[39m \u001b[32m'endless spinner while offline'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[32m'true'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(dis\u001b[33m,\u001b[39m \u001b[32m'dialog cannot be closed while offline'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m }\n \u001b[90m 48 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                        "column": 132,
+                        "line": 45
+                      },
+                      "message": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  43 |     await login(page, l); const c = await mkCat(page); const n = 'QA_FT_ off ' + rid(); await start(page, l, c, n); await page.waitForTimeout(800); await context.setOffline(true); await expect.soft(page.getByText(t('offline.message'))).toBeVisible(); await save(page, l).click(); await page.waitForTimeout(k === 1 ? 20000 : 8000); const busy = await save(page, l).getAttribute('aria-busy'); const cancel = await page.locator('.ga-asset-form__actions').getByRole('button', { name: t('common.cancel') }).isDisabled(); const msg = await page.getByText(t('error.network')).count(); if (k === 1) await shot(page, `EXP-6-offline-${l}`); await context.setOffline(false); await page.waitForTimeout(4000); const saved = (await db('select count(*)::int c from assets where name=$1', [n]))[0].c; console.log('asset form: spinner', busy, '| Cancel disabled', cancel, '| error message', msg, '| records after reconnecting, without a click:', saved);\n  44 |     const x = 'zz off ' + rid(); await page.goto('/admin/categories'); await page.getByRole('button', { name: t('category.add') }).click(); await page.locator('[name=nameAr]').fill(x); await page.locator('[name=nameEn]').fill(x); await context.setOffline(true); const d = page.getByRole('dialog'); await d.getByRole('button', { name: t('common.save') }).click(); await page.waitForTimeout(8000); const dis = await d.getByRole('button', { name: t('common.cancel') }).isDisabled(); await page.keyboard.press('Escape'); const open = await d.isVisible(); await context.setOffline(false); await page.waitForTimeout(3000); console.log('category dialog: Cancel disabled', dis, '| still open after Escape', open, '| records after reconnecting:', (await db('select count(*)::int c from categories where name_en=$1', [x]))[0].c);\n> 45 |     expect.soft(busy, 'endless spinner while offline').not.toBe('true'); expect.soft(dis, 'dialog cannot be closed while offline').toBe(false);\n     |                                                                                                                                    ^\n  46 |   });\n  47 | }\n  48 |\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:45:132"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "asset form: spinner \u001b[1mnull\u001b[22m | Cancel disabled \u001b[33mfalse\u001b[39m | error message \u001b[33m1\u001b[39m | records after reconnecting, without a click: \u001b[33m0\u001b[39m\n"
+                    },
+                    {
+                      "text": "category dialog: Cancel disabled \u001b[33mtrue\u001b[39m | still open after Escape \u001b[33mtrue\u001b[39m | records after reconnecting: \u001b[33m1\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:04:25.699Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-6-en-1-Save-while-the-device-is-offline-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-6-en-1-Save-while-the-device-is-offline-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                    "column": 132,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4ed5a74787a03bd1a3e3-0baf68c7fb8fa0a4c159",
+          "file": "n-explore.spec.ts",
+          "line": 42,
+          "column": 35
+        },
+        {
+          "title": "EXP-6 [en] #2 Save while the device is offline",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 26609,
+                  "error": {
+                    "message": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:45:132",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                      "column": 132,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m     \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkCat(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[32m'QA_FT_ off '\u001b[39m \u001b[33m+\u001b[39m rid()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m start(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'offline.message'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m \u001b[33m?\u001b[39m \u001b[35m20000\u001b[39m \u001b[33m:\u001b[39m \u001b[35m8000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m busy \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'aria-busy'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m cancel \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-asset-form__actions'\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.cancel'\u001b[39m) })\u001b[33m.\u001b[39misDisabled()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m msg \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'error.network'\u001b[39m))\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`EXP-6-offline-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m4000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m saved \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*)::int c from assets where name=$1'\u001b[39m\u001b[33m,\u001b[39m [n]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'asset form: spinner'\u001b[39m\u001b[33m,\u001b[39m busy\u001b[33m,\u001b[39m \u001b[32m'| Cancel disabled'\u001b[39m\u001b[33m,\u001b[39m cancel\u001b[33m,\u001b[39m \u001b[32m'| error message'\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m,\u001b[39m \u001b[32m'| records after reconnecting, without a click:'\u001b[39m\u001b[33m,\u001b[39m saved)\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m     \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[32m'zz off '\u001b[39m \u001b[33m+\u001b[39m rid()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/admin/categories'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'category.add'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=nameAr]'\u001b[39m)\u001b[33m.\u001b[39mfill(x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=nameEn]'\u001b[39m)\u001b[33m.\u001b[39mfill(x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.save'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m8000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m dis \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.cancel'\u001b[39m) })\u001b[33m.\u001b[39misDisabled()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m open \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39misVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'category dialog: Cancel disabled'\u001b[39m\u001b[33m,\u001b[39m dis\u001b[33m,\u001b[39m \u001b[32m'| still open after Escape'\u001b[39m\u001b[33m,\u001b[39m open\u001b[33m,\u001b[39m \u001b[32m'| records after reconnecting:'\u001b[39m\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*)::int c from categories where name_en=$1'\u001b[39m\u001b[33m,\u001b[39m [x]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(busy\u001b[33m,\u001b[39m \u001b[32m'endless spinner while offline'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[32m'true'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(dis\u001b[33m,\u001b[39m \u001b[32m'dialog cannot be closed while offline'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m }\n \u001b[90m 48 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                        "column": 132,
+                        "line": 45
+                      },
+                      "message": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  43 |     await login(page, l); const c = await mkCat(page); const n = 'QA_FT_ off ' + rid(); await start(page, l, c, n); await page.waitForTimeout(800); await context.setOffline(true); await expect.soft(page.getByText(t('offline.message'))).toBeVisible(); await save(page, l).click(); await page.waitForTimeout(k === 1 ? 20000 : 8000); const busy = await save(page, l).getAttribute('aria-busy'); const cancel = await page.locator('.ga-asset-form__actions').getByRole('button', { name: t('common.cancel') }).isDisabled(); const msg = await page.getByText(t('error.network')).count(); if (k === 1) await shot(page, `EXP-6-offline-${l}`); await context.setOffline(false); await page.waitForTimeout(4000); const saved = (await db('select count(*)::int c from assets where name=$1', [n]))[0].c; console.log('asset form: spinner', busy, '| Cancel disabled', cancel, '| error message', msg, '| records after reconnecting, without a click:', saved);\n  44 |     const x = 'zz off ' + rid(); await page.goto('/admin/categories'); await page.getByRole('button', { name: t('category.add') }).click(); await page.locator('[name=nameAr]').fill(x); await page.locator('[name=nameEn]').fill(x); await context.setOffline(true); const d = page.getByRole('dialog'); await d.getByRole('button', { name: t('common.save') }).click(); await page.waitForTimeout(8000); const dis = await d.getByRole('button', { name: t('common.cancel') }).isDisabled(); await page.keyboard.press('Escape'); const open = await d.isVisible(); await context.setOffline(false); await page.waitForTimeout(3000); console.log('category dialog: Cancel disabled', dis, '| still open after Escape', open, '| records after reconnecting:', (await db('select count(*)::int c from categories where name_en=$1', [x]))[0].c);\n> 45 |     expect.soft(busy, 'endless spinner while offline').not.toBe('true'); expect.soft(dis, 'dialog cannot be closed while offline').toBe(false);\n     |                                                                                                                                    ^\n  46 |   });\n  47 | }\n  48 |\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:45:132"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "asset form: spinner \u001b[1mnull\u001b[22m | Cancel disabled \u001b[33mfalse\u001b[39m | error message \u001b[33m1\u001b[39m | records after reconnecting, without a click: \u001b[33m0\u001b[39m\n"
+                    },
+                    {
+                      "text": "category dialog: Cancel disabled \u001b[33mtrue\u001b[39m | still open after Escape \u001b[33mtrue\u001b[39m | records after reconnecting: \u001b[33m1\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:05:04.958Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-6-en-2-Save-while-the-device-is-offline-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-6-en-2-Save-while-the-device-is-offline-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                    "column": 132,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4ed5a74787a03bd1a3e3-c028fc43c451967a2c21",
+          "file": "n-explore.spec.ts",
+          "line": 42,
+          "column": 35
+        },
+        {
+          "title": "EXP-6 [en] #3 Save while the device is offline",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 26609,
+                  "error": {
+                    "message": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:45:132",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                      "column": 132,
+                      "line": 45
+                    },
+                    "snippet": " \u001b[90m 43 |\u001b[39m     \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkCat(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m n \u001b[33m=\u001b[39m \u001b[32m'QA_FT_ off '\u001b[39m \u001b[33m+\u001b[39m rid()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m start(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m c\u001b[33m,\u001b[39m n)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m800\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'offline.message'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m \u001b[33m?\u001b[39m \u001b[35m20000\u001b[39m \u001b[33m:\u001b[39m \u001b[35m8000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m busy \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'aria-busy'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m cancel \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-asset-form__actions'\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.cancel'\u001b[39m) })\u001b[33m.\u001b[39misDisabled()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m msg \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'error.network'\u001b[39m))\u001b[33m.\u001b[39mcount()\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`EXP-6-offline-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m4000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m saved \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*)::int c from assets where name=$1'\u001b[39m\u001b[33m,\u001b[39m [n]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'asset form: spinner'\u001b[39m\u001b[33m,\u001b[39m busy\u001b[33m,\u001b[39m \u001b[32m'| Cancel disabled'\u001b[39m\u001b[33m,\u001b[39m cancel\u001b[33m,\u001b[39m \u001b[32m'| error message'\u001b[39m\u001b[33m,\u001b[39m msg\u001b[33m,\u001b[39m \u001b[32m'| records after reconnecting, without a click:'\u001b[39m\u001b[33m,\u001b[39m saved)\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m     \u001b[36mconst\u001b[39m x \u001b[33m=\u001b[39m \u001b[32m'zz off '\u001b[39m \u001b[33m+\u001b[39m rid()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/admin/categories'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'category.add'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=nameAr]'\u001b[39m)\u001b[33m.\u001b[39mfill(x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=nameEn]'\u001b[39m)\u001b[33m.\u001b[39mfill(x)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.save'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m8000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m dis \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'common.cancel'\u001b[39m) })\u001b[33m.\u001b[39misDisabled()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m open \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39misVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'category dialog: Cancel disabled'\u001b[39m\u001b[33m,\u001b[39m dis\u001b[33m,\u001b[39m \u001b[32m'| still open after Escape'\u001b[39m\u001b[33m,\u001b[39m open\u001b[33m,\u001b[39m \u001b[32m'| records after reconnecting:'\u001b[39m\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*)::int c from categories where name_en=$1'\u001b[39m\u001b[33m,\u001b[39m [x]))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(busy\u001b[33m,\u001b[39m \u001b[32m'endless spinner while offline'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[32m'true'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(dis\u001b[33m,\u001b[39m \u001b[32m'dialog cannot be closed while offline'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m }\n \u001b[90m 48 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                        "column": 132,
+                        "line": 45
+                      },
+                      "message": "Error: dialog cannot be closed while offline\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  43 |     await login(page, l); const c = await mkCat(page); const n = 'QA_FT_ off ' + rid(); await start(page, l, c, n); await page.waitForTimeout(800); await context.setOffline(true); await expect.soft(page.getByText(t('offline.message'))).toBeVisible(); await save(page, l).click(); await page.waitForTimeout(k === 1 ? 20000 : 8000); const busy = await save(page, l).getAttribute('aria-busy'); const cancel = await page.locator('.ga-asset-form__actions').getByRole('button', { name: t('common.cancel') }).isDisabled(); const msg = await page.getByText(t('error.network')).count(); if (k === 1) await shot(page, `EXP-6-offline-${l}`); await context.setOffline(false); await page.waitForTimeout(4000); const saved = (await db('select count(*)::int c from assets where name=$1', [n]))[0].c; console.log('asset form: spinner', busy, '| Cancel disabled', cancel, '| error message', msg, '| records after reconnecting, without a click:', saved);\n  44 |     const x = 'zz off ' + rid(); await page.goto('/admin/categories'); await page.getByRole('button', { name: t('category.add') }).click(); await page.locator('[name=nameAr]').fill(x); await page.locator('[name=nameEn]').fill(x); await context.setOffline(true); const d = page.getByRole('dialog'); await d.getByRole('button', { name: t('common.save') }).click(); await page.waitForTimeout(8000); const dis = await d.getByRole('button', { name: t('common.cancel') }).isDisabled(); await page.keyboard.press('Escape'); const open = await d.isVisible(); await context.setOffline(false); await page.waitForTimeout(3000); console.log('category dialog: Cancel disabled', dis, '| still open after Escape', open, '| records after reconnecting:', (await db('select count(*)::int c from categories where name_en=$1', [x]))[0].c);\n> 45 |     expect.soft(busy, 'endless spinner while offline').not.toBe('true'); expect.soft(dis, 'dialog cannot be closed while offline').toBe(false);\n     |                                                                                                                                    ^\n  46 |   });\n  47 | }\n  48 |\n    at /home/claude/qa-output/func/scripts/n-explore.spec.ts:45:132"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "asset form: spinner \u001b[1mnull\u001b[22m | Cancel disabled \u001b[33mfalse\u001b[39m | error message \u001b[33m1\u001b[39m | records after reconnecting, without a click: \u001b[33m0\u001b[39m\n"
+                    },
+                    {
+                      "text": "category dialog: Cancel disabled \u001b[33mtrue\u001b[39m | still open after Escape \u001b[33mtrue\u001b[39m | records after reconnecting: \u001b[33m1\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:05:32.381Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-6-en-3-Save-while-the-device-is-offline-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/n-explore-2/n-explore-EXP-6-en-3-Save-while-the-device-is-offline-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/n-explore.spec.ts",
+                    "column": 132,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4ed5a74787a03bd1a3e3-69cc77987445a9427a26",
+          "file": "n-explore.spec.ts",
+          "line": 42,
+          "column": 35
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T02:01:35.246Z",
+    "duration": 264038.91,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 7,
+    "flaky": 0
+  }
+}

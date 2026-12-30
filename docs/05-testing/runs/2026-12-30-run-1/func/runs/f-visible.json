@@ -1,0 +1,1584 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "f-visible.spec.ts"
+    ],
+    "configFile": "/home/claude/qa-output/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func-out/f-visible",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func-out/f-visible",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/func/scripts/../runs/f-visible.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "f-visible.spec.ts",
+      "file": "f-visible.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "VISIBLE TC-041 [ar] 1280px conflict #1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8454,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -289px of a 800px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:28:33.557Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-1280px-conflict-1-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-1280px-conflict-1-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-05922ca79804cfb88aa0",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [ar] 1280px conflict #2",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9080,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -289px of a 800px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:28:43.022Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-1280px-conflict-2-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-1280px-conflict-2-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-8b2a0d0ec572d3b2ea10",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [ar] 1280px conflict #3",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8544,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -289px of a 800px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:28:53.121Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-1280px-conflict-3-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-1280px-conflict-3-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-dd669f1c40adbc027798",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [ar] 1280px 500 #1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9215,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('حدث خطأ، يرجى المحاولة مرة أخرى')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('حدث خطأ، يرجى المحاولة مرة أخرى') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('حدث خطأ، يرجى المحاولة مرة أخرى')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">حدث خطأ، يرجى المحاولة مرة أخرى</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('حدث خطأ، يرجى المحاولة مرة أخرى')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('حدث خطأ، يرجى المحاولة مرة أخرى') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('حدث خطأ، يرجى المحاولة مرة أخرى')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">حدث خطأ، يرجى المحاولة مرة أخرى</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('حدث خطأ، يرجى المحاولة مرة أخرى')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('حدث خطأ، يرجى المحاولة مرة أخرى') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('حدث خطأ، يرجى المحاولة مرة أخرى')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">حدث خطأ، يرجى المحاولة مرة أخرى</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -241px of a 800px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:29:02.550Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-1280px-500-1-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-1280px-500-1-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-f712f4589cdf72eb41b3",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [ar] 1280px offline #1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8262,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مر…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مر…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مر…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -241px of a 800px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:29:12.698Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-1280px-offline-1-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-1280px-offline-1-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-e5cab3c9a655b53c6011",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [ar] 360px conflict #1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8141,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -1037px of a 740px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:29:21.675Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-360px-conflict-1-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-360px-conflict-1-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-f0edc63c62562a2b6eee",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [ar] 360px conflict #2",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8065,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -1037px of a 740px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:29:30.584Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-360px-conflict-2-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-360px-conflict-2-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-70739747f8c4127310c2",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [ar] 360px conflict #3",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9139,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل لعرض آخر نسخة، وستُفقد تعديلاتك.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تم تعديل هذا الأصل بواسطة مستخدم آخر. أعد التحميل…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -1037px of a 740px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:29:39.541Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-360px-conflict-3-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-360px-conflict-3-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-3bf24300d490d06ee838",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [ar] 360px 500 #1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8032,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('حدث خطأ، يرجى المحاولة مرة أخرى')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('حدث خطأ، يرجى المحاولة مرة أخرى') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('حدث خطأ، يرجى المحاولة مرة أخرى')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">حدث خطأ، يرجى المحاولة مرة أخرى</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('حدث خطأ، يرجى المحاولة مرة أخرى')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('حدث خطأ، يرجى المحاولة مرة أخرى') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('حدث خطأ، يرجى المحاولة مرة أخرى')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">حدث خطأ، يرجى المحاولة مرة أخرى</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('حدث خطأ، يرجى المحاولة مرة أخرى')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('حدث خطأ، يرجى المحاولة مرة أخرى') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('حدث خطأ، يرجى المحاولة مرة أخرى')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">حدث خطأ، يرجى المحاولة مرة أخرى</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -933px of a 740px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:29:49.386Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-360px-500-1-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-360px-500-1-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-b8265ed7a6960381e89a",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [ar] 360px offline #1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7880,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مر…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مر…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مرة أخرى.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">تعذّر الاتصال بالخادم. تحقق من الاتصال ثم حاول مر…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -957px of a 740px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:29:58.202Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-360px-offline-1-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-ar-360px-offline-1-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-216e1c3055f9c2b5704e",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [en] 1280px conflict #1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8044,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -289px of a 800px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:30:06.799Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-1280px-conflict-1-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-1280px-conflict-1-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-cf6a7251ef60c3ac480c",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [en] 1280px conflict #2",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8077,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -289px of a 800px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:30:15.587Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-1280px-conflict-2-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-1280px-conflict-2-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-b69588c571a51fad58a1",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [en] 1280px conflict #3",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7902,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -289px of a 800px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:30:24.344Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-1280px-conflict-3-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-1280px-conflict-3-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-b05df8b0851510c4d0ed",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [en] 1280px 500 #1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8050,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('An error occurred, please try again')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('An error occurred, please try again') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('An error occurred, please try again')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">An error occurred, please try again</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('An error occurred, please try again')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('An error occurred, please try again') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('An error occurred, please try again')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">An error occurred, please try again</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('An error occurred, please try again')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('An error occurred, please try again') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('An error occurred, please try again')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">An error occurred, please try again</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -241px of a 800px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:30:32.928Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-1280px-500-1-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-1280px-500-1-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-cb5dc975f2c31674743d",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [en] 1280px offline #1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7939,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Could not reach the server. Check your connection and try again.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('Could not reach the server. Check your connection and try again.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Could not reach the server. Check your connection and try again.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">Could not reach the server. Check your connection…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Could not reach the server. Check your connection and try again.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('Could not reach the server. Check your connection and try again.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Could not reach the server. Check your connection and try again.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">Could not reach the server. Check your connection…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Could not reach the server. Check your connection and try again.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('Could not reach the server. Check your connection and try again.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Could not reach the server. Check your connection and try again.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">Could not reach the server. Check your connection…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -241px of a 800px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:30:41.686Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-1280px-offline-1-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-1280px-offline-1-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-bf72a06fc2161b351d5e",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [en] 360px conflict #1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7956,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -1061px of a 740px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:30:50.388Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-360px-conflict-1-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-360px-conflict-1-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-9be912459005b5b7457e",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [en] 360px conflict #2",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7912,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -1061px of a 740px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:30:59.033Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-360px-conflict-2-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-360px-conflict-2-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-4447936124195da47b33",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [en] 360px conflict #3",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7745,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('This asset was changed by someone else. Reload to see the latest version; your changes will be lost.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">This asset was changed by someone else. Reload to…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -1061px of a 740px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:31:07.711Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-360px-conflict-3-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-360px-conflict-3-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-d73228ed1186d0e892b6",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [en] 360px 500 #1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 18,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8082,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('An error occurred, please try again')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('An error occurred, please try again') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('An error occurred, please try again')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">An error occurred, please try again</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('An error occurred, please try again')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('An error occurred, please try again') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('An error occurred, please try again')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">An error occurred, please try again</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('An error occurred, please try again')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('An error occurred, please try again') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('An error occurred, please try again')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">An error occurred, please try again</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -957px of a 740px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:31:16.386Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-360px-500-1-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-360px-500-1-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-ac4c6e9ec8e38aaafeea",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "VISIBLE TC-041 [en] 360px offline #1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8552,
+                  "error": {
+                    "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Could not reach the server. Check your connection and try again.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('Could not reach the server. Check your connection and try again.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Could not reach the server. Check your connection and try again.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">Could not reach the server. Check your connection…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n",
+                    "stack": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Could not reach the server. Check your connection and try again.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('Could not reach the server. Check your connection and try again.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Could not reach the server. Check your connection and try again.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">Could not reach the server. Check your connection…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                      "column": 67,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m     \u001b[36mif\u001b[39m (i \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`save-refused-${kind}-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`message top = ${y}px of a ${h}px high window`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(msg\u001b[33m,\u001b[39m \u001b[32m'message of the refused save is on screen'\u001b[39m)\u001b[33m.\u001b[39mtoBeInViewport()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m }\n \u001b[90m 26 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                        "column": 67,
+                        "line": 23
+                      },
+                      "message": "Error: message of the refused save is on screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeInViewport\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('Could not reach the server. Check your connection and try again.')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - message of the refused save is on screen getByText('Could not reach the server. Check your connection and try again.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Could not reach the server. Check your connection and try again.')\u001b[22m\n\u001b[2m    14 × locator resolved to <p data-slot=\"inline-alert-title\" class=\"ddga-inline-alert__title\">Could not reach the server. Check your connection…</p>\u001b[22m\n\u001b[2m       - unexpected value \"viewport ratio 0\"\u001b[22m\n\n\n  21 |     if (i === 1) await shot(page, `save-refused-${kind}-${w}-${l}`);\n  22 |     console.log(`message top = ${y}px of a ${h}px high window`);\n> 23 |     await expect(msg, 'message of the refused save is on screen').toBeInViewport();\n     |                                                                   ^\n  24 |   });\n  25 | }\n  26 |\n    at /home/claude/qa-output/func/scripts/f-visible.spec.ts:23:67"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "message top = -981px of a 740px high window\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:31:25.335Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-360px-offline-1-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/f-visible/f-visible-VISIBLE-TC-041-en-360px-offline-1-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/f-visible.spec.ts",
+                    "column": 67,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ece083c0c64f8abdd1c0-fe2d4e4fd1fc1f6d4918",
+          "file": "f-visible.spec.ts",
+          "line": 4,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T01:28:32.804Z",
+    "duration": 181513.76499999998,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 20,
+    "flaky": 0
+  }
+}

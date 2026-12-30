@@ -114,7 +114,6 @@ create table uploads (
   id            uuid primary key default gen_random_uuid(),
   object_key    text        not null unique,
   thumb_key     text        not null,
-  original_name text,
   mime          text        not null check (mime in ('image/jpeg','image/png')),
   bytes         integer     not null check (bytes > 0 and bytes <= 5242880),
   width         integer     not null,
@@ -136,9 +135,6 @@ create table settings (
 );
 insert into settings (key, value) values
   ('nearby_radius_m',        '10'::jsonb),
-  ('name_max_length',        '100'::jsonb),
-  ('notes_max_length',       '1000'::jsonb),
-  ('image_max_bytes',        '5242880'::jsonb),
   ('session_idle_minutes',   '30'::jsonb),
   ('session_absolute_minutes', '720'::jsonb),
   ('lock_after_failures',    '5'::jsonb),
@@ -148,6 +144,15 @@ insert into settings (key, value) values
   ('map_attribution',        '{"value":"© OpenStreetMap contributors","note":"set by deployment env MAP_ATTRIBUTION"}'::jsonb),
   ('map_provider',           '{"value":"osm","allowed":["osm","esri-hybrid"]}'::jsonb)
 on conflict (key) do nothing;
+
+-- failed sign-ins for names without an account (BUG-024); only an HMAC of the name; the key is not in the database ---
+create table unknown_logins (
+  username_hash  text        primary key,
+  failures       integer     not null check (failures > 0),
+  locked_until   timestamptz,
+  updated_at     timestamptz not null          -- deleted after 7 days; at most about 10,000 rows
+);
+create index unknown_logins_updated_idx on unknown_logins (updated_at);
 
 -- photos of the free public demo only (CR-008, ADR-013); empty with S3 storage ---
 create table image_objects (
@@ -252,7 +257,7 @@ Bootstrap inserts default `settings`, three active categories with Arabic/Englis
 
 ## 5. Storage, backup and retention
 
-- Image objects live in MinIO (S3-compatible) under random keys; original filenames are not used as keys. Re-encoded objects and thumbnails are accessible only through the authenticated API image route with `Cache-Control: private`.
+- Image objects live in MinIO (S3-compatible) under random keys; original filenames are not stored. Re-encoded objects and thumbnails are accessible only through the authenticated API image route with `Cache-Control: private`.
 - Local/POC backup (TASK-031): nightly `pg_dump` custom format plus a copy of the MinIO bucket, retained 14 days on a local backup volume; restore is a documented `pg_restore` + object-copy drill. There is no HA, replication or SLA (ADR-010).
 - No real production data is hosted. If production hosting is approved later, retention, residency, access review and PDPL/NCA requirements require a new ADR and updated schema/ops plan.
 

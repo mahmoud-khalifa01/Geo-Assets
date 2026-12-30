@@ -1,6 +1,6 @@
 # FEAT-013 — Nearby asset detection: test cases
 
-Phase: Testing · Version 1 · 2026-12-30 · **Designed, not executed.** Test data and rules: [test plan](../README.md).
+Phase: Testing · Version 1 · 2026-12-30 · Results: [ledger](../../traceability/ledger.md). Test data and rules: [test plan](../README.md).
 
 ### TC-072 — Content of the nearby warning
 
@@ -17,7 +17,7 @@ Phase: Testing · Version 1 · 2026-12-30 · **Designed, not executed.** Test da
 **Expected**
 
 - Number, name, category, status and distance in metres of each, nearest first; matches highlighted on the map.
-- 12 matches: ten shown and "+2".
+- 12 matches: ten shown and "there are more" (CR-012).
 
 **Existing tests:** `apps/api/src/__tests__/asset-reads.integration.test.ts`, `apps/web/src/__tests__/assets.test.tsx`, `packages/shared/src/__tests__/schemas.test.ts`. **Execution:** Automated below E; new E2E.
 

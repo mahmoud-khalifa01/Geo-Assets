@@ -1,0 +1,14 @@
+{
+ "checks": [
+  {
+   "tc": "TC-123",
+   "check": "expired staged photo and its objects deleted by the running server",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "drift": {},
+ "seen": {},
+ "slow": [],
+ "calls": 0
+}

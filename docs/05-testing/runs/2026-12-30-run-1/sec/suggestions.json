@@ -1,0 +1,11 @@
+[
+ "Compose: drop capabilities, set no-new-privileges, read-only file systems and memory limits for api and web; MinIO runs as root and uses the tag latest; pin images by digest.",
+ "Compose falls back to published default passwords for the database and MinIO. Ports are not published, but require values as for BOOTSTRAP_ADMIN_PASSWORD.",
+ "CI: no permissions block, actions pinned to tags instead of commits, Node 20 (out of support since April 2026) while the image uses Node 22.",
+ "The database role ga_app may update settings although the API never writes them; read access is enough.",
+ "Security events: add one for the login limit (429), for a changed username, and for created or changed categories. Reaching the limit is only visible as status 429 without an origin.",
+ "GET /api answers with a redirect built from the Host header; use a fixed name or answer 404.",
+ "A prepared JPEG that is cut and closed again with an end marker is accepted and stored re-encoded. Harmless, only a partly grey picture.",
+ "Backups contain password hashes and are written without restricted permissions; set umask 077 in ops/backup.sh.",
+ "Before real data, as the checklist already says: multi-factor sign-in for Admins, a list of leaked passwords, and the own password before resetting others."
+]

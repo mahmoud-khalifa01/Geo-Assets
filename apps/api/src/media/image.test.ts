@@ -1,9 +1,10 @@
+import { randomBytes } from 'node:crypto';
 import { crc32, deflateSync } from 'node:zlib';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import { ErrorCode, HttpStatus, Limits } from '@geo-assets/shared';
+import { detectImageType, ErrorCode, HttpStatus, Limits } from '@geo-assets/shared';
 import { AppError } from '../http/app-error.js';
-import { detectImageType, processImage } from './image.js';
+import { processImage } from './image.js';
 import { jpegFixture, pngFixture } from '../__tests__/image-fixtures.js';
 
 async function expectAppError(promise: Promise<unknown>, status: number, code: string) {
@@ -21,7 +22,9 @@ describe('TASK-008 image processing', () => {
     const png = await pngFixture({ width: 20, height: 20 });
     expect(detectImageType(jpeg)).toBe('image/jpeg');
     expect(detectImageType(png)).toBe('image/png');
-    expect(detectImageType(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>'))).toBeNull();
+    expect(
+      detectImageType(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>'))
+    ).toBeNull();
     expect(detectImageType(Buffer.from('GIF89a'))).toBeNull();
     expect(detectImageType(Buffer.alloc(0))).toBeNull();
   });
@@ -58,9 +61,7 @@ describe('TASK-008 image processing', () => {
 
     const thumbMeta = await sharp(result.thumb).metadata();
     expect(thumbMeta.format).toBe('jpeg');
-    expect(Math.max(thumbMeta.width ?? 0, thumbMeta.height ?? 0)).toBe(
-      Limits.imageThumbnailSize
-    );
+    expect(Math.max(thumbMeta.width ?? 0, thumbMeta.height ?? 0)).toBe(Limits.imageThumbnailSize);
     expect({ width: thumbMeta.width, height: thumbMeta.height }).toEqual({
       width: 171,
       height: 256,
@@ -107,6 +108,50 @@ describe('TASK-008 image processing', () => {
     });
   });
 
+  it('TC-029 BUG-006 accepts a JPEG with camera data after its end and drops that data', async () => {
+    const jpeg = await jpegFixture({ width: 64, height: 64 });
+    const extra = Buffer.from('SEFT<html><script>alert(1)</script></html>');
+    const { full, thumb } = await processImage(Buffer.concat([jpeg, extra]));
+    expect(full.includes(Buffer.from('SEFT'))).toBe(false);
+    expect(thumb.includes(Buffer.from('SEFT'))).toBe(false);
+  });
+
+  it('CR-012 keeps every colour of a PNG', async () => {
+    const data = Buffer.from(
+      Array.from({ length: 64 * 64 }, (_, i) => [i >> 4, i & 255, 90]).flat()
+    );
+    const input = await sharp(data, { raw: { width: 64, height: 64, channels: 3 } })
+      .png()
+      .toBuffer();
+    const { full } = await processImage(input);
+    expect(await sharp(full).raw().toBuffer()).toEqual(data);
+  });
+
+  it('CR-012 BUG-036 keeps every colour of a photo close to 5 MB', async () => {
+    const [width, height] = [1952, 1464];
+    const noise = randomBytes(width * height * 3);
+    const data = noise.map(
+      (byte, i) => 60 + 50 * Math.sin(i / 3 / width / 90) + ((i % width) / width) * 80 + (byte & 15)
+    );
+    const input = await sharp(data, { raw: { width, height, channels: 3 } })
+      .png({ adaptiveFiltering: true, compressionLevel: 9 })
+      .toBuffer();
+    expect(input.length).toBeGreaterThan(4_000_000);
+    expect(input.length).toBeLessThan(Limits.imageMaxBytes);
+    const { full } = await processImage(input);
+    expect((await sharp(full).raw().toBuffer()).equals(data)).toBe(true);
+  });
+
+  it('CR-012 stores a PNG with fewer colours when it would grow over 5 MB', async () => {
+    const side = 1450;
+    const noise = randomBytes(side * side * 3).map((byte) => byte & 0x3f);
+    const input = await sharp(noise, { raw: { width: side, height: side, channels: 3 } })
+      .png({ compressionLevel: 9 })
+      .toBuffer();
+    expect(input.length).toBeLessThan(Limits.imageMaxBytes);
+    expect((await processImage(input)).full.length).toBeLessThanOrEqual(Limits.imageMaxBytes);
+  });
+
   it('rejects unsupported, disguised, truncated and polyglot files with 415', async () => {
     const jpeg = await jpegFixture({ width: 64, height: 64 });
     const png = await pngFixture({ width: 64, height: 64 });
@@ -115,14 +160,16 @@ describe('TASK-008 image processing', () => {
       .toBuffer();
 
     const cases: Array<[string, Buffer]> = [
-      ['SVG', Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>')],
+      [
+        'SVG',
+        Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'),
+      ],
       ['GIF', Buffer.from('GIF89a\x01\x00\x01\x00\x00\x00\x00;')],
       ['WebP', webp],
       ['text', Buffer.from('definitely not an image')],
       ['PNG signature only', Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])],
       ['truncated JPEG', jpeg.subarray(0, Math.floor(jpeg.length / 2))],
       ['JPEG without EOI', jpeg.subarray(0, jpeg.length - 2)],
-      ['JPEG + HTML polyglot', Buffer.concat([jpeg, Buffer.from('<html><script>alert(1)</script></html>')])],
       ['PNG + HTML polyglot', Buffer.concat([png, Buffer.from('<html>polyglot</html>')])],
     ];
 
@@ -175,10 +222,6 @@ describe('TASK-008 image processing', () => {
       chunk('IEND', Buffer.alloc(0)),
     ]);
     expect(bomb.length).toBeLessThan(Limits.imageMaxBytes);
-    await expectAppError(
-      processImage(bomb),
-      HttpStatus.ImageTooLarge,
-      ErrorCode.IMAGE_TOO_LARGE
-    );
+    await expectAppError(processImage(bomb), HttpStatus.ImageTooLarge, ErrorCode.IMAGE_TOO_LARGE);
   });
 });

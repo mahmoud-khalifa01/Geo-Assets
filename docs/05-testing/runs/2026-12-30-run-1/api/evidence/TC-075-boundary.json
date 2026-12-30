@@ -1,0 +1,506 @@
+[
+ {
+  "az": 0,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 5,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 10,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 15,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 20,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 25,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 30,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 35,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 40,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 45,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 50,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 55,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 60,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 65,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 70,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 75,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 80,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 85,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 90,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 95,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 100,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 105,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 110,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 115,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 120,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 125,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 130,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 135,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 140,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 145,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 150,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 155,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 160,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 165,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 170,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 175,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 180,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 185,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 190,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 195,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 200,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 205,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 210,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 215,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 220,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 225,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 230,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 235,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 240,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 245,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 250,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 255,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 260,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 265,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 270,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 275,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 280,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 285,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 290,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 295,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 300,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 305,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 310,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 315,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 320,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 325,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 330,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 335,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 340,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 345,
+  "distance": "10",
+  "api": 1,
+  "sql_dwithin": "t",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 350,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ },
+ {
+  "az": 355,
+  "distance": "10",
+  "api": 0,
+  "sql_dwithin": "f",
+  "dwithin_plus_1e7": "t"
+ }
+]

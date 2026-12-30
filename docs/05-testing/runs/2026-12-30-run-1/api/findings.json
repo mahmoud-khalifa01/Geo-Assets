@@ -1,0 +1,112 @@
+[
+ {
+  "id": "API-01",
+  "tc": "TC-133",
+  "title": "One invalid value in the settings table makes the whole running application answer 500, sign-in included",
+  "severity": "Major",
+  "spec_ref": "NFR-MAINT-001; TC-133 (\"The invalid value is reported and does not break the running system\")",
+  "steps": [
+   "Application running; sign in.",
+   "update settings set value='0' where key='nearby_radius_m' (also tried: text \"abc\"; row lock_minutes deleted)",
+   "Wait up to 60 s for the settings cache, then call /auth/me, /assets, /dashboard, /config and POST /auth/login."
+  ],
+  "expected": "The invalid value is reported; the system keeps working, for example with the last valid settings.",
+  "actual": "After about 60 s every request that needs a session and every sign-in answers 500 INTERNAL_ERROR for all users, until the row is repaired. /health still answers 200. The log does name the invalid setting.",
+  "repeats": "4/4",
+  "evidence": "evidence/TC-133-invalid-repeats.json, evidence/TC-133-invalid.json",
+  "confidence": "High; 4 of 4 invalid settings, each on its own"
+ },
+ {
+  "id": "API-02",
+  "tc": "TC-029",
+  "title": "Valid JPEG photos with data after the end marker, as written by some phone cameras, are refused as \"type not allowed\"",
+  "severity": "Major",
+  "spec_ref": "FEAT-005.AC4, FEAT-005.AC7, RULE-016 (JPG or PNG up to 5 MB)",
+  "steps": [
+   "Take a valid JPEG and append a Samsung-style \"SEFT\" trailer, or an MP4 clip as in a motion photo.",
+   "POST /uploads/images as Admin."
+  ],
+  "expected": "201: the file is a JPEG below 5 MB that every decoder opens; re-encoding removes the extra data.",
+  "actual": "415 IMAGE_TYPE_NOT_ALLOWED. The same picture without the trailer gives 201. The refusal is deliberate (implementation log, \"polyglot rejection\") but is not in the specification.",
+  "repeats": "3/3",
+  "evidence": "evidence/jpeg-trailer.json",
+  "confidence": "High for the behaviour; Medium for the real-world impact: the trailers were built by the tester. Confirm with an original photo from a Samsung phone (TC-032)."
+ },
+ {
+  "id": "API-03",
+  "tc": "TC-133",
+  "title": "The settings for name, notes and image limits have no effect in the API",
+  "severity": "Minor",
+  "spec_ref": "NFR-MAINT-001; TC-133 (name limit 50 works in API and form); 04-nfr-plan.md",
+  "steps": [
+   "Set name_max_length=50, notes_max_length=60, image_max_bytes=100000; wait until GET /config shows them.",
+   "POST and PATCH an asset with a name of 51 characters; POST notes of 61 characters; upload a photo of 188 KB."
+  ],
+  "expected": "422 / 422 / 413.",
+  "actual": "GET /config announces the new limits, but the API answers 201, 200, 201 and 201. The other settings tested do work: radius, idle time, lockout, bounds. In the source the web form also uses fixed constants (not run in a browser).",
+  "repeats": "3/3",
+  "evidence": "evidence/TC-133-limits.json",
+  "confidence": "High"
+ },
+ {
+  "id": "API-04",
+  "tc": "TC-075",
+  "title": "A neighbour at exactly 10.0 m is not always reported",
+  "severity": "Minor",
+  "spec_ref": "FEAT-013.AC4, RULE-015 (a distance equal to the radius counts as nearby)",
+  "steps": [
+   "Register an asset at 10 m (geodesic) from 24.7, 46.7 in each of 72 directions.",
+   "GET /assets/nearby at 24.7, 46.7."
+  ],
+  "expected": "Reported in all directions.",
+  "actual": "Missing in 31 of 72 directions although PostGIS gives the stored distance as exactly 10. North, east and north-east work; bearings 5, 25 and 200 degrees, for example, do not. 9.9 and 10.1 m are always right. The cause is a rounding error far below a micrometre in ST_DWithin without a tolerance, so users will hardly ever meet it.",
+  "repeats": "3/3",
+  "evidence": "evidence/TC-075-boundary.json",
+  "confidence": "High"
+ },
+ {
+  "id": "API-05",
+  "tc": "TC-050",
+  "title": "The API does not give \"created by\" and \"updated by\" of an asset",
+  "severity": "Minor",
+  "spec_ref": "SCR-006 (\"created-by/at and updated-by/at\"), RULE-018, FEAT-009.AC1; openapi.yaml schema Asset lacks them as well",
+  "steps": [
+   "GET /assets/{id}."
+  ],
+  "expected": "The creator and last editor are available for the details page.",
+  "actual": "Only createdAt and updatedAt. The values are stored correctly in the database. Design and contract contradict each other here.",
+  "repeats": "3/3",
+  "evidence": "evidence/TC-050-asset.json",
+  "confidence": "High for the behaviour; the Project Owner must choose between design and contract"
+ },
+ {
+  "id": "API-06",
+  "tc": "TC-029",
+  "title": "A photo above about 6 MB gets an HTML error page instead of problem+json",
+  "severity": "Minor",
+  "spec_ref": "openapi.yaml /uploads/images 413 (PayloadTooLarge: application/problem+json); FEAT-005.AC4",
+  "steps": [
+   "POST /uploads/images with a JPEG of 6.5 MB through nginx."
+  ],
+  "expected": "413 application/problem+json with code IMAGE_TOO_LARGE, as for 5 MB + 1 byte and 5.9 MB.",
+  "actual": "413 text/html from nginx (client_max_body_size 6m), without a code.",
+  "repeats": "4/4",
+  "evidence": "evidence/upload-6_5MB.json",
+  "confidence": "High"
+ },
+ {
+  "id": "API-07",
+  "tc": "TC-121",
+  "title": "The API returns status codes that the contract does not list",
+  "severity": "Trivial",
+  "spec_ref": "openapi.yaml, ADR-011",
+  "steps": [
+   "Compare all answers of this run with the contract."
+  ],
+  "expected": "Every status is documented for its operation.",
+  "actual": "Undocumented: 422 on GET /users, GET /assets/{id} and GET /assets/{id}/image (malformed id or parameter); 400 on GET /users, DELETE /categories/{id} and POST /auth/logout; 415 on POST /auth/login and POST /assets; 413 on POST /assets; 414 as HTML for a very long address. The answers themselves are sensible.",
+  "repeats": "3/3",
+  "evidence": "evidence/contract-report.json",
+  "confidence": "High"
+ }
+]

@@ -1,0 +1,411 @@
+{
+ "checks": [
+  {
+   "tc": "TC-125",
+   "check": "event login_success",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "event login_success",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "event login_failure",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "event login_lockout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "event logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "event user_create",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "event user_role_change",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "event user_state_change",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "event password_reset",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "event asset_create",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "event asset_update",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "event asset_archive",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "event category_delete",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "not logged: password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "not logged: new_password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "not logged: wrong_password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "not logged: notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "not logged: asset_name",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "not logged: username",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "not logged: unknown_username",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "not logged: session",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "not logged: session2",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "not logged: csrf",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "not logged: csrf2",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "not logged: admin_pw",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "whole run: no passwords, cookie name or Set-Cookie",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "no query strings",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "stamps",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-126",
+   "check": "no email, phone, tracking column",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-126",
+   "check": "no analytics",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-127",
+   "check": "same keys, no empty text",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-127",
+   "check": "same placeholders",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-127",
+   "check": "Arabic letters in English text",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-127",
+   "check": "keys used in code exist",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "no technology leak",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "cors closed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "api no-store",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "odd body POST /categories b'\\xff\\xfe{'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "odd body POST /categories b'{\"__prot'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "odd body POST /categories b'[[[[[[[['",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "odd body POST /categories b'x'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "odd body PATCH /assets/f2ae b''",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "odd body POST /auth/logout b''",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "odd body DELETE /categories/ b''",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "fuzzing gives no 5xx",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "drift": {
+  "POST /auth/logout | undocumented-status | 400": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/auth/logout",
+    "status": 400,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}"
+   }
+  },
+  "DELETE /categories/{id} | undocumented-status | 400": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/categories/84c3095e-a14e-4fd2-8efb-a2c422e19d05",
+    "status": 400,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}"
+   }
+  },
+  "GET /assets | undocumented-status | 414": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/assets?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "status": 414,
+    "body": "<html>\r\n<head><title>414 Request-URI Too Large</title></head>\r\n<body>\r\n<center><h1>414 Request-URI Too Large</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+   }
+  },
+  "GET /assets | content-type | 414 text/html": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/assets?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "status": 414,
+    "body": "<html>\r\n<head><title>414 Request-URI Too Large</title></head>\r\n<body>\r\n<center><h1>414 Request-URI Too Large</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+   }
+  },
+  "GET /users | undocumented-status | 422": {
+   "n": 111,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/users?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": 422,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"q\":\"too_big\"}}"
+   }
+  },
+  "GET /users | undocumented-status | 400": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/users?q=%00",
+    "status": 400,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}"
+   }
+  }
+ },
+ "seen": {
+  "POST /auth/login": {
+   "200": 10,
+   "401": 11,
+   "423": 12,
+   "400": 1,
+   "422": 29
+  },
+  "GET /categories": {
+   "200": 1
+  },
+  "POST /users": {
+   "201": 2,
+   "422": 78,
+   "400": 1,
+   "409": 13
+  },
+  "POST /auth/logout": {
+   "204": 1,
+   "400": 1
+  },
+  "PATCH /users/{id}": {
+   "200": 2,
+   "422": 79,
+   "400": 1,
+   "409": 12
+  },
+  "POST /users/{id}/password": {
+   "204": 2,
+   "422": 22
+  },
+  "POST /categories": {
+   "201": 3,
+   "400": 5,
+   "422": 27,
+   "409": 18
+  },
+  "POST /assets": {
+   "201": 2,
+   "422": 137,
+   "400": 2
+  },
+  "PATCH /assets/{id}": {
+   "200": 2,
+   "400": 2,
+   "422": 137,
+   "409": 22
+  },
+  "GET /assets": {
+   "200": 43,
+   "414": 1,
+   "422": 191,
+   "400": 1
+  },
+  "GET /users": {
+   "200": 34,
+   "422": 111,
+   "400": 1
+  },
+  "DELETE /categories/{id}": {
+   "204": 1,
+   "400": 1
+  },
+  "DELETE /assets/{id}": {
+   "204": 1
+  },
+  "PATCH /categories/{id}": {
+   "422": 49,
+   "400": 2,
+   "409": 18
+  },
+  "PUT /auth/language": {
+   "422": 23,
+   "200": 1
+  },
+  "GET /map/assets": {
+   "200": 35,
+   "422": 109,
+   "400": 1
+  },
+  "GET /assets/nearby": {
+   "422": 111,
+   "200": 5
+  }
+ },
+ "slow": [],
+ "calls": 1375
+}

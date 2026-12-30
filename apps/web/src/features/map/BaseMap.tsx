@@ -21,7 +21,7 @@ export interface MapHandle {
 
 interface BaseMapProps {
   label: string;
-  /** Starting position; the configured view of the Kingdom when absent. */
+  /** Starting position; the whole Kingdom when absent. */
   view?: MapView | undefined;
   interactive?: boolean;
   onMove?: (view: MapView) => void;
@@ -74,15 +74,14 @@ export default function BaseMap({
   const [initial] = useState(() => view);
   useEffect(() => {
     if (!settled || !container.current) return undefined;
-    const { center, zoom } = initial ?? {
-      center: config.map.initialCenter,
-      zoom: config.map.initialZoom,
-    };
+    const { minLat, maxLat, minLng, maxLng } = config.kingdomBounds;
     const map = new MapLibre({
       container: container.current,
       style: style.data ?? EMPTY_STYLE,
-      center,
-      zoom,
+      ...(initial ?? {
+        bounds: [minLng, minLat, maxLng, maxLat],
+        fitBoundsOptions: { padding: 16 },
+      }),
       minZoom: 3,
       maxZoom: 19,
       interactive,
@@ -121,8 +120,13 @@ export default function BaseMap({
   }, [settled, interactive]);
 
   useEffect(() => {
-    handle?.map.getCanvas().setAttribute('aria-label', label);
-  }, [handle, label]);
+    if (!handle) return;
+    handle.map.getCanvas().setAttribute('aria-label', label);
+    // MapLibre has English texts for screen readers.
+    const attribution = handle.map.getContainer().querySelector('.maplibregl-ctrl-attrib-button');
+    attribution?.setAttribute('aria-label', t('map.attribution'));
+    attribution?.setAttribute('title', t('map.attribution'));
+  }, [handle, label, t]);
 
   // Street tiles are bright; dim them so that the dark theme stays comfortable.
   useEffect(() => {

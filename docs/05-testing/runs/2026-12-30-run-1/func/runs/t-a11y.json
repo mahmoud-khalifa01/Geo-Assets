@@ -1,0 +1,1370 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "t-a11y.spec.ts"
+    ],
+    "configFile": "/home/claude/qa-output/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func-out/t-a11y",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func-out/t-a11y",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "args": [
+              "--disable-background-networking",
+              "--disable-component-update"
+            ],
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/func/scripts/../runs/t-a11y.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "t-a11y.spec.ts",
+      "file": "t-a11y.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "FOCUS [ar] #1 sort header, floating button, my location, chip",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10365,
+                  "error": {
+                    "message": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:9:110",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                      "column": 110,
+                      "line": 9
+                    },
+                    "snippet": " \u001b[90m  7 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`FOCUS [${l}] #${k} sort header, floating button, my location, chip`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m  8 |\u001b[39m     \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets?status=good'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'table'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m h \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'columnheader'\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabTo(page\u001b[33m,\u001b[39m h)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m hd \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-header'\u001b[39m)\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m st \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m getComputedStyle(e)\u001b[33m,\u001b[39m p \u001b[33m=\u001b[39m getComputedStyle(e\u001b[33m.\u001b[39mclosest(\u001b[32m'th'\u001b[39m)\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m \u001b[32m`${c.outlineStyle} ${c.outlineWidth} | ${c.boxShadow} | th ${p.outlineStyle} ${p.boxShadow}`\u001b[39m\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m y \u001b[33m=\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(b\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m`sort button y ${y}-${Math.round(b.y + b.height)}, header ends at ${hd.y + hd.height}; style ${st}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-129-sort-focus-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m     \u001b[36mconst\u001b[39m vis \u001b[33m=\u001b[39m b\u001b[33m.\u001b[39my \u001b[33m>=\u001b[39m hd\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m hd\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(vis\u001b[33m,\u001b[39m \u001b[32m'focused sort button is not under the header'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 10 |\u001b[39m     \u001b[90m// the same with the page still at the top\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m scrollTo(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-129-sort-focus-top-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m     \u001b[36mconst\u001b[39m f1 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m:\u001b[39m { x\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m10\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m40\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m (e \u001b[36mas\u001b[39m \u001b[33mHTMLElement\u001b[39m)\u001b[33m.\u001b[39mblur())\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m f2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m:\u001b[39m { x\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m10\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m40\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m } })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'picture changes with the focus:'\u001b[39m\u001b[33m,\u001b[39m \u001b[33m!\u001b[39mf1\u001b[33m.\u001b[39mequals(f2))\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(f1\u001b[33m.\u001b[39mequals(f2)\u001b[33m,\u001b[39m \u001b[32m'sort button: focus mark drawn'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 110,
+                        "line": 9
+                      },
+                      "message": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n   7 |   for (let k = 1; k <= 3; k += 1) test(`FOCUS [${l}] #${k} sort header, floating button, my location, chip`, async ({ page }) => {\n   8 |     await login(page, l, '/assets?status=good'); await expect(page.getByRole('table')).toBeVisible(); const h = page.getByRole('columnheader').nth(1).getByRole('button'); await tabTo(page, h); await page.waitForTimeout(400); const b = (await h.boundingBox())!; const hd = (await page.locator('.ga-header').boundingBox())!; const st = await h.evaluate((e) => { const c = getComputedStyle(e), p = getComputedStyle(e.closest('th')!); return `${c.outlineStyle} ${c.outlineWidth} | ${c.boxShadow} | th ${p.outlineStyle} ${p.boxShadow}`; }); const y = Math.round(b.y); console.log(`sort button y ${y}-${Math.round(b.y + b.height)}, header ends at ${hd.y + hd.height}; style ${st}`); if (k === 1) await shot(page, `TC-129-sort-focus-${l}`);\n>  9 |     const vis = b.y >= hd.y + hd.height - 1; expect.soft(vis, 'focused sort button is not under the header').toBe(true);\n     |                                                                                                              ^\n  10 |     // the same with the page still at the top\n  11 |     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); if (k === 1) await shot(page, `TC-129-sort-focus-top-${l}`);\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:9:110"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 752,
+                        "line": 13
+                      },
+                      "message": "Error: Use my location not completely hidden\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  11 |     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); if (k === 1) await shot(page, `TC-129-sort-focus-top-${l}`);\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n> 13 |     await page.goto('/assets/new'); await expect(page.locator('.maplibregl-canvas')).toBeVisible(); await page.waitForTimeout(700); const g = page.getByRole('button', { name: t('location.use_mine') }); await tabTo(page, g); await page.waitForTimeout(400); const gb = (await g.boundingBox())!, bar = (await page.locator('.ga-asset-form__actions').boundingBox())!; const over = Math.max(0, gb.y + gb.height - bar.y); console.log(`Use my location y ${Math.round(gb.y)}-${Math.round(gb.y + gb.height)}, action bar starts at ${Math.round(bar.y)}; hidden ${Math.round((100 * Math.min(over, gb.height)) / gb.height)}%`); if (k === 1) await shot(page, `TC-129-locate-focus-${l}`); expect.soft(over < gb.height * 0.99, 'Use my location not completely hidden').toBe(true);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  14 |     await page.goto('/assets?status=good'); await tabTo(page, page.getByRole('button', { name: t('filter.remove', { name: t('status.good') }) })); await page.keyboard.press('Enter'); await page.waitForTimeout(700); const after = await focusName(page); await page.keyboard.press('Tab'); console.log('chip removed, focus on', after, '; next Tab goes to', await focusName(page)); expect.soft(after).not.toBe('BODY');\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:13:752"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 401,
+                        "line": 14
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"BODY\"\u001b[39m\n\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n  13 |     await page.goto('/assets/new'); await expect(page.locator('.maplibregl-canvas')).toBeVisible(); await page.waitForTimeout(700); const g = page.getByRole('button', { name: t('location.use_mine') }); await tabTo(page, g); await page.waitForTimeout(400); const gb = (await g.boundingBox())!, bar = (await page.locator('.ga-asset-form__actions').boundingBox())!; const over = Math.max(0, gb.y + gb.height - bar.y); console.log(`Use my location y ${Math.round(gb.y)}-${Math.round(gb.y + gb.height)}, action bar starts at ${Math.round(bar.y)}; hidden ${Math.round((100 * Math.min(over, gb.height)) / gb.height)}%`); if (k === 1) await shot(page, `TC-129-locate-focus-${l}`); expect.soft(over < gb.height * 0.99, 'Use my location not completely hidden').toBe(true);\n> 14 |     await page.goto('/assets?status=good'); await tabTo(page, page.getByRole('button', { name: t('filter.remove', { name: t('status.good') }) })); await page.keyboard.press('Enter'); await page.waitForTimeout(700); const after = await focusName(page); await page.keyboard.press('Tab'); console.log('chip removed, focus on', after, '; next Tab goes to', await focusName(page)); expect.soft(after).not.toBe('BODY');\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n  17 |   for (let k = 1; k <= 3; k += 1) test(`FILE [${l}] #${k} photo chooser opens with the keyboard at 360 px`, async ({ page }) => { await login(page, l, '/assets/new'); await page.setViewportSize({ width: 360, height: 800 }); await page.waitForTimeout(500); await tabTo(page, page.locator('input[type=file]')); await page.waitForTimeout(300); const c = page.waitForEvent('filechooser', { timeout: 5000 }); await page.keyboard.press('Enter'); await c; });\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:14:401"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "sort button y 14-34, header ends at 64; style none 3px | none | th none none\n"
+                    },
+                    {
+                      "text": "picture changes with the focus: \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "Use my location y 750-782, action bar starts at 736; hidden 100%\n"
+                    },
+                    {
+                      "text": "chip removed, focus on BODY ; next Tab goes to عرض على الخريطة [A]\n"
+                    },
+                    {
+                      "text": "floating button changes with the focus: \u001b[33mtrue\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:07:50.186Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FOCUS-ar-1-sort-hea-9c65c-ing-button-my-location-chip-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FOCUS-ar-1-sort-hea-9c65c-ing-button-my-location-chip-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                    "column": 110,
+                    "line": 9
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-663f260d0eb7468932f7",
+          "file": "t-a11y.spec.ts",
+          "line": 7,
+          "column": 35
+        },
+        {
+          "title": "FOCUS [ar] #2 sort header, floating button, my location, chip",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10081,
+                  "error": {
+                    "message": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:9:110",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                      "column": 110,
+                      "line": 9
+                    },
+                    "snippet": " \u001b[90m  7 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`FOCUS [${l}] #${k} sort header, floating button, my location, chip`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m  8 |\u001b[39m     \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets?status=good'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'table'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m h \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'columnheader'\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabTo(page\u001b[33m,\u001b[39m h)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m hd \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-header'\u001b[39m)\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m st \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m getComputedStyle(e)\u001b[33m,\u001b[39m p \u001b[33m=\u001b[39m getComputedStyle(e\u001b[33m.\u001b[39mclosest(\u001b[32m'th'\u001b[39m)\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m \u001b[32m`${c.outlineStyle} ${c.outlineWidth} | ${c.boxShadow} | th ${p.outlineStyle} ${p.boxShadow}`\u001b[39m\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m y \u001b[33m=\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(b\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m`sort button y ${y}-${Math.round(b.y + b.height)}, header ends at ${hd.y + hd.height}; style ${st}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-129-sort-focus-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m     \u001b[36mconst\u001b[39m vis \u001b[33m=\u001b[39m b\u001b[33m.\u001b[39my \u001b[33m>=\u001b[39m hd\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m hd\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(vis\u001b[33m,\u001b[39m \u001b[32m'focused sort button is not under the header'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 10 |\u001b[39m     \u001b[90m// the same with the page still at the top\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m scrollTo(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-129-sort-focus-top-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m     \u001b[36mconst\u001b[39m f1 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m:\u001b[39m { x\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m10\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m40\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m (e \u001b[36mas\u001b[39m \u001b[33mHTMLElement\u001b[39m)\u001b[33m.\u001b[39mblur())\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m f2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m:\u001b[39m { x\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m10\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m40\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m } })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'picture changes with the focus:'\u001b[39m\u001b[33m,\u001b[39m \u001b[33m!\u001b[39mf1\u001b[33m.\u001b[39mequals(f2))\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(f1\u001b[33m.\u001b[39mequals(f2)\u001b[33m,\u001b[39m \u001b[32m'sort button: focus mark drawn'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 110,
+                        "line": 9
+                      },
+                      "message": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n   7 |   for (let k = 1; k <= 3; k += 1) test(`FOCUS [${l}] #${k} sort header, floating button, my location, chip`, async ({ page }) => {\n   8 |     await login(page, l, '/assets?status=good'); await expect(page.getByRole('table')).toBeVisible(); const h = page.getByRole('columnheader').nth(1).getByRole('button'); await tabTo(page, h); await page.waitForTimeout(400); const b = (await h.boundingBox())!; const hd = (await page.locator('.ga-header').boundingBox())!; const st = await h.evaluate((e) => { const c = getComputedStyle(e), p = getComputedStyle(e.closest('th')!); return `${c.outlineStyle} ${c.outlineWidth} | ${c.boxShadow} | th ${p.outlineStyle} ${p.boxShadow}`; }); const y = Math.round(b.y); console.log(`sort button y ${y}-${Math.round(b.y + b.height)}, header ends at ${hd.y + hd.height}; style ${st}`); if (k === 1) await shot(page, `TC-129-sort-focus-${l}`);\n>  9 |     const vis = b.y >= hd.y + hd.height - 1; expect.soft(vis, 'focused sort button is not under the header').toBe(true);\n     |                                                                                                              ^\n  10 |     // the same with the page still at the top\n  11 |     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); if (k === 1) await shot(page, `TC-129-sort-focus-top-${l}`);\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:9:110"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 752,
+                        "line": 13
+                      },
+                      "message": "Error: Use my location not completely hidden\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  11 |     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); if (k === 1) await shot(page, `TC-129-sort-focus-top-${l}`);\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n> 13 |     await page.goto('/assets/new'); await expect(page.locator('.maplibregl-canvas')).toBeVisible(); await page.waitForTimeout(700); const g = page.getByRole('button', { name: t('location.use_mine') }); await tabTo(page, g); await page.waitForTimeout(400); const gb = (await g.boundingBox())!, bar = (await page.locator('.ga-asset-form__actions').boundingBox())!; const over = Math.max(0, gb.y + gb.height - bar.y); console.log(`Use my location y ${Math.round(gb.y)}-${Math.round(gb.y + gb.height)}, action bar starts at ${Math.round(bar.y)}; hidden ${Math.round((100 * Math.min(over, gb.height)) / gb.height)}%`); if (k === 1) await shot(page, `TC-129-locate-focus-${l}`); expect.soft(over < gb.height * 0.99, 'Use my location not completely hidden').toBe(true);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  14 |     await page.goto('/assets?status=good'); await tabTo(page, page.getByRole('button', { name: t('filter.remove', { name: t('status.good') }) })); await page.keyboard.press('Enter'); await page.waitForTimeout(700); const after = await focusName(page); await page.keyboard.press('Tab'); console.log('chip removed, focus on', after, '; next Tab goes to', await focusName(page)); expect.soft(after).not.toBe('BODY');\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:13:752"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 401,
+                        "line": 14
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"BODY\"\u001b[39m\n\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n  13 |     await page.goto('/assets/new'); await expect(page.locator('.maplibregl-canvas')).toBeVisible(); await page.waitForTimeout(700); const g = page.getByRole('button', { name: t('location.use_mine') }); await tabTo(page, g); await page.waitForTimeout(400); const gb = (await g.boundingBox())!, bar = (await page.locator('.ga-asset-form__actions').boundingBox())!; const over = Math.max(0, gb.y + gb.height - bar.y); console.log(`Use my location y ${Math.round(gb.y)}-${Math.round(gb.y + gb.height)}, action bar starts at ${Math.round(bar.y)}; hidden ${Math.round((100 * Math.min(over, gb.height)) / gb.height)}%`); if (k === 1) await shot(page, `TC-129-locate-focus-${l}`); expect.soft(over < gb.height * 0.99, 'Use my location not completely hidden').toBe(true);\n> 14 |     await page.goto('/assets?status=good'); await tabTo(page, page.getByRole('button', { name: t('filter.remove', { name: t('status.good') }) })); await page.keyboard.press('Enter'); await page.waitForTimeout(700); const after = await focusName(page); await page.keyboard.press('Tab'); console.log('chip removed, focus on', after, '; next Tab goes to', await focusName(page)); expect.soft(after).not.toBe('BODY');\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n  17 |   for (let k = 1; k <= 3; k += 1) test(`FILE [${l}] #${k} photo chooser opens with the keyboard at 360 px`, async ({ page }) => { await login(page, l, '/assets/new'); await page.setViewportSize({ width: 360, height: 800 }); await page.waitForTimeout(500); await tabTo(page, page.locator('input[type=file]')); await page.waitForTimeout(300); const c = page.waitForEvent('filechooser', { timeout: 5000 }); await page.keyboard.press('Enter'); await c; });\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:14:401"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "sort button y 14-34, header ends at 64; style none 3px | none | th none none\n"
+                    },
+                    {
+                      "text": "picture changes with the focus: \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "Use my location y 750-782, action bar starts at 736; hidden 100%\n"
+                    },
+                    {
+                      "text": "chip removed, focus on BODY ; next Tab goes to عرض على الخريطة [A]\n"
+                    },
+                    {
+                      "text": "floating button changes with the focus: \u001b[33mtrue\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:08:01.477Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FOCUS-ar-2-sort-hea-11c55-ing-button-my-location-chip-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FOCUS-ar-2-sort-hea-11c55-ing-button-my-location-chip-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                    "column": 110,
+                    "line": 9
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-4e6aa85249b8423a5e01",
+          "file": "t-a11y.spec.ts",
+          "line": 7,
+          "column": 35
+        },
+        {
+          "title": "FOCUS [ar] #3 sort header, floating button, my location, chip",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10166,
+                  "error": {
+                    "message": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:9:110",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                      "column": 110,
+                      "line": 9
+                    },
+                    "snippet": " \u001b[90m  7 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`FOCUS [${l}] #${k} sort header, floating button, my location, chip`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m  8 |\u001b[39m     \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets?status=good'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'table'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m h \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'columnheader'\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabTo(page\u001b[33m,\u001b[39m h)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m hd \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-header'\u001b[39m)\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m st \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m getComputedStyle(e)\u001b[33m,\u001b[39m p \u001b[33m=\u001b[39m getComputedStyle(e\u001b[33m.\u001b[39mclosest(\u001b[32m'th'\u001b[39m)\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m \u001b[32m`${c.outlineStyle} ${c.outlineWidth} | ${c.boxShadow} | th ${p.outlineStyle} ${p.boxShadow}`\u001b[39m\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m y \u001b[33m=\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(b\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m`sort button y ${y}-${Math.round(b.y + b.height)}, header ends at ${hd.y + hd.height}; style ${st}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-129-sort-focus-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m     \u001b[36mconst\u001b[39m vis \u001b[33m=\u001b[39m b\u001b[33m.\u001b[39my \u001b[33m>=\u001b[39m hd\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m hd\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(vis\u001b[33m,\u001b[39m \u001b[32m'focused sort button is not under the header'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 10 |\u001b[39m     \u001b[90m// the same with the page still at the top\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m scrollTo(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-129-sort-focus-top-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m     \u001b[36mconst\u001b[39m f1 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m:\u001b[39m { x\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m10\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m40\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m (e \u001b[36mas\u001b[39m \u001b[33mHTMLElement\u001b[39m)\u001b[33m.\u001b[39mblur())\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m f2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m:\u001b[39m { x\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m10\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m40\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m } })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'picture changes with the focus:'\u001b[39m\u001b[33m,\u001b[39m \u001b[33m!\u001b[39mf1\u001b[33m.\u001b[39mequals(f2))\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(f1\u001b[33m.\u001b[39mequals(f2)\u001b[33m,\u001b[39m \u001b[32m'sort button: focus mark drawn'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 110,
+                        "line": 9
+                      },
+                      "message": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n   7 |   for (let k = 1; k <= 3; k += 1) test(`FOCUS [${l}] #${k} sort header, floating button, my location, chip`, async ({ page }) => {\n   8 |     await login(page, l, '/assets?status=good'); await expect(page.getByRole('table')).toBeVisible(); const h = page.getByRole('columnheader').nth(1).getByRole('button'); await tabTo(page, h); await page.waitForTimeout(400); const b = (await h.boundingBox())!; const hd = (await page.locator('.ga-header').boundingBox())!; const st = await h.evaluate((e) => { const c = getComputedStyle(e), p = getComputedStyle(e.closest('th')!); return `${c.outlineStyle} ${c.outlineWidth} | ${c.boxShadow} | th ${p.outlineStyle} ${p.boxShadow}`; }); const y = Math.round(b.y); console.log(`sort button y ${y}-${Math.round(b.y + b.height)}, header ends at ${hd.y + hd.height}; style ${st}`); if (k === 1) await shot(page, `TC-129-sort-focus-${l}`);\n>  9 |     const vis = b.y >= hd.y + hd.height - 1; expect.soft(vis, 'focused sort button is not under the header').toBe(true);\n     |                                                                                                              ^\n  10 |     // the same with the page still at the top\n  11 |     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); if (k === 1) await shot(page, `TC-129-sort-focus-top-${l}`);\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:9:110"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 752,
+                        "line": 13
+                      },
+                      "message": "Error: Use my location not completely hidden\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  11 |     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); if (k === 1) await shot(page, `TC-129-sort-focus-top-${l}`);\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n> 13 |     await page.goto('/assets/new'); await expect(page.locator('.maplibregl-canvas')).toBeVisible(); await page.waitForTimeout(700); const g = page.getByRole('button', { name: t('location.use_mine') }); await tabTo(page, g); await page.waitForTimeout(400); const gb = (await g.boundingBox())!, bar = (await page.locator('.ga-asset-form__actions').boundingBox())!; const over = Math.max(0, gb.y + gb.height - bar.y); console.log(`Use my location y ${Math.round(gb.y)}-${Math.round(gb.y + gb.height)}, action bar starts at ${Math.round(bar.y)}; hidden ${Math.round((100 * Math.min(over, gb.height)) / gb.height)}%`); if (k === 1) await shot(page, `TC-129-locate-focus-${l}`); expect.soft(over < gb.height * 0.99, 'Use my location not completely hidden').toBe(true);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  14 |     await page.goto('/assets?status=good'); await tabTo(page, page.getByRole('button', { name: t('filter.remove', { name: t('status.good') }) })); await page.keyboard.press('Enter'); await page.waitForTimeout(700); const after = await focusName(page); await page.keyboard.press('Tab'); console.log('chip removed, focus on', after, '; next Tab goes to', await focusName(page)); expect.soft(after).not.toBe('BODY');\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:13:752"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 401,
+                        "line": 14
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"BODY\"\u001b[39m\n\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n  13 |     await page.goto('/assets/new'); await expect(page.locator('.maplibregl-canvas')).toBeVisible(); await page.waitForTimeout(700); const g = page.getByRole('button', { name: t('location.use_mine') }); await tabTo(page, g); await page.waitForTimeout(400); const gb = (await g.boundingBox())!, bar = (await page.locator('.ga-asset-form__actions').boundingBox())!; const over = Math.max(0, gb.y + gb.height - bar.y); console.log(`Use my location y ${Math.round(gb.y)}-${Math.round(gb.y + gb.height)}, action bar starts at ${Math.round(bar.y)}; hidden ${Math.round((100 * Math.min(over, gb.height)) / gb.height)}%`); if (k === 1) await shot(page, `TC-129-locate-focus-${l}`); expect.soft(over < gb.height * 0.99, 'Use my location not completely hidden').toBe(true);\n> 14 |     await page.goto('/assets?status=good'); await tabTo(page, page.getByRole('button', { name: t('filter.remove', { name: t('status.good') }) })); await page.keyboard.press('Enter'); await page.waitForTimeout(700); const after = await focusName(page); await page.keyboard.press('Tab'); console.log('chip removed, focus on', after, '; next Tab goes to', await focusName(page)); expect.soft(after).not.toBe('BODY');\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n  17 |   for (let k = 1; k <= 3; k += 1) test(`FILE [${l}] #${k} photo chooser opens with the keyboard at 360 px`, async ({ page }) => { await login(page, l, '/assets/new'); await page.setViewportSize({ width: 360, height: 800 }); await page.waitForTimeout(500); await tabTo(page, page.locator('input[type=file]')); await page.waitForTimeout(300); const c = page.waitForEvent('filechooser', { timeout: 5000 }); await page.keyboard.press('Enter'); await c; });\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:14:401"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "sort button y 14-34, header ends at 64; style none 3px | none | th none none\n"
+                    },
+                    {
+                      "text": "picture changes with the focus: \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "Use my location y 750-782, action bar starts at 736; hidden 100%\n"
+                    },
+                    {
+                      "text": "chip removed, focus on BODY ; next Tab goes to عرض على الخريطة [A]\n"
+                    },
+                    {
+                      "text": "floating button changes with the focus: \u001b[33mtrue\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:08:12.271Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FOCUS-ar-3-sort-hea-126b5-ing-button-my-location-chip-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FOCUS-ar-3-sort-hea-126b5-ing-button-my-location-chip-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                    "column": 110,
+                    "line": 9
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-86a1935c3786422f8ac4",
+          "file": "t-a11y.spec.ts",
+          "line": 7,
+          "column": 35
+        },
+        {
+          "title": "FILE [ar] #1 photo chooser opens with the keyboard at 360 px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7463,
+                  "error": {
+                    "message": "TimeoutError: page.waitForEvent: Timeout 5000ms exceeded while waiting for event \"filechooser\"\n=========================== logs ===========================\nwaiting for event \"filechooser\"\n============================================================",
+                    "stack": "TimeoutError: page.waitForEvent: Timeout 5000ms exceeded while waiting for event \"filechooser\"\n=========================== logs ===========================\nwaiting for event \"filechooser\"\n============================================================\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:17:357",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                      "column": 357,
+                      "line": 17
+                    },
+                    "snippet": " \u001b[90m 15 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetViewportSize({ width\u001b[33m:\u001b[39m \u001b[35m360\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m740\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/map'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m fab \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'asset.add'\u001b[39m) })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabTo(page\u001b[33m,\u001b[39m fab)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m fb \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m fab\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m clip \u001b[33m=\u001b[39m { x\u001b[33m:\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mmax(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m fb\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m12\u001b[39m)\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m fb\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m12\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m fb\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m fb\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m }\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a1 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m,\u001b[39m path\u001b[33m:\u001b[39m k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m \u001b[33m?\u001b[39m \u001b[32m`${EVID}/TC-129-fab-focus-${l}.png`\u001b[39m \u001b[33m:\u001b[39m undefined })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m fab\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m (e \u001b[36mas\u001b[39m \u001b[33mHTMLElement\u001b[39m)\u001b[33m.\u001b[39mblur())\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'floating button changes with the focus:'\u001b[39m\u001b[33m,\u001b[39m \u001b[33m!\u001b[39ma1\u001b[33m.\u001b[39mequals(a2))\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(a1\u001b[33m.\u001b[39mequals(a2)\u001b[33m,\u001b[39m \u001b[32m'floating button: focus mark drawn'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 16 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 17 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`FILE [${l}] #${k} photo chooser opens with the keyboard at 360 px`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets/new'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetViewportSize({ width\u001b[33m:\u001b[39m \u001b[35m360\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m800\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabTo(page\u001b[33m,\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mwaitForEvent(\u001b[32m'filechooser'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m5000\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m c\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 18 |\u001b[39m   test(\u001b[32m`RETURN [${l}] focus after each dialog, by keyboard`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 19 |\u001b[39m     test\u001b[33m.\u001b[39msetTimeout(\u001b[35m150_000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkCat(page)\u001b[33m,\u001b[39m \u001b[33mP\u001b[39m \u001b[33m=\u001b[39m place()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkAsset(page\u001b[33m,\u001b[39m { categoryId\u001b[33m:\u001b[39m c\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m location\u001b[33m:\u001b[39m \u001b[33mP\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m free \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkCat(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m k \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m;\u001b[39m\n \u001b[90m 20 |\u001b[39m     \u001b[36mconst\u001b[39m round \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m (path\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m opener\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m string) \u001b[33m=>\u001b[39m { \u001b[36mif\u001b[39m (path) \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(path)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(opener)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m opener\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m id \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m opener\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m ((e \u001b[36mas\u001b[39m any)\u001b[33m.\u001b[39m__me \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mvoid\u001b[39m id\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m k\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[role=dialog],[role=alertdialog],[role=menu]'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m inside \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m e\u001b[33m.\u001b[39mcontains(document\u001b[33m.\u001b[39mactiveElement))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m start \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m focusName(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m named \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39m\u001b[33m!\u001b[39m(e\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'aria-label'\u001b[39m) \u001b[33m||\u001b[39m document\u001b[33m.\u001b[39mgetElementById(e\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'aria-labelledby'\u001b[39m) \u001b[33m??\u001b[39m \u001b[32m''\u001b[39m)\u001b[33m?.\u001b[39mtextContent))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m k\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d)\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m back \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m (document\u001b[33m.\u001b[39mactiveElement \u001b[36mas\u001b[39m any)\u001b[33m.\u001b[39m__me \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(n\u001b[33m.\u001b[39mpadEnd(\u001b[35m16\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'starts on'\u001b[39m\u001b[33m,\u001b[39m start\u001b[33m,\u001b[39m \u001b[32m'| named'\u001b[39m\u001b[33m,\u001b[39m named\u001b[33m,\u001b[39m \u001b[32m'| returns'\u001b[39m\u001b[33m,\u001b[39m back)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft([inside\u001b[33m,\u001b[39m named\u001b[33m,\u001b[39m back]\u001b[33m,\u001b[39m n)\u001b[33m.\u001b[39mtoEqual([\u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m])\u001b[33m;\u001b[39m }\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 357,
+                        "line": 17
+                      },
+                      "message": "TimeoutError: page.waitForEvent: Timeout 5000ms exceeded while waiting for event \"filechooser\"\n=========================== logs ===========================\nwaiting for event \"filechooser\"\n============================================================\n\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n> 17 |   for (let k = 1; k <= 3; k += 1) test(`FILE [${l}] #${k} photo chooser opens with the keyboard at 360 px`, async ({ page }) => { await login(page, l, '/assets/new'); await page.setViewportSize({ width: 360, height: 800 }); await page.waitForTimeout(500); await tabTo(page, page.locator('input[type=file]')); await page.waitForTimeout(300); const c = page.waitForEvent('filechooser', { timeout: 5000 }); await page.keyboard.press('Enter'); await c; });\n     |                                                                                                                                                                                                                                                                                                                                                                     ^\n  18 |   test(`RETURN [${l}] focus after each dialog, by keyboard`, async ({ page }) => {\n  19 |     test.setTimeout(150_000); await login(page, l); const c = await mkCat(page), P = place(); const a = await mkAsset(page, { categoryId: c.id, location: P }); const free = await mkCat(page); const k = page.keyboard;\n  20 |     const round = async (path: string, opener: Locator, n: string) => { if (path) await page.goto(path); await expect(opener).toBeVisible(); await opener.focus(); const id = await opener.evaluate((e) => ((e as any).__me = 1)); void id; await k.press('Enter'); const d = page.locator('[role=dialog],[role=alertdialog],[role=menu]').first(); await expect(d).toBeVisible(); await page.waitForTimeout(300); const inside = await d.evaluate((e) => e.contains(document.activeElement)); const start = await focusName(page); const named = await d.evaluate((e) => !!(e.getAttribute('aria-label') || document.getElementById(e.getAttribute('aria-labelledby') ?? '')?.textContent)); await k.press('Escape'); await expect(d).toBeHidden(); await page.waitForTimeout(300); const back = await page.evaluate(() => (document.activeElement as any).__me === 1); console.log(n.padEnd(16), 'starts on', start, '| named', named, '| returns', back); expect.soft([inside, named, back], n).toEqual([true, true, true]); };\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:17:357"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:08:23.118Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FILE-ar-1-photo-cho-2236a-with-the-keyboard-at-360-px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FILE-ar-1-photo-cho-2236a-with-the-keyboard-at-360-px-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                    "column": 357,
+                    "line": 17
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-1dd1f015523a576c8825",
+          "file": "t-a11y.spec.ts",
+          "line": 17,
+          "column": 35
+        },
+        {
+          "title": "FILE [ar] #2 photo chooser opens with the keyboard at 360 px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2508,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:08:31.267Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-a7fcd7aa9eefcccb925f",
+          "file": "t-a11y.spec.ts",
+          "line": 17,
+          "column": 35
+        },
+        {
+          "title": "FILE [ar] #3 photo chooser opens with the keyboard at 360 px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2251,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:08:33.913Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-6ba89462b49a8a8cbb6e",
+          "file": "t-a11y.spec.ts",
+          "line": 17,
+          "column": 35
+        },
+        {
+          "title": "RETURN [ar] focus after each dialog, by keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13842,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "archive          starts on إلغاء [BUTTON] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "filters          starts on BUTTON [BUTTON] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "user menu        starts on تسجيل الخروج [DIV] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "add category     starts on INPUT [INPUT] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "edit category    starts on INPUT [INPUT] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "category in use  starts on إلغاء [BUTTON] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "delete category  starts on إلغاء [BUTTON] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "add user         starts on INPUT [INPUT] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "edit user        starts on INPUT [INPUT] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "reset password   starts on INPUT [INPUT] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "phone sidebar    starts on إغلاق [BUTTON] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "phone filters    starts on BUTTON [BUTTON] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "after adding a category: إضافة تصنيف [BUTTON]\n"
+                    },
+                    {
+                      "text": "after deleting a category: BODY\n"
+                    },
+                    {
+                      "text": "after the nearby warning: BODY\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:08:36.169Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-0b31c79ac0c6bfc572de",
+          "file": "t-a11y.spec.ts",
+          "line": 18,
+          "column": 3
+        },
+        {
+          "title": "SEMANTICS [ar] errors, live messages, languages, status, motion, zoom, targets, borders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36117,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "form errors: {\"name\":[\"true\",\"هذا الحقل مطلوب.\"],\"category\":[\"true\",\"هذا الحقل مطلوب.\"],\"focus\":\"ga-picker \",\"locAlert\":\"حدّد موقع الأصل على الخريطة.\",\"required\":[true,\"true\"]}\n"
+                    },
+                    {
+                      "text": "live: count status \n"
+                    },
+                    {
+                      "text": "live: offline status \n"
+                    },
+                    {
+                      "text": "live: outside alert \n"
+                    },
+                    {
+                      "text": "language switch lang: [[\"English\",\"en\"]]\n"
+                    },
+                    {
+                      "text": "name in the other language: lang = \u001b[1mnull\u001b[22m\n"
+                    },
+                    {
+                      "text": "status in the list: \n"
+                    },
+                    {
+                      "text": "light {\"text field\":\"rgb(157, 164, 174) on 255,255,255 = 2.51 (1px)\",\"category list\":\"rgb(210, 214, 219) on 255,255,255 = 1.46 (1px)\",\"radio button\":\"rgba(0, 0, 0, 0) on 255,255,255 = 21 (2px)\",\"notes\":\"rgb(22, 22, 22) on 255,255,255 = 18.1 (0px)\"}\n"
+                    },
+                    {
+                      "text": "dark {\"text field\":\"rgb(108, 115, 127) on 17,29,46 = 3.55 (1px)\",\"category list\":\"rgb(108, 115, 127) on 17,29,46 = 3.55 (1px)\",\"radio button\":\"rgba(0, 0, 0, 0) on 17,29,46 = 1.24 (2px)\",\"notes\":\"rgb(255, 255, 255) on 17,29,46 = 16.95 (0px)\"}\n"
+                    },
+                    {
+                      "text": "200% /map map \u001b[33m640\u001b[39m x \u001b[33m320\u001b[39m\n"
+                    },
+                    {
+                      "text": "200% /map?asset map \u001b[33m640\u001b[39m x \u001b[33m320\u001b[39m\n"
+                    },
+                    {
+                      "text": "200% /assets/new map \u001b[33m566\u001b[39m x \u001b[33m340\u001b[39m\n"
+                    },
+                    {
+                      "text": "motion no-preference : longest dialog animation \u001b[33m600\u001b[39m ms; map still moving after 120 ms \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "motion reduce : longest dialog animation \u001b[33m1500\u001b[39m ms; map still moving after 120 ms \u001b[33mfalse\u001b[39m\n"
+                    },
+                    {
+                      "text": "360 /map {\"small\":[],\"tight\":[\"إظهار القائمة الجانبية/A 0\",\"الوضع الداكن/English 0\",\"English/حساب المستخدم: System Ad 0\"]}\n"
+                    },
+                    {
+                      "text": "360 /map?asset=GA-00002027 {\"small\":[],\"tight\":[\"إظهار القائمة الجانبية/A 0\",\"الوضع الداكن/English 0\",\"English/حساب المستخدم: System Ad 0\"]}\n"
+                    },
+                    {
+                      "text": "360 /assets?status=good {\"small\":[],\"tight\":[\"إظهار القائمة الجانبية/A 0\",\"الوضع الداكن/English 0\",\"English/حساب المستخدم: System Ad 0\"]}\n"
+                    },
+                    {
+                      "text": "360 /assets/:id {\"small\":[],\"tight\":[\"إظهار القائمة الجانبية/A 0\",\"الوضع الداكن/English 0\",\"English/حساب المستخدم: System Ad 0\"]}\n"
+                    },
+                    {
+                      "text": "360 /assets/new {\"small\":[],\"tight\":[\"إظهار القائمة الجانبية/A 0\",\"الوضع الداكن/English 0\",\"English/حساب المستخدم: System Ad 0\",\"استخدام موقعي الحالي/حفظ -3\",\"استخدام موقعي الحالي/إلغاء -3\"]}\n"
+                    },
+                    {
+                      "text": "360 /dashboard {\"small\":[],\"tight\":[\"إظهار القائمة الجانبية/A 0\",\"الوضع الداكن/English 0\",\"English/حساب المستخدم: System Ad 0\"]}\n"
+                    },
+                    {
+                      "text": "360 /admin/categories {\"small\":[],\"tight\":[\"إظهار القائمة الجانبية/A 0\",\"الوضع الداكن/English 0\",\"English/حساب المستخدم: System Ad 0\"]}\n"
+                    },
+                    {
+                      "text": "360 /admin/users {\"small\":[],\"tight\":[\"إظهار القائمة الجانبية/A 0\",\"الوضع الداكن/English 0\",\"English/حساب المستخدم: System Ad 0\"]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:08:50.014Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-c026f69af1ca0257eb1f",
+          "file": "t-a11y.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "FOCUS [en] #1 sort header, floating button, my location, chip",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10411,
+                  "error": {
+                    "message": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:9:110",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                      "column": 110,
+                      "line": 9
+                    },
+                    "snippet": " \u001b[90m  7 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`FOCUS [${l}] #${k} sort header, floating button, my location, chip`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m  8 |\u001b[39m     \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets?status=good'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'table'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m h \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'columnheader'\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabTo(page\u001b[33m,\u001b[39m h)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m hd \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-header'\u001b[39m)\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m st \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m getComputedStyle(e)\u001b[33m,\u001b[39m p \u001b[33m=\u001b[39m getComputedStyle(e\u001b[33m.\u001b[39mclosest(\u001b[32m'th'\u001b[39m)\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m \u001b[32m`${c.outlineStyle} ${c.outlineWidth} | ${c.boxShadow} | th ${p.outlineStyle} ${p.boxShadow}`\u001b[39m\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m y \u001b[33m=\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(b\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m`sort button y ${y}-${Math.round(b.y + b.height)}, header ends at ${hd.y + hd.height}; style ${st}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-129-sort-focus-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m     \u001b[36mconst\u001b[39m vis \u001b[33m=\u001b[39m b\u001b[33m.\u001b[39my \u001b[33m>=\u001b[39m hd\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m hd\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(vis\u001b[33m,\u001b[39m \u001b[32m'focused sort button is not under the header'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 10 |\u001b[39m     \u001b[90m// the same with the page still at the top\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m scrollTo(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-129-sort-focus-top-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m     \u001b[36mconst\u001b[39m f1 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m:\u001b[39m { x\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m10\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m40\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m (e \u001b[36mas\u001b[39m \u001b[33mHTMLElement\u001b[39m)\u001b[33m.\u001b[39mblur())\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m f2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m:\u001b[39m { x\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m10\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m40\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m } })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'picture changes with the focus:'\u001b[39m\u001b[33m,\u001b[39m \u001b[33m!\u001b[39mf1\u001b[33m.\u001b[39mequals(f2))\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(f1\u001b[33m.\u001b[39mequals(f2)\u001b[33m,\u001b[39m \u001b[32m'sort button: focus mark drawn'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 110,
+                        "line": 9
+                      },
+                      "message": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n   7 |   for (let k = 1; k <= 3; k += 1) test(`FOCUS [${l}] #${k} sort header, floating button, my location, chip`, async ({ page }) => {\n   8 |     await login(page, l, '/assets?status=good'); await expect(page.getByRole('table')).toBeVisible(); const h = page.getByRole('columnheader').nth(1).getByRole('button'); await tabTo(page, h); await page.waitForTimeout(400); const b = (await h.boundingBox())!; const hd = (await page.locator('.ga-header').boundingBox())!; const st = await h.evaluate((e) => { const c = getComputedStyle(e), p = getComputedStyle(e.closest('th')!); return `${c.outlineStyle} ${c.outlineWidth} | ${c.boxShadow} | th ${p.outlineStyle} ${p.boxShadow}`; }); const y = Math.round(b.y); console.log(`sort button y ${y}-${Math.round(b.y + b.height)}, header ends at ${hd.y + hd.height}; style ${st}`); if (k === 1) await shot(page, `TC-129-sort-focus-${l}`);\n>  9 |     const vis = b.y >= hd.y + hd.height - 1; expect.soft(vis, 'focused sort button is not under the header').toBe(true);\n     |                                                                                                              ^\n  10 |     // the same with the page still at the top\n  11 |     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); if (k === 1) await shot(page, `TC-129-sort-focus-top-${l}`);\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:9:110"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 752,
+                        "line": 13
+                      },
+                      "message": "Error: Use my location not completely hidden\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  11 |     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); if (k === 1) await shot(page, `TC-129-sort-focus-top-${l}`);\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n> 13 |     await page.goto('/assets/new'); await expect(page.locator('.maplibregl-canvas')).toBeVisible(); await page.waitForTimeout(700); const g = page.getByRole('button', { name: t('location.use_mine') }); await tabTo(page, g); await page.waitForTimeout(400); const gb = (await g.boundingBox())!, bar = (await page.locator('.ga-asset-form__actions').boundingBox())!; const over = Math.max(0, gb.y + gb.height - bar.y); console.log(`Use my location y ${Math.round(gb.y)}-${Math.round(gb.y + gb.height)}, action bar starts at ${Math.round(bar.y)}; hidden ${Math.round((100 * Math.min(over, gb.height)) / gb.height)}%`); if (k === 1) await shot(page, `TC-129-locate-focus-${l}`); expect.soft(over < gb.height * 0.99, 'Use my location not completely hidden').toBe(true);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  14 |     await page.goto('/assets?status=good'); await tabTo(page, page.getByRole('button', { name: t('filter.remove', { name: t('status.good') }) })); await page.keyboard.press('Enter'); await page.waitForTimeout(700); const after = await focusName(page); await page.keyboard.press('Tab'); console.log('chip removed, focus on', after, '; next Tab goes to', await focusName(page)); expect.soft(after).not.toBe('BODY');\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:13:752"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 401,
+                        "line": 14
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"BODY\"\u001b[39m\n\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n  13 |     await page.goto('/assets/new'); await expect(page.locator('.maplibregl-canvas')).toBeVisible(); await page.waitForTimeout(700); const g = page.getByRole('button', { name: t('location.use_mine') }); await tabTo(page, g); await page.waitForTimeout(400); const gb = (await g.boundingBox())!, bar = (await page.locator('.ga-asset-form__actions').boundingBox())!; const over = Math.max(0, gb.y + gb.height - bar.y); console.log(`Use my location y ${Math.round(gb.y)}-${Math.round(gb.y + gb.height)}, action bar starts at ${Math.round(bar.y)}; hidden ${Math.round((100 * Math.min(over, gb.height)) / gb.height)}%`); if (k === 1) await shot(page, `TC-129-locate-focus-${l}`); expect.soft(over < gb.height * 0.99, 'Use my location not completely hidden').toBe(true);\n> 14 |     await page.goto('/assets?status=good'); await tabTo(page, page.getByRole('button', { name: t('filter.remove', { name: t('status.good') }) })); await page.keyboard.press('Enter'); await page.waitForTimeout(700); const after = await focusName(page); await page.keyboard.press('Tab'); console.log('chip removed, focus on', after, '; next Tab goes to', await focusName(page)); expect.soft(after).not.toBe('BODY');\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n  17 |   for (let k = 1; k <= 3; k += 1) test(`FILE [${l}] #${k} photo chooser opens with the keyboard at 360 px`, async ({ page }) => { await login(page, l, '/assets/new'); await page.setViewportSize({ width: 360, height: 800 }); await page.waitForTimeout(500); await tabTo(page, page.locator('input[type=file]')); await page.waitForTimeout(300); const c = page.waitForEvent('filechooser', { timeout: 5000 }); await page.keyboard.press('Enter'); await c; });\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:14:401"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "sort button y 14-34, header ends at 64; style none 3px | none | th none none\n"
+                    },
+                    {
+                      "text": "picture changes with the focus: \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "Use my location y 750-782, action bar starts at 736; hidden 100%\n"
+                    },
+                    {
+                      "text": "chip removed, focus on BODY ; next Tab goes to View on the map [A]\n"
+                    },
+                    {
+                      "text": "floating button changes with the focus: \u001b[33mtrue\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:09:26.135Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FOCUS-en-1-sort-hea-78819-ing-button-my-location-chip-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FOCUS-en-1-sort-hea-78819-ing-button-my-location-chip-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                    "column": 110,
+                    "line": 9
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-1c224db743e2153257ff",
+          "file": "t-a11y.spec.ts",
+          "line": 7,
+          "column": 35
+        },
+        {
+          "title": "FOCUS [en] #2 sort header, floating button, my location, chip",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10486,
+                  "error": {
+                    "message": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:9:110",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                      "column": 110,
+                      "line": 9
+                    },
+                    "snippet": " \u001b[90m  7 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`FOCUS [${l}] #${k} sort header, floating button, my location, chip`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m  8 |\u001b[39m     \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets?status=good'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'table'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m h \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'columnheader'\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabTo(page\u001b[33m,\u001b[39m h)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m hd \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-header'\u001b[39m)\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m st \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m getComputedStyle(e)\u001b[33m,\u001b[39m p \u001b[33m=\u001b[39m getComputedStyle(e\u001b[33m.\u001b[39mclosest(\u001b[32m'th'\u001b[39m)\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m \u001b[32m`${c.outlineStyle} ${c.outlineWidth} | ${c.boxShadow} | th ${p.outlineStyle} ${p.boxShadow}`\u001b[39m\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m y \u001b[33m=\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(b\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m`sort button y ${y}-${Math.round(b.y + b.height)}, header ends at ${hd.y + hd.height}; style ${st}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-129-sort-focus-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m     \u001b[36mconst\u001b[39m vis \u001b[33m=\u001b[39m b\u001b[33m.\u001b[39my \u001b[33m>=\u001b[39m hd\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m hd\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(vis\u001b[33m,\u001b[39m \u001b[32m'focused sort button is not under the header'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 10 |\u001b[39m     \u001b[90m// the same with the page still at the top\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m scrollTo(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-129-sort-focus-top-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m     \u001b[36mconst\u001b[39m f1 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m:\u001b[39m { x\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m10\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m40\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m (e \u001b[36mas\u001b[39m \u001b[33mHTMLElement\u001b[39m)\u001b[33m.\u001b[39mblur())\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m f2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m:\u001b[39m { x\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m10\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m40\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m } })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'picture changes with the focus:'\u001b[39m\u001b[33m,\u001b[39m \u001b[33m!\u001b[39mf1\u001b[33m.\u001b[39mequals(f2))\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(f1\u001b[33m.\u001b[39mequals(f2)\u001b[33m,\u001b[39m \u001b[32m'sort button: focus mark drawn'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 110,
+                        "line": 9
+                      },
+                      "message": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n   7 |   for (let k = 1; k <= 3; k += 1) test(`FOCUS [${l}] #${k} sort header, floating button, my location, chip`, async ({ page }) => {\n   8 |     await login(page, l, '/assets?status=good'); await expect(page.getByRole('table')).toBeVisible(); const h = page.getByRole('columnheader').nth(1).getByRole('button'); await tabTo(page, h); await page.waitForTimeout(400); const b = (await h.boundingBox())!; const hd = (await page.locator('.ga-header').boundingBox())!; const st = await h.evaluate((e) => { const c = getComputedStyle(e), p = getComputedStyle(e.closest('th')!); return `${c.outlineStyle} ${c.outlineWidth} | ${c.boxShadow} | th ${p.outlineStyle} ${p.boxShadow}`; }); const y = Math.round(b.y); console.log(`sort button y ${y}-${Math.round(b.y + b.height)}, header ends at ${hd.y + hd.height}; style ${st}`); if (k === 1) await shot(page, `TC-129-sort-focus-${l}`);\n>  9 |     const vis = b.y >= hd.y + hd.height - 1; expect.soft(vis, 'focused sort button is not under the header').toBe(true);\n     |                                                                                                              ^\n  10 |     // the same with the page still at the top\n  11 |     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); if (k === 1) await shot(page, `TC-129-sort-focus-top-${l}`);\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:9:110"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 752,
+                        "line": 13
+                      },
+                      "message": "Error: Use my location not completely hidden\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  11 |     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); if (k === 1) await shot(page, `TC-129-sort-focus-top-${l}`);\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n> 13 |     await page.goto('/assets/new'); await expect(page.locator('.maplibregl-canvas')).toBeVisible(); await page.waitForTimeout(700); const g = page.getByRole('button', { name: t('location.use_mine') }); await tabTo(page, g); await page.waitForTimeout(400); const gb = (await g.boundingBox())!, bar = (await page.locator('.ga-asset-form__actions').boundingBox())!; const over = Math.max(0, gb.y + gb.height - bar.y); console.log(`Use my location y ${Math.round(gb.y)}-${Math.round(gb.y + gb.height)}, action bar starts at ${Math.round(bar.y)}; hidden ${Math.round((100 * Math.min(over, gb.height)) / gb.height)}%`); if (k === 1) await shot(page, `TC-129-locate-focus-${l}`); expect.soft(over < gb.height * 0.99, 'Use my location not completely hidden').toBe(true);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  14 |     await page.goto('/assets?status=good'); await tabTo(page, page.getByRole('button', { name: t('filter.remove', { name: t('status.good') }) })); await page.keyboard.press('Enter'); await page.waitForTimeout(700); const after = await focusName(page); await page.keyboard.press('Tab'); console.log('chip removed, focus on', after, '; next Tab goes to', await focusName(page)); expect.soft(after).not.toBe('BODY');\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:13:752"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 401,
+                        "line": 14
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"BODY\"\u001b[39m\n\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n  13 |     await page.goto('/assets/new'); await expect(page.locator('.maplibregl-canvas')).toBeVisible(); await page.waitForTimeout(700); const g = page.getByRole('button', { name: t('location.use_mine') }); await tabTo(page, g); await page.waitForTimeout(400); const gb = (await g.boundingBox())!, bar = (await page.locator('.ga-asset-form__actions').boundingBox())!; const over = Math.max(0, gb.y + gb.height - bar.y); console.log(`Use my location y ${Math.round(gb.y)}-${Math.round(gb.y + gb.height)}, action bar starts at ${Math.round(bar.y)}; hidden ${Math.round((100 * Math.min(over, gb.height)) / gb.height)}%`); if (k === 1) await shot(page, `TC-129-locate-focus-${l}`); expect.soft(over < gb.height * 0.99, 'Use my location not completely hidden').toBe(true);\n> 14 |     await page.goto('/assets?status=good'); await tabTo(page, page.getByRole('button', { name: t('filter.remove', { name: t('status.good') }) })); await page.keyboard.press('Enter'); await page.waitForTimeout(700); const after = await focusName(page); await page.keyboard.press('Tab'); console.log('chip removed, focus on', after, '; next Tab goes to', await focusName(page)); expect.soft(after).not.toBe('BODY');\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n  17 |   for (let k = 1; k <= 3; k += 1) test(`FILE [${l}] #${k} photo chooser opens with the keyboard at 360 px`, async ({ page }) => { await login(page, l, '/assets/new'); await page.setViewportSize({ width: 360, height: 800 }); await page.waitForTimeout(500); await tabTo(page, page.locator('input[type=file]')); await page.waitForTimeout(300); const c = page.waitForEvent('filechooser', { timeout: 5000 }); await page.keyboard.press('Enter'); await c; });\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:14:401"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "sort button y 14-34, header ends at 64; style none 3px | none | th none none\n"
+                    },
+                    {
+                      "text": "picture changes with the focus: \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "Use my location y 750-782, action bar starts at 736; hidden 100%\n"
+                    },
+                    {
+                      "text": "chip removed, focus on BODY ; next Tab goes to View on the map [A]\n"
+                    },
+                    {
+                      "text": "floating button changes with the focus: \u001b[33mtrue\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:09:37.093Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FOCUS-en-2-sort-hea-4360d-ing-button-my-location-chip-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FOCUS-en-2-sort-hea-4360d-ing-button-my-location-chip-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                    "column": 110,
+                    "line": 9
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-2300869ef14c5f0cc65f",
+          "file": "t-a11y.spec.ts",
+          "line": 7,
+          "column": 35
+        },
+        {
+          "title": "FOCUS [en] #3 sort header, floating button, my location, chip",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10353,
+                  "error": {
+                    "message": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:9:110",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                      "column": 110,
+                      "line": 9
+                    },
+                    "snippet": " \u001b[90m  7 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`FOCUS [${l}] #${k} sort header, floating button, my location, chip`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m  8 |\u001b[39m     \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets?status=good'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'table'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m h \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'columnheader'\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m1\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabTo(page\u001b[33m,\u001b[39m h)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m hd \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-header'\u001b[39m)\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m st \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m getComputedStyle(e)\u001b[33m,\u001b[39m p \u001b[33m=\u001b[39m getComputedStyle(e\u001b[33m.\u001b[39mclosest(\u001b[32m'th'\u001b[39m)\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m \u001b[32m`${c.outlineStyle} ${c.outlineWidth} | ${c.boxShadow} | th ${p.outlineStyle} ${p.boxShadow}`\u001b[39m\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m y \u001b[33m=\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(b\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m`sort button y ${y}-${Math.round(b.y + b.height)}, header ends at ${hd.y + hd.height}; style ${st}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-129-sort-focus-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m     \u001b[36mconst\u001b[39m vis \u001b[33m=\u001b[39m b\u001b[33m.\u001b[39my \u001b[33m>=\u001b[39m hd\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m hd\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(vis\u001b[33m,\u001b[39m \u001b[32m'focused sort button is not under the header'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 10 |\u001b[39m     \u001b[90m// the same with the page still at the top\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m scrollTo(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m0\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-129-sort-focus-top-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m     \u001b[36mconst\u001b[39m f1 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m:\u001b[39m { x\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m10\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m40\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m } })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m (e \u001b[36mas\u001b[39m \u001b[33mHTMLElement\u001b[39m)\u001b[33m.\u001b[39mblur())\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m f2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m:\u001b[39m { x\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m (\u001b[36mawait\u001b[39m h\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m10\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m40\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m } })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'picture changes with the focus:'\u001b[39m\u001b[33m,\u001b[39m \u001b[33m!\u001b[39mf1\u001b[33m.\u001b[39mequals(f2))\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(f1\u001b[33m.\u001b[39mequals(f2)\u001b[33m,\u001b[39m \u001b[32m'sort button: focus mark drawn'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 110,
+                        "line": 9
+                      },
+                      "message": "Error: focused sort button is not under the header\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n   7 |   for (let k = 1; k <= 3; k += 1) test(`FOCUS [${l}] #${k} sort header, floating button, my location, chip`, async ({ page }) => {\n   8 |     await login(page, l, '/assets?status=good'); await expect(page.getByRole('table')).toBeVisible(); const h = page.getByRole('columnheader').nth(1).getByRole('button'); await tabTo(page, h); await page.waitForTimeout(400); const b = (await h.boundingBox())!; const hd = (await page.locator('.ga-header').boundingBox())!; const st = await h.evaluate((e) => { const c = getComputedStyle(e), p = getComputedStyle(e.closest('th')!); return `${c.outlineStyle} ${c.outlineWidth} | ${c.boxShadow} | th ${p.outlineStyle} ${p.boxShadow}`; }); const y = Math.round(b.y); console.log(`sort button y ${y}-${Math.round(b.y + b.height)}, header ends at ${hd.y + hd.height}; style ${st}`); if (k === 1) await shot(page, `TC-129-sort-focus-${l}`);\n>  9 |     const vis = b.y >= hd.y + hd.height - 1; expect.soft(vis, 'focused sort button is not under the header').toBe(true);\n     |                                                                                                              ^\n  10 |     // the same with the page still at the top\n  11 |     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); if (k === 1) await shot(page, `TC-129-sort-focus-top-${l}`);\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:9:110"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 752,
+                        "line": 13
+                      },
+                      "message": "Error: Use my location not completely hidden\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  11 |     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); if (k === 1) await shot(page, `TC-129-sort-focus-top-${l}`);\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n> 13 |     await page.goto('/assets/new'); await expect(page.locator('.maplibregl-canvas')).toBeVisible(); await page.waitForTimeout(700); const g = page.getByRole('button', { name: t('location.use_mine') }); await tabTo(page, g); await page.waitForTimeout(400); const gb = (await g.boundingBox())!, bar = (await page.locator('.ga-asset-form__actions').boundingBox())!; const over = Math.max(0, gb.y + gb.height - bar.y); console.log(`Use my location y ${Math.round(gb.y)}-${Math.round(gb.y + gb.height)}, action bar starts at ${Math.round(bar.y)}; hidden ${Math.round((100 * Math.min(over, gb.height)) / gb.height)}%`); if (k === 1) await shot(page, `TC-129-locate-focus-${l}`); expect.soft(over < gb.height * 0.99, 'Use my location not completely hidden').toBe(true);\n     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  14 |     await page.goto('/assets?status=good'); await tabTo(page, page.getByRole('button', { name: t('filter.remove', { name: t('status.good') }) })); await page.keyboard.press('Enter'); await page.waitForTimeout(700); const after = await focusName(page); await page.keyboard.press('Tab'); console.log('chip removed, focus on', after, '; next Tab goes to', await focusName(page)); expect.soft(after).not.toBe('BODY');\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:13:752"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 401,
+                        "line": 14
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"BODY\"\u001b[39m\n\n  12 |     const f1 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); await h.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(300); const f2 = await page.screenshot({ clip: { x: b.x - 20, y: (await h.boundingBox())!.y - 10, width: b.width + 40, height: b.height + 20 } }); console.log('picture changes with the focus:', !f1.equals(f2)); expect.soft(f1.equals(f2), 'sort button: focus mark drawn').toBe(false);\n  13 |     await page.goto('/assets/new'); await expect(page.locator('.maplibregl-canvas')).toBeVisible(); await page.waitForTimeout(700); const g = page.getByRole('button', { name: t('location.use_mine') }); await tabTo(page, g); await page.waitForTimeout(400); const gb = (await g.boundingBox())!, bar = (await page.locator('.ga-asset-form__actions').boundingBox())!; const over = Math.max(0, gb.y + gb.height - bar.y); console.log(`Use my location y ${Math.round(gb.y)}-${Math.round(gb.y + gb.height)}, action bar starts at ${Math.round(bar.y)}; hidden ${Math.round((100 * Math.min(over, gb.height)) / gb.height)}%`); if (k === 1) await shot(page, `TC-129-locate-focus-${l}`); expect.soft(over < gb.height * 0.99, 'Use my location not completely hidden').toBe(true);\n> 14 |     await page.goto('/assets?status=good'); await tabTo(page, page.getByRole('button', { name: t('filter.remove', { name: t('status.good') }) })); await page.keyboard.press('Enter'); await page.waitForTimeout(700); const after = await focusName(page); await page.keyboard.press('Tab'); console.log('chip removed, focus on', after, '; next Tab goes to', await focusName(page)); expect.soft(after).not.toBe('BODY');\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n  17 |   for (let k = 1; k <= 3; k += 1) test(`FILE [${l}] #${k} photo chooser opens with the keyboard at 360 px`, async ({ page }) => { await login(page, l, '/assets/new'); await page.setViewportSize({ width: 360, height: 800 }); await page.waitForTimeout(500); await tabTo(page, page.locator('input[type=file]')); await page.waitForTimeout(300); const c = page.waitForEvent('filechooser', { timeout: 5000 }); await page.keyboard.press('Enter'); await c; });\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:14:401"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "sort button y 14-34, header ends at 64; style none 3px | none | th none none\n"
+                    },
+                    {
+                      "text": "picture changes with the focus: \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "Use my location y 750-782, action bar starts at 736; hidden 100%\n"
+                    },
+                    {
+                      "text": "chip removed, focus on BODY ; next Tab goes to View on the map [A]\n"
+                    },
+                    {
+                      "text": "floating button changes with the focus: \u001b[33mtrue\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:09:48.325Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FOCUS-en-3-sort-hea-34ed8-ing-button-my-location-chip-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FOCUS-en-3-sort-hea-34ed8-ing-button-my-location-chip-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                    "column": 110,
+                    "line": 9
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-42a2f6a428399eaf242c",
+          "file": "t-a11y.spec.ts",
+          "line": 7,
+          "column": 35
+        },
+        {
+          "title": "FILE [en] #1 photo chooser opens with the keyboard at 360 px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2346,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:09:59.351Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-ffcd9f77cd1f715c5c0f",
+          "file": "t-a11y.spec.ts",
+          "line": 17,
+          "column": 35
+        },
+        {
+          "title": "FILE [en] #2 photo chooser opens with the keyboard at 360 px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2325,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:10:01.892Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-c1b0a330747f97005559",
+          "file": "t-a11y.spec.ts",
+          "line": 17,
+          "column": 35
+        },
+        {
+          "title": "FILE [en] #3 photo chooser opens with the keyboard at 360 px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7369,
+                  "error": {
+                    "message": "TimeoutError: page.waitForEvent: Timeout 5000ms exceeded while waiting for event \"filechooser\"\n=========================== logs ===========================\nwaiting for event \"filechooser\"\n============================================================",
+                    "stack": "TimeoutError: page.waitForEvent: Timeout 5000ms exceeded while waiting for event \"filechooser\"\n=========================== logs ===========================\nwaiting for event \"filechooser\"\n============================================================\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:17:357",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                      "column": 357,
+                      "line": 17
+                    },
+                    "snippet": " \u001b[90m 15 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetViewportSize({ width\u001b[33m:\u001b[39m \u001b[35m360\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m740\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/map'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m fab \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'asset.add'\u001b[39m) })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabTo(page\u001b[33m,\u001b[39m fab)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m fb \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m fab\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m clip \u001b[33m=\u001b[39m { x\u001b[33m:\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mmax(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m fb\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m \u001b[35m12\u001b[39m)\u001b[33m,\u001b[39m y\u001b[33m:\u001b[39m fb\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m \u001b[35m12\u001b[39m\u001b[33m,\u001b[39m width\u001b[33m:\u001b[39m fb\u001b[33m.\u001b[39mwidth \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m fb\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[35m20\u001b[39m }\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a1 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip\u001b[33m,\u001b[39m path\u001b[33m:\u001b[39m k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m \u001b[33m?\u001b[39m \u001b[32m`${EVID}/TC-129-fab-focus-${l}.png`\u001b[39m \u001b[33m:\u001b[39m undefined })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m fab\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m (e \u001b[36mas\u001b[39m \u001b[33mHTMLElement\u001b[39m)\u001b[33m.\u001b[39mblur())\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ clip })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'floating button changes with the focus:'\u001b[39m\u001b[33m,\u001b[39m \u001b[33m!\u001b[39ma1\u001b[33m.\u001b[39mequals(a2))\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(a1\u001b[33m.\u001b[39mequals(a2)\u001b[33m,\u001b[39m \u001b[32m'floating button: focus mark drawn'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 16 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 17 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`FILE [${l}] #${k} photo chooser opens with the keyboard at 360 px`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets/new'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetViewportSize({ width\u001b[33m:\u001b[39m \u001b[35m360\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m800\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m tabTo(page\u001b[33m,\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mwaitForEvent(\u001b[32m'filechooser'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m5000\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m c\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 18 |\u001b[39m   test(\u001b[32m`RETURN [${l}] focus after each dialog, by keyboard`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m 19 |\u001b[39m     test\u001b[33m.\u001b[39msetTimeout(\u001b[35m150_000\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkCat(page)\u001b[33m,\u001b[39m \u001b[33mP\u001b[39m \u001b[33m=\u001b[39m place()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkAsset(page\u001b[33m,\u001b[39m { categoryId\u001b[33m:\u001b[39m c\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m location\u001b[33m:\u001b[39m \u001b[33mP\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m free \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkCat(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m k \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m;\u001b[39m\n \u001b[90m 20 |\u001b[39m     \u001b[36mconst\u001b[39m round \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m (path\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m opener\u001b[33m:\u001b[39m \u001b[33mLocator\u001b[39m\u001b[33m,\u001b[39m n\u001b[33m:\u001b[39m string) \u001b[33m=>\u001b[39m { \u001b[36mif\u001b[39m (path) \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(path)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(opener)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m opener\u001b[33m.\u001b[39mfocus()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m id \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m opener\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m ((e \u001b[36mas\u001b[39m any)\u001b[33m.\u001b[39m__me \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m))\u001b[33m;\u001b[39m \u001b[36mvoid\u001b[39m id\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m k\u001b[33m.\u001b[39mpress(\u001b[32m'Enter'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[role=dialog],[role=alertdialog],[role=menu]'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m inside \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m e\u001b[33m.\u001b[39mcontains(document\u001b[33m.\u001b[39mactiveElement))\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m start \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m focusName(page)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m named \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39m\u001b[33m!\u001b[39m(e\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'aria-label'\u001b[39m) \u001b[33m||\u001b[39m document\u001b[33m.\u001b[39mgetElementById(e\u001b[33m.\u001b[39mgetAttribute(\u001b[32m'aria-labelledby'\u001b[39m) \u001b[33m??\u001b[39m \u001b[32m''\u001b[39m)\u001b[33m?.\u001b[39mtextContent))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m k\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(d)\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m back \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m (document\u001b[33m.\u001b[39mactiveElement \u001b[36mas\u001b[39m any)\u001b[33m.\u001b[39m__me \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(n\u001b[33m.\u001b[39mpadEnd(\u001b[35m16\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'starts on'\u001b[39m\u001b[33m,\u001b[39m start\u001b[33m,\u001b[39m \u001b[32m'| named'\u001b[39m\u001b[33m,\u001b[39m named\u001b[33m,\u001b[39m \u001b[32m'| returns'\u001b[39m\u001b[33m,\u001b[39m back)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft([inside\u001b[33m,\u001b[39m named\u001b[33m,\u001b[39m back]\u001b[33m,\u001b[39m n)\u001b[33m.\u001b[39mtoEqual([\u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m \u001b[36mtrue\u001b[39m])\u001b[33m;\u001b[39m }\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                        "column": 357,
+                        "line": 17
+                      },
+                      "message": "TimeoutError: page.waitForEvent: Timeout 5000ms exceeded while waiting for event \"filechooser\"\n=========================== logs ===========================\nwaiting for event \"filechooser\"\n============================================================\n\n  15 |     await page.setViewportSize({ width: 360, height: 740 }); await page.goto('/map'); const fab = page.getByRole('link', { name: t('asset.add') }); await tabTo(page, fab); await page.waitForTimeout(400); const fb = (await fab.boundingBox())!; const clip = { x: Math.max(0, fb.x - 12), y: fb.y - 12, width: fb.width + 20, height: fb.height + 20 }; const a1 = await page.screenshot({ clip, path: k === 1 ? `${EVID}/TC-129-fab-focus-${l}.png` : undefined }); await fab.evaluate((e) => (e as HTMLElement).blur()); await page.waitForTimeout(400); const a2 = await page.screenshot({ clip }); console.log('floating button changes with the focus:', !a1.equals(a2)); expect.soft(a1.equals(a2), 'floating button: focus mark drawn').toBe(false);\n  16 |   });\n> 17 |   for (let k = 1; k <= 3; k += 1) test(`FILE [${l}] #${k} photo chooser opens with the keyboard at 360 px`, async ({ page }) => { await login(page, l, '/assets/new'); await page.setViewportSize({ width: 360, height: 800 }); await page.waitForTimeout(500); await tabTo(page, page.locator('input[type=file]')); await page.waitForTimeout(300); const c = page.waitForEvent('filechooser', { timeout: 5000 }); await page.keyboard.press('Enter'); await c; });\n     |                                                                                                                                                                                                                                                                                                                                                                     ^\n  18 |   test(`RETURN [${l}] focus after each dialog, by keyboard`, async ({ page }) => {\n  19 |     test.setTimeout(150_000); await login(page, l); const c = await mkCat(page), P = place(); const a = await mkAsset(page, { categoryId: c.id, location: P }); const free = await mkCat(page); const k = page.keyboard;\n  20 |     const round = async (path: string, opener: Locator, n: string) => { if (path) await page.goto(path); await expect(opener).toBeVisible(); await opener.focus(); const id = await opener.evaluate((e) => ((e as any).__me = 1)); void id; await k.press('Enter'); const d = page.locator('[role=dialog],[role=alertdialog],[role=menu]').first(); await expect(d).toBeVisible(); await page.waitForTimeout(300); const inside = await d.evaluate((e) => e.contains(document.activeElement)); const start = await focusName(page); const named = await d.evaluate((e) => !!(e.getAttribute('aria-label') || document.getElementById(e.getAttribute('aria-labelledby') ?? '')?.textContent)); await k.press('Escape'); await expect(d).toBeHidden(); await page.waitForTimeout(300); const back = await page.evaluate(() => (document.activeElement as any).__me === 1); console.log(n.padEnd(16), 'starts on', start, '| named', named, '| returns', back); expect.soft([inside, named, back], n).toEqual([true, true, true]); };\n    at /home/claude/qa-output/func/scripts/t-a11y.spec.ts:17:357"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:10:04.223Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FILE-en-3-photo-cho-9a8e4-with-the-keyboard-at-360-px-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/t-a11y/t-a11y-FILE-en-3-photo-cho-9a8e4-with-the-keyboard-at-360-px-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/t-a11y.spec.ts",
+                    "column": 357,
+                    "line": 17
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-21f1abb2144a27048eed",
+          "file": "t-a11y.spec.ts",
+          "line": 17,
+          "column": 35
+        },
+        {
+          "title": "RETURN [en] focus after each dialog, by keyboard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14104,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "archive          starts on Cancel [BUTTON] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "filters          starts on BUTTON [BUTTON] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "user menu        starts on Sign out [DIV] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "add category     starts on INPUT [INPUT] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "edit category    starts on INPUT [INPUT] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "category in use  starts on Cancel [BUTTON] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "delete category  starts on Cancel [BUTTON] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "add user         starts on INPUT [INPUT] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "edit user        starts on INPUT [INPUT] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "reset password   starts on INPUT [INPUT] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "phone sidebar    starts on Close [BUTTON] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "phone filters    starts on BUTTON [BUTTON] | named \u001b[33mtrue\u001b[39m | returns \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "after adding a category: Add category [BUTTON]\n"
+                    },
+                    {
+                      "text": "after deleting a category: BODY\n"
+                    },
+                    {
+                      "text": "after the nearby warning: Save [BUTTON]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:10:12.120Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-5a127a863247440e5726",
+          "file": "t-a11y.spec.ts",
+          "line": 18,
+          "column": 3
+        },
+        {
+          "title": "SEMANTICS [en] errors, live messages, languages, status, motion, zoom, targets, borders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36518,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "form errors: {\"name\":[\"true\",\"This field is required.\"],\"category\":[\"true\",\"This field is required.\"],\"focus\":\"ga-picker \",\"locAlert\":\"Choose the asset location on the map.\",\"required\":[true,\"true\"]}\n"
+                    },
+                    {
+                      "text": "live: count status \n"
+                    },
+                    {
+                      "text": "live: offline status \n"
+                    },
+                    {
+                      "text": "live: outside alert \n"
+                    },
+                    {
+                      "text": "language switch lang: [[\"العربية\",\"ar\"]]\n"
+                    },
+                    {
+                      "text": "name in the other language: lang = \u001b[1mnull\u001b[22m\n"
+                    },
+                    {
+                      "text": "status in the list: \n"
+                    },
+                    {
+                      "text": "light {\"text field\":\"rgb(157, 164, 174) on 255,255,255 = 2.51 (1px)\",\"category list\":\"rgb(210, 214, 219) on 255,255,255 = 1.46 (1px)\",\"radio button\":\"rgba(0, 0, 0, 0) on 255,255,255 = 21 (2px)\",\"notes\":\"rgb(22, 22, 22) on 255,255,255 = 18.1 (0px)\"}\n"
+                    },
+                    {
+                      "text": "dark {\"text field\":\"rgb(108, 115, 127) on 17,29,46 = 3.55 (1px)\",\"category list\":\"rgb(108, 115, 127) on 17,29,46 = 3.55 (1px)\",\"radio button\":\"rgba(0, 0, 0, 0) on 17,29,46 = 1.24 (2px)\",\"notes\":\"rgb(255, 255, 255) on 17,29,46 = 16.95 (0px)\"}\n"
+                    },
+                    {
+                      "text": "200% /map map \u001b[33m640\u001b[39m x \u001b[33m320\u001b[39m\n"
+                    },
+                    {
+                      "text": "200% /map?asset map \u001b[33m640\u001b[39m x \u001b[33m320\u001b[39m\n"
+                    },
+                    {
+                      "text": "200% /assets/new map \u001b[33m566\u001b[39m x \u001b[33m340\u001b[39m\n"
+                    },
+                    {
+                      "text": "motion no-preference : longest dialog animation \u001b[33m600\u001b[39m ms; map still moving after 120 ms \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "motion reduce : longest dialog animation \u001b[33m1500\u001b[39m ms; map still moving after 120 ms \u001b[33mfalse\u001b[39m\n"
+                    },
+                    {
+                      "text": "360 /map {\"small\":[],\"tight\":[\"Show the sidebar/A 0\",\"Dark mode/العربية 0\",\"العربية/User account: System Adm 0\"]}\n"
+                    },
+                    {
+                      "text": "360 /map?asset=GA-00002029 {\"small\":[],\"tight\":[\"Show the sidebar/A 0\",\"Dark mode/العربية 0\",\"العربية/User account: System Adm 0\"]}\n"
+                    },
+                    {
+                      "text": "360 /assets?status=good {\"small\":[],\"tight\":[\"Show the sidebar/A 0\",\"Dark mode/العربية 0\",\"العربية/User account: System Adm 0\"]}\n"
+                    },
+                    {
+                      "text": "360 /assets/:id {\"small\":[],\"tight\":[\"Show the sidebar/A 0\",\"Dark mode/العربية 0\",\"العربية/User account: System Adm 0\"]}\n"
+                    },
+                    {
+                      "text": "360 /assets/new {\"small\":[],\"tight\":[\"Show the sidebar/A 0\",\"Dark mode/العربية 0\",\"العربية/User account: System Adm 0\",\"Use my location/Save -3\",\"Use my location/Cancel 1\"]}\n"
+                    },
+                    {
+                      "text": "360 /dashboard {\"small\":[],\"tight\":[\"Show the sidebar/A 0\",\"Dark mode/العربية 0\",\"العربية/User account: System Adm 0\"]}\n"
+                    },
+                    {
+                      "text": "360 /admin/categories {\"small\":[],\"tight\":[\"Show the sidebar/A 0\",\"Dark mode/العربية 0\",\"العربية/User account: System Adm 0\"]}\n"
+                    },
+                    {
+                      "text": "360 /admin/users {\"small\":[],\"tight\":[\"Show the sidebar/A 0\",\"Dark mode/العربية 0\",\"العربية/User account: System Adm 0\"]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:10:26.411Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "01763ca15c45b658e00e-f6d4f17d9432c6c22abd",
+          "file": "t-a11y.spec.ts",
+          "line": 28,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T03:07:49.322Z",
+    "duration": 193710.341,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

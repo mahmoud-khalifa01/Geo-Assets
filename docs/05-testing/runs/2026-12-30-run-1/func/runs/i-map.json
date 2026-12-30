@@ -1,0 +1,1052 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "i-map.spec.ts"
+    ],
+    "configFile": "/home/claude/qa-output/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func-out/i-map",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func-out/i-map",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "args": [
+              "--disable-background-networking",
+              "--disable-component-update"
+            ],
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/func/scripts/../runs/i-map.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "i-map.spec.ts",
+      "file": "i-map.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-054 TC-056 [ar] whole Kingdom in view; clusters; zoom",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10948,
+                  "error": {
+                    "message": "Error: 1280px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: 1280px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                      "column": 401,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m       \u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mlocator(canvas))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m settle(p)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m       \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m raw(p\u001b[33m,\u001b[39m \u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/config'\u001b[39m))\u001b[33m.\u001b[39mbody\u001b[33m.\u001b[39mmap\u001b[33m,\u001b[39m b \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m box(p)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m       \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m [name\u001b[33m,\u001b[39m lat\u001b[33m,\u001b[39m lng] \u001b[36mof\u001b[39m [[\u001b[32m'north'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m32.15\u001b[39m\u001b[33m,\u001b[39m \u001b[35m39.2\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'south'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m16.4\u001b[39m\u001b[33m,\u001b[39m \u001b[35m42.8\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'west'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m28.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m34.6\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'east'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m \u001b[35m55.6\u001b[39m]] \u001b[36mas\u001b[39m \u001b[36mconst\u001b[39m) { \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m px(b\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialCenter\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialZoom\u001b[33m,\u001b[39m { lat\u001b[33m,\u001b[39m lng })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(q\u001b[33m.\u001b[39mx)\u001b[33m,\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(q\u001b[33m.\u001b[39my)\u001b[33m,\u001b[39m \u001b[32m'of'\u001b[39m\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39mwidth\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39mheight)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(q\u001b[33m.\u001b[39mx \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39mx \u001b[33m<\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m<\u001b[39m b\u001b[33m.\u001b[39mheight\u001b[33m,\u001b[39m \u001b[32m`${w}px: ${name} end of the Kingdom in view`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m       \u001b[36mawait\u001b[39m shot(p\u001b[33m,\u001b[39m \u001b[32m`TC-054-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m       \u001b[36mif\u001b[39m (w \u001b[33m===\u001b[39m \u001b[35m1280\u001b[39m) { \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) { \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(canvas)\u001b[33m.\u001b[39mdispatchEvent(\u001b[32m'wheel'\u001b[39m\u001b[33m,\u001b[39m {})\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'map.zoom_in'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m settle(p)\u001b[33m;\u001b[39m } \u001b[36mawait\u001b[39m shot(p\u001b[33m,\u001b[39m \u001b[32m`TC-056-zoomed-${l}`\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m 26 |\u001b[39m       \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mcontext\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 1280px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n  26 |       await x.context.close();\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 1280px: south end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n  26 |       await x.context.close();\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n  26 |       await x.context.close();\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: south end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n  26 |       await x.context.close();\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: west end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n  26 |       await x.context.close();\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: east end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n  26 |       await x.context.close();\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "\u001b[33m1280\u001b[39m north \u001b[33m252\u001b[39m \u001b[33m-95\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m1280\u001b[39m south \u001b[33m416\u001b[39m \u001b[33m695\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m1280\u001b[39m west \u001b[33m43\u001b[39m \u001b[33m118\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m1280\u001b[39m east \u001b[33m999\u001b[39m \u001b[33m522\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m north \u001b[33m-88\u001b[39m \u001b[33m-148\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m south \u001b[33m76\u001b[39m \u001b[33m642\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m west \u001b[33m-297\u001b[39m \u001b[33m65\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m east \u001b[33m659\u001b[39m \u001b[33m469\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:40:30.649Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map/i-map-TC-054-TC-056-ar-whole-Kingdom-in-view-clusters-zoom-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map/i-map-TC-054-TC-056-ar-whole-Kingdom-in-view-clusters-zoom-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/i-map/i-map-TC-054-TC-056-ar-whole-Kingdom-in-view-clusters-zoom-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                    "column": 401,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-d73eab7a53c34097b63f",
+          "file": "i-map.spec.ts",
+          "line": 16,
+          "column": 3
+        },
+        {
+          "title": "TC-055 TC-057 TC-137 [ar] three symbols, legend, light and dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7825,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:40:42.418Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-47013f3dd61d9118315d",
+          "file": "i-map.spec.ts",
+          "line": 30,
+          "column": 3
+        },
+        {
+          "title": "TC-061 TC-062 TC-063 TC-064 [ar] mouse: card, cluster, change and close",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20598,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:40:50.433Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-b703984f32b77cdf6982",
+          "file": "i-map.spec.ts",
+          "line": 53,
+          "column": 38
+        },
+        {
+          "title": "TC-061 TC-062 TC-063 TC-064 [ar] touch: card, cluster, change and close",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19341,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:41:11.044Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-5cd00621dfd91696ec80",
+          "file": "i-map.spec.ts",
+          "line": 53,
+          "column": 38
+        },
+        {
+          "title": "TC-060 [ar] base map unreachable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8463,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:41:30.396Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-0dcdf83a50db16b95df7",
+          "file": "i-map.spec.ts",
+          "line": 85,
+          "column": 3
+        },
+        {
+          "title": "TC-065 TC-066 TC-069 [ar] mouse: place, move and drag the pin",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20363,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/new$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/7a7f3837-b4e0-4192-bf71-748c0d891f40\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"ar\" dir=\"rtl\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/7a7f3837-b4e0-4192-bf71-748c0d891f40\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/new$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/7a7f3837-b4e0-4192-bf71-748c0d891f40\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"ar\" dir=\"rtl\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/7a7f3837-b4e0-4192-bf71-748c0d891f40\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:109:173",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                      "column": 173,
+                      "line": 109
+                    },
+                    "snippet": " \u001b[90m 107 |\u001b[39m     \u001b[36mlet\u001b[39m seen \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m [nm\u001b[33m,\u001b[39m lat\u001b[33m,\u001b[39m lng] \u001b[36mof\u001b[39m [[\u001b[32m'Cairo'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m30.0444\u001b[39m\u001b[33m,\u001b[39m \u001b[35m31.2357\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Sanaa'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m15.3694\u001b[39m\u001b[33m,\u001b[39m \u001b[35m44.191\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Kuwait'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m29.3759\u001b[39m\u001b[33m,\u001b[39m \u001b[35m47.9774\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Doha'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m25.2854\u001b[39m\u001b[33m,\u001b[39m \u001b[35m51.531\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Manama'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m26.2235\u001b[39m\u001b[33m,\u001b[39m \u001b[35m50.5876\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'AbuDhabi'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m24.4539\u001b[39m\u001b[33m,\u001b[39m \u001b[35m54.3773\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Amman'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m31.9539\u001b[39m\u001b[33m,\u001b[39m \u001b[35m35.9106\u001b[39m]] \u001b[36mas\u001b[39m \u001b[36mconst\u001b[39m) { \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m px(b\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialCenter\u001b[33m,\u001b[39m z\u001b[33m,\u001b[39m { lat\u001b[33m,\u001b[39m lng })\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (q\u001b[33m.\u001b[39mx \u001b[33m<\u001b[39m \u001b[35m8\u001b[39m \u001b[33m||\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m<\u001b[39m \u001b[35m8\u001b[39m \u001b[33m||\u001b[39m q\u001b[33m.\u001b[39mx \u001b[33m>\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m-\u001b[39m \u001b[35m8\u001b[39m \u001b[33m||\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m>\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m \u001b[35m25\u001b[39m) \u001b[36mcontinue\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m hitEl \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mevaluate(([x\u001b[33m,\u001b[39m y]) \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39melementFromPoint(x\u001b[33m,\u001b[39m y)\u001b[33m?.\u001b[39mclassName\u001b[33m.\u001b[39mtoString() \u001b[33m??\u001b[39m \u001b[32m''\u001b[39m\u001b[33m,\u001b[39m [b\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m q\u001b[33m.\u001b[39mx\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m q\u001b[33m.\u001b[39my])\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mhitEl\u001b[33m.\u001b[39mincludes(\u001b[32m'canvas'\u001b[39m)) \u001b[36mcontinue\u001b[39m\u001b[33m;\u001b[39m seen \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m hit(q)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(p\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'location.outside'\u001b[39m))\u001b[33m,\u001b[39m nm)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m }\n \u001b[90m 108 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m'outside places clicked:'\u001b[39m\u001b[33m,\u001b[39m seen)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 109 |\u001b[39m     \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=name]'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'QA_FT_ pin'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m pickCategory(p\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m catName(c\u001b[33m,\u001b[39m l))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(p\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(p)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/new$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 110 |\u001b[39m     \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(canvas)\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m box(p)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m back \u001b[33m=\u001b[39m px(b2\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialCenter\u001b[33m,\u001b[39m z\u001b[33m,\u001b[39m { lat\u001b[33m:\u001b[39m \u001b[35m24.5\u001b[39m\u001b[33m,\u001b[39m lng\u001b[33m:\u001b[39m \u001b[35m44\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (touch) \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mtouchscreen\u001b[33m.\u001b[39mtap(b2\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39mx\u001b[33m,\u001b[39m b2\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m \u001b[36melse\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mmouse\u001b[33m.\u001b[39mclick(b2\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39mx\u001b[33m,\u001b[39m b2\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(p\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'location.outside'\u001b[39m)))\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m\n \u001b[90m 111 |\u001b[39m     \u001b[36mconst\u001b[39m m2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m out\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(p\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mlocator(\u001b[32m'h1[dir=auto]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m row(p\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39msplit(\u001b[32m'/'\u001b[39m)\u001b[33m.\u001b[39mpop()\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(\u001b[32m`${r.lat.toFixed(6)}, ${r.lng.toFixed(6)}`\u001b[39m)\u001b[33m.\u001b[39mtoBe(m2)\u001b[33m;\u001b[39m \u001b[36mvoid\u001b[39m dragged\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mcontext\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m 112 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 173,
+                        "line": 109
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/new$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/7a7f3837-b4e0-4192-bf71-748c0d891f40\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"ar\" dir=\"rtl\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/7a7f3837-b4e0-4192-bf71-748c0d891f40\"\u001b[22m\n\n\n  107 |     let seen = 0; for (const [nm, lat, lng] of [['Cairo', 30.0444, 31.2357], ['Sanaa', 15.3694, 44.191], ['Kuwait', 29.3759, 47.9774], ['Doha', 25.2854, 51.531], ['Manama', 26.2235, 50.5876], ['AbuDhabi', 24.4539, 54.3773], ['Amman', 31.9539, 35.9106]] as const) { const q = px(b, cfg.initialCenter, z, { lat, lng }); if (q.x < 8 || q.y < 8 || q.x > b.width - 8 || q.y > b.height - 25) continue; const hitEl = await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.className.toString() ?? '', [b.x + q.x, b.y + q.y]); if (!hitEl.includes('canvas')) continue; seen += 1; await hit(q); await expect.soft(p.getByText(t('location.outside')), nm).toBeVisible(); }\n  108 |     console.log('outside places clicked:', seen);\n> 109 |     await p.locator('[name=name]').fill('QA_FT_ pin'); await pickCategory(p, l, catName(c, l)); await save(p, l).click(); await p.waitForTimeout(400); await expect.soft(p).toHaveURL(/new$/);\n      |                                                                                                                                                                             ^\n  110 |     await p.locator(canvas).scrollIntoViewIfNeeded(); const b2 = await box(p); const back = px(b2, cfg.initialCenter, z, { lat: 24.5, lng: 44 }); if (touch) await p.touchscreen.tap(b2.x + back.x, b2.y + back.y); else await p.mouse.click(b2.x + back.x, b2.y + back.y); await expect.soft(p.getByText(t('location.outside'))).toBeHidden();\n  111 |     const m2 = await out.innerText(); await save(p, l).click(); await expect(p.locator('h1[dir=auto]')).toBeVisible(); const r = await row(p.url().split('/').pop()!); expect.soft(`${r.lat.toFixed(6)}, ${r.lng.toFixed(6)}`).toBe(m2); void dragged; await x.context.close();\n  112 |   });\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:109:173"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 26,
+                        "line": 111
+                      },
+                      "message": "TimeoutError: locator.innerText: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('output')\u001b[22m\n\n\n  109 |     await p.locator('[name=name]').fill('QA_FT_ pin'); await pickCategory(p, l, catName(c, l)); await save(p, l).click(); await p.waitForTimeout(400); await expect.soft(p).toHaveURL(/new$/);\n  110 |     await p.locator(canvas).scrollIntoViewIfNeeded(); const b2 = await box(p); const back = px(b2, cfg.initialCenter, z, { lat: 24.5, lng: 44 }); if (touch) await p.touchscreen.tap(b2.x + back.x, b2.y + back.y); else await p.mouse.click(b2.x + back.x, b2.y + back.y); await expect.soft(p.getByText(t('location.outside'))).toBeHidden();\n> 111 |     const m2 = await out.innerText(); await save(p, l).click(); await expect(p.locator('h1[dir=auto]')).toBeVisible(); const r = await row(p.url().split('/').pop()!); expect.soft(`${r.lat.toFixed(6)}, ${r.lng.toFixed(6)}`).toBe(m2); void dragged; await x.context.close();\n      |                          ^\n  112 |   });\n  113 | }\n  114 |\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:111:26"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "outside places clicked: \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:41:38.864Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map/i-map-TC-065-TC-066-TC-069-fd5d4-place-move-and-drag-the-pin-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/i-map/i-map-TC-065-TC-066-TC-069-fd5d4-place-move-and-drag-the-pin-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                    "column": 173,
+                    "line": 109
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-2b52f88e4a2ae896c459",
+          "file": "i-map.spec.ts",
+          "line": 97,
+          "column": 38
+        },
+        {
+          "title": "TC-065 TC-066 TC-069 [ar] touch: place, move and drag the pin",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20029,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/new$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/a3495787-11e2-4942-9127-d0f981a52817\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"ar\" dir=\"rtl\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/a3495787-11e2-4942-9127-d0f981a52817\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/new$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/a3495787-11e2-4942-9127-d0f981a52817\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"ar\" dir=\"rtl\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/a3495787-11e2-4942-9127-d0f981a52817\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:109:173",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                      "column": 173,
+                      "line": 109
+                    },
+                    "snippet": " \u001b[90m 107 |\u001b[39m     \u001b[36mlet\u001b[39m seen \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m [nm\u001b[33m,\u001b[39m lat\u001b[33m,\u001b[39m lng] \u001b[36mof\u001b[39m [[\u001b[32m'Cairo'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m30.0444\u001b[39m\u001b[33m,\u001b[39m \u001b[35m31.2357\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Sanaa'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m15.3694\u001b[39m\u001b[33m,\u001b[39m \u001b[35m44.191\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Kuwait'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m29.3759\u001b[39m\u001b[33m,\u001b[39m \u001b[35m47.9774\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Doha'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m25.2854\u001b[39m\u001b[33m,\u001b[39m \u001b[35m51.531\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Manama'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m26.2235\u001b[39m\u001b[33m,\u001b[39m \u001b[35m50.5876\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'AbuDhabi'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m24.4539\u001b[39m\u001b[33m,\u001b[39m \u001b[35m54.3773\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Amman'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m31.9539\u001b[39m\u001b[33m,\u001b[39m \u001b[35m35.9106\u001b[39m]] \u001b[36mas\u001b[39m \u001b[36mconst\u001b[39m) { \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m px(b\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialCenter\u001b[33m,\u001b[39m z\u001b[33m,\u001b[39m { lat\u001b[33m,\u001b[39m lng })\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (q\u001b[33m.\u001b[39mx \u001b[33m<\u001b[39m \u001b[35m8\u001b[39m \u001b[33m||\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m<\u001b[39m \u001b[35m8\u001b[39m \u001b[33m||\u001b[39m q\u001b[33m.\u001b[39mx \u001b[33m>\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m-\u001b[39m \u001b[35m8\u001b[39m \u001b[33m||\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m>\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m \u001b[35m25\u001b[39m) \u001b[36mcontinue\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m hitEl \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mevaluate(([x\u001b[33m,\u001b[39m y]) \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39melementFromPoint(x\u001b[33m,\u001b[39m y)\u001b[33m?.\u001b[39mclassName\u001b[33m.\u001b[39mtoString() \u001b[33m??\u001b[39m \u001b[32m''\u001b[39m\u001b[33m,\u001b[39m [b\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m q\u001b[33m.\u001b[39mx\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m q\u001b[33m.\u001b[39my])\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mhitEl\u001b[33m.\u001b[39mincludes(\u001b[32m'canvas'\u001b[39m)) \u001b[36mcontinue\u001b[39m\u001b[33m;\u001b[39m seen \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m hit(q)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(p\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'location.outside'\u001b[39m))\u001b[33m,\u001b[39m nm)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m }\n \u001b[90m 108 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m'outside places clicked:'\u001b[39m\u001b[33m,\u001b[39m seen)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 109 |\u001b[39m     \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=name]'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'QA_FT_ pin'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m pickCategory(p\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m catName(c\u001b[33m,\u001b[39m l))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(p\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(p)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/new$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 110 |\u001b[39m     \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(canvas)\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m box(p)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m back \u001b[33m=\u001b[39m px(b2\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialCenter\u001b[33m,\u001b[39m z\u001b[33m,\u001b[39m { lat\u001b[33m:\u001b[39m \u001b[35m24.5\u001b[39m\u001b[33m,\u001b[39m lng\u001b[33m:\u001b[39m \u001b[35m44\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (touch) \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mtouchscreen\u001b[33m.\u001b[39mtap(b2\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39mx\u001b[33m,\u001b[39m b2\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m \u001b[36melse\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mmouse\u001b[33m.\u001b[39mclick(b2\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39mx\u001b[33m,\u001b[39m b2\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(p\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'location.outside'\u001b[39m)))\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m\n \u001b[90m 111 |\u001b[39m     \u001b[36mconst\u001b[39m m2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m out\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(p\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mlocator(\u001b[32m'h1[dir=auto]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m row(p\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39msplit(\u001b[32m'/'\u001b[39m)\u001b[33m.\u001b[39mpop()\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(\u001b[32m`${r.lat.toFixed(6)}, ${r.lng.toFixed(6)}`\u001b[39m)\u001b[33m.\u001b[39mtoBe(m2)\u001b[33m;\u001b[39m \u001b[36mvoid\u001b[39m dragged\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mcontext\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m 112 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 173,
+                        "line": 109
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/new$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/a3495787-11e2-4942-9127-d0f981a52817\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"ar\" dir=\"rtl\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/a3495787-11e2-4942-9127-d0f981a52817\"\u001b[22m\n\n\n  107 |     let seen = 0; for (const [nm, lat, lng] of [['Cairo', 30.0444, 31.2357], ['Sanaa', 15.3694, 44.191], ['Kuwait', 29.3759, 47.9774], ['Doha', 25.2854, 51.531], ['Manama', 26.2235, 50.5876], ['AbuDhabi', 24.4539, 54.3773], ['Amman', 31.9539, 35.9106]] as const) { const q = px(b, cfg.initialCenter, z, { lat, lng }); if (q.x < 8 || q.y < 8 || q.x > b.width - 8 || q.y > b.height - 25) continue; const hitEl = await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.className.toString() ?? '', [b.x + q.x, b.y + q.y]); if (!hitEl.includes('canvas')) continue; seen += 1; await hit(q); await expect.soft(p.getByText(t('location.outside')), nm).toBeVisible(); }\n  108 |     console.log('outside places clicked:', seen);\n> 109 |     await p.locator('[name=name]').fill('QA_FT_ pin'); await pickCategory(p, l, catName(c, l)); await save(p, l).click(); await p.waitForTimeout(400); await expect.soft(p).toHaveURL(/new$/);\n      |                                                                                                                                                                             ^\n  110 |     await p.locator(canvas).scrollIntoViewIfNeeded(); const b2 = await box(p); const back = px(b2, cfg.initialCenter, z, { lat: 24.5, lng: 44 }); if (touch) await p.touchscreen.tap(b2.x + back.x, b2.y + back.y); else await p.mouse.click(b2.x + back.x, b2.y + back.y); await expect.soft(p.getByText(t('location.outside'))).toBeHidden();\n  111 |     const m2 = await out.innerText(); await save(p, l).click(); await expect(p.locator('h1[dir=auto]')).toBeVisible(); const r = await row(p.url().split('/').pop()!); expect.soft(`${r.lat.toFixed(6)}, ${r.lng.toFixed(6)}`).toBe(m2); void dragged; await x.context.close();\n  112 |   });\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:109:173"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 26,
+                        "line": 111
+                      },
+                      "message": "TimeoutError: locator.innerText: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('output')\u001b[22m\n\n\n  109 |     await p.locator('[name=name]').fill('QA_FT_ pin'); await pickCategory(p, l, catName(c, l)); await save(p, l).click(); await p.waitForTimeout(400); await expect.soft(p).toHaveURL(/new$/);\n  110 |     await p.locator(canvas).scrollIntoViewIfNeeded(); const b2 = await box(p); const back = px(b2, cfg.initialCenter, z, { lat: 24.5, lng: 44 }); if (touch) await p.touchscreen.tap(b2.x + back.x, b2.y + back.y); else await p.mouse.click(b2.x + back.x, b2.y + back.y); await expect.soft(p.getByText(t('location.outside'))).toBeHidden();\n> 111 |     const m2 = await out.innerText(); await save(p, l).click(); await expect(p.locator('h1[dir=auto]')).toBeVisible(); const r = await row(p.url().split('/').pop()!); expect.soft(`${r.lat.toFixed(6)}, ${r.lng.toFixed(6)}`).toBe(m2); void dragged; await x.context.close();\n      |                          ^\n  112 |   });\n  113 | }\n  114 |\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:111:26"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "outside places clicked: \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:41:59.777Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map/i-map-TC-065-TC-066-TC-069-e52fb-place-move-and-drag-the-pin-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/i-map/i-map-TC-065-TC-066-TC-069-e52fb-place-move-and-drag-the-pin-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                    "column": 173,
+                    "line": 109
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-e110b3bd60561b38ffb4",
+          "file": "i-map.spec.ts",
+          "line": 97,
+          "column": 38
+        },
+        {
+          "title": "TC-054 TC-056 [en] whole Kingdom in view; clusters; zoom",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11448,
+                  "error": {
+                    "message": "Error: 1280px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: 1280px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                      "column": 401,
+                      "line": 23
+                    },
+                    "snippet": " \u001b[90m 21 |\u001b[39m       \u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mlocator(canvas))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m settle(p)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m       \u001b[36mconst\u001b[39m cfg \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m raw(p\u001b[33m,\u001b[39m \u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/config'\u001b[39m))\u001b[33m.\u001b[39mbody\u001b[33m.\u001b[39mmap\u001b[33m,\u001b[39m b \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m box(p)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m       \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m [name\u001b[33m,\u001b[39m lat\u001b[33m,\u001b[39m lng] \u001b[36mof\u001b[39m [[\u001b[32m'north'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m32.15\u001b[39m\u001b[33m,\u001b[39m \u001b[35m39.2\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'south'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m16.4\u001b[39m\u001b[33m,\u001b[39m \u001b[35m42.8\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'west'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m28.1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m34.6\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'east'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m20\u001b[39m\u001b[33m,\u001b[39m \u001b[35m55.6\u001b[39m]] \u001b[36mas\u001b[39m \u001b[36mconst\u001b[39m) { \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m px(b\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialCenter\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialZoom\u001b[33m,\u001b[39m { lat\u001b[33m,\u001b[39m lng })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(w\u001b[33m,\u001b[39m name\u001b[33m,\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(q\u001b[33m.\u001b[39mx)\u001b[33m,\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(q\u001b[33m.\u001b[39my)\u001b[33m,\u001b[39m \u001b[32m'of'\u001b[39m\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39mwidth\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39mheight)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(q\u001b[33m.\u001b[39mx \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39mx \u001b[33m<\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m \u001b[33m&&\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m<\u001b[39m b\u001b[33m.\u001b[39mheight\u001b[33m,\u001b[39m \u001b[32m`${w}px: ${name} end of the Kingdom in view`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m       \u001b[36mawait\u001b[39m shot(p\u001b[33m,\u001b[39m \u001b[32m`TC-054-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m       \u001b[36mif\u001b[39m (w \u001b[33m===\u001b[39m \u001b[35m1280\u001b[39m) { \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) { \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(canvas)\u001b[33m.\u001b[39mdispatchEvent(\u001b[32m'wheel'\u001b[39m\u001b[33m,\u001b[39m {})\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'map.zoom_in'\u001b[39m) })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m settle(p)\u001b[33m;\u001b[39m } \u001b[36mawait\u001b[39m shot(p\u001b[33m,\u001b[39m \u001b[32m`TC-056-zoomed-${l}`\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m 26 |\u001b[39m       \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mcontext\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 1280px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n  26 |       await x.context.close();\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 1280px: south end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n  26 |       await x.context.close();\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: north end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n  26 |       await x.context.close();\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: south end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n  26 |       await x.context.close();\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: west end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n  26 |       await x.context.close();\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 401,
+                        "line": 23
+                      },
+                      "message": "Error: 360px: east end of the Kingdom in view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  21 |       await expect(p.locator(canvas)).toBeVisible(); await settle(p);\n  22 |       const cfg = (await raw(p, 'GET', '/config')).body.map, b = await box(p);\n> 23 |       for (const [name, lat, lng] of [['north', 32.15, 39.2], ['south', 16.4, 42.8], ['west', 28.1, 34.6], ['east', 20, 55.6]] as const) { const q = px(b, cfg.initialCenter, cfg.initialZoom, { lat, lng }); console.log(w, name, Math.round(q.x), Math.round(q.y), 'of', b.width, b.height); expect.soft(q.x > 0 && q.x < b.width && q.y > 0 && q.y < b.height, `${w}px: ${name} end of the Kingdom in view`).toBe(true); }\n     |                                                                                                                                                                                                                                                                                                                                                                                                                 ^\n  24 |       await shot(p, `TC-054-${w}-${l}`);\n  25 |       if (w === 1280) { for (let i = 0; i < 3; i += 1) { await p.locator(canvas).dispatchEvent('wheel', {}); await p.getByRole('button', { name: t('map.zoom_in') }).click(); await settle(p); } await shot(p, `TC-056-zoomed-${l}`); }\n  26 |       await x.context.close();\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:23:401"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "\u001b[33m1280\u001b[39m north \u001b[33m252\u001b[39m \u001b[33m-95\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m1280\u001b[39m south \u001b[33m416\u001b[39m \u001b[33m695\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m1280\u001b[39m west \u001b[33m43\u001b[39m \u001b[33m118\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m1280\u001b[39m east \u001b[33m999\u001b[39m \u001b[33m522\u001b[39m of \u001b[33m1040\u001b[39m \u001b[33m663\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m north \u001b[33m-88\u001b[39m \u001b[33m-148\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m south \u001b[33m76\u001b[39m \u001b[33m642\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m west \u001b[33m-297\u001b[39m \u001b[33m65\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    },
+                    {
+                      "text": "\u001b[33m360\u001b[39m east \u001b[33m659\u001b[39m \u001b[33m469\u001b[39m of \u001b[33m360\u001b[39m \u001b[33m557\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:42:20.679Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map/i-map-TC-054-TC-056-en-whole-Kingdom-in-view-clusters-zoom-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map/i-map-TC-054-TC-056-en-whole-Kingdom-in-view-clusters-zoom-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/i-map/i-map-TC-054-TC-056-en-whole-Kingdom-in-view-clusters-zoom-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                    "column": 401,
+                    "line": 23
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-2009e784f229f6efd9bc",
+          "file": "i-map.spec.ts",
+          "line": 16,
+          "column": 3
+        },
+        {
+          "title": "TC-055 TC-057 TC-137 [en] three symbols, legend, light and dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8542,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:42:33.133Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-ac2c294a8f3d90083525",
+          "file": "i-map.spec.ts",
+          "line": 30,
+          "column": 3
+        },
+        {
+          "title": "TC-061 TC-062 TC-063 TC-064 [en] mouse: card, cluster, change and close",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20843,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:42:41.956Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-13d4b69c8a22f184e933",
+          "file": "i-map.spec.ts",
+          "line": 53,
+          "column": 38
+        },
+        {
+          "title": "TC-061 TC-062 TC-063 TC-064 [en] touch: card, cluster, change and close",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 18289,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"GA-00002313\",\u001b[22m\n\u001b[32m-   \"GA-00002314\",\u001b[39m\n\u001b[31m+   \"GA-00002313\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"GA-00002313\",\u001b[22m\n\u001b[32m-   \"GA-00002314\",\u001b[39m\n\u001b[31m+   \"GA-00002313\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:82:22",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                      "column": 22,
+                      "line": 82
+                    },
+                    "snippet": " \u001b[90m 80 |\u001b[39m     \u001b[36mconst\u001b[39m mpp18 \u001b[33m=\u001b[39m (\u001b[35m40075016\u001b[39m \u001b[33m*\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mcos((\u001b[33mQ\u001b[39m\u001b[33m.\u001b[39mlat \u001b[33m*\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39m\u001b[33mPI\u001b[39m) \u001b[33m/\u001b[39m \u001b[35m180\u001b[39m)) \u001b[33m/\u001b[39m (\u001b[33mW\u001b[39m \u001b[33m*\u001b[39m \u001b[35m2\u001b[39m \u001b[33m**\u001b[39m \u001b[35m18\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m half \u001b[33m=\u001b[39m \u001b[35m10\u001b[39m \u001b[33m/\u001b[39m mpp18\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m got\u001b[33m:\u001b[39m string[] \u001b[33m=\u001b[39m []\u001b[33m;\u001b[39m\n \u001b[90m 81 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m s \u001b[36mof\u001b[39m [\u001b[33m-\u001b[39m\u001b[35m1\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1\u001b[39m]) { \u001b[36mawait\u001b[39m at(s \u001b[33m*\u001b[39m half)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(card(p\u001b[33m,\u001b[39m l))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(card(p\u001b[33m,\u001b[39m l))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/GA-\\d{8}/\u001b[39m)\u001b[33m;\u001b[39m got\u001b[33m.\u001b[39mpush(((\u001b[36mawait\u001b[39m card(p\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mmatch(\u001b[35m/GA-\\d{8}/\u001b[39m) \u001b[33m??\u001b[39m [\u001b[32m''\u001b[39m])[\u001b[35m0\u001b[39m])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 82 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(got)\u001b[33m.\u001b[39mtoEqual([k1\u001b[33m.\u001b[39mnumber\u001b[33m,\u001b[39m k2\u001b[33m.\u001b[39mnumber])\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mcontext\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 83 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 84 |\u001b[39m\n \u001b[90m 85 |\u001b[39m   test(\u001b[32m`TC-060 [${l}] base map unreachable`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ browser }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 22,
+                        "line": 82
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"GA-00002313\",\u001b[22m\n\u001b[32m-   \"GA-00002314\",\u001b[39m\n\u001b[31m+   \"GA-00002313\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  80 |     const mpp18 = (40075016 * Math.cos((Q.lat * Math.PI) / 180)) / (W * 2 ** 18); const half = 10 / mpp18; const got: string[] = [];\n  81 |     for (const s of [-1, 1]) { await at(s * half); await expect.soft(card(p, l)).toBeVisible(); await expect(card(p, l)).toContainText(/GA-\\d{8}/); got.push(((await card(p, l).innerText()).match(/GA-\\d{8}/) ?? [''])[0]); await p.waitForTimeout(300); }\n> 82 |     expect.soft(got).toEqual([k1.number, k2.number]); await x.context.close();\n     |                      ^\n  83 |   });\n  84 |\n  85 |   test(`TC-060 [${l}] base map unreachable`, async ({ browser }) => {\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:82:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:43:02.803Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map/i-map-TC-061-TC-062-TC-063-b3275-rd-cluster-change-and-close-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map/i-map-TC-061-TC-062-TC-063-b3275-rd-cluster-change-and-close-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map/i-map-TC-061-TC-062-TC-063-b3275-rd-cluster-change-and-close-chromium/test-failed-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map/i-map-TC-061-TC-062-TC-063-b3275-rd-cluster-change-and-close-chromium/test-failed-4.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/i-map/i-map-TC-061-TC-062-TC-063-b3275-rd-cluster-change-and-close-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                    "column": 22,
+                    "line": 82
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-8ca3d52008a5c31274f0",
+          "file": "i-map.spec.ts",
+          "line": 53,
+          "column": 38
+        },
+        {
+          "title": "TC-060 [en] base map unreachable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8577,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:43:21.658Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-9bb02aa4f926dfc64c59",
+          "file": "i-map.spec.ts",
+          "line": 85,
+          "column": 3
+        },
+        {
+          "title": "TC-065 TC-066 TC-069 [en] mouse: place, move and drag the pin",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 19731,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/new$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/f00eb062-addc-4e35-8084-78c448589af8\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" dir=\"ltr\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/f00eb062-addc-4e35-8084-78c448589af8\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/new$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/f00eb062-addc-4e35-8084-78c448589af8\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" dir=\"ltr\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/f00eb062-addc-4e35-8084-78c448589af8\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:109:173",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                      "column": 173,
+                      "line": 109
+                    },
+                    "snippet": " \u001b[90m 107 |\u001b[39m     \u001b[36mlet\u001b[39m seen \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m [nm\u001b[33m,\u001b[39m lat\u001b[33m,\u001b[39m lng] \u001b[36mof\u001b[39m [[\u001b[32m'Cairo'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m30.0444\u001b[39m\u001b[33m,\u001b[39m \u001b[35m31.2357\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Sanaa'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m15.3694\u001b[39m\u001b[33m,\u001b[39m \u001b[35m44.191\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Kuwait'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m29.3759\u001b[39m\u001b[33m,\u001b[39m \u001b[35m47.9774\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Doha'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m25.2854\u001b[39m\u001b[33m,\u001b[39m \u001b[35m51.531\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Manama'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m26.2235\u001b[39m\u001b[33m,\u001b[39m \u001b[35m50.5876\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'AbuDhabi'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m24.4539\u001b[39m\u001b[33m,\u001b[39m \u001b[35m54.3773\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Amman'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m31.9539\u001b[39m\u001b[33m,\u001b[39m \u001b[35m35.9106\u001b[39m]] \u001b[36mas\u001b[39m \u001b[36mconst\u001b[39m) { \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m px(b\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialCenter\u001b[33m,\u001b[39m z\u001b[33m,\u001b[39m { lat\u001b[33m,\u001b[39m lng })\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (q\u001b[33m.\u001b[39mx \u001b[33m<\u001b[39m \u001b[35m8\u001b[39m \u001b[33m||\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m<\u001b[39m \u001b[35m8\u001b[39m \u001b[33m||\u001b[39m q\u001b[33m.\u001b[39mx \u001b[33m>\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m-\u001b[39m \u001b[35m8\u001b[39m \u001b[33m||\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m>\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m \u001b[35m25\u001b[39m) \u001b[36mcontinue\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m hitEl \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mevaluate(([x\u001b[33m,\u001b[39m y]) \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39melementFromPoint(x\u001b[33m,\u001b[39m y)\u001b[33m?.\u001b[39mclassName\u001b[33m.\u001b[39mtoString() \u001b[33m??\u001b[39m \u001b[32m''\u001b[39m\u001b[33m,\u001b[39m [b\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m q\u001b[33m.\u001b[39mx\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m q\u001b[33m.\u001b[39my])\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mhitEl\u001b[33m.\u001b[39mincludes(\u001b[32m'canvas'\u001b[39m)) \u001b[36mcontinue\u001b[39m\u001b[33m;\u001b[39m seen \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m hit(q)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(p\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'location.outside'\u001b[39m))\u001b[33m,\u001b[39m nm)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m }\n \u001b[90m 108 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m'outside places clicked:'\u001b[39m\u001b[33m,\u001b[39m seen)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 109 |\u001b[39m     \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=name]'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'QA_FT_ pin'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m pickCategory(p\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m catName(c\u001b[33m,\u001b[39m l))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(p\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(p)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/new$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 110 |\u001b[39m     \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(canvas)\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m box(p)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m back \u001b[33m=\u001b[39m px(b2\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialCenter\u001b[33m,\u001b[39m z\u001b[33m,\u001b[39m { lat\u001b[33m:\u001b[39m \u001b[35m24.5\u001b[39m\u001b[33m,\u001b[39m lng\u001b[33m:\u001b[39m \u001b[35m44\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (touch) \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mtouchscreen\u001b[33m.\u001b[39mtap(b2\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39mx\u001b[33m,\u001b[39m b2\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m \u001b[36melse\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mmouse\u001b[33m.\u001b[39mclick(b2\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39mx\u001b[33m,\u001b[39m b2\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(p\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'location.outside'\u001b[39m)))\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m\n \u001b[90m 111 |\u001b[39m     \u001b[36mconst\u001b[39m m2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m out\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(p\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mlocator(\u001b[32m'h1[dir=auto]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m row(p\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39msplit(\u001b[32m'/'\u001b[39m)\u001b[33m.\u001b[39mpop()\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(\u001b[32m`${r.lat.toFixed(6)}, ${r.lng.toFixed(6)}`\u001b[39m)\u001b[33m.\u001b[39mtoBe(m2)\u001b[33m;\u001b[39m \u001b[36mvoid\u001b[39m dragged\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mcontext\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m 112 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 173,
+                        "line": 109
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/new$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/f00eb062-addc-4e35-8084-78c448589af8\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" dir=\"ltr\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/f00eb062-addc-4e35-8084-78c448589af8\"\u001b[22m\n\n\n  107 |     let seen = 0; for (const [nm, lat, lng] of [['Cairo', 30.0444, 31.2357], ['Sanaa', 15.3694, 44.191], ['Kuwait', 29.3759, 47.9774], ['Doha', 25.2854, 51.531], ['Manama', 26.2235, 50.5876], ['AbuDhabi', 24.4539, 54.3773], ['Amman', 31.9539, 35.9106]] as const) { const q = px(b, cfg.initialCenter, z, { lat, lng }); if (q.x < 8 || q.y < 8 || q.x > b.width - 8 || q.y > b.height - 25) continue; const hitEl = await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.className.toString() ?? '', [b.x + q.x, b.y + q.y]); if (!hitEl.includes('canvas')) continue; seen += 1; await hit(q); await expect.soft(p.getByText(t('location.outside')), nm).toBeVisible(); }\n  108 |     console.log('outside places clicked:', seen);\n> 109 |     await p.locator('[name=name]').fill('QA_FT_ pin'); await pickCategory(p, l, catName(c, l)); await save(p, l).click(); await p.waitForTimeout(400); await expect.soft(p).toHaveURL(/new$/);\n      |                                                                                                                                                                             ^\n  110 |     await p.locator(canvas).scrollIntoViewIfNeeded(); const b2 = await box(p); const back = px(b2, cfg.initialCenter, z, { lat: 24.5, lng: 44 }); if (touch) await p.touchscreen.tap(b2.x + back.x, b2.y + back.y); else await p.mouse.click(b2.x + back.x, b2.y + back.y); await expect.soft(p.getByText(t('location.outside'))).toBeHidden();\n  111 |     const m2 = await out.innerText(); await save(p, l).click(); await expect(p.locator('h1[dir=auto]')).toBeVisible(); const r = await row(p.url().split('/').pop()!); expect.soft(`${r.lat.toFixed(6)}, ${r.lng.toFixed(6)}`).toBe(m2); void dragged; await x.context.close();\n  112 |   });\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:109:173"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 26,
+                        "line": 111
+                      },
+                      "message": "TimeoutError: locator.innerText: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('output')\u001b[22m\n\n\n  109 |     await p.locator('[name=name]').fill('QA_FT_ pin'); await pickCategory(p, l, catName(c, l)); await save(p, l).click(); await p.waitForTimeout(400); await expect.soft(p).toHaveURL(/new$/);\n  110 |     await p.locator(canvas).scrollIntoViewIfNeeded(); const b2 = await box(p); const back = px(b2, cfg.initialCenter, z, { lat: 24.5, lng: 44 }); if (touch) await p.touchscreen.tap(b2.x + back.x, b2.y + back.y); else await p.mouse.click(b2.x + back.x, b2.y + back.y); await expect.soft(p.getByText(t('location.outside'))).toBeHidden();\n> 111 |     const m2 = await out.innerText(); await save(p, l).click(); await expect(p.locator('h1[dir=auto]')).toBeVisible(); const r = await row(p.url().split('/').pop()!); expect.soft(`${r.lat.toFixed(6)}, ${r.lng.toFixed(6)}`).toBe(m2); void dragged; await x.context.close();\n      |                          ^\n  112 |   });\n  113 | }\n  114 |\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:111:26"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "outside places clicked: \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:43:30.431Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map/i-map-TC-065-TC-066-TC-069-26cde-place-move-and-drag-the-pin-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/i-map/i-map-TC-065-TC-066-TC-069-26cde-place-move-and-drag-the-pin-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                    "column": 173,
+                    "line": 109
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-785c0613f985142ec978",
+          "file": "i-map.spec.ts",
+          "line": 97,
+          "column": 38
+        },
+        {
+          "title": "TC-065 TC-066 TC-069 [en] touch: place, move and drag the pin",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 19955,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/new$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/f79340ea-7c9d-4fc5-a1f9-59fbcbba4579\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" dir=\"ltr\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/f79340ea-7c9d-4fc5-a1f9-59fbcbba4579\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/new$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/f79340ea-7c9d-4fc5-a1f9-59fbcbba4579\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" dir=\"ltr\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/f79340ea-7c9d-4fc5-a1f9-59fbcbba4579\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:109:173",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                      "column": 173,
+                      "line": 109
+                    },
+                    "snippet": " \u001b[90m 107 |\u001b[39m     \u001b[36mlet\u001b[39m seen \u001b[33m=\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m [nm\u001b[33m,\u001b[39m lat\u001b[33m,\u001b[39m lng] \u001b[36mof\u001b[39m [[\u001b[32m'Cairo'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m30.0444\u001b[39m\u001b[33m,\u001b[39m \u001b[35m31.2357\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Sanaa'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m15.3694\u001b[39m\u001b[33m,\u001b[39m \u001b[35m44.191\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Kuwait'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m29.3759\u001b[39m\u001b[33m,\u001b[39m \u001b[35m47.9774\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Doha'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m25.2854\u001b[39m\u001b[33m,\u001b[39m \u001b[35m51.531\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Manama'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m26.2235\u001b[39m\u001b[33m,\u001b[39m \u001b[35m50.5876\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'AbuDhabi'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m24.4539\u001b[39m\u001b[33m,\u001b[39m \u001b[35m54.3773\u001b[39m]\u001b[33m,\u001b[39m [\u001b[32m'Amman'\u001b[39m\u001b[33m,\u001b[39m \u001b[35m31.9539\u001b[39m\u001b[33m,\u001b[39m \u001b[35m35.9106\u001b[39m]] \u001b[36mas\u001b[39m \u001b[36mconst\u001b[39m) { \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m px(b\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialCenter\u001b[33m,\u001b[39m z\u001b[33m,\u001b[39m { lat\u001b[33m,\u001b[39m lng })\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (q\u001b[33m.\u001b[39mx \u001b[33m<\u001b[39m \u001b[35m8\u001b[39m \u001b[33m||\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m<\u001b[39m \u001b[35m8\u001b[39m \u001b[33m||\u001b[39m q\u001b[33m.\u001b[39mx \u001b[33m>\u001b[39m b\u001b[33m.\u001b[39mwidth \u001b[33m-\u001b[39m \u001b[35m8\u001b[39m \u001b[33m||\u001b[39m q\u001b[33m.\u001b[39my \u001b[33m>\u001b[39m b\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m \u001b[35m25\u001b[39m) \u001b[36mcontinue\u001b[39m\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m hitEl \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mevaluate(([x\u001b[33m,\u001b[39m y]) \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39melementFromPoint(x\u001b[33m,\u001b[39m y)\u001b[33m?.\u001b[39mclassName\u001b[33m.\u001b[39mtoString() \u001b[33m??\u001b[39m \u001b[32m''\u001b[39m\u001b[33m,\u001b[39m [b\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m q\u001b[33m.\u001b[39mx\u001b[33m,\u001b[39m b\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m q\u001b[33m.\u001b[39my])\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mhitEl\u001b[33m.\u001b[39mincludes(\u001b[32m'canvas'\u001b[39m)) \u001b[36mcontinue\u001b[39m\u001b[33m;\u001b[39m seen \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m hit(q)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(p\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'location.outside'\u001b[39m))\u001b[33m,\u001b[39m nm)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m }\n \u001b[90m 108 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m'outside places clicked:'\u001b[39m\u001b[33m,\u001b[39m seen)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 109 |\u001b[39m     \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=name]'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'QA_FT_ pin'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m pickCategory(p\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m catName(c\u001b[33m,\u001b[39m l))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(p\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(p)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/new$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 110 |\u001b[39m     \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mlocator(canvas)\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m b2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m box(p)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m back \u001b[33m=\u001b[39m px(b2\u001b[33m,\u001b[39m cfg\u001b[33m.\u001b[39minitialCenter\u001b[33m,\u001b[39m z\u001b[33m,\u001b[39m { lat\u001b[33m:\u001b[39m \u001b[35m24.5\u001b[39m\u001b[33m,\u001b[39m lng\u001b[33m:\u001b[39m \u001b[35m44\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (touch) \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mtouchscreen\u001b[33m.\u001b[39mtap(b2\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39mx\u001b[33m,\u001b[39m b2\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m \u001b[36melse\u001b[39m \u001b[36mawait\u001b[39m p\u001b[33m.\u001b[39mmouse\u001b[33m.\u001b[39mclick(b2\u001b[33m.\u001b[39mx \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39mx\u001b[33m,\u001b[39m b2\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m back\u001b[33m.\u001b[39my)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(p\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'location.outside'\u001b[39m)))\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m\n \u001b[90m 111 |\u001b[39m     \u001b[36mconst\u001b[39m m2 \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m out\u001b[33m.\u001b[39minnerText()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(p\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(p\u001b[33m.\u001b[39mlocator(\u001b[32m'h1[dir=auto]'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m row(p\u001b[33m.\u001b[39murl()\u001b[33m.\u001b[39msplit(\u001b[32m'/'\u001b[39m)\u001b[33m.\u001b[39mpop()\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(\u001b[32m`${r.lat.toFixed(6)}, ${r.lng.toFixed(6)}`\u001b[39m)\u001b[33m.\u001b[39mtoBe(m2)\u001b[33m;\u001b[39m \u001b[36mvoid\u001b[39m dragged\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mcontext\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m 112 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 173,
+                        "line": 109
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/new$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/f79340ea-7c9d-4fc5-a1f9-59fbcbba4579\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" dir=\"ltr\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/f79340ea-7c9d-4fc5-a1f9-59fbcbba4579\"\u001b[22m\n\n\n  107 |     let seen = 0; for (const [nm, lat, lng] of [['Cairo', 30.0444, 31.2357], ['Sanaa', 15.3694, 44.191], ['Kuwait', 29.3759, 47.9774], ['Doha', 25.2854, 51.531], ['Manama', 26.2235, 50.5876], ['AbuDhabi', 24.4539, 54.3773], ['Amman', 31.9539, 35.9106]] as const) { const q = px(b, cfg.initialCenter, z, { lat, lng }); if (q.x < 8 || q.y < 8 || q.x > b.width - 8 || q.y > b.height - 25) continue; const hitEl = await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.className.toString() ?? '', [b.x + q.x, b.y + q.y]); if (!hitEl.includes('canvas')) continue; seen += 1; await hit(q); await expect.soft(p.getByText(t('location.outside')), nm).toBeVisible(); }\n  108 |     console.log('outside places clicked:', seen);\n> 109 |     await p.locator('[name=name]').fill('QA_FT_ pin'); await pickCategory(p, l, catName(c, l)); await save(p, l).click(); await p.waitForTimeout(400); await expect.soft(p).toHaveURL(/new$/);\n      |                                                                                                                                                                             ^\n  110 |     await p.locator(canvas).scrollIntoViewIfNeeded(); const b2 = await box(p); const back = px(b2, cfg.initialCenter, z, { lat: 24.5, lng: 44 }); if (touch) await p.touchscreen.tap(b2.x + back.x, b2.y + back.y); else await p.mouse.click(b2.x + back.x, b2.y + back.y); await expect.soft(p.getByText(t('location.outside'))).toBeHidden();\n  111 |     const m2 = await out.innerText(); await save(p, l).click(); await expect(p.locator('h1[dir=auto]')).toBeVisible(); const r = await row(p.url().split('/').pop()!); expect.soft(`${r.lat.toFixed(6)}, ${r.lng.toFixed(6)}`).toBe(m2); void dragged; await x.context.close();\n  112 |   });\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:109:173"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                        "column": 26,
+                        "line": 111
+                      },
+                      "message": "TimeoutError: locator.innerText: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('output')\u001b[22m\n\n\n  109 |     await p.locator('[name=name]').fill('QA_FT_ pin'); await pickCategory(p, l, catName(c, l)); await save(p, l).click(); await p.waitForTimeout(400); await expect.soft(p).toHaveURL(/new$/);\n  110 |     await p.locator(canvas).scrollIntoViewIfNeeded(); const b2 = await box(p); const back = px(b2, cfg.initialCenter, z, { lat: 24.5, lng: 44 }); if (touch) await p.touchscreen.tap(b2.x + back.x, b2.y + back.y); else await p.mouse.click(b2.x + back.x, b2.y + back.y); await expect.soft(p.getByText(t('location.outside'))).toBeHidden();\n> 111 |     const m2 = await out.innerText(); await save(p, l).click(); await expect(p.locator('h1[dir=auto]')).toBeVisible(); const r = await row(p.url().split('/').pop()!); expect.soft(`${r.lat.toFixed(6)}, ${r.lng.toFixed(6)}`).toBe(m2); void dragged; await x.context.close();\n      |                          ^\n  112 |   });\n  113 | }\n  114 |\n    at /home/claude/qa-output/func/scripts/i-map.spec.ts:111:26"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "outside places clicked: \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:43:50.750Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/i-map/i-map-TC-065-TC-066-TC-069-01a8d-place-move-and-drag-the-pin-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/i-map/i-map-TC-065-TC-066-TC-069-01a8d-place-move-and-drag-the-pin-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/i-map.spec.ts",
+                    "column": 173,
+                    "line": 109
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c0a8c64099c60a645b7e-876f8544454cfd4e84f7",
+          "file": "i-map.spec.ts",
+          "line": 97,
+          "column": 38
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T01:40:29.410Z",
+    "duration": 221622.11899999998,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 7,
+    "flaky": 0
+  }
+}

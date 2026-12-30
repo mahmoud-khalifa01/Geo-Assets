@@ -33,7 +33,7 @@ export function createI18n(locale: Locale = readDeviceLocale() ?? defaultLocale)
     keySeparator: false,
     nsSeparator: false,
     interpolation: { prefix: '{', suffix: '}', escapeValue: false },
-    initImmediate: false,
+    initAsync: false,
     react: { useSuspense: false },
   });
   return instance;

@@ -1,0 +1,892 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "d-form.spec.ts"
+    ],
+    "configFile": "/home/claude/qa-output/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func-out/d-form",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func-out/d-form",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/func/scripts/../runs/d-form.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "d-form.spec.ts",
+      "file": "d-form.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-026 [ar] form content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1207,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "fields name,radio,radio,radio,notes\n"
+                    },
+                    {
+                      "text": "الموقع * · اضغط على الخريطة لوضع الدبوس، واسحبه لتعديل مكانه. · © OpenStreetMap contributors · لم يُحدَّد الموقع بعد · استخدام موقعي الحالي · الحقول المميزة بعلامة * مطلوبة. · رقم الأصل · يُنشأ عند الحفظ · تاريخ التسجيل · يُنشأ عند الحفظ · * · الاسم · 0 / 100 · التصنيف* · اختر التصنيف · أعمدة الإنارة · لوحات إرشادية · أشجار · zz Cat qe198j · zz تصنيف 0g7sz2 · zz تصنيف 308tt9 · zz تصنيف 5ik215 · zz تصنيف himc0b · zz تصنيف n482ze · zz تصنيف qe198j · zz تصنيف re1nlf · zz تصنيف v5mlxh · zz Cat 0g7sz2 · zz جديد qv75ag · zz جديد gmo0qc · الحالة* · بحالة جيدة · يحتاج إلى صيانة · خارج الخدمة · الصورة (اختيارية) · اختيار صورة · صورة واحدة JPG أو PNG حتى 5 ميجابايت. · ملاحظات · 0 / 1000 · حفظ · إلغاء\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:20:27.652Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-80d9bc368f2f8730fa0a",
+          "file": "d-form.spec.ts",
+          "line": 14,
+          "column": 3
+        },
+        {
+          "title": "TC-027 TC-095 [ar] register: minimal, JPEG, PNG; counts follow",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9387,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('تم حفظ الأصل GA-00002027.')\nExpected: visible\nError: strict mode violation: getByText('تم حفظ الأصل GA-00002027.') resolved to 2 elements:\n    1) <div data-slot=\"notification-toast-title\" class=\"ddga-notification-toast__title\">تم حفظ الأصل GA-00002027.</div> aka getByText('تم حفظ الأصل GA-00002027.', { exact: true })\n    2) <span role=\"status\" aria-live=\"polite\">Notification تم حفظ الأصل GA-00002027.</span> aka getByText('Notification تم حفظ الأصل GA-')\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByText('تم حفظ الأصل GA-00002027.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم حفظ الأصل GA-00002027.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('تم حفظ الأصل GA-00002027.')\nExpected: visible\nError: strict mode violation: getByText('تم حفظ الأصل GA-00002027.') resolved to 2 elements:\n    1) <div data-slot=\"notification-toast-title\" class=\"ddga-notification-toast__title\">تم حفظ الأصل GA-00002027.</div> aka getByText('تم حفظ الأصل GA-00002027.', { exact: true })\n    2) <span role=\"status\" aria-live=\"polite\">Notification تم حفظ الأصل GA-00002027.</span> aka getByText('Notification تم حفظ الأصل GA-')\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByText('تم حفظ الأصل GA-00002027.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم حفظ الأصل GA-00002027.')\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:63:81",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                      "column": 81,
+                      "line": 63
+                    },
+                    "snippet": " \u001b[90m 61 |\u001b[39m       \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(r\u001b[33m.\u001b[39mnumber\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 62 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(r\u001b[33m.\u001b[39mnumber)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/^GA-\\d{8}$/\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 63 |\u001b[39m       \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'asset.saved'\u001b[39m\u001b[33m,\u001b[39m { number\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mnumber })))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 64 |\u001b[39m       \u001b[36mconst\u001b[39m today \u001b[33m=\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mIntl\u001b[39m\u001b[33m.\u001b[39m\u001b[33mDateTimeFormat\u001b[39m(\u001b[32m'en-GB'\u001b[39m\u001b[33m,\u001b[39m { timeZone\u001b[33m:\u001b[39m \u001b[32m'Asia/Riyadh'\u001b[39m })\u001b[33m.\u001b[39mformat(\u001b[36mnew\u001b[39m \u001b[33mDate\u001b[39m())\u001b[33m;\u001b[39m\n \u001b[90m 65 |\u001b[39m       \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-facts > div'\u001b[39m)\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m t(\u001b[32m'asset.registered_at'\u001b[39m) }))\u001b[33m.\u001b[39mtoContainText(today)\u001b[33m;\u001b[39m\n \u001b[90m 66 |\u001b[39m       \u001b[36mconst\u001b[39m me \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m\"select id from users where username='admin'\"\u001b[39m))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mid\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                        "column": 81,
+                        "line": 63
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('تم حفظ الأصل GA-00002027.')\nExpected: visible\nError: strict mode violation: getByText('تم حفظ الأصل GA-00002027.') resolved to 2 elements:\n    1) <div data-slot=\"notification-toast-title\" class=\"ddga-notification-toast__title\">تم حفظ الأصل GA-00002027.</div> aka getByText('تم حفظ الأصل GA-00002027.', { exact: true })\n    2) <span role=\"status\" aria-live=\"polite\">Notification تم حفظ الأصل GA-00002027.</span> aka getByText('Notification تم حفظ الأصل GA-')\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByText('تم حفظ الأصل GA-00002027.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم حفظ الأصل GA-00002027.')\u001b[22m\n\n\n  61 |       await expect.soft(page.getByText(r.number, { exact: true })).toBeVisible();\n  62 |       expect.soft(r.number).toMatch(/^GA-\\d{8}$/);\n> 63 |       await expect.soft(page.getByText(t('asset.saved', { number: r.number }))).toBeVisible();\n     |                                                                                 ^\n  64 |       const today = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh' }).format(new Date());\n  65 |       await expect.soft(page.locator('.ga-facts > div').filter({ hasText: t('asset.registered_at') })).toContainText(today);\n  66 |       const me = (await db(\"select id from users where username='admin'\"))[0].id;\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:63:81"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                        "column": 81,
+                        "line": 63
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('تم حفظ الأصل GA-00002028.')\nExpected: visible\nError: strict mode violation: getByText('تم حفظ الأصل GA-00002028.') resolved to 2 elements:\n    1) <div data-slot=\"notification-toast-title\" class=\"ddga-notification-toast__title\">تم حفظ الأصل GA-00002028.</div> aka getByText('تم حفظ الأصل GA-00002028.', { exact: true })\n    2) <span role=\"status\" aria-live=\"polite\">Notification تم حفظ الأصل GA-00002028.</span> aka getByText('Notification تم حفظ الأصل GA-')\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByText('تم حفظ الأصل GA-00002028.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم حفظ الأصل GA-00002028.')\u001b[22m\n\n\n  61 |       await expect.soft(page.getByText(r.number, { exact: true })).toBeVisible();\n  62 |       expect.soft(r.number).toMatch(/^GA-\\d{8}$/);\n> 63 |       await expect.soft(page.getByText(t('asset.saved', { number: r.number }))).toBeVisible();\n     |                                                                                 ^\n  64 |       const today = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh' }).format(new Date());\n  65 |       await expect.soft(page.locator('.ga-facts > div').filter({ hasText: t('asset.registered_at') })).toContainText(today);\n  66 |       const me = (await db(\"select id from users where username='admin'\"))[0].id;\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:63:81"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                        "column": 81,
+                        "line": 63
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('تم حفظ الأصل GA-00002029.')\nExpected: visible\nError: strict mode violation: getByText('تم حفظ الأصل GA-00002029.') resolved to 2 elements:\n    1) <div data-slot=\"notification-toast-title\" class=\"ddga-notification-toast__title\">تم حفظ الأصل GA-00002029.</div> aka getByText('تم حفظ الأصل GA-00002029.', { exact: true })\n    2) <span role=\"status\" aria-live=\"polite\">Notification تم حفظ الأصل GA-00002029.</span> aka getByText('Notification تم حفظ الأصل GA-')\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByText('تم حفظ الأصل GA-00002029.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('تم حفظ الأصل GA-00002029.')\u001b[22m\n\n\n  61 |       await expect.soft(page.getByText(r.number, { exact: true })).toBeVisible();\n  62 |       expect.soft(r.number).toMatch(/^GA-\\d{8}$/);\n> 63 |       await expect.soft(page.getByText(t('asset.saved', { number: r.number }))).toBeVisible();\n     |                                                                                 ^\n  64 |       const today = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh' }).format(new Date());\n  65 |       await expect.soft(page.locator('.ga-facts > div').filter({ hasText: t('asset.registered_at') })).toContainText(today);\n  66 |       const me = (await db(\"select id from users where username='admin'\"))[0].id;\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:63:81"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:20:29.031Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/d-form/d-form-TC-027-TC-095-ar-re-f91ef-imal-JPEG-PNG-counts-follow-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/d-form/d-form-TC-027-TC-095-ar-re-f91ef-imal-JPEG-PNG-counts-follow-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                    "column": 81,
+                    "line": 63
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-c8f98cfbb691e1d669a2",
+          "file": "d-form.spec.ts",
+          "line": 37,
+          "column": 3
+        },
+        {
+          "title": "TC-028 TC-070 [ar] missing mandatory fields",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5843,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:20:38.910Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-68ad6c1438353ae4925b",
+          "file": "d-form.spec.ts",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "TC-029 [ar] unsuitable photos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14564,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "x.png message at once: \u001b[33mfalse\u001b[39m after save: \u001b[33mtrue\u001b[39m /assets/new preview: \u001b[33m1\u001b[39m\n"
+                    },
+                    {
+                      "text": "x.svg message at once: \u001b[33mtrue\u001b[39m after save: \u001b[33mfalse\u001b[39m /assets/ff01fc90-7e0c-4838-ad47-2c3d2288b379 preview: \u001b[33m0\u001b[39m\n"
+                    },
+                    {
+                      "text": "a.gif message at once: \u001b[33mtrue\u001b[39m after save: \u001b[33mfalse\u001b[39m /assets/af5eb36c-f1a6-4cb3-ad2f-cb7eb29e8f30 preview: \u001b[33m0\u001b[39m\n"
+                    },
+                    {
+                      "text": "fake.jpg message at once: \u001b[33mfalse\u001b[39m after save: \u001b[33mtrue\u001b[39m /assets/new preview: \u001b[33m1\u001b[39m\n"
+                    },
+                    {
+                      "text": "cut.jpg message at once: \u001b[33mfalse\u001b[39m after save: \u001b[33mtrue\u001b[39m /assets/new preview: \u001b[33m1\u001b[39m\n"
+                    },
+                    {
+                      "text": "big.jpg message at once: \u001b[33mtrue\u001b[39m after save: \u001b[33mfalse\u001b[39m /assets/3f235f7b-1365-4933-856e-8ceaffd2ad4a preview: \u001b[33m0\u001b[39m\n"
+                    },
+                    {
+                      "text": "API x.png 415 IMAGE_TYPE_NOT_ALLOWED\n"
+                    },
+                    {
+                      "text": "API x.svg 415 IMAGE_TYPE_NOT_ALLOWED\n"
+                    },
+                    {
+                      "text": "API a.gif 415 IMAGE_TYPE_NOT_ALLOWED\n"
+                    },
+                    {
+                      "text": "API fake.jpg 415 IMAGE_TYPE_NOT_ALLOWED\n"
+                    },
+                    {
+                      "text": "API cut.jpg 415 IMAGE_TYPE_NOT_ALLOWED\n"
+                    },
+                    {
+                      "text": "API big.jpg 413 IMAGE_TOO_LARGE\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:20:44.935Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-a0d5a03c6523ae5834cf",
+          "file": "d-form.spec.ts",
+          "line": 133,
+          "column": 3
+        },
+        {
+          "title": "TC-031 TC-101 [ar] text is stored as typed",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 28354,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"مَدْرَسَــةُ الأَمَل qfr1q9\"\u001b[39m\nReceived: \u001b[31m\"إضافة أصل\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"مَدْرَسَــةُ الأَمَل qfr1q9\"\u001b[39m\nReceived: \u001b[31m\"إضافة أصل\"\u001b[39m\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:220:76",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                      "column": 76,
+                      "line": 220
+                    },
+                    "snippet": " \u001b[90m 218 |\u001b[39m       \u001b[36mconst\u001b[39m id \u001b[33m=\u001b[39m idOf(page)\u001b[33m,\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m row(id)\u001b[33m;\u001b[39m\n \u001b[90m 219 |\u001b[39m       expect\u001b[33m.\u001b[39msoft([r\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mnotes])\u001b[33m.\u001b[39mtoEqual([name\u001b[33m,\u001b[39m notes])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 220 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m e\u001b[33m.\u001b[39mtextContent))\u001b[33m.\u001b[39mtoBe(name)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 221 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-notes'\u001b[39m)\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m e\u001b[33m.\u001b[39mtextContent))\u001b[33m.\u001b[39mtoBe(notes)\u001b[33m;\u001b[39m\n \u001b[90m 222 |\u001b[39m       \u001b[36mconst\u001b[39m css \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-notes'\u001b[39m)\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m [getComputedStyle(e)\u001b[33m.\u001b[39mwhiteSpace\u001b[33m,\u001b[39m getComputedStyle(e)\u001b[33m.\u001b[39mdirection])\u001b[33m;\u001b[39m\n \u001b[90m 223 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(css[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoMatch(\u001b[35m/pre/\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                        "column": 76,
+                        "line": 220
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"مَدْرَسَــةُ الأَمَل qfr1q9\"\u001b[39m\nReceived: \u001b[31m\"إضافة أصل\"\u001b[39m\n\n  218 |       const id = idOf(page), r = await row(id);\n  219 |       expect.soft([r.name, r.notes]).toEqual([name, notes]);\n> 220 |       expect.soft(await page.locator('h1').evaluate((e) => e.textContent)).toBe(name);\n      |                                                                            ^\n  221 |       expect.soft(await page.locator('.ga-notes').evaluate((e) => e.textContent)).toBe(notes);\n  222 |       const css = await page.locator('.ga-notes').evaluate((e) => [getComputedStyle(e).whiteSpace, getComputedStyle(e).direction]);\n  223 |       expect.soft(css[0]).toMatch(/pre/);\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:220:76"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                        "column": 76,
+                        "line": 220
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"عمود (12) Pole [A-3] qfr1q9\"\u001b[39m\nReceived: \u001b[31m\"إضافة أصل\"\u001b[39m\n\n  218 |       const id = idOf(page), r = await row(id);\n  219 |       expect.soft([r.name, r.notes]).toEqual([name, notes]);\n> 220 |       expect.soft(await page.locator('h1').evaluate((e) => e.textContent)).toBe(name);\n      |                                                                            ^\n  221 |       expect.soft(await page.locator('.ga-notes').evaluate((e) => e.textContent)).toBe(notes);\n  222 |       const css = await page.locator('.ga-notes').evaluate((e) => [getComputedStyle(e).whiteSpace, getComputedStyle(e).direction]);\n  223 |       expect.soft(css[0]).toMatch(/pre/);\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:220:76"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                        "column": 76,
+                        "line": 220
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"🌳🚦 شجرة qfr1q9\"\u001b[39m\nReceived: \u001b[31m\"إضافة أصل\"\u001b[39m\n\n  218 |       const id = idOf(page), r = await row(id);\n  219 |       expect.soft([r.name, r.notes]).toEqual([name, notes]);\n> 220 |       expect.soft(await page.locator('h1').evaluate((e) => e.textContent)).toBe(name);\n      |                                                                            ^\n  221 |       expect.soft(await page.locator('.ga-notes').evaluate((e) => e.textContent)).toBe(notes);\n  222 |       const css = await page.locator('.ga-notes').evaluate((e) => [getComputedStyle(e).whiteSpace, getComputedStyle(e).direction]);\n  223 |       expect.soft(css[0]).toMatch(/pre/);\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:220:76"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "double spaces in heading: white-space normal\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:20:59.510Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/d-form/d-form-TC-031-TC-101-ar-text-is-stored-as-typed-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/d-form/d-form-TC-031-TC-101-ar-text-is-stored-as-typed-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                    "column": 76,
+                    "line": 220
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-b97a3c8d265ac73f3702",
+          "file": "d-form.spec.ts",
+          "line": 196,
+          "column": 3
+        },
+        {
+          "title": "TC-140 TC-143 [ar] length limits, new and edit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5260,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:21:28.465Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-9fdc8bece13597565ed7",
+          "file": "d-form.spec.ts",
+          "line": 247,
+          "column": 3
+        },
+        {
+          "title": "TC-141 TC-142 TC-069 [ar] places outside and inside the Kingdom",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28443,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:21:33.942Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-6c49e5707620a41a8ebc",
+          "file": "d-form.spec.ts",
+          "line": 286,
+          "column": 3
+        },
+        {
+          "title": "TC-026 [en] form content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1031,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "fields name,radio,radio,radio,notes\n"
+                    },
+                    {
+                      "text": "Location * · Tap the map to place the pin, then drag it to adjust. · © OpenStreetMap contributors · No location chosen yet · Use my location · Fields marked with * are required. · Asset number · Generated on save · Registration date · Generated on save · * · Name · 0 / 100 · Category* · Choose a category · Light poles · Signs · Trees · zz 3ulzcb · zz Cat 0g7sz2 · zz Cat 25tpcz · zz Cat 308tt9 · zz Cat 4vcaod · zz Cat 5ik215 · zz Cat 9sa9f3 · zz Cat himc0b · zz Cat iof0jw · zz Cat kvd3ty · zz Cat n482ze · zz Cat qe198j · zz Cat re1nlf · zz Cat s627ul · zz Cat v5mlxh · zz Cat yqprij · zz kf6ara · zz New aqyskb · zz New oewml0 · Status* · Good condition · Needs maintenance · Out of service · Ph\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:22:02.426Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-fc34a53a5117ea014240",
+          "file": "d-form.spec.ts",
+          "line": 14,
+          "column": 3
+        },
+        {
+          "title": "TC-027 TC-095 [en] register: minimal, JPEG, PNG; counts follow",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11548,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Asset GA-00002055 saved.')\nExpected: visible\nError: strict mode violation: getByText('Asset GA-00002055 saved.') resolved to 2 elements:\n    1) <div data-slot=\"notification-toast-title\" class=\"ddga-notification-toast__title\">Asset GA-00002055 saved.</div> aka getByText('Asset GA-00002055 saved.', { exact: true })\n    2) <span role=\"status\" aria-live=\"polite\">Notification Asset GA-00002055 saved.</span> aka getByText('Notification Asset GA-')\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByText('Asset GA-00002055 saved.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Asset GA-00002055 saved.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Asset GA-00002055 saved.')\nExpected: visible\nError: strict mode violation: getByText('Asset GA-00002055 saved.') resolved to 2 elements:\n    1) <div data-slot=\"notification-toast-title\" class=\"ddga-notification-toast__title\">Asset GA-00002055 saved.</div> aka getByText('Asset GA-00002055 saved.', { exact: true })\n    2) <span role=\"status\" aria-live=\"polite\">Notification Asset GA-00002055 saved.</span> aka getByText('Notification Asset GA-')\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByText('Asset GA-00002055 saved.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Asset GA-00002055 saved.')\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:63:81",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                      "column": 81,
+                      "line": 63
+                    },
+                    "snippet": " \u001b[90m 61 |\u001b[39m       \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(r\u001b[33m.\u001b[39mnumber\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 62 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(r\u001b[33m.\u001b[39mnumber)\u001b[33m.\u001b[39mtoMatch(\u001b[35m/^GA-\\d{8}$/\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 63 |\u001b[39m       \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'asset.saved'\u001b[39m\u001b[33m,\u001b[39m { number\u001b[33m:\u001b[39m r\u001b[33m.\u001b[39mnumber })))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 64 |\u001b[39m       \u001b[36mconst\u001b[39m today \u001b[33m=\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mIntl\u001b[39m\u001b[33m.\u001b[39m\u001b[33mDateTimeFormat\u001b[39m(\u001b[32m'en-GB'\u001b[39m\u001b[33m,\u001b[39m { timeZone\u001b[33m:\u001b[39m \u001b[32m'Asia/Riyadh'\u001b[39m })\u001b[33m.\u001b[39mformat(\u001b[36mnew\u001b[39m \u001b[33mDate\u001b[39m())\u001b[33m;\u001b[39m\n \u001b[90m 65 |\u001b[39m       \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-facts > div'\u001b[39m)\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m t(\u001b[32m'asset.registered_at'\u001b[39m) }))\u001b[33m.\u001b[39mtoContainText(today)\u001b[33m;\u001b[39m\n \u001b[90m 66 |\u001b[39m       \u001b[36mconst\u001b[39m me \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m\"select id from users where username='admin'\"\u001b[39m))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mid\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                        "column": 81,
+                        "line": 63
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Asset GA-00002055 saved.')\nExpected: visible\nError: strict mode violation: getByText('Asset GA-00002055 saved.') resolved to 2 elements:\n    1) <div data-slot=\"notification-toast-title\" class=\"ddga-notification-toast__title\">Asset GA-00002055 saved.</div> aka getByText('Asset GA-00002055 saved.', { exact: true })\n    2) <span role=\"status\" aria-live=\"polite\">Notification Asset GA-00002055 saved.</span> aka getByText('Notification Asset GA-')\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByText('Asset GA-00002055 saved.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Asset GA-00002055 saved.')\u001b[22m\n\n\n  61 |       await expect.soft(page.getByText(r.number, { exact: true })).toBeVisible();\n  62 |       expect.soft(r.number).toMatch(/^GA-\\d{8}$/);\n> 63 |       await expect.soft(page.getByText(t('asset.saved', { number: r.number }))).toBeVisible();\n     |                                                                                 ^\n  64 |       const today = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh' }).format(new Date());\n  65 |       await expect.soft(page.locator('.ga-facts > div').filter({ hasText: t('asset.registered_at') })).toContainText(today);\n  66 |       const me = (await db(\"select id from users where username='admin'\"))[0].id;\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:63:81"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                        "column": 81,
+                        "line": 63
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Asset GA-00002056 saved.')\nExpected: visible\nError: strict mode violation: getByText('Asset GA-00002056 saved.') resolved to 2 elements:\n    1) <div data-slot=\"notification-toast-title\" class=\"ddga-notification-toast__title\">Asset GA-00002056 saved.</div> aka getByText('Asset GA-00002056 saved.', { exact: true })\n    2) <span role=\"status\" aria-live=\"polite\">Notification Asset GA-00002056 saved.</span> aka getByText('Notification Asset GA-')\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByText('Asset GA-00002056 saved.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Asset GA-00002056 saved.')\u001b[22m\n\n\n  61 |       await expect.soft(page.getByText(r.number, { exact: true })).toBeVisible();\n  62 |       expect.soft(r.number).toMatch(/^GA-\\d{8}$/);\n> 63 |       await expect.soft(page.getByText(t('asset.saved', { number: r.number }))).toBeVisible();\n     |                                                                                 ^\n  64 |       const today = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh' }).format(new Date());\n  65 |       await expect.soft(page.locator('.ga-facts > div').filter({ hasText: t('asset.registered_at') })).toContainText(today);\n  66 |       const me = (await db(\"select id from users where username='admin'\"))[0].id;\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:63:81"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                        "column": 81,
+                        "line": 63
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Asset GA-00002057 saved.')\nExpected: visible\nError: strict mode violation: getByText('Asset GA-00002057 saved.') resolved to 2 elements:\n    1) <div data-slot=\"notification-toast-title\" class=\"ddga-notification-toast__title\">Asset GA-00002057 saved.</div> aka getByText('Asset GA-00002057 saved.', { exact: true })\n    2) <span role=\"status\" aria-live=\"polite\">Notification Asset GA-00002057 saved.</span> aka getByText('Notification Asset GA-')\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByText('Asset GA-00002057 saved.') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Asset GA-00002057 saved.')\u001b[22m\n\n\n  61 |       await expect.soft(page.getByText(r.number, { exact: true })).toBeVisible();\n  62 |       expect.soft(r.number).toMatch(/^GA-\\d{8}$/);\n> 63 |       await expect.soft(page.getByText(t('asset.saved', { number: r.number }))).toBeVisible();\n     |                                                                                 ^\n  64 |       const today = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh' }).format(new Date());\n  65 |       await expect.soft(page.locator('.ga-facts > div').filter({ hasText: t('asset.registered_at') })).toContainText(today);\n  66 |       const me = (await db(\"select id from users where username='admin'\"))[0].id;\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:63:81"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:22:03.483Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/d-form/d-form-TC-027-TC-095-en-re-e6c88-imal-JPEG-PNG-counts-follow-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/d-form/d-form-TC-027-TC-095-en-re-e6c88-imal-JPEG-PNG-counts-follow-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                    "column": 81,
+                    "line": 63
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-195f3bc918e634a9a52c",
+          "file": "d-form.spec.ts",
+          "line": 37,
+          "column": 3
+        },
+        {
+          "title": "TC-028 TC-070 [en] missing mandatory fields",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6895,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:22:15.633Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-5bef8039e29e1a226fbf",
+          "file": "d-form.spec.ts",
+          "line": 99,
+          "column": 3
+        },
+        {
+          "title": "TC-029 [en] unsuitable photos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15655,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "x.png message at once: \u001b[33mfalse\u001b[39m after save: \u001b[33mtrue\u001b[39m /assets/new preview: \u001b[33m1\u001b[39m\n"
+                    },
+                    {
+                      "text": "x.svg message at once: \u001b[33mtrue\u001b[39m after save: \u001b[33mfalse\u001b[39m /assets/c6e00cd0-ac31-421e-a646-3d18000b8526 preview: \u001b[33m0\u001b[39m\n"
+                    },
+                    {
+                      "text": "a.gif message at once: \u001b[33mtrue\u001b[39m after save: \u001b[33mfalse\u001b[39m /assets/41e437c9-31c1-4432-8051-21efefac44bd preview: \u001b[33m0\u001b[39m\n"
+                    },
+                    {
+                      "text": "fake.jpg message at once: \u001b[33mfalse\u001b[39m after save: \u001b[33mtrue\u001b[39m /assets/new preview: \u001b[33m1\u001b[39m\n"
+                    },
+                    {
+                      "text": "cut.jpg message at once: \u001b[33mfalse\u001b[39m after save: \u001b[33mtrue\u001b[39m /assets/new preview: \u001b[33m1\u001b[39m\n"
+                    },
+                    {
+                      "text": "big.jpg message at once: \u001b[33mtrue\u001b[39m after save: \u001b[33mfalse\u001b[39m /assets/05666818-f22b-4770-9815-e79d97b0f72b preview: \u001b[33m0\u001b[39m\n"
+                    },
+                    {
+                      "text": "API x.png 415 IMAGE_TYPE_NOT_ALLOWED\n"
+                    },
+                    {
+                      "text": "API x.svg 415 IMAGE_TYPE_NOT_ALLOWED\n"
+                    },
+                    {
+                      "text": "API a.gif 415 IMAGE_TYPE_NOT_ALLOWED\n"
+                    },
+                    {
+                      "text": "API fake.jpg 415 IMAGE_TYPE_NOT_ALLOWED\n"
+                    },
+                    {
+                      "text": "API cut.jpg 415 IMAGE_TYPE_NOT_ALLOWED\n"
+                    },
+                    {
+                      "text": "API big.jpg 413 IMAGE_TOO_LARGE\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:22:22.709Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-73d9987fd74ba58919b4",
+          "file": "d-form.spec.ts",
+          "line": 133,
+          "column": 3
+        },
+        {
+          "title": "TC-031 TC-101 [en] text is stored as typed",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21448,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"مَدْرَسَــةُ الأَمَل erw4ga\"\u001b[39m\nReceived: \u001b[31m\"Add asset\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"مَدْرَسَــةُ الأَمَل erw4ga\"\u001b[39m\nReceived: \u001b[31m\"Add asset\"\u001b[39m\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:220:76",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                      "column": 76,
+                      "line": 220
+                    },
+                    "snippet": " \u001b[90m 218 |\u001b[39m       \u001b[36mconst\u001b[39m id \u001b[33m=\u001b[39m idOf(page)\u001b[33m,\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m row(id)\u001b[33m;\u001b[39m\n \u001b[90m 219 |\u001b[39m       expect\u001b[33m.\u001b[39msoft([r\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mnotes])\u001b[33m.\u001b[39mtoEqual([name\u001b[33m,\u001b[39m notes])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 220 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m e\u001b[33m.\u001b[39mtextContent))\u001b[33m.\u001b[39mtoBe(name)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 221 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-notes'\u001b[39m)\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m e\u001b[33m.\u001b[39mtextContent))\u001b[33m.\u001b[39mtoBe(notes)\u001b[33m;\u001b[39m\n \u001b[90m 222 |\u001b[39m       \u001b[36mconst\u001b[39m css \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-notes'\u001b[39m)\u001b[33m.\u001b[39mevaluate((e) \u001b[33m=>\u001b[39m [getComputedStyle(e)\u001b[33m.\u001b[39mwhiteSpace\u001b[33m,\u001b[39m getComputedStyle(e)\u001b[33m.\u001b[39mdirection])\u001b[33m;\u001b[39m\n \u001b[90m 223 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(css[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoMatch(\u001b[35m/pre/\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                        "column": 76,
+                        "line": 220
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"مَدْرَسَــةُ الأَمَل erw4ga\"\u001b[39m\nReceived: \u001b[31m\"Add asset\"\u001b[39m\n\n  218 |       const id = idOf(page), r = await row(id);\n  219 |       expect.soft([r.name, r.notes]).toEqual([name, notes]);\n> 220 |       expect.soft(await page.locator('h1').evaluate((e) => e.textContent)).toBe(name);\n      |                                                                            ^\n  221 |       expect.soft(await page.locator('.ga-notes').evaluate((e) => e.textContent)).toBe(notes);\n  222 |       const css = await page.locator('.ga-notes').evaluate((e) => [getComputedStyle(e).whiteSpace, getComputedStyle(e).direction]);\n  223 |       expect.soft(css[0]).toMatch(/pre/);\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:220:76"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                        "column": 76,
+                        "line": 220
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"English pole erw4ga\"\u001b[39m\nReceived: \u001b[31m\"Add asset\"\u001b[39m\n\n  218 |       const id = idOf(page), r = await row(id);\n  219 |       expect.soft([r.name, r.notes]).toEqual([name, notes]);\n> 220 |       expect.soft(await page.locator('h1').evaluate((e) => e.textContent)).toBe(name);\n      |                                                                            ^\n  221 |       expect.soft(await page.locator('.ga-notes').evaluate((e) => e.textContent)).toBe(notes);\n  222 |       const css = await page.locator('.ga-notes').evaluate((e) => [getComputedStyle(e).whiteSpace, getComputedStyle(e).direction]);\n  223 |       expect.soft(css[0]).toMatch(/pre/);\n    at /home/claude/qa-output/func/scripts/d-form.spec.ts:220:76"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "double spaces in heading: white-space normal\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:22:38.367Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/d-form/d-form-TC-031-TC-101-en-text-is-stored-as-typed-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/d-form/d-form-TC-031-TC-101-en-text-is-stored-as-typed-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/d-form.spec.ts",
+                    "column": 76,
+                    "line": 220
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-19c59677c4eb11cddb30",
+          "file": "d-form.spec.ts",
+          "line": 196,
+          "column": 3
+        },
+        {
+          "title": "TC-140 TC-143 [en] length limits, new and edit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5076,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:23:00.365Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-5639f9810a7af14aad76",
+          "file": "d-form.spec.ts",
+          "line": 247,
+          "column": 3
+        },
+        {
+          "title": "TC-141 TC-142 TC-069 [en] places outside and inside the Kingdom",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21584,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:23:05.625Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "679eb3cb04cfcb87bbd1-bf3aee92b69dbfb0e849",
+          "file": "d-form.spec.ts",
+          "line": 286,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T01:20:26.791Z",
+    "duration": 180506.67299999998,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

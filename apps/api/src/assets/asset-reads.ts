@@ -22,6 +22,8 @@ import { DTO_COLUMNS, toAsset } from './asset-service.js';
 /** Also the sort order of the `asset_status` enum. */
 const STATUS_ORDER = [AssetStatus.good, AssetStatus.needsMaintenance, AssetStatus.outOfService];
 const NEARBY_LIMIT = 10;
+/** One millimetre, so that rounding cannot hide an asset at exactly the radius (RULE-015). */
+const DISTANCE_TOLERANCE_M = 0.001;
 
 const startOfDayInRiyadh = (date: string) => new Date(`${date}T00:00:00+03:00`);
 const startOfNextDayInRiyadh = (date: string) =>
@@ -147,7 +149,9 @@ export class AssetReads {
         sql<number>`ST_Distance(a.location, ${point})`.as('distanceMeters'),
       ])
       .where('a.category_id', '=', categoryId)
-      .where(sql<boolean>`ST_DWithin(a.location, ${point}, ${nearbyRadiusMeters})`)
+      .where(
+        sql<boolean>`ST_DWithin(a.location, ${point}, ${nearbyRadiusMeters + DISTANCE_TOLERANCE_M})`
+      )
       .orderBy('distanceMeters')
       .orderBy('a.id')
       .limit(NEARBY_LIMIT + 1);

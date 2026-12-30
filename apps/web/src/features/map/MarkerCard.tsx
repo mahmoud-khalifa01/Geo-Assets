@@ -55,7 +55,9 @@ export function MarkerCard({ number, onClose }: { number: string; onClose: () =>
               <p className="ga-muted">
                 <Code>{asset.number}</Code>
               </p>
-              <h2 dir="auto">{asset.name}</h2>
+              <h2 dir="auto" className="ga-name">
+                {asset.name}
+              </h2>
               <p>{categoryName(asset.category, locale)}</p>
               <StatusChip status={asset.status} />
             </div>

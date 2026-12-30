@@ -1,0 +1,761 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "e-edit.spec.ts"
+    ],
+    "configFile": "/home/claude/qa-output/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func-out/e-edit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func-out/e-edit",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/func/scripts/../runs/e-edit.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "e-edit.spec.ts",
+      "file": "e-edit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-034 TC-035 [ar] edit every field; number and date read-only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4851,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[ar] details show creator \"QA_FT_ aeeduz\": \u001b[33mfalse\u001b[39m | updater: \u001b[33mfalse\u001b[39m | GET keys: id,number,name,category,status,location,notes,hasImage,registeredAt,version,createdAt,updatedAt\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:25:50.707Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eac8a7d05f1a577770b-55f8e13201432c6208c1",
+          "file": "e-edit.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "TC-039 [ar] remove, add and replace the photo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2885,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "old address after replacement serves \u001b[33m300\u001b[39m src1 /api/v1/assets/:id/image?size=full&v=2 src2 /api/v1/assets/:id/image?size=full&v=4\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:25:55.754Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eac8a7d05f1a577770b-8e3f97376627eb5f654e",
+          "file": "e-edit.spec.ts",
+          "line": 64,
+          "column": 3
+        },
+        {
+          "title": "TC-041 [ar] stale edit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2894,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:25:58.643Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eac8a7d05f1a577770b-3279580a1ed1a880ed8c",
+          "file": "e-edit.spec.ts",
+          "line": 90,
+          "column": 3
+        },
+        {
+          "title": "TC-038 TC-077 [ar] nearby check on edit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6571,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:26:01.543Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eac8a7d05f1a577770b-c7cd44ed0b719dee9ffe",
+          "file": "e-edit.spec.ts",
+          "line": 120,
+          "column": 3
+        },
+        {
+          "title": "TC-033 TC-071 TC-072 TC-073 TC-074 TC-076 TC-079 [ar] nearby warning at registration",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 18558,
+                  "error": {
+                    "message": "Error: number of further matches \"+2\" (TC-072, SCR-008 \"+n more\")\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'توجد أصول من التصنيف نفسه على بُعد 10 م أو أقل' })\nExpected pattern: \u001b[32m/\\+\\s?2/\u001b[39m\nReceived string:  \u001b[31m\"توجد أصول من التصنيف نفسه على بُعد 10 م أو أقلتُقارَن أصول التصنيف نفسه فقط. تأكد من أن الأصل غير مسجل من قبل.GA-00002119 · على بُعد 0.7 مQA_FT_ m1zz تصنيف cm0vkfبحالة جيدةعرضGA-00002120 · على بُعد 1.4 مQA_FT_ m2zz تصنيف cm0vkfبحالة جيدةعرضGA-00002121 · على بُعد 2.1 مQA_FT_ m3zz تصنيف cm0vkfبحالة جيدةعرضGA-00002122 · على بُعد 2.8 مQA_FT_ m4zz تصنيف cm0vkfبحالة جيدةعرضGA-00002123 · على بُعد 3.5 مQA_FT_ m5zz تصنيف cm0vkfبحالة جيدةعرضGA-00002124 · على بُعد 4.2 مQA_FT_ m6zz تصنيف cm0vkfبحالة جيدةعرضGA-00002125 · على بُعد 4.9 مQA_FT_ m7zz تصنيف cm0vkfبحالة جيدةعرضGA-00002126 · على بُعد 5.6 مQA_FT_ m8zz تصنيف cm0vkfبحالة جيدةعرضGA-00002127 · على بُعد 6.3 مQA_FT_ m9zz تصنيف cm0vkfبحالة جيدةعرضGA-00002128 · على بُعد 7.0 مQA_FT_ m10zz تصنيف cm0vkfبحالة جيدةعرضيُعرض أقرب 10 أصول، ويوجد غيرها.أؤكد أن هذه أصول مختلفةإلغاء وتعديل الموقعمتابعة على أي حال\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - number of further matches \"+2\" (TC-072, SCR-008 \"+n more\") getByRole('dialog', { name: 'توجد أصول من التصنيف نفسه على بُعد 10 م أو أقل' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'توجد أصول من التصنيف نفسه على بُعد 10 م أو أقل' })\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_4d_\" data-state=\"open\" data-slot=\"modal-content\" aria-labelledby=\"radix-_r_4c_\" aria-describedby=\"radix-_r_4e_\" class=\"ddga-modal ddga-modal--default ga-dialog\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"توجد أصول من التصنيف نفسه على بُعد 10 م أو أقلتُقارَن أصول التصنيف نفسه فقط. تأكد من أن الأصل غير مسجل من قبل.GA-00002119 · على بُعد 0.7 مQA_FT_ m1zz تصنيف cm0vkfبحالة جيدةعرضGA-00002120 · على بُعد 1.4 مQA_FT_ m2zz تصنيف cm0vkfبحالة جيدةعرضGA-00002121 · على بُعد 2.1 مQA_FT_ m3zz تصنيف cm0vkfبحالة جيدةعرضGA-00002122 · على بُعد 2.8 مQA_FT_ m4zz تصنيف cm0vkfبحالة جيدةعرضGA-00002123 · على بُعد 3.5 مQA_FT_ m5zz تصنيف cm0vkfبحالة جيدةعرضGA-00002124 · على بُعد 4.2 مQA_FT_ m6zz تصنيف cm0vkfبحالة جيدةعرضGA-00002125 · على بُعد 4.9 مQA_FT_ m7zz تصنيف cm0vkfبحالة جيدةعرضGA-00002126 · على بُعد 5.6 مQA_FT_ m8zz تصنيف cm0vkfبحالة جيدةعرضGA-00002127 · على بُعد 6.3 مQA_FT_ m9zz تصنيف cm0vkfبحالة جيدةعرضGA-00002128 · على بُعد 7.0 مQA_FT_ m10zz تصنيف cm0vkfبحالة جيدةعرضيُعرض أقرب 10 أصول، ويوجد غيرها.أؤكد أن هذه أصول مختلفةإلغاء وتعديل الموقعمتابعة على أي حال\"\u001b[22m\n",
+                    "stack": "Error: number of further matches \"+2\" (TC-072, SCR-008 \"+n more\")\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'توجد أصول من التصنيف نفسه على بُعد 10 م أو أقل' })\nExpected pattern: \u001b[32m/\\+\\s?2/\u001b[39m\nReceived string:  \u001b[31m\"توجد أصول من التصنيف نفسه على بُعد 10 م أو أقلتُقارَن أصول التصنيف نفسه فقط. تأكد من أن الأصل غير مسجل من قبل.GA-00002119 · على بُعد 0.7 مQA_FT_ m1zz تصنيف cm0vkfبحالة جيدةعرضGA-00002120 · على بُعد 1.4 مQA_FT_ m2zz تصنيف cm0vkfبحالة جيدةعرضGA-00002121 · على بُعد 2.1 مQA_FT_ m3zz تصنيف cm0vkfبحالة جيدةعرضGA-00002122 · على بُعد 2.8 مQA_FT_ m4zz تصنيف cm0vkfبحالة جيدةعرضGA-00002123 · على بُعد 3.5 مQA_FT_ m5zz تصنيف cm0vkfبحالة جيدةعرضGA-00002124 · على بُعد 4.2 مQA_FT_ m6zz تصنيف cm0vkfبحالة جيدةعرضGA-00002125 · على بُعد 4.9 مQA_FT_ m7zz تصنيف cm0vkfبحالة جيدةعرضGA-00002126 · على بُعد 5.6 مQA_FT_ m8zz تصنيف cm0vkfبحالة جيدةعرضGA-00002127 · على بُعد 6.3 مQA_FT_ m9zz تصنيف cm0vkfبحالة جيدةعرضGA-00002128 · على بُعد 7.0 مQA_FT_ m10zz تصنيف cm0vkfبحالة جيدةعرضيُعرض أقرب 10 أصول، ويوجد غيرها.أؤكد أن هذه أصول مختلفةإلغاء وتعديل الموقعمتابعة على أي حال\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - number of further matches \"+2\" (TC-072, SCR-008 \"+n more\") getByRole('dialog', { name: 'توجد أصول من التصنيف نفسه على بُعد 10 م أو أقل' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'توجد أصول من التصنيف نفسه على بُعد 10 م أو أقل' })\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_4d_\" data-state=\"open\" data-slot=\"modal-content\" aria-labelledby=\"radix-_r_4c_\" aria-describedby=\"radix-_r_4e_\" class=\"ddga-modal ddga-modal--default ga-dialog\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"توجد أصول من التصنيف نفسه على بُعد 10 م أو أقلتُقارَن أصول التصنيف نفسه فقط. تأكد من أن الأصل غير مسجل من قبل.GA-00002119 · على بُعد 0.7 مQA_FT_ m1zz تصنيف cm0vkfبحالة جيدةعرضGA-00002120 · على بُعد 1.4 مQA_FT_ m2zz تصنيف cm0vkfبحالة جيدةعرضGA-00002121 · على بُعد 2.1 مQA_FT_ m3zz تصنيف cm0vkfبحالة جيدةعرضGA-00002122 · على بُعد 2.8 مQA_FT_ m4zz تصنيف cm0vkfبحالة جيدةعرضGA-00002123 · على بُعد 3.5 مQA_FT_ m5zz تصنيف cm0vkfبحالة جيدةعرضGA-00002124 · على بُعد 4.2 مQA_FT_ m6zz تصنيف cm0vkfبحالة جيدةعرضGA-00002125 · على بُعد 4.9 مQA_FT_ m7zz تصنيف cm0vkfبحالة جيدةعرضGA-00002126 · على بُعد 5.6 مQA_FT_ m8zz تصنيف cm0vkfبحالة جيدةعرضGA-00002127 · على بُعد 6.3 مQA_FT_ m9zz تصنيف cm0vkfبحالة جيدةعرضGA-00002128 · على بُعد 7.0 مQA_FT_ m10zz تصنيف cm0vkfبحالة جيدةعرضيُعرض أقرب 10 أصول، ويوجد غيرها.أؤكد أن هذه أصول مختلفةإلغاء وتعديل الموقعمتابعة على أي حال\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/e-edit.spec.ts:225:88",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                      "column": 88,
+                      "line": 225
+                    },
+                    "snippet": " \u001b[90m 223 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`[${l}] 12 matches, text after the list:`\u001b[39m\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39msplit(\u001b[32m'\\n'\u001b[39m)\u001b[33m.\u001b[39mfilter((x) \u001b[33m=>\u001b[39m \u001b[35m/10|\\+|2/\u001b[39m\u001b[33m.\u001b[39mtest(x) \u001b[33m&&\u001b[39m \u001b[33m!\u001b[39m\u001b[35m/GA-/\u001b[39m\u001b[33m.\u001b[39mtest(x))\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 224 |\u001b[39m     \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'p'\u001b[39m)\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-072-twelve-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 225 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(d\u001b[33m,\u001b[39m \u001b[32m'number of further matches \"+2\" (TC-072, SCR-008 \"+n more\")'\u001b[39m)\u001b[33m.\u001b[39mtoContainText(\u001b[35m/\\+\\s?2/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 226 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 227 |\u001b[39m\n \u001b[90m 228 |\u001b[39m   test(\u001b[32m`TC-068 [${l}] location not available`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ browser\u001b[33m,\u001b[39m page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                        "column": 88,
+                        "line": 225
+                      },
+                      "message": "Error: number of further matches \"+2\" (TC-072, SCR-008 \"+n more\")\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'توجد أصول من التصنيف نفسه على بُعد 10 م أو أقل' })\nExpected pattern: \u001b[32m/\\+\\s?2/\u001b[39m\nReceived string:  \u001b[31m\"توجد أصول من التصنيف نفسه على بُعد 10 م أو أقلتُقارَن أصول التصنيف نفسه فقط. تأكد من أن الأصل غير مسجل من قبل.GA-00002119 · على بُعد 0.7 مQA_FT_ m1zz تصنيف cm0vkfبحالة جيدةعرضGA-00002120 · على بُعد 1.4 مQA_FT_ m2zz تصنيف cm0vkfبحالة جيدةعرضGA-00002121 · على بُعد 2.1 مQA_FT_ m3zz تصنيف cm0vkfبحالة جيدةعرضGA-00002122 · على بُعد 2.8 مQA_FT_ m4zz تصنيف cm0vkfبحالة جيدةعرضGA-00002123 · على بُعد 3.5 مQA_FT_ m5zz تصنيف cm0vkfبحالة جيدةعرضGA-00002124 · على بُعد 4.2 مQA_FT_ m6zz تصنيف cm0vkfبحالة جيدةعرضGA-00002125 · على بُعد 4.9 مQA_FT_ m7zz تصنيف cm0vkfبحالة جيدةعرضGA-00002126 · على بُعد 5.6 مQA_FT_ m8zz تصنيف cm0vkfبحالة جيدةعرضGA-00002127 · على بُعد 6.3 مQA_FT_ m9zz تصنيف cm0vkfبحالة جيدةعرضGA-00002128 · على بُعد 7.0 مQA_FT_ m10zz تصنيف cm0vkfبحالة جيدةعرضيُعرض أقرب 10 أصول، ويوجد غيرها.أؤكد أن هذه أصول مختلفةإلغاء وتعديل الموقعمتابعة على أي حال\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - number of further matches \"+2\" (TC-072, SCR-008 \"+n more\") getByRole('dialog', { name: 'توجد أصول من التصنيف نفسه على بُعد 10 م أو أقل' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'توجد أصول من التصنيف نفسه على بُعد 10 م أو أقل' })\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_4d_\" data-state=\"open\" data-slot=\"modal-content\" aria-labelledby=\"radix-_r_4c_\" aria-describedby=\"radix-_r_4e_\" class=\"ddga-modal ddga-modal--default ga-dialog\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"توجد أصول من التصنيف نفسه على بُعد 10 م أو أقلتُقارَن أصول التصنيف نفسه فقط. تأكد من أن الأصل غير مسجل من قبل.GA-00002119 · على بُعد 0.7 مQA_FT_ m1zz تصنيف cm0vkfبحالة جيدةعرضGA-00002120 · على بُعد 1.4 مQA_FT_ m2zz تصنيف cm0vkfبحالة جيدةعرضGA-00002121 · على بُعد 2.1 مQA_FT_ m3zz تصنيف cm0vkfبحالة جيدةعرضGA-00002122 · على بُعد 2.8 مQA_FT_ m4zz تصنيف cm0vkfبحالة جيدةعرضGA-00002123 · على بُعد 3.5 مQA_FT_ m5zz تصنيف cm0vkfبحالة جيدةعرضGA-00002124 · على بُعد 4.2 مQA_FT_ m6zz تصنيف cm0vkfبحالة جيدةعرضGA-00002125 · على بُعد 4.9 مQA_FT_ m7zz تصنيف cm0vkfبحالة جيدةعرضGA-00002126 · على بُعد 5.6 مQA_FT_ m8zz تصنيف cm0vkfبحالة جيدةعرضGA-00002127 · على بُعد 6.3 مQA_FT_ m9zz تصنيف cm0vkfبحالة جيدةعرضGA-00002128 · على بُعد 7.0 مQA_FT_ m10zz تصنيف cm0vkfبحالة جيدةعرضيُعرض أقرب 10 أصول، ويوجد غيرها.أؤكد أن هذه أصول مختلفةإلغاء وتعديل الموقعمتابعة على أي حال\"\u001b[22m\n\n\n  223 |     console.log(`[${l}] 12 matches, text after the list:`, (await d.innerText()).split('\\n').filter((x) => /10|\\+|2/.test(x) && !/GA-/.test(x)).join(' | '));\n  224 |     await d.locator('p').last().scrollIntoViewIfNeeded(); await shot(page, `TC-072-twelve-${l}`);\n> 225 |     await expect.soft(d, 'number of further matches \"+2\" (TC-072, SCR-008 \"+n more\")').toContainText(/\\+\\s?2/);\n      |                                                                                        ^\n  226 |   });\n  227 |\n  228 |   test(`TC-068 [${l}] location not available`, async ({ browser, page }) => {\n    at /home/claude/qa-output/func/scripts/e-edit.spec.ts:225:88"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[ar] 12 matches, text after the list: توجد أصول من التصنيف نفسه على بُعد 10 م أو أقل | QA_FT_ m2 | QA_FT_ m10 | يُعرض أقرب 10 أصول، ويوجد غيرها.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:26:08.119Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-033-TC-071-TC-07-8a949-rby-warning-at-registration-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-033-TC-071-TC-07-8a949-rby-warning-at-registration-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                    "column": 88,
+                    "line": 225
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7eac8a7d05f1a577770b-5f74dc6a027d03a21e74",
+          "file": "e-edit.spec.ts",
+          "line": 158,
+          "column": 3
+        },
+        {
+          "title": "TC-068 [ar] location not available",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8700,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/assets\\/[0-9a-f-]{36}$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/new\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"ar\" dir=\"rtl\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/new\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/assets\\/[0-9a-f-]{36}$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/new\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"ar\" dir=\"rtl\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/new\"\u001b[22m\n\n    at saved (/home/claude/qa-output/func/scripts/e-edit.spec.ts:5:38)\n    at /home/claude/qa-output/func/scripts/e-edit.spec.ts:246:149",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                      "column": 38,
+                      "line": 5
+                    },
+                    "snippet": " \u001b[90m 3 |\u001b[39m \u001b[36mconst\u001b[39m photo \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m (bg \u001b[33m=\u001b[39m \u001b[32m'#3b7'\u001b[39m\u001b[33m,\u001b[39m w \u001b[33m=\u001b[39m \u001b[35m640\u001b[39m) \u001b[33m=>\u001b[39m (\u001b[36mawait\u001b[39m sharp({ create\u001b[33m:\u001b[39m { width\u001b[33m:\u001b[39m w\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m480\u001b[39m\u001b[33m,\u001b[39m channels\u001b[33m:\u001b[39m \u001b[35m3\u001b[39m\u001b[33m,\u001b[39m background\u001b[33m:\u001b[39m bg } })\u001b[33m.\u001b[39mjpeg()\u001b[33m.\u001b[39mtoBuffer()) \u001b[36mas\u001b[39m \u001b[33mBuffer\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 4 |\u001b[39m \u001b[36mconst\u001b[39m file \u001b[33m=\u001b[39m (p\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m) \u001b[33m=>\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m \u001b[36mconst\u001b[39m saved \u001b[33m=\u001b[39m (p\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m) \u001b[33m=>\u001b[39m expect(p)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/assets\\/[0-9a-f-]{36}$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m \u001b[36mconst\u001b[39m imgs \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m \u001b[33mNumber\u001b[39m((\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*) c from image_objects'\u001b[39m))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m \u001b[36mconst\u001b[39m nearbyDlg \u001b[33m=\u001b[39m (p\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m\u001b[33m,\u001b[39m l\u001b[33m:\u001b[39m \u001b[33mLang\u001b[39m) \u001b[33m=>\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[33mT\u001b[39m(l)(\u001b[32m'nearby.title'\u001b[39m\u001b[33m,\u001b[39m { meters\u001b[33m:\u001b[39m \u001b[35m10\u001b[39m }) })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m \u001b[90m/** Records nearby requests while fn runs. */\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                        "column": 38,
+                        "line": 5
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/assets\\/[0-9a-f-]{36}$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/new\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"ar\" dir=\"rtl\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/new\"\u001b[22m\n\n\n  3 | const photo = async (bg = '#3b7', w = 640) => (await sharp({ create: { width: w, height: 480, channels: 3, background: bg } }).jpeg().toBuffer()) as Buffer;\n  4 | const file = (p: Page) => p.locator('input[type=file]');\n> 5 | const saved = (p: Page) => expect(p).toHaveURL(/\\/assets\\/[0-9a-f-]{36}$/);\n    |                                      ^\n  6 | const imgs = async () => Number((await db('select count(*) c from image_objects'))[0].c);\n  7 | const nearbyDlg = (p: Page, l: Lang) => p.getByRole('dialog', { name: T(l)('nearby.title', { meters: 10 }) });\n  8 | /** Records nearby requests while fn runs. */\n    at saved (/home/claude/qa-output/func/scripts/e-edit.spec.ts:5:38)\n    at /home/claude/qa-output/func/scripts/e-edit.spec.ts:246:149"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "denied message after \u001b[33m343\u001b[39m ms\n"
+                    },
+                    {
+                      "text": "unavailable message after \u001b[33m246\u001b[39m ms\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:26:27.410Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-068-ar-location-not-available-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-068-ar-location-not-available-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-068-ar-location-not-available-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-068-ar-location-not-available-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                    "column": 38,
+                    "line": 5
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7eac8a7d05f1a577770b-8b1f5da1f054e25099ca",
+          "file": "e-edit.spec.ts",
+          "line": 228,
+          "column": 3
+        },
+        {
+          "title": "TC-034 TC-035 [en] edit every field; number and date read-only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4772,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[en] details show creator \"QA_FT_ hw4xg7\": \u001b[33mfalse\u001b[39m | updater: \u001b[33mfalse\u001b[39m | GET keys: id,number,name,category,status,location,notes,hasImage,registeredAt,version,createdAt,updatedAt\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:26:36.798Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eac8a7d05f1a577770b-c3ecc22ac5d961e1d717",
+          "file": "e-edit.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "TC-039 [en] remove, add and replace the photo",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2939,
+                  "error": {
+                    "message": "TypeError: apiRequestContext.get: Protocol \"blob:\" not supported. Expected \"http:\"",
+                    "stack": "TypeError: apiRequestContext.get: Protocol \"blob:\" not supported. Expected \"http:\"\n    at /home/claude/qa-output/func/scripts/e-edit.spec.ts:84:36",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                      "column": 36,
+                      "line": 84
+                    },
+                    "snippet": " \u001b[90m 82 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m img\u001b[33m.\u001b[39mevaluate((i\u001b[33m:\u001b[39m \u001b[33mHTMLImageElement\u001b[39m) \u001b[33m=>\u001b[39m i\u001b[33m.\u001b[39mnaturalWidth))\u001b[33m.\u001b[39mtoBe(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m imgs())\u001b[33m.\u001b[39mtoBe(n1)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m     \u001b[36mconst\u001b[39m old \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mrequest\u001b[33m.\u001b[39mget(src2\u001b[33m!\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m     \u001b[36mconst\u001b[39m w \u001b[33m=\u001b[39m old\u001b[33m.\u001b[39mok() \u001b[33m?\u001b[39m (\u001b[36mawait\u001b[39m sharp(\u001b[36mawait\u001b[39m old\u001b[33m.\u001b[39mbody())\u001b[33m.\u001b[39mmetadata())\u001b[33m.\u001b[39mwidth \u001b[33m:\u001b[39m old\u001b[33m.\u001b[39mstatus()\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m'old address after replacement serves'\u001b[39m\u001b[33m,\u001b[39m w\u001b[33m,\u001b[39m \u001b[32m'src1'\u001b[39m\u001b[33m,\u001b[39m src1\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mreplace(\u001b[35m/[0-9a-f-]{36}/\u001b[39m\u001b[33m,\u001b[39m \u001b[32m':id'\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'src2'\u001b[39m\u001b[33m,\u001b[39m src2\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mreplace(\u001b[35m/[0-9a-f-]{36}/\u001b[39m\u001b[33m,\u001b[39m \u001b[32m':id'\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 87 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(w)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                        "column": 36,
+                        "line": 84
+                      },
+                      "message": "TypeError: apiRequestContext.get: Protocol \"blob:\" not supported. Expected \"http:\"\n\n  82 |     await expect.soft.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(300);\n  83 |     expect.soft(await imgs()).toBe(n1);\n> 84 |     const old = await page.request.get(src2!);\n     |                                    ^\n  85 |     const w = old.ok() ? (await sharp(await old.body()).metadata()).width : old.status();\n  86 |     console.log('old address after replacement serves', w, 'src1', src1!.replace(/[0-9a-f-]{36}/, ':id'), 'src2', src2!.replace(/[0-9a-f-]{36}/, ':id'));\n  87 |     expect.soft(w).not.toBe(400);\n    at /home/claude/qa-output/func/scripts/e-edit.spec.ts:84:36"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:26:41.741Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-039-en-remove-add-and-replace-the-photo-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-039-en-remove-add-and-replace-the-photo-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                    "column": 36,
+                    "line": 84
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7eac8a7d05f1a577770b-37ecafebed3f0c7f4d67",
+          "file": "e-edit.spec.ts",
+          "line": 64,
+          "column": 3
+        },
+        {
+          "title": "TC-041 [en] stale edit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3029,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:26:45.160Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eac8a7d05f1a577770b-7cf347fffdf6a7340585",
+          "file": "e-edit.spec.ts",
+          "line": 90,
+          "column": 3
+        },
+        {
+          "title": "TC-038 TC-077 [en] nearby check on edit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5640,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:26:48.376Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7eac8a7d05f1a577770b-7c8f23b4e264714e7a49",
+          "file": "e-edit.spec.ts",
+          "line": 120,
+          "column": 3
+        },
+        {
+          "title": "TC-033 TC-071 TC-072 TC-073 TC-074 TC-076 TC-079 [en] nearby warning at registration",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 17210,
+                  "error": {
+                    "message": "Error: number of further matches \"+2\" (TC-072, SCR-008 \"+n more\")\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Assets of the same category already exist within 10 m' })\nExpected pattern: \u001b[32m/\\+\\s?2/\u001b[39m\nReceived string:  \u001b[31m\"Assets of the same category already exist within 10 mOnly assets of the same category are compared. Check that this asset is not already registered.GA-00002148 · 0.7 m awayQA_FT_ m1zz Cat r49sjqGood conditionViewGA-00002149 · 1.4 m awayQA_FT_ m2zz Cat r49sjqGood conditionViewGA-00002150 · 2.1 m awayQA_FT_ m3zz Cat r49sjqGood conditionViewGA-00002151 · 2.8 m awayQA_FT_ m4zz Cat r49sjqGood conditionViewGA-00002152 · 3.5 m awayQA_FT_ m5zz Cat r49sjqGood conditionViewGA-00002153 · 4.2 m awayQA_FT_ m6zz Cat r49sjqGood conditionViewGA-00002154 · 4.9 m awayQA_FT_ m7zz Cat r49sjqGood conditionViewGA-00002155 · 5.6 m awayQA_FT_ m8zz Cat r49sjqGood conditionViewGA-00002156 · 6.3 m awayQA_FT_ m9zz Cat r49sjqGood conditionViewGA-00002157 · 7.0 m awayQA_FT_ m10zz Cat r49sjqGood conditionViewShowing the nearest 10; there are more.I confirm that these are different assetsCancel and adjust the locationContinue anyway\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - number of further matches \"+2\" (TC-072, SCR-008 \"+n more\") getByRole('dialog', { name: 'Assets of the same category already exist within 10 m' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Assets of the same category already exist within 10 m' })\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_55_\" data-state=\"open\" data-slot=\"modal-content\" aria-labelledby=\"radix-_r_54_\" aria-describedby=\"radix-_r_56_\" class=\"ddga-modal ddga-modal--default ga-dialog\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Assets of the same category already exist within 10 mOnly assets of the same category are compared. Check that this asset is not already registered.GA-00002148 · 0.7 m awayQA_FT_ m1zz Cat r49sjqGood conditionViewGA-00002149 · 1.4 m awayQA_FT_ m2zz Cat r49sjqGood conditionViewGA-00002150 · 2.1 m awayQA_FT_ m3zz Cat r49sjqGood conditionViewGA-00002151 · 2.8 m awayQA_FT_ m4zz Cat r49sjqGood conditionViewGA-00002152 · 3.5 m awayQA_FT_ m5zz Cat r49sjqGood conditionViewGA-00002153 · 4.2 m awayQA_FT_ m6zz Cat r49sjqGood conditionViewGA-00002154 · 4.9 m awayQA_FT_ m7zz Cat r49sjqGood conditionViewGA-00002155 · 5.6 m awayQA_FT_ m8zz Cat r49sjqGood conditionViewGA-00002156 · 6.3 m awayQA_FT_ m9zz Cat r49sjqGood conditionViewGA-00002157 · 7.0 m awayQA_FT_ m10zz Cat r49sjqGood conditionViewShowing the nearest 10; there are more.I confirm that these are different assetsCancel and adjust the locationContinue anyway\"\u001b[22m\n",
+                    "stack": "Error: number of further matches \"+2\" (TC-072, SCR-008 \"+n more\")\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Assets of the same category already exist within 10 m' })\nExpected pattern: \u001b[32m/\\+\\s?2/\u001b[39m\nReceived string:  \u001b[31m\"Assets of the same category already exist within 10 mOnly assets of the same category are compared. Check that this asset is not already registered.GA-00002148 · 0.7 m awayQA_FT_ m1zz Cat r49sjqGood conditionViewGA-00002149 · 1.4 m awayQA_FT_ m2zz Cat r49sjqGood conditionViewGA-00002150 · 2.1 m awayQA_FT_ m3zz Cat r49sjqGood conditionViewGA-00002151 · 2.8 m awayQA_FT_ m4zz Cat r49sjqGood conditionViewGA-00002152 · 3.5 m awayQA_FT_ m5zz Cat r49sjqGood conditionViewGA-00002153 · 4.2 m awayQA_FT_ m6zz Cat r49sjqGood conditionViewGA-00002154 · 4.9 m awayQA_FT_ m7zz Cat r49sjqGood conditionViewGA-00002155 · 5.6 m awayQA_FT_ m8zz Cat r49sjqGood conditionViewGA-00002156 · 6.3 m awayQA_FT_ m9zz Cat r49sjqGood conditionViewGA-00002157 · 7.0 m awayQA_FT_ m10zz Cat r49sjqGood conditionViewShowing the nearest 10; there are more.I confirm that these are different assetsCancel and adjust the locationContinue anyway\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - number of further matches \"+2\" (TC-072, SCR-008 \"+n more\") getByRole('dialog', { name: 'Assets of the same category already exist within 10 m' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Assets of the same category already exist within 10 m' })\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_55_\" data-state=\"open\" data-slot=\"modal-content\" aria-labelledby=\"radix-_r_54_\" aria-describedby=\"radix-_r_56_\" class=\"ddga-modal ddga-modal--default ga-dialog\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Assets of the same category already exist within 10 mOnly assets of the same category are compared. Check that this asset is not already registered.GA-00002148 · 0.7 m awayQA_FT_ m1zz Cat r49sjqGood conditionViewGA-00002149 · 1.4 m awayQA_FT_ m2zz Cat r49sjqGood conditionViewGA-00002150 · 2.1 m awayQA_FT_ m3zz Cat r49sjqGood conditionViewGA-00002151 · 2.8 m awayQA_FT_ m4zz Cat r49sjqGood conditionViewGA-00002152 · 3.5 m awayQA_FT_ m5zz Cat r49sjqGood conditionViewGA-00002153 · 4.2 m awayQA_FT_ m6zz Cat r49sjqGood conditionViewGA-00002154 · 4.9 m awayQA_FT_ m7zz Cat r49sjqGood conditionViewGA-00002155 · 5.6 m awayQA_FT_ m8zz Cat r49sjqGood conditionViewGA-00002156 · 6.3 m awayQA_FT_ m9zz Cat r49sjqGood conditionViewGA-00002157 · 7.0 m awayQA_FT_ m10zz Cat r49sjqGood conditionViewShowing the nearest 10; there are more.I confirm that these are different assetsCancel and adjust the locationContinue anyway\"\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/e-edit.spec.ts:225:88",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                      "column": 88,
+                      "line": 225
+                    },
+                    "snippet": " \u001b[90m 223 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`[${l}] 12 matches, text after the list:`\u001b[39m\u001b[33m,\u001b[39m (\u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39msplit(\u001b[32m'\\n'\u001b[39m)\u001b[33m.\u001b[39mfilter((x) \u001b[33m=>\u001b[39m \u001b[35m/10|\\+|2/\u001b[39m\u001b[33m.\u001b[39mtest(x) \u001b[33m&&\u001b[39m \u001b[33m!\u001b[39m\u001b[35m/GA-/\u001b[39m\u001b[33m.\u001b[39mtest(x))\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 224 |\u001b[39m     \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mlocator(\u001b[32m'p'\u001b[39m)\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-072-twelve-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 225 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(d\u001b[33m,\u001b[39m \u001b[32m'number of further matches \"+2\" (TC-072, SCR-008 \"+n more\")'\u001b[39m)\u001b[33m.\u001b[39mtoContainText(\u001b[35m/\\+\\s?2/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 226 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 227 |\u001b[39m\n \u001b[90m 228 |\u001b[39m   test(\u001b[32m`TC-068 [${l}] location not available`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ browser\u001b[33m,\u001b[39m page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                        "column": 88,
+                        "line": 225
+                      },
+                      "message": "Error: number of further matches \"+2\" (TC-072, SCR-008 \"+n more\")\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Assets of the same category already exist within 10 m' })\nExpected pattern: \u001b[32m/\\+\\s?2/\u001b[39m\nReceived string:  \u001b[31m\"Assets of the same category already exist within 10 mOnly assets of the same category are compared. Check that this asset is not already registered.GA-00002148 · 0.7 m awayQA_FT_ m1zz Cat r49sjqGood conditionViewGA-00002149 · 1.4 m awayQA_FT_ m2zz Cat r49sjqGood conditionViewGA-00002150 · 2.1 m awayQA_FT_ m3zz Cat r49sjqGood conditionViewGA-00002151 · 2.8 m awayQA_FT_ m4zz Cat r49sjqGood conditionViewGA-00002152 · 3.5 m awayQA_FT_ m5zz Cat r49sjqGood conditionViewGA-00002153 · 4.2 m awayQA_FT_ m6zz Cat r49sjqGood conditionViewGA-00002154 · 4.9 m awayQA_FT_ m7zz Cat r49sjqGood conditionViewGA-00002155 · 5.6 m awayQA_FT_ m8zz Cat r49sjqGood conditionViewGA-00002156 · 6.3 m awayQA_FT_ m9zz Cat r49sjqGood conditionViewGA-00002157 · 7.0 m awayQA_FT_ m10zz Cat r49sjqGood conditionViewShowing the nearest 10; there are more.I confirm that these are different assetsCancel and adjust the locationContinue anyway\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - number of further matches \"+2\" (TC-072, SCR-008 \"+n more\") getByRole('dialog', { name: 'Assets of the same category already exist within 10 m' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Assets of the same category already exist within 10 m' })\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"dialog\" tabindex=\"-1\" id=\"radix-_r_55_\" data-state=\"open\" data-slot=\"modal-content\" aria-labelledby=\"radix-_r_54_\" aria-describedby=\"radix-_r_56_\" class=\"ddga-modal ddga-modal--default ga-dialog\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Assets of the same category already exist within 10 mOnly assets of the same category are compared. Check that this asset is not already registered.GA-00002148 · 0.7 m awayQA_FT_ m1zz Cat r49sjqGood conditionViewGA-00002149 · 1.4 m awayQA_FT_ m2zz Cat r49sjqGood conditionViewGA-00002150 · 2.1 m awayQA_FT_ m3zz Cat r49sjqGood conditionViewGA-00002151 · 2.8 m awayQA_FT_ m4zz Cat r49sjqGood conditionViewGA-00002152 · 3.5 m awayQA_FT_ m5zz Cat r49sjqGood conditionViewGA-00002153 · 4.2 m awayQA_FT_ m6zz Cat r49sjqGood conditionViewGA-00002154 · 4.9 m awayQA_FT_ m7zz Cat r49sjqGood conditionViewGA-00002155 · 5.6 m awayQA_FT_ m8zz Cat r49sjqGood conditionViewGA-00002156 · 6.3 m awayQA_FT_ m9zz Cat r49sjqGood conditionViewGA-00002157 · 7.0 m awayQA_FT_ m10zz Cat r49sjqGood conditionViewShowing the nearest 10; there are more.I confirm that these are different assetsCancel and adjust the locationContinue anyway\"\u001b[22m\n\n\n  223 |     console.log(`[${l}] 12 matches, text after the list:`, (await d.innerText()).split('\\n').filter((x) => /10|\\+|2/.test(x) && !/GA-/.test(x)).join(' | '));\n  224 |     await d.locator('p').last().scrollIntoViewIfNeeded(); await shot(page, `TC-072-twelve-${l}`);\n> 225 |     await expect.soft(d, 'number of further matches \"+2\" (TC-072, SCR-008 \"+n more\")').toContainText(/\\+\\s?2/);\n      |                                                                                        ^\n  226 |   });\n  227 |\n  228 |   test(`TC-068 [${l}] location not available`, async ({ browser, page }) => {\n    at /home/claude/qa-output/func/scripts/e-edit.spec.ts:225:88"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[en] 12 matches, text after the list: Assets of the same category already exist within 10 m | QA_FT_ m2 | QA_FT_ m10 | Showing the nearest 10; there are more.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:26:54.021Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-033-TC-071-TC-07-e9c6b-rby-warning-at-registration-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-033-TC-071-TC-07-e9c6b-rby-warning-at-registration-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                    "column": 88,
+                    "line": 225
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7eac8a7d05f1a577770b-e93beb0741d08c73616e",
+          "file": "e-edit.spec.ts",
+          "line": 158,
+          "column": 3
+        },
+        {
+          "title": "TC-068 [en] location not available",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8708,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/assets\\/[0-9a-f-]{36}$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/new\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" dir=\"ltr\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/new\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/assets\\/[0-9a-f-]{36}$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/new\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" dir=\"ltr\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/new\"\u001b[22m\n\n    at saved (/home/claude/qa-output/func/scripts/e-edit.spec.ts:5:38)\n    at /home/claude/qa-output/func/scripts/e-edit.spec.ts:246:149",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                      "column": 38,
+                      "line": 5
+                    },
+                    "snippet": " \u001b[90m 3 |\u001b[39m \u001b[36mconst\u001b[39m photo \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m (bg \u001b[33m=\u001b[39m \u001b[32m'#3b7'\u001b[39m\u001b[33m,\u001b[39m w \u001b[33m=\u001b[39m \u001b[35m640\u001b[39m) \u001b[33m=>\u001b[39m (\u001b[36mawait\u001b[39m sharp({ create\u001b[33m:\u001b[39m { width\u001b[33m:\u001b[39m w\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m480\u001b[39m\u001b[33m,\u001b[39m channels\u001b[33m:\u001b[39m \u001b[35m3\u001b[39m\u001b[33m,\u001b[39m background\u001b[33m:\u001b[39m bg } })\u001b[33m.\u001b[39mjpeg()\u001b[33m.\u001b[39mtoBuffer()) \u001b[36mas\u001b[39m \u001b[33mBuffer\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 4 |\u001b[39m \u001b[36mconst\u001b[39m file \u001b[33m=\u001b[39m (p\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m) \u001b[33m=>\u001b[39m p\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m \u001b[36mconst\u001b[39m saved \u001b[33m=\u001b[39m (p\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m) \u001b[33m=>\u001b[39m expect(p)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/assets\\/[0-9a-f-]{36}$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m \u001b[36mconst\u001b[39m imgs \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m \u001b[33mNumber\u001b[39m((\u001b[36mawait\u001b[39m db(\u001b[32m'select count(*) c from image_objects'\u001b[39m))[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mc)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m \u001b[36mconst\u001b[39m nearbyDlg \u001b[33m=\u001b[39m (p\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m\u001b[33m,\u001b[39m l\u001b[33m:\u001b[39m \u001b[33mLang\u001b[39m) \u001b[33m=>\u001b[39m p\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[33mT\u001b[39m(l)(\u001b[32m'nearby.title'\u001b[39m\u001b[33m,\u001b[39m { meters\u001b[33m:\u001b[39m \u001b[35m10\u001b[39m }) })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m \u001b[90m/** Records nearby requests while fn runs. */\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                        "column": 38,
+                        "line": 5
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/assets\\/[0-9a-f-]{36}$/\u001b[39m\nReceived string:  \u001b[31m\"https://localhost:9111/assets/new\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" dir=\"ltr\" data-theme=\"light\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://localhost:9111/assets/new\"\u001b[22m\n\n\n  3 | const photo = async (bg = '#3b7', w = 640) => (await sharp({ create: { width: w, height: 480, channels: 3, background: bg } }).jpeg().toBuffer()) as Buffer;\n  4 | const file = (p: Page) => p.locator('input[type=file]');\n> 5 | const saved = (p: Page) => expect(p).toHaveURL(/\\/assets\\/[0-9a-f-]{36}$/);\n    |                                      ^\n  6 | const imgs = async () => Number((await db('select count(*) c from image_objects'))[0].c);\n  7 | const nearbyDlg = (p: Page, l: Lang) => p.getByRole('dialog', { name: T(l)('nearby.title', { meters: 10 }) });\n  8 | /** Records nearby requests while fn runs. */\n    at saved (/home/claude/qa-output/func/scripts/e-edit.spec.ts:5:38)\n    at /home/claude/qa-output/func/scripts/e-edit.spec.ts:246:149"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "denied message after \u001b[33m436\u001b[39m ms\n"
+                    },
+                    {
+                      "text": "unavailable message after \u001b[33m264\u001b[39m ms\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:27:11.728Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-068-en-location-not-available-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-068-en-location-not-available-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-068-en-location-not-available-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/e-edit/e-edit-TC-068-en-location-not-available-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/e-edit.spec.ts",
+                    "column": 38,
+                    "line": 5
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7eac8a7d05f1a577770b-43639c2e28796e42cf87",
+          "file": "e-edit.spec.ts",
+          "line": 228,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T01:25:49.859Z",
+    "duration": 90869.61,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

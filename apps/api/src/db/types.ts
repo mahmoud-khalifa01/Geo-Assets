@@ -72,7 +72,6 @@ export interface UploadsTable {
   id: Generated<string>;
   object_key: string;
   thumb_key: string;
-  original_name: string | null;
   mime: 'image/jpeg' | 'image/png';
   bytes: number;
   width: number;
@@ -88,6 +87,14 @@ export interface ImageObjectsTable {
   content_type: string;
   body: Buffer;
   created_at: GeneratedTimestamp;
+}
+
+/** Failed sign-ins for names without an account; see migration 0005. */
+export interface UnknownLoginsTable {
+  username_hash: string;
+  failures: number;
+  locked_until: Date | null;
+  updated_at: Date;
 }
 
 export interface SettingsTable {
@@ -108,4 +115,5 @@ export interface Database {
   uploads: UploadsTable;
   image_objects: ImageObjectsTable;
   settings: SettingsTable;
+  unknown_logins: UnknownLoginsTable;
 }

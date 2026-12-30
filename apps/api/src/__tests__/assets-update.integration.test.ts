@@ -209,6 +209,7 @@ describe('TASK-010 assets edit API', () => {
       [
         'category',
         'createdAt',
+        'createdBy',
         'hasImage',
         'id',
         'location',
@@ -218,6 +219,7 @@ describe('TASK-010 assets edit API', () => {
         'registeredAt',
         'status',
         'updatedAt',
+        'updatedBy',
         'version',
       ]
     );

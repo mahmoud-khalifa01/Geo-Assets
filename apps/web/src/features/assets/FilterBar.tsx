@@ -193,6 +193,8 @@ function FilterPanel({ filters, onChange }: { filters: AssetFilters; onChange: C
   );
 }
 
+export const focusSearch = () => document.querySelector<HTMLElement>('.ga-search input')?.focus();
+
 function Search({ value, onChange }: { value: string; onChange: (q: string) => void }) {
   const { t } = useText();
   const [text, setText] = useState(value);
@@ -284,7 +286,13 @@ function Chips({
             type="button"
             className="ga-chip"
             aria-label={t('filter.remove', { name: label })}
-            onClick={() => onChange(remove)}
+            onClick={({ currentTarget }) => {
+              // This button disappears, so the next one gets the focus first.
+              const next = currentTarget.closest('li')?.nextElementSibling?.querySelector('button');
+              if (next && (chips.length > 1 || filters.q)) next.focus();
+              else focusSearch();
+              onChange(remove);
+            }}
           >
             {label}
             <X aria-hidden="true" />
@@ -292,7 +300,13 @@ function Chips({
         </li>
       ))}
       <li>
-        <Button variant="ghost" onClick={onClear}>
+        <Button
+          variant="ghost"
+          onClick={() => {
+            focusSearch();
+            onClear();
+          }}
+        >
           {t('filter.clear')}
         </Button>
       </li>

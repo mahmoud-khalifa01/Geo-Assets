@@ -15,7 +15,9 @@ describe('safeReturnTo', () => {
     ['/\\evil.test', '/map'],
     ['/\t/evil.test', '/map'],
     ['javascript:alert(1)', '/map'],
-  ])('TC-006 %s → %s', (next, expected) => {
+    ['/../..//evil.test/', '/map'],
+    ['/./\\evil.test/', '/map'],
+  ])('TC-006 BUG-026 %s → %s', (next, expected) => {
     expect(safeReturnTo(next, origin)).toBe(expected);
   });
 });

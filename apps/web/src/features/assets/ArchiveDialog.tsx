@@ -49,7 +49,9 @@ export function ArchiveDialog({ asset, onClose }: { asset: AssetDto; onClose: ()
       <p>
         <Code>{asset.number}</Code>
         {' – '}
-        <strong dir="auto">{asset.name}</strong>
+        <strong dir="auto" className="ga-name">
+          {asset.name}
+        </strong>
       </p>
     </Dialog>
   );

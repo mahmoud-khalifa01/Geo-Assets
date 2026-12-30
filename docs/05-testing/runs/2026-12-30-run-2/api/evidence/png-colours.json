@@ -1,0 +1,240 @@
+[
+ {
+  "image": "photo-like 3.4 MB",
+  "size": [
+   1600,
+   1200
+  ],
+  "bytes": 3451333,
+  "stored": 5119199,
+  "mode": "RGB",
+  "colours": 1435162,
+  "original_colours": 1435162,
+  "identical": true,
+  "seconds": 0.3
+ },
+ {
+  "image": "photo-like 3.4 MB",
+  "size": [
+   1600,
+   1200
+  ],
+  "bytes": 3451333,
+  "stored": 5119199,
+  "mode": "RGB",
+  "colours": 1435162,
+  "original_colours": 1435162,
+  "identical": true,
+  "seconds": 0.3
+ },
+ {
+  "image": "photo-like 3.4 MB",
+  "size": [
+   1600,
+   1200
+  ],
+  "bytes": 3451333,
+  "stored": 5119199,
+  "mode": "RGB",
+  "colours": 1435162,
+  "original_colours": 1435162,
+  "identical": true,
+  "seconds": 0.3
+ },
+ {
+  "image": "photo-like near 5 MB",
+  "size": [
+   1952,
+   1464
+  ],
+  "bytes": 5137311,
+  "stored": 792573,
+  "mode": "P",
+  "colours": 256,
+  "original_colours": 2083729,
+  "identical": false,
+  "seconds": 6.3
+ },
+ {
+  "image": "photo-like near 5 MB",
+  "size": [
+   1952,
+   1464
+  ],
+  "bytes": 5137311,
+  "stored": 792573,
+  "mode": "P",
+  "colours": 256,
+  "original_colours": 2083729,
+  "identical": false,
+  "seconds": 6.4
+ },
+ {
+  "image": "photo-like near 5 MB",
+  "size": [
+   1952,
+   1464
+  ],
+  "bytes": 5137311,
+  "stored": 792573,
+  "mode": "P",
+  "colours": 256,
+  "original_colours": 2083729,
+  "identical": false,
+  "seconds": 6.3
+ },
+ {
+  "image": "soft photo near 5 MB",
+  "size": [
+   2222,
+   1666
+  ],
+  "bytes": 5132727,
+  "stored": 943148,
+  "mode": "P",
+  "colours": 256,
+  "original_colours": 1982726,
+  "identical": false,
+  "seconds": 5.4
+ },
+ {
+  "image": "soft photo near 5 MB",
+  "size": [
+   2222,
+   1666
+  ],
+  "bytes": 5132727,
+  "stored": 943148,
+  "mode": "P",
+  "colours": 256,
+  "original_colours": 1982726,
+  "identical": false,
+  "seconds": 5.3
+ },
+ {
+  "image": "soft photo near 5 MB",
+  "size": [
+   2222,
+   1666
+  ],
+  "bytes": 5132727,
+  "stored": 943148,
+  "mode": "P",
+  "colours": 256,
+  "original_colours": 1982726,
+  "identical": false,
+  "seconds": 5.3
+ },
+ {
+  "image": "screenshot-like gradient 4000x3000",
+  "size": [
+   4000,
+   3000
+  ],
+  "bytes": 4289000,
+  "stored": 2890125,
+  "mode": "P",
+  "colours": 256,
+  "original_colours": 2348146,
+  "identical": false,
+  "seconds": 9.7
+ },
+ {
+  "image": "screenshot-like gradient 4000x3000",
+  "size": [
+   4000,
+   3000
+  ],
+  "bytes": 4289000,
+  "stored": 2890125,
+  "mode": "P",
+  "colours": 256,
+  "original_colours": 2348146,
+  "identical": false,
+  "seconds": 10.0
+ },
+ {
+  "image": "screenshot-like gradient 4000x3000",
+  "size": [
+   4000,
+   3000
+  ],
+  "bytes": 4289000,
+  "stored": 2890125,
+  "mode": "P",
+  "colours": 256,
+  "original_colours": 2348146,
+  "identical": false,
+  "seconds": 9.9
+ },
+ {
+  "image": "transparent",
+  "size": [
+   400,
+   300
+  ],
+  "bytes": 1149,
+  "stored": 173798,
+  "mode": "RGBA",
+  "colours": 256,
+  "original_colours": 256,
+  "identical": true,
+  "seconds": 0.0
+ },
+ {
+  "image": "strongest compression near 5 MB",
+  "size": [
+   2134,
+   1600
+  ],
+  "bytes": 5132133,
+  "stored": 920084,
+  "mode": "P",
+  "colours": 256,
+  "original_colours": 2256291,
+  "identical": false,
+  "seconds": 5.7
+ },
+ {
+  "image": "strongest compression near 5 MB",
+  "size": [
+   2134,
+   1600
+  ],
+  "bytes": 5132133,
+  "stored": 920084,
+  "mode": "P",
+  "colours": 256,
+  "original_colours": 2256291,
+  "identical": false,
+  "seconds": 5.7
+ },
+ {
+  "image": "strongest compression near 5 MB",
+  "size": [
+   2134,
+   1600
+  ],
+  "bytes": 5132133,
+  "stored": 920084,
+  "mode": "P",
+  "colours": 256,
+  "original_colours": 2256291,
+  "identical": false,
+  "seconds": 5.7
+ },
+ {
+  "image": "16-bit grey",
+  "size": [
+   1200,
+   900
+  ],
+  "bytes": 27611,
+  "stored": 15823,
+  "mode": "RGB",
+  "colours": 256,
+  "original_colours": 256,
+  "identical": true,
+  "seconds": 0.0
+ }
+]

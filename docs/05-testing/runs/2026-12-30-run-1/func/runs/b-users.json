@@ -1,0 +1,925 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "b-users.spec.ts"
+    ],
+    "configFile": "/home/claude/qa-output/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func-out/b-users",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func-out/b-users",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/func/scripts/../runs/b-users.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "b-users.spec.ts",
+      "file": "b-users.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-013 [ar] create users of both roles, username limits",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6416,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:15:07.909Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-5031e384e9902c20c215",
+          "file": "b-users.spec.ts",
+          "line": 18,
+          "column": 3
+        },
+        {
+          "title": "TC-014 [ar] duplicate username",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4463,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:15:14.899Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-3522874f543f2516d2a4",
+          "file": "b-users.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "TC-015 [ar] change a role, not the own one",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2588,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:15:19.367Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-06d15fc458ad34ba567e",
+          "file": "b-users.spec.ts",
+          "line": 83,
+          "column": 3
+        },
+        {
+          "title": "TC-016 TC-136 [ar] deactivate and reactivate",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4126,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:15:21.962Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-cc5de091c7b244709e57",
+          "file": "b-users.spec.ts",
+          "line": 107,
+          "column": 3
+        },
+        {
+          "title": "TC-135 [ar] password reset of a locked user and of the own account",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5324,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "lock codes [ \u001b[33m401\u001b[39m, \u001b[33m401\u001b[39m, \u001b[33m401\u001b[39m, \u001b[33m401\u001b[39m, \u001b[33m423\u001b[39m, \u001b[33m423\u001b[39m ]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:15:26.096Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-848988bca1251d3f4486",
+          "file": "b-users.spec.ts",
+          "line": 162,
+          "column": 3
+        },
+        {
+          "title": "TC-018 [ar] users list and search",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2925,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:15:31.432Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-9e12f98a685918d4dbdc",
+          "file": "b-users.spec.ts",
+          "line": 211,
+          "column": 3
+        },
+        {
+          "title": "TC-012 [ar] role change applies on the next request",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4229,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:15:34.359Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-dc9c5a159cdec7a16edc",
+          "file": "b-users.spec.ts",
+          "line": 248,
+          "column": 3
+        },
+        {
+          "title": "TC-007 TC-009 TC-025 TC-040 TC-046 TC-051 TC-063 TC-096 TC-139 [ar] a Viewer on every screen",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21271,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:15:38.592Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-96c2f58fbc6ad07b7d40",
+          "file": "b-users.spec.ts",
+          "line": 281,
+          "column": 3
+        },
+        {
+          "title": "TC-010 [ar] Viewer and Admin see the same assets",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5967,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:15:59.877Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-2042f0eec55e744793f5",
+          "file": "b-users.spec.ts",
+          "line": 362,
+          "column": 3
+        },
+        {
+          "title": "TC-011 [ar] Admin opens every screen and uses each function",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3062,
+                  "error": {
+                    "message": "Error: GET /users/ed3f5c40-477a-4067-9ee1-eeccaac1f9a7\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m300\u001b[39m\nReceived:   \u001b[31m404\u001b[39m",
+                    "stack": "Error: GET /users/ed3f5c40-477a-4067-9ee1-eeccaac1f9a7\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m300\u001b[39m\nReceived:   \u001b[31m404\u001b[39m\n    at call (/home/claude/qa-output/func/scripts/b-users.spec.ts:402:203)\n    at /home/claude/qa-output/func/scripts/b-users.spec.ts:403:34",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/b-users.spec.ts",
+                      "column": 203,
+                      "line": 402
+                    },
+                    "snippet": " \u001b[90m 400 |\u001b[39m     \u001b[36mconst\u001b[39m u \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkUser(page)\u001b[33m,\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkCat(page)\u001b[33m;\u001b[39m\n \u001b[90m 401 |\u001b[39m     \u001b[36mconst\u001b[39m out\u001b[33m:\u001b[39m string[] \u001b[33m=\u001b[39m []\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 402 |\u001b[39m     \u001b[36mconst\u001b[39m call \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m (m\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m p\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m d\u001b[33m?\u001b[39m\u001b[33m:\u001b[39m unknown) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m raw(page\u001b[33m,\u001b[39m m\u001b[33m,\u001b[39m p\u001b[33m,\u001b[39m d)\u001b[33m;\u001b[39m out\u001b[33m.\u001b[39mpush(\u001b[32m`${m} ${p.replace(/[0-9a-f-]{36}/, ':id')} ${r.status}`\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m`${m} ${p}`\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m r\u001b[33m;\u001b[39m }\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 403 |\u001b[39m     \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/users'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`/users/${u.id}`\u001b[39m)\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`/users/${u.id}`\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'QA_FT_ b'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 404 |\u001b[39m     \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/categories'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`/categories/${c.id}`\u001b[39m\u001b[33m,\u001b[39m { nameEn\u001b[33m:\u001b[39m \u001b[32m`zz ${rid()}`\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'DELETE'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`/categories/${c.id}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 405 |\u001b[39m     \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/assets'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/map/assets'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/dashboard'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/config'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/b-users.spec.ts",
+                        "column": 203,
+                        "line": 402
+                      },
+                      "message": "Error: GET /users/ed3f5c40-477a-4067-9ee1-eeccaac1f9a7\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m300\u001b[39m\nReceived:   \u001b[31m404\u001b[39m\n\n  400 |     const u = await mkUser(page), c = await mkCat(page);\n  401 |     const out: string[] = [];\n> 402 |     const call = async (m: string, p: string, d?: unknown) => { const r = await raw(page, m, p, d); out.push(`${m} ${p.replace(/[0-9a-f-]{36}/, ':id')} ${r.status}`); expect.soft(r.status, `${m} ${p}`).toBeLessThan(300); return r; };\n      |                                                                                                                                                                                                           ^\n  403 |     await call('GET', '/users'); await call('GET', `/users/${u.id}`).catch(() => 0); await call('PATCH', `/users/${u.id}`, { name: 'QA_FT_ b' });\n  404 |     await call('GET', '/categories'); await call('PATCH', `/categories/${c.id}`, { nameEn: `zz ${rid()}` }); await call('DELETE', `/categories/${c.id}`);\n  405 |     await call('GET', '/assets'); await call('GET', '/map/assets'); await call('GET', '/dashboard'); await call('GET', '/config');\n    at call (/home/claude/qa-output/func/scripts/b-users.spec.ts:402:203)\n    at /home/claude/qa-output/func/scripts/b-users.spec.ts:403:34"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "GET /users 200; GET /users/:id 404; PATCH /users/:id 200; GET /categories 200; PATCH /categories/:id 200; DELETE /categories/:id 204; GET /assets 200; GET /map/assets 200; GET /dashboard 200; GET /config 200; GET /assets/nearby?lat=24.7&lng=46.7&categoryId=:id 200; PATCH /assets/:id 200; DELETE /assets/:id 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:16:05.850Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/b-users/b-users-TC-011-ar-Admin-op-75b4c-reen-and-uses-each-function-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/b-users/b-users-TC-011-ar-Admin-op-75b4c-reen-and-uses-each-function-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/b-users.spec.ts",
+                    "column": 203,
+                    "line": 402
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-20018c6b45c84d4afba7",
+          "file": "b-users.spec.ts",
+          "line": 389,
+          "column": 3
+        },
+        {
+          "title": "TC-013 [en] create users of both roles, username limits",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6910,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:16:09.580Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-3995d5a1c726bdeeb5c0",
+          "file": "b-users.spec.ts",
+          "line": 18,
+          "column": 3
+        },
+        {
+          "title": "TC-014 [en] duplicate username",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4470,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:16:16.720Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-863af411dada85ad5b38",
+          "file": "b-users.spec.ts",
+          "line": 50,
+          "column": 3
+        },
+        {
+          "title": "TC-015 [en] change a role, not the own one",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12092,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Edit: System Administrator', exact: true }).first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Edit: System Administrator', exact: true }).first()\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/b-users.spec.ts:97:103",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/b-users.spec.ts",
+                      "column": 103,
+                      "line": 97
+                    },
+                    "snippet": " \u001b[90m  95 |\u001b[39m     \u001b[36mconst\u001b[39m own \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m db(\u001b[32m\"select id,name from users where username='admin'\"\u001b[39m))[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39m\n \u001b[90m  96 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'searchbox'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  97 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m`${t('common.edit')}: ${own.name}`\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m  98 |\u001b[39m     \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=username]'\u001b[39m)\u001b[33m.\u001b[39minputValue()) \u001b[33m!==\u001b[39m \u001b[32m'admin'\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m'wrong row'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m  99 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m r \u001b[36mof\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'radio'\u001b[39m)\u001b[33m.\u001b[39mall()) \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(r)\u001b[33m.\u001b[39mtoBeDisabled()\u001b[33m;\u001b[39m\n \u001b[90m 100 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m.\u001b[39mgetByText(t(\u001b[32m'user.self_action'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/b-users.spec.ts",
+                        "column": 103,
+                        "line": 97
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Edit: System Administrator', exact: true }).first()\u001b[22m\n\n\n   95 |     const own = (await db(\"select id,name from users where username='admin'\"))[0];\n   96 |     await page.getByRole('searchbox').fill('');\n>  97 |     await page.getByRole('button', { name: `${t('common.edit')}: ${own.name}`, exact: true }).first().click();\n      |                                                                                                       ^\n   98 |     if ((await page.locator('[name=username]').inputValue()) !== 'admin') throw new Error('wrong row');\n   99 |     for (const r of await page.getByRole('radio').all()) await expect.soft(r).toBeDisabled();\n  100 |     await expect.soft(page.getByRole('dialog').getByText(t('user.self_action'))).toBeVisible();\n    at /home/claude/qa-output/func/scripts/b-users.spec.ts:97:103"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:16:21.199Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/b-users/b-users-TC-015-en-change-a-role-not-the-own-one-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/b-users/b-users-TC-015-en-change-a-role-not-the-own-one-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/b-users.spec.ts",
+                    "column": 103,
+                    "line": 97
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-2a1b3c389d2b32af8fb4",
+          "file": "b-users.spec.ts",
+          "line": 83,
+          "column": 3
+        },
+        {
+          "title": "TC-016 TC-136 [en] deactivate and reactivate",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7461,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:16:34.255Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-997892423186684e2771",
+          "file": "b-users.spec.ts",
+          "line": 107,
+          "column": 3
+        },
+        {
+          "title": "TC-135 [en] password reset of a locked user and of the own account",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10501,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "lock codes [ \u001b[33m401\u001b[39m, \u001b[33m401\u001b[39m, \u001b[33m401\u001b[39m, \u001b[33m401\u001b[39m, \u001b[33m423\u001b[39m, \u001b[33m423\u001b[39m ]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:16:42.062Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-d32081dc57cf700e55d1",
+          "file": "b-users.spec.ts",
+          "line": 162,
+          "column": 3
+        },
+        {
+          "title": "TC-018 [en] users list and search",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4002,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:16:52.575Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-adfeee119dad975f0f77",
+          "file": "b-users.spec.ts",
+          "line": 211,
+          "column": 3
+        },
+        {
+          "title": "TC-012 [en] role change applies on the next request",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4919,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:16:56.592Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-2022a2b4ec985facad0c",
+          "file": "b-users.spec.ts",
+          "line": 248,
+          "column": 3
+        },
+        {
+          "title": "TC-007 TC-009 TC-025 TC-040 TC-046 TC-051 TC-063 TC-096 TC-139 [en] a Viewer on every screen",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23188,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:17:01.518Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-be48a4c5d4857f8b682b",
+          "file": "b-users.spec.ts",
+          "line": 281,
+          "column": 3
+        },
+        {
+          "title": "TC-010 [en] Viewer and Admin see the same assets",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4481,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:17:24.722Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-1ad31eb04d20f4e421b0",
+          "file": "b-users.spec.ts",
+          "line": 362,
+          "column": 3
+        },
+        {
+          "title": "TC-011 [en] Admin opens every screen and uses each function",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1785,
+                  "error": {
+                    "message": "Error: GET /users/0bda9dee-5fca-453a-85c5-5d52c7cc467b\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m300\u001b[39m\nReceived:   \u001b[31m404\u001b[39m",
+                    "stack": "Error: GET /users/0bda9dee-5fca-453a-85c5-5d52c7cc467b\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m300\u001b[39m\nReceived:   \u001b[31m404\u001b[39m\n    at call (/home/claude/qa-output/func/scripts/b-users.spec.ts:402:203)\n    at /home/claude/qa-output/func/scripts/b-users.spec.ts:403:34",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/b-users.spec.ts",
+                      "column": 203,
+                      "line": 402
+                    },
+                    "snippet": " \u001b[90m 400 |\u001b[39m     \u001b[36mconst\u001b[39m u \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkUser(page)\u001b[33m,\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkCat(page)\u001b[33m;\u001b[39m\n \u001b[90m 401 |\u001b[39m     \u001b[36mconst\u001b[39m out\u001b[33m:\u001b[39m string[] \u001b[33m=\u001b[39m []\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 402 |\u001b[39m     \u001b[36mconst\u001b[39m call \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m (m\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m p\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m d\u001b[33m?\u001b[39m\u001b[33m:\u001b[39m unknown) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m raw(page\u001b[33m,\u001b[39m m\u001b[33m,\u001b[39m p\u001b[33m,\u001b[39m d)\u001b[33m;\u001b[39m out\u001b[33m.\u001b[39mpush(\u001b[32m`${m} ${p.replace(/[0-9a-f-]{36}/, ':id')} ${r.status}`\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m`${m} ${p}`\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m r\u001b[33m;\u001b[39m }\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 403 |\u001b[39m     \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/users'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`/users/${u.id}`\u001b[39m)\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`/users/${u.id}`\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'QA_FT_ b'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 404 |\u001b[39m     \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/categories'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'PATCH'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`/categories/${c.id}`\u001b[39m\u001b[33m,\u001b[39m { nameEn\u001b[33m:\u001b[39m \u001b[32m`zz ${rid()}`\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'DELETE'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`/categories/${c.id}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 405 |\u001b[39m     \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/assets'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/map/assets'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/dashboard'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m call(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/config'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/b-users.spec.ts",
+                        "column": 203,
+                        "line": 402
+                      },
+                      "message": "Error: GET /users/0bda9dee-5fca-453a-85c5-5d52c7cc467b\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m300\u001b[39m\nReceived:   \u001b[31m404\u001b[39m\n\n  400 |     const u = await mkUser(page), c = await mkCat(page);\n  401 |     const out: string[] = [];\n> 402 |     const call = async (m: string, p: string, d?: unknown) => { const r = await raw(page, m, p, d); out.push(`${m} ${p.replace(/[0-9a-f-]{36}/, ':id')} ${r.status}`); expect.soft(r.status, `${m} ${p}`).toBeLessThan(300); return r; };\n      |                                                                                                                                                                                                           ^\n  403 |     await call('GET', '/users'); await call('GET', `/users/${u.id}`).catch(() => 0); await call('PATCH', `/users/${u.id}`, { name: 'QA_FT_ b' });\n  404 |     await call('GET', '/categories'); await call('PATCH', `/categories/${c.id}`, { nameEn: `zz ${rid()}` }); await call('DELETE', `/categories/${c.id}`);\n  405 |     await call('GET', '/assets'); await call('GET', '/map/assets'); await call('GET', '/dashboard'); await call('GET', '/config');\n    at call (/home/claude/qa-output/func/scripts/b-users.spec.ts:402:203)\n    at /home/claude/qa-output/func/scripts/b-users.spec.ts:403:34"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "GET /users 200; GET /users/:id 404; PATCH /users/:id 200; GET /categories 200; PATCH /categories/:id 200; DELETE /categories/:id 204; GET /assets 200; GET /map/assets 200; GET /dashboard 200; GET /config 200; GET /assets/nearby?lat=24.7&lng=46.7&categoryId=:id 200; PATCH /assets/:id 200; DELETE /assets/:id 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:17:29.207Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/b-users/b-users-TC-011-en-Admin-op-0bba8-reen-and-uses-each-function-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/b-users/b-users-TC-011-en-Admin-op-0bba8-reen-and-uses-each-function-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/b-users.spec.ts",
+                    "column": 203,
+                    "line": 402
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "22ce177c013c6c658e35-db54797921e5decd8a40",
+          "file": "b-users.spec.ts",
+          "line": 389,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T01:15:06.941Z",
+    "duration": 144143.339,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

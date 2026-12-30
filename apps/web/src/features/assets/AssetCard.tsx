@@ -14,7 +14,9 @@ export function AssetCard({ asset }: { asset: AssetDto }) {
         <Code>{asset.number}</Code>
         <Code>{formatDate(asset.registeredAt)}</Code>
       </span>
-      <strong dir="auto">{asset.name}</strong>
+      <strong dir="auto" className="ga-name">
+        {asset.name}
+      </strong>
       <span className="ga-asset-card__row">
         <span>{categoryName(asset.category, locale)}</span>
         <StatusChip status={asset.status} />

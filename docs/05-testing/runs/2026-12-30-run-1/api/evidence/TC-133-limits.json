@@ -1,0 +1,43 @@
+{
+ "settings": {
+  "name_max_length": 50,
+  "notes_max_length": 60,
+  "image_max_bytes": 100000
+ },
+ "config": {
+  "nearbyRadiusMeters": 20,
+  "nameMaxLength": 50,
+  "notesMaxLength": 60,
+  "imageMaxBytes": 100000,
+  "kingdomBounds": {
+   "minLat": 24,
+   "maxLat": 26,
+   "minLng": 46,
+   "maxLng": 48
+  },
+  "map": {
+   "provider": "osm",
+   "styleUrl": "/maps/osm-raster-style.json",
+   "attribution": "\u00a9 OpenStreetMap contributors",
+   "initialCenter": {
+    "lat": 23.8859,
+    "lng": 45.0792
+   },
+   "initialZoom": 5
+  }
+ },
+ "answers": {
+  "POST name 51 #0": 201,
+  "PATCH name 51 #0": 200,
+  "POST notes 61 #0": 201,
+  "upload 188253 bytes #0": 201,
+  "POST name 51 #1": 201,
+  "PATCH name 51 #1": 200,
+  "POST notes 61 #1": 201,
+  "upload 188091 bytes #1": 201,
+  "POST name 51 #2": 201,
+  "PATCH name 51 #2": 200,
+  "POST notes 61 #2": 201,
+  "upload 188007 bytes #2": 201
+ }
+}

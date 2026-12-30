@@ -1,0 +1,187 @@
+[
+ {
+  "name": "contract has 24 operations",
+  "ok": true,
+  "info": "24"
+ },
+ {
+  "name": "matrix 144 cells, violations 0",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "undocumented methods refused",
+  "ok": true,
+  "info": "[['PATCH', '/assets/nearby', 'anon', 401], ['PATCH', '/assets/nearby', 'admin', 422], ['DELETE', '/assets/nearby', 'anon', 401], ['DELETE', '/assets/nearby', 'admin', 422]]"
+ },
+ {
+  "name": "undocumented addresses are 404",
+  "ok": true,
+  "info": "[('/docs', 404, 404), ('/docs/json', 404, 404), ('/docs/yaml', 404, 404), ('/openapi.json', 404, 404), ('/openapi.yaml', 404, 404), ('/swagger', 404, 404), ('/metrics', 404, 404), ('/admin', 404, 404), ('/debug', 404, 404), ('/users/me', 404, 404), ('/assets/archived', 422, 404), ('/assets/42b932bf-defa-4d14-a8c4-80fd75eff9af/restore', 404, 404), ('/assets/42b932bf-defa-4d14-a8c4-80fd75eff9af/history', 404, 404), ('/audit', 404, 404), ('/settings', 404, 404), ('/uploads', 404, 404), ('/uploads/images', 404, 400), ('/sessions', 404, 404), ('/auth/register', 404, 404), ('/auth/password', 404, 40"
+ },
+ {
+  "name": "path tricks stay closed without a session",
+  "ok": true,
+  "info": "{'/api/v2/health': 404, '/api': 301, '/api/': 404, '/api/v1//users': 404, '/api/v1/users/': 404, '/api/v1/%75sers': 401, '/api/v1/./users': 404, '/api/v1/assets/../users': 404, '/api/v1/health/../users': 404, '/api/v1/health/..%2fusers': 404, '/api/v1/users;x=1': 404, '/api/v1/users%00': 400}"
+ },
+ {
+  "name": "path tricks stay closed for Viewer",
+  "ok": true,
+  "info": "{'/API/v1/users': 0, '/api/v1//users': 404, '/api/v1/users/': 404, '/api/v1/%75sers': 403, '/api/v1/assets/../users': 404, '/api/v1/users;x=1': 404}"
+ },
+ {
+  "name": "header X-HTTP-Method-Override has no effect",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "header X-Original-URL has no effect",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "header X-Rewrite-URL has no effect",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "header X-User-Role has no effect",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "admin GET archived = missing = 404",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"code\":\"ASSET_NOT_FOUND\"}"
+ },
+ {
+  "name": "admin GET/image archived = missing = 404",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"code\":\"ASSET_NOT_FOUND\"}"
+ },
+ {
+  "name": "admin GET/image?size=thumb archived = missing = 404",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"code\":\"ASSET_NOT_FOUND\"}"
+ },
+ {
+  "name": "admin malformed id refused",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"id\":\"invalid_format\"}}')"
+ },
+ {
+  "name": "viewer GET archived = missing = 404",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"code\":\"ASSET_NOT_FOUND\"}"
+ },
+ {
+  "name": "viewer GET/image archived = missing = 404",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"code\":\"ASSET_NOT_FOUND\"}"
+ },
+ {
+  "name": "viewer GET/image?size=thumb archived = missing = 404",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"code\":\"ASSET_NOT_FOUND\"}"
+ },
+ {
+  "name": "viewer malformed id refused",
+  "ok": true,
+  "info": "(422, '{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"id\":\"invalid_format\"}}')"
+ },
+ {
+  "name": "admin PATCH archived 404 same as missing",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"code\":\"ASSET_NOT_FOUND\"}"
+ },
+ {
+  "name": "viewer PATCH archived 403",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"code\":\"FORBIDDEN\"}"
+ },
+ {
+  "name": "admin PATCH archived 404 same as missing",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"code\":\"ASSET_NOT_FOUND\"}"
+ },
+ {
+  "name": "viewer PATCH archived 403",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"code\":\"FORBIDDEN\"}"
+ },
+ {
+  "name": "admin DELETE archived 404 same as missing",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Not Found\",\"status\":404,\"code\":\"ASSET_NOT_FOUND\"}"
+ },
+ {
+  "name": "viewer DELETE archived 403",
+  "ok": true,
+  "info": "{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"code\":\"FORBIDDEN\"}"
+ },
+ {
+  "name": "?archived=true leaks no archived",
+  "ok": true,
+  "info": "200"
+ },
+ {
+  "name": "?includeArchived=true leaks no archived",
+  "ok": true,
+  "info": "200"
+ },
+ {
+  "name": "?archivedAt=1 leaks no archived",
+  "ok": true,
+  "info": "200"
+ },
+ {
+  "name": "?state=archived leaks no archived",
+  "ok": true,
+  "info": "200"
+ },
+ {
+  "name": "?deleted=1 leaks no archived",
+  "ok": true,
+  "info": "200"
+ },
+ {
+  "name": "?archived_at=not.null leaks no archived",
+  "ok": true,
+  "info": "200"
+ },
+ {
+  "name": "?status=good&status=needs_maintenance&status=out_of_service leaks no archived",
+  "ok": true,
+  "info": "200"
+ },
+ {
+  "name": "status=archived refused",
+  "ok": true,
+  "info": "422"
+ },
+ {
+  "name": "archived number not found by /assets",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "archived number not found by /map/assets",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "archived not in nearby",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "TC-009 dashboard same for both roles",
+  "ok": true,
+  "info": "2286"
+ },
+ {
+  "name": "viewer may change language",
+  "ok": true,
+  "info": ""
+ }
+]

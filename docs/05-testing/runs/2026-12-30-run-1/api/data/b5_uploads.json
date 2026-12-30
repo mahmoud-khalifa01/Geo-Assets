@@ -1,0 +1,583 @@
+{
+ "checks": [
+  {
+   "tc": "TC-029",
+   "check": "SVG as .png",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "GIF",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "GIF as .jpg",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "text as .jpg",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "WebP",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "BMP",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "TIFF",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "PDF",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "truncated JPEG",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "truncated PNG",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "only JPEG magic",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "empty file",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "5 MB + 1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "5.9 MB",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "5 MB + 1 text",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "nothing stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "6.5 MB: 413 IMAGE_TOO_LARGE as problem+json",
+   "ok": false,
+   "info": "413 text/html <html>\r\n<head><title>413 Request Entity Too Large</title></head>\r\n<body>\r\n<center><h1>413 Request Entity Too Large</h1><"
+  },
+  {
+   "tc": "TC-029",
+   "check": "exactly 5 MB",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "no file",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "two files",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "field as text",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "file + field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "json body",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-029",
+   "check": "garbage multipart",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "test file has GPS",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "GPS JPEG",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "upright size",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "stored upright",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "content upright (red on top)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "served = stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "no EXIF, GPS or comment",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "reported bytes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "re-encoded",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "type",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "cache header",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "nosniff",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "thumb 256",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "thumb clean",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "thumb cache",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "full = default",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "bad size refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "PNG stays PNG",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "6,000 px",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "reduced",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "stored size",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "tall reduced",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "4,000 kept",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "over 50 MP refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "nothing stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "bomb refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "exactly 50 MP",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "1x1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "grey",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "CMYK",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "valid JPEG under 5 MB whose re-encoding grows",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "no session",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "viewer",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "viewer thumb",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "archived thumb",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "archived thumb",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "staged upload cannot be read",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-126",
+   "check": "keys are random",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "no-photo asset",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "two objects",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "remove",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "hasImage",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "old address",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "objects gone",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "keys gone",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "replace",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "new served",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "old objects gone",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "new objects there",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "one upload, one asset",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "parallel use of one upload",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "refused save",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "staged photo cleaned after a failed save (NFR plan)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "reason",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "row gone",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "stale edit with photo",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-039",
+   "check": "asset unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "staged photo cleaned after a conflict",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "expires in 1 hour",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-123",
+   "check": "expired upload refused",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "drift": {
+  "POST /uploads/images | content-type | 413 text/html": {
+   "n": 4,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/uploads/images",
+    "status": 413,
+    "body": "<html>\r\n<head><title>413 Request Entity Too Large</title></head>\r\n<body>\r\n<center><h1>413 Request Entity Too Large</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+   }
+  },
+  "GET /assets/{id}/image | undocumented-status | 422": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/assets/249a09df-a6d8-4975-b44a-529f8a6055c9/image?size=big",
+    "status": 422,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"size\":\"invalid_value\"}}"
+   }
+  }
+ },
+ "seen": {
+  "POST /auth/login": {
+   "200": 3
+  },
+  "GET /categories": {
+   "200": 1
+  },
+  "POST /uploads/images": {
+   "415": 13,
+   "413": 9,
+   "201": 24,
+   "422": 4,
+   "400": 3
+  },
+  "POST /assets": {
+   "201": 7,
+   "422": 10
+  },
+  "GET /assets/{id}/image": {
+   "200": 10,
+   "422": 1,
+   "401": 1,
+   "404": 6
+  },
+  "DELETE /assets/{id}": {
+   "204": 1
+  },
+  "PATCH /assets/{id}": {
+   "200": 4,
+   "422": 2,
+   "409": 1
+  },
+  "GET /assets/{id}": {
+   "200": 3
+  }
+ },
+ "slow": [
+  [
+   12941,
+   "POST",
+   "/uploads/images",
+   201
+  ]
+ ],
+ "calls": 104
+}

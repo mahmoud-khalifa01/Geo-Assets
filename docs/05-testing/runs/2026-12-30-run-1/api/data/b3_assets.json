@@ -1,0 +1,2624 @@
+{
+ "checks": [
+  {
+   "tc": "TC-019",
+   "check": "create",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "active, 0 assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "usable",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "listed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "1 character",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "80 characters",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "81 ar",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "81 ar field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "81 en",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "81 en field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "no ar",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "no ar field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "no en",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "no en field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "spaces ar",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "spaces ar field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "spaces en",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "spaces en field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "null",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "null field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "number field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-019",
+   "check": "nothing created",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "create same ar",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "edit same ar",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "create same en",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "edit same en",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "create upper en",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "edit upper en",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "create spaces ar",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "edit spaces ar",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "create spaces en",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "edit spaces en",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "create inactive ar",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "edit inactive ar",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "create inactive en",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "edit inactive en",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "other unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "cross language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "own name",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "race",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "race",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-020",
+   "check": "race",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "edit",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "asset",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "no code field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "list",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "no code field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "no code field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "map",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "no code field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "updated_at moved",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "one name only",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "empty",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "missing",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-021",
+   "check": "null name",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-022",
+   "check": "delete",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-022",
+   "check": "gone",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-022",
+   "check": "again",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-022",
+   "check": "event logged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-138",
+   "check": "refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-138",
+   "check": "count above zero",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "deactivate",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "state",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "deactivate",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "state",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "asset keeps category",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "free after re-categorising",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "asset readable",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "asset readable",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "asset readable",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "asset readable",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "asset readable",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "asset readable",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "asset readable",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "asset readable",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "asset readable",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-023",
+   "check": "race consistent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "race status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "create refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "no number used",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "re-categorise refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "edit keeps inactive",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "unchanged inactive category sent",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-024",
+   "check": "missing category refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-026",
+   "check": "refuse number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-026",
+   "check": "refuse registeredAt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-026",
+   "check": "refuse createdBy",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-026",
+   "check": "refuse id",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-026",
+   "check": "refuse version",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-026",
+   "check": "no number used",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "min",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "fields",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "registered now",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "stamps",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "reads same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "counts +1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "first in list",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "search name",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "search number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "map",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "JPEG",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "fields",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "registered now",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "stamps",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "reads same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "counts +1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "first in list",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "search name",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "search number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "map",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "image type",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "PNG",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "fields",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "registered now",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "stamps",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "reads same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "counts +1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "first in list",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "search name",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "search number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "map",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "image type",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "empty",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "names every field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "no name",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "names name",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "null name",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "no categoryId",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "names categoryId",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "null categoryId",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "no status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "names status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "null status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "no location",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "names location",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "null location",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "spaces",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "tabs",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "nbsp",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "empty",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "bad status",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "status case",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "no lng",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "text lat",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "lat 91",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "lat -91",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "lng 181",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "extra in location",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "array location",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "bad category id",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "bad upload id",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "missing upload",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "notes number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "name number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "array body",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "bad json",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-028",
+   "check": "infinite lat",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-030",
+   "check": "all succeed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-030",
+   "check": "20 consecutive numbers",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-030",
+   "check": "all succeed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-030",
+   "check": "20 consecutive numbers",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-030",
+   "check": "all succeed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-030",
+   "check": "20 consecutive numbers",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-030",
+   "check": "failures use no number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "save مَدْرَسَةٌ ـ",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "name same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "notes same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-139",
+   "check": "viewer reads notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "edit same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "list same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "save Main Street ",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "name same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "notes same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-139",
+   "check": "viewer reads notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "edit same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "list same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "save عمود (12) [A",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "name same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "notes same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-139",
+   "check": "viewer reads notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "edit same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "list same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "save   two  insid",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "name same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "notes same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-139",
+   "check": "viewer reads notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "edit same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "list same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "save <b>x</b>",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "name same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "notes same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-139",
+   "check": "viewer reads notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "edit same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "list same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "save '; -- DROP T",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "name same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "notes same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-139",
+   "check": "viewer reads notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "edit same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "list same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "save 🌳 شجرة 👨‍👩‍👧",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "name same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "notes same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-139",
+   "check": "viewer reads notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "edit same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "list same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "save \"quote\" \\bac",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "name same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "notes same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-139",
+   "check": "viewer reads notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "edit same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "list same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "save ‫bidi‬ ‏12‎",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "name same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "notes same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-139",
+   "check": "viewer reads notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "edit same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "list same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "save é vs é",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "name same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "notes same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-139",
+   "check": "viewer reads notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "edit same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "list same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "save ﷺ ﻻ",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "name same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "notes same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-139",
+   "check": "viewer reads notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "edit same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "list same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "null notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-031",
+   "check": "space notes",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-139",
+   "check": "1000 characters",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "name 101 a",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "nothing used",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "name 100 a",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-143",
+   "check": "name 101 a",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-143",
+   "check": "unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-143",
+   "check": "name 100 a",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "notes 1001 a",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "nothing used",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "notes 1000 a",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-143",
+   "check": "notes 1001 a",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-143",
+   "check": "unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-143",
+   "check": "notes 1000 a",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "name 101 ع",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "nothing used",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "name 100 ع",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-143",
+   "check": "name 101 ع",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-143",
+   "check": "unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-143",
+   "check": "name 100 ع",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "notes 1001 ع",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "nothing used",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "notes 1000 ع",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-140",
+   "check": "stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-143",
+   "check": "notes 1001 ع",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-143",
+   "check": "unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-143",
+   "check": "notes 1000 ع",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-034",
+   "check": "all fields",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-034",
+   "check": "values",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-036",
+   "check": "number kept",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-034",
+   "check": "dates kept",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-034",
+   "check": "updatedAt later",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-034",
+   "check": "by",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-036",
+   "check": "counts move",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-034",
+   "check": "only one field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-034",
+   "check": "version only",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-034",
+   "check": "no real change",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-034",
+   "check": "search follows rename",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-037",
+   "check": "needs_maintenance",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-037",
+   "check": "good",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-037",
+   "check": "no history field",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-037",
+   "check": "no history/audit table",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-037",
+   "check": "no history path",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-125",
+   "check": "no history or audit table",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-038",
+   "check": "old location gone",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-035",
+   "check": "refuse number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-035",
+   "check": "refuse registeredAt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-035",
+   "check": "refuse createdAt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-035",
+   "check": "refuse createdBy",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-035",
+   "check": "refuse id",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-035",
+   "check": "refuse archivedAt",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-035",
+   "check": "unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "A1 saves",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "A2 stale",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "nothing overwritten",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "after reload",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "version None",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "version 0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "version -1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "version 3",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "version 1.5",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "no version",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "future version",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "huge version no 500",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "one wins",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "winner stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "one wins",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "winner stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "one wins",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "winner stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "one wins",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "winner stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "one wins",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "winner stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "one wins",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "winner stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "one wins",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "winner stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "one wins",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "winner stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "one wins",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "winner stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "one wins",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "winner stored",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "edit/archive race",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "edit/archive race",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "edit/archive race",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "edit/archive race",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "edit/archive race",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "edit/archive race",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "edit/archive race",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "edit/archive race",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "edit/archive race",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "edit/archive race",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-041",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-042",
+   "check": "archive",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-042",
+   "check": "counts -1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-042",
+   "check": "five places",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-042",
+   "check": "row kept with stamps",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-045",
+   "check": "number greater",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-043",
+   "check": "archived=true",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-043",
+   "check": "archived=true total",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-043",
+   "check": "includeArchived=1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-043",
+   "check": "includeArchived=1 total",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-043",
+   "check": "state=archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-043",
+   "check": "state=archived total",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-043",
+   "check": "deleted=true",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-043",
+   "check": "deleted=true total",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-043",
+   "check": "PATCH",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-043",
+   "check": "PATCH v1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-043",
+   "check": "DELETE",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-043",
+   "check": "status=archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-043",
+   "check": "parallel archive once",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-044",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-044",
+   "check": "same body",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-044",
+   "check": "image archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-044",
+   "check": "image same body",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-044",
+   "check": "malformed is client error",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-044",
+   "check": "archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-044",
+   "check": "same body",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-044",
+   "check": "image archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-044",
+   "check": "image same body",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-044",
+   "check": "malformed is client error",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-068",
+   "check": "manual pin saved",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-061",
+   "check": "lookup by number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-061",
+   "check": "card fields",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-061",
+   "check": "no thumbnail",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-050",
+   "check": "created/updated by in answer",
+   "ok": false,
+   "info": "answer has only createdAt/updatedAt: category,createdAt,hasImage,id,location,name,notes,number,registeredAt,status,updatedAt,version"
+  },
+  {
+   "tc": "TC-050",
+   "check": "no history or entity",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "drift": {
+  "POST /assets | undocumented-status | 415": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/assets",
+    "status": 415,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Unsupported Media Type\",\"status\":415,\"code\":\"UNSUPPORTED_MEDIA_TYPE\"}"
+   }
+  },
+  "POST /assets | undocumented-status | 413": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/assets",
+    "status": 413,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Payload Too Large\",\"status\":413,\"code\":\"PAYLOAD_TOO_LARGE\"}"
+   }
+  },
+  "GET /assets/{id} | undocumented-status | 422": {
+   "n": 2,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/assets/not-an-id",
+    "status": 422,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"id\":\"invalid_format\"}}"
+   }
+  }
+ },
+ "seen": {
+  "POST /auth/login": {
+   "200": 3
+  },
+  "GET /categories": {
+   "200": 6
+  },
+  "POST /categories": {
+   "201": 59,
+   "422": 8,
+   "409": 29
+  },
+  "POST /assets": {
+   "201": 145,
+   "422": 66,
+   "400": 2,
+   "415": 1,
+   "413": 1
+  },
+  "PATCH /categories/{id}": {
+   "200": 27,
+   "409": 7,
+   "422": 2,
+   "404": 1
+  },
+  "GET /assets/{id}": {
+   "200": 53,
+   "404": 14,
+   "422": 2
+  },
+  "GET /dashboard": {
+   "200": 12
+  },
+  "GET /map/assets": {
+   "200": 5
+  },
+  "DELETE /categories/{id}": {
+   "204": 13,
+   "404": 1,
+   "409": 12
+  },
+  "DELETE /assets/{id}": {
+   "204": 14,
+   "404": 8
+  },
+  "PATCH /assets/{id}": {
+   "200": 37,
+   "422": 18,
+   "409": 53,
+   "404": 10
+  },
+  "GET /assets": {
+   "200": 37,
+   "422": 1
+  },
+  "POST /uploads/images": {
+   "201": 3
+  },
+  "GET /assets/{id}/image": {
+   "200": 2,
+   "404": 5
+  },
+  "GET /assets/nearby": {
+   "200": 1
+  }
+ },
+ "slow": [],
+ "calls": 658
+}

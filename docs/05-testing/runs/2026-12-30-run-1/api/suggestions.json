@@ -1,0 +1,30 @@
+[
+ {
+  "id": "S-01",
+  "text": "Let /health report invalid settings: it stays 200 while everything else answers 500 (API-01)."
+ },
+ {
+  "id": "S-02",
+  "text": "Refuse unknown fields on users and categories as assets do; they are ignored there now, e.g. `password` in PATCH /users/{id} or `state` in POST /users."
+ },
+ {
+  "id": "S-03",
+  "text": "Search: treat Arabic-Indic and Latin digits alike; \"123\" does not find \"١٢٣\"."
+ },
+ {
+  "id": "S-04",
+  "text": "Refuse names made only of invisible characters; a category called U+200F U+200B was accepted."
+ },
+ {
+  "id": "S-05",
+  "text": "Sign-in: a username of 64 characters with spaces around it is refused with 422, because the length is checked before trimming."
+ },
+ {
+  "id": "S-06",
+  "text": "Seed: 61 of 10,000 points lie on the sea side of the coast line (Natural Earth), inside the accepted 12 km."
+ },
+ {
+  "id": "S-07",
+  "text": "Seed: an unknown APP_ENV such as `staging` is refused with a stack trace instead of a plain message."
+ }
+]

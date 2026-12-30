@@ -1,0 +1,50 @@
+[
+ {
+  "existing": 1.6,
+  "control": 1.58,
+  "unknown": 2.03,
+  "unknown_vs_existing_percent": 26.5,
+  "control_vs_existing_percent": -1.2,
+  "load": 0.26
+ },
+ {
+  "existing": 1.54,
+  "control": 1.48,
+  "unknown": 1.85,
+  "unknown_vs_existing_percent": 20.0,
+  "control_vs_existing_percent": -4.0,
+  "load": 0.26
+ },
+ {
+  "existing": 1.47,
+  "control": 1.45,
+  "unknown": 1.87,
+  "unknown_vs_existing_percent": 26.8,
+  "control_vs_existing_percent": -1.8,
+  "load": 0.26
+ },
+ {
+  "existing": 1.38,
+  "control": 1.4,
+  "unknown": 1.67,
+  "unknown_vs_existing_percent": 21.1,
+  "control_vs_existing_percent": 1.7,
+  "load": 0.24
+ },
+ {
+  "existing": 1.28,
+  "control": 1.32,
+  "unknown": 1.57,
+  "unknown_vs_existing_percent": 22.7,
+  "control_vs_existing_percent": 3.3,
+  "load": 0.24
+ },
+ {
+  "existing": 1.29,
+  "control": 1.28,
+  "unknown": 1.55,
+  "unknown_vs_existing_percent": 20.1,
+  "control_vs_existing_percent": -0.8,
+  "load": 0.24
+ }
+]

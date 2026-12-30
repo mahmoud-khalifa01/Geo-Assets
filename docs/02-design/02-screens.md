@@ -58,7 +58,7 @@ Dropped 2026-12-23 (A-03, Q-016): there is no temporary password, no forced firs
 **Covers:** FEAT-014: AC3 · FEAT-015: AC1, AC2, AC3, AC4, AC5, AC6
 
 ### SCR-006 — Asset details
-**Purpose:** read everything about an active asset. **Content:** header with asset number and status chip; image (or neutral placeholder); name; category (interface language); status label; location (WGS84 coordinates 6 decimals + small static map with marker and *Open in map*); notes (visible to every permitted user, RULE-017); registration date (Gregorian `DD/MM/YYYY`, Riyadh time); created-by/at and updated-by/at (technical metadata). No entity reference, no status history and no location history. *Edit* and *Archive* buttons for Admin only.
+**Purpose:** read everything about an active asset. **Content:** header with asset number and status chip; image (or neutral placeholder); name; category (interface language); status label; location (WGS84 coordinates 6 decimals + small static map with marker and *Open in map*); notes (visible to every permitted user, RULE-017); registration date (Gregorian `DD/MM/YYYY`, Riyadh time); created-by/at and updated-by/at with the names of the people. No entity reference, no status history and no location history. *Edit* and *Archive* buttons for Admin only.
 **Behaviour:** name and notes use automatic text direction (`dir=auto`); labels, category and status follow the interface language. A language switch keeps the screen and data.
 **States:** loading · loaded · asset not found / archived (→ SCR-014 *not found* for both roles; no restore banner or action).
 **Covers:** FEAT-006: AC2, AC7 · FEAT-007: AC2, AC4 · FEAT-009: AC1, AC2, AC3, AC4, AC5, AC6 · FEAT-017: AC4
@@ -73,7 +73,7 @@ Dropped 2026-12-23 (A-03, Q-016): there is no temporary password, no forced firs
 ### SCR-008 — Nearby assets warning
 **Purpose:** warn before saving when the same category has nearby active assets (never blocks). **Content:** title "Assets of the same category already exist within 10 m"; list of matching non-archived same-category assets (number, name, category + status chip, distance in metres), matches highlighted on the form map; actions *View* per item (opens the asset without losing form data), *Cancel – adjust location*, *Continue anyway* (requires a confirmation tick).
 **Rules:** only the same category is compared; assets of other categories are not listed (Q-011). Archived assets and the asset being edited are excluded. Appears at registration and when an asset's location **or category** changes; does not run when neither changes. Distance exactly equal to the radius (default 10 m) is included.
-**States:** one match · many matches (scroll, max 10 shown with "+n more") · hidden when none.
+**States:** one match · many matches (scroll, max 10 shown, then "there are more") · hidden when none.
 **Covers:** FEAT-005: AC8 · FEAT-006: AC5 · FEAT-012: AC7 · FEAT-013: AC1, AC2, AC3, AC4, AC5, AC6, AC7, AC8
 
 ### SCR-009 — Archive asset confirmation

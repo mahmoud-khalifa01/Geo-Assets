@@ -1,0 +1,65 @@
+[
+ {
+  "tc": "TC-002",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Wrong password, unknown and broken names: identical 401 body and headers, no cookie, no session row; mistyped and empty bodies 422; same answers after a restart of the API",
+  "not_checked": "Page behaviour belongs to level E",
+  "evidence": "evidence/t02-auth.json; evidence/t10-repeat.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-119",
+  "levels": "S",
+  "outcome": "Partial",
+  "checked": "TLS 1.0/1.1 refused, 1.2/1.3 accepted, only ECDHE with GCM or ChaCha20 on 1.2; HSTS, CSP, nosniff, Referrer-Policy on all 19 addresses that deliver the app, /index.html in every spelling redirects or has them; cookie flags; own host and tile server only, HTTPS only, both languages",
+  "not_checked": "Step 4, redirect of the HTTP port: this stack has none, needs the Docker stack",
+  "evidence": "evidence/t06-transport.txt; evidence/t21-headers.json; evidence/headers.json; evidence/t07-browser.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-120",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Policy variants on create and reset, no truncation, Argon2id m=19456 t=2 p=1 with own salt; 4 x 60 pairs on a quiet machine: medians of unknown name and wrong password differ by 0.8, 1.7, 1.3 and 1.9 %",
+  "not_checked": "",
+  "evidence": "evidence/t02-auth.json; evidence/tc120-timing.json",
+  "finding": "SEC-102 (locked names, outside the steps)"
+ },
+ {
+  "tc": "TC-122",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Idle 29/31 min, 12 h with active use, lock after 5 for known and unknown names, 15 min really waited for the unknown name, reset after 4, lock survives a restart alike, 12 writes x 6 CSRF variants, 11th sign-in 429 with the shipped limit and false forwarding headers",
+  "not_checked": "Session times and the end of the lock of an existing name were simulated by moving timestamps in the database",
+  "evidence": "evidence/t02-auth.json; evidence/t09-time-restart.json; evidence/t20-unknown.json",
+  "finding": "SEC-101, SEC-102, SEC-103 (outside the steps)"
+ },
+ {
+  "tc": "TC-123",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "28 files with the changed rule for data after the end of a JPEG, 10 kinds of hidden data removed, 13 malformed or disguised files refused, metadata, rotation, 4000 px, 50 MP, thumbnail, headers, 401/200/404, archived photo 404, cleanup after an hour, 5.5 MB and 7 MB give the same problem+json",
+  "not_checked": "Photos were in the database, not in MinIO",
+  "evidence": "evidence/t03-uploads.json; evidence/t22-people-images.json; evidence/t21-headers.json; evidence/t09-time-restart.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-124",
+  "levels": "S",
+  "outcome": "Partial",
+  "checked": "Audit: 1 high and 4 moderate, all through minio and accepted in CR-012 (TQ-14); i18next advisory gone. ASVS: the 4 rows that failed in run 1 now match the system",
+  "not_checked": "ZAP: not available here, no Docker daemon. The audit job in CI is still missing (known, manual step of the owner)",
+  "evidence": "evidence/pnpm-audit-prod.json; evidence/t06-transport.txt",
+  "finding": "SEC-02"
+ },
+ {
+  "tc": "TC-121",
+  "levels": "S",
+  "outcome": "Pass",
+  "checked": "Regression: 24 operations x 6 callers, no violation; undocumented methods and addresses closed; no data without a session",
+  "not_checked": "",
+  "evidence": "evidence/access-matrix.json; evidence/t01-matrix.json",
+  "finding": ""
+ }
+]

@@ -1,0 +1,339 @@
+[
+ {
+  "id": "FUN-01",
+  "tc": "TC-041",
+  "title": "[Asset form] The message of a refused save is outside the window when the form is scrolled down",
+  "severity": "Major",
+  "spec_ref": "FEAT-006.AC8, RULE-031; 04-ui-rules 5",
+  "steps": [
+   "Two Admins open the same asset for editing",
+   "The first saves",
+   "The second scrolls to Notes, types and chooses Save (1280x800 or 360x740)"
+  ],
+  "expected": "The second Admin is warned that the asset changed",
+  "actual": "Nothing visible happens. The message sits at the top of the page, 241 to 1,061 px above the visible part, and the page does not scroll or move the focus. The same with a server error and a lost connection. The data is safe: nothing is overwritten. With the page scrolled to the top the message is visible.",
+  "repeats": "20/20 (conflict 12/12)",
+  "evidence": "evidence/save-refused-conflict-1280-en.png, evidence/save-refused-conflict-360-ar.png, runs/f-visible.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-02",
+  "tc": "TC-072",
+  "title": "[Nearby check] No warning when a similar asset was registered less than 30 s before Save",
+  "severity": "Major",
+  "spec_ref": "FEAT-013.AC1, FEAT-005.AC8, RULE-015",
+  "steps": [
+   "Admin A opens the form and chooses category and place; no neighbour exists",
+   "Admin B registers an asset of the same category 1 m away",
+   "Within 30 s A chooses Save",
+   "Second way: the answer to Save is lost on the network, A sees \"Could not reach the server\" and chooses Save again"
+  ],
+  "expected": "The nearby warning appears before saving",
+  "actual": "The asset is saved without a warning. In the second way the same asset is registered twice, without a warning. After 40 s the warning appears. Suspected cause: the result of the earlier check is used again for 30 s.",
+  "repeats": "Two Admins: 8/8 within 20 s; lost answer: 6/6",
+  "evidence": "evidence/STALE-ar.png, runs/o-nearby-stale.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-03",
+  "tc": "TC-054",
+  "title": "[Map] The first view does not show the whole Kingdom",
+  "severity": "Major",
+  "spec_ref": "FEAT-010.AC1; 04-ui-rules 6.1; SCR-004",
+  "steps": [
+   "Sign in for the first time in a browser at 1280x800, then at 360x740",
+   "Look at the map without moving it"
+  ],
+  "expected": "The whole Kingdom is in view",
+  "actual": "1280 px: the northern end is 95 px above and the southern end 32 px below the map. 360 px: the view reaches roughly from Hail to Khamis Mushait; Jeddah, Dammam, Tabuk and Najran are outside, about half of the assets. The start zoom is the same for every window size.",
+  "repeats": "6/6 per width",
+  "evidence": "evidence/TC-054-360-ar.png, evidence/TC-054-1280-en.png, runs/i-map-2.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-04",
+  "tc": "EXPLORATORY",
+  "title": "[Asset form, dialogs] Save without a connection never ends and is carried out later",
+  "severity": "Minor",
+  "spec_ref": "SCR-003 (offline: \"Changes are not saved\"); 04-ui-rules 5",
+  "steps": [
+   "Open the registration form, choose a category",
+   "Lose the connection",
+   "Place the pin with GPS, type a name, choose Save",
+   "Reconnect",
+   "Also: Add category, lose the connection, Save"
+  ],
+  "expected": "A message that saving failed; the user stays in control",
+  "actual": "Endless spinner (45 s observed), Save and Cancel disabled, no error. After reconnecting the asset is registered by itself, although the banner said that changes are not saved. The category dialog behaves the same and cannot be closed. If the nearby result was already there, the form does show an error.",
+  "repeats": "6/6 form, 6/6 dialog",
+  "evidence": "evidence/OFFLINE-hang-ar.png, runs/o-nearby-stale.json, runs/n-explore-2.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-05",
+  "tc": "TC-087",
+  "title": "[Assets list] Sorted by category, the order stays in the old language after a language switch",
+  "severity": "Minor",
+  "spec_ref": "FEAT-015.AC2, FEAT-017.AC1",
+  "steps": [
+   "Open the list sorted by category",
+   "Switch the language"
+  ],
+  "expected": "Categories ordered by the name that is now shown",
+  "actual": "The names change but the rows keep the order of the other language until the list is loaded again.",
+  "repeats": "6/6",
+  "evidence": "evidence/TC-087-switch-ar.png, evidence/TC-087-switch-en.png, runs/h-list.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-06",
+  "tc": "TC-050, TC-027, TC-034",
+  "title": "[Asset details] Who created and who updated the asset is not shown",
+  "severity": "Minor",
+  "spec_ref": "SCR-006 (\"created-by/at and updated-by/at\"), FEAT-009.AC1",
+  "steps": [
+   "Register an asset as one Admin, change it as another",
+   "Open the details"
+  ],
+  "expected": "Created by/at and updated by/at",
+  "actual": "Only the two times. The names are stored in the database, but neither the page nor GET /assets/{id} contains them.",
+  "repeats": "4/4",
+  "evidence": "evidence/TC-050-ar.png, runs/g-read.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-07",
+  "tc": "TC-104",
+  "title": "[Dialogs, phone] A long name without spaces pushes the Archive and View buttons out of the window",
+  "severity": "Minor",
+  "spec_ref": "FEAT-018.AC1; 04-ui-rules 4 (\"long text wraps\")",
+  "steps": [
+   "Phone width 360 or 390 px",
+   "Archive an asset whose name has 60 or 100 characters without a space; or get the nearby warning for a name of 40 characters or a web address"
+  ],
+  "expected": "The name wraps; all buttons stay visible",
+  "actual": "Archive asset: 29 to 41% visible at 60 characters, not visible at 100. View in the nearby warning: not visible from 40 characters.",
+  "repeats": "4/4 (2 widths, 2 languages)",
+  "evidence": "evidence/archive-cut-390-en.png, evidence/TC-104-archive-360-dark-ar.png, runs/m-dialogs.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-08",
+  "tc": "TC-104, TC-127",
+  "title": "[Nearby warning, phone] Button labels are cut off",
+  "severity": "Minor",
+  "spec_ref": "FEAT-018.AC1, NFR-I18N-001",
+  "steps": [
+   "Phone width 360 or 390 px, asset with an ordinary name",
+   "Get the nearby warning"
+  ],
+  "expected": "Complete labels",
+  "actual": "\"Cancel and adj…\" / \"إلغاء وتعديل الـ…\" at both widths; in Arabic at 360 px also \"متابعة على أي …\". With a long ordinary name the View label runs over the edge of its button.",
+  "repeats": "4/4 (2 widths, 2 languages)",
+  "evidence": "evidence/nearby-words-360-ar.png, evidence/TC-104-nearby-360-light-en.png, runs/m-dialogs.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-09",
+  "tc": "TC-127",
+  "title": "[Arabic interface] Fixed English texts for screen readers",
+  "severity": "Minor",
+  "spec_ref": "NFR-I18N-001, FEAT-017.AC1",
+  "steps": [
+   "Arabic interface",
+   "Save an asset and read the announced text; read the labels on details and map"
+  ],
+  "expected": "Arabic only",
+  "actual": "\"Notification تم حفظ الأصل …\", region \"Notifications (F8)\", \"Map marker\" on the details map, \"Toggle attribution\" on the maps.",
+  "repeats": "2/2 full runs, on every map screen",
+  "evidence": "runs/j-lang-2.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-10",
+  "tc": "TC-029",
+  "title": "[Photo] A file with a wrong content is accepted when chosen",
+  "severity": "Minor",
+  "spec_ref": "FEAT-005.AC4 (\"when selected, then it is rejected\")",
+  "steps": [
+   "Choose a text file named .jpg, an SVG named .png or a cut JPEG"
+  ],
+  "expected": "Message with allowed types and size at once",
+  "actual": "A broken preview without a message; the message comes only after Save. The server refuses the file correctly. GIF, .svg and files over 5 MB are refused at once.",
+  "repeats": "6/6",
+  "evidence": "evidence/TC-029-preview-ar.png, runs/q-photo.json, runs/d-form.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-11",
+  "tc": "TC-072",
+  "title": "[Nearby warning] The number of further matches is missing",
+  "severity": "Minor",
+  "spec_ref": "SCR-008 (\"+n more\")",
+  "steps": [
+   "Register an asset with 12 matches within 10 m"
+  ],
+  "expected": "Ten listed and \"+2\"",
+  "actual": "\"Showing the nearest 10; there are more.\" The API gives only yes or no, see spec_questions.",
+  "repeats": "2/2, fixed text",
+  "evidence": "evidence/TC-072-twelve-ar.png, runs/e-edit.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-12",
+  "tc": "TC-031",
+  "title": "[Asset name] Several spaces in a row are shown as one",
+  "severity": "Trivial",
+  "spec_ref": "RULE-019 (\"shown exactly as typed\")",
+  "steps": [
+   "Save the name \"Pole  12   A\"",
+   "Look at details, list, card and dialogs"
+  ],
+  "expected": "The name as typed",
+  "actual": "\"Pole 12 A\". Stored correctly, right in the form, and notes are right.",
+  "repeats": "5/5 (once read on screen, 4 times from the page style)",
+  "evidence": "evidence/spaces-collapsed.png, runs/q-photo.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-13",
+  "tc": "TC-072",
+  "title": "[Nearby warning] Name and category run together",
+  "severity": "Trivial",
+  "spec_ref": "SCR-008",
+  "steps": [
+   "Get the nearby warning on the desktop"
+  ],
+  "expected": "Name and category are separate",
+  "actual": "\"QA_FT_ m1zz Cat …\": no space or line between them.",
+  "repeats": "4/4",
+  "evidence": "evidence/TC-072-twelve-en.png, evidence/TC-072-one-ar.png",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-14",
+  "tc": "TC-028",
+  "title": "[Asset form, phone] No summary of the errors at the top",
+  "severity": "Trivial",
+  "spec_ref": "04-ui-rules 5.2",
+  "steps": [
+   "360 px, save the empty form"
+  ],
+  "expected": "Errors also summarised at the top",
+  "actual": "Only the messages at the fields; the first one is on screen.",
+  "repeats": "2/2 (both languages)",
+  "evidence": "evidence/first-error-360-ar.png, runs/p-misc.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-15",
+  "tc": "TC-129",
+  "title": "[Location picker] The pin cannot be placed or moved with the keyboard",
+  "severity": "Major",
+  "spec_ref": "04-ui-rules 7, NFR-USA-002 (\"all functions reachable with keyboard\"); WCAG 2.1.1",
+  "steps": [
+   "Open the registration form, location permission denied",
+   "Tab to the map; press Enter, Space, arrows, + and -",
+   "Also: open the edit form and try to reach the pin"
+  ],
+  "expected": "A place can be chosen without a mouse",
+  "actual": "The keys only move and zoom the map. No pin appears and the pin itself is not a Tab stop. Registering is possible by keyboard only through Use my location, which is optional and gives the place of the device, not of the asset. A mouse click on the same map places the pin.",
+  "repeats": "6/6",
+  "evidence": "evidence/TC-129-pin-keyboard-ar.png, evidence/TC-129-pin-keyboard-en.png, runs/v-a11y3.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-16",
+  "tc": "TC-129",
+  "title": "[Desktop] The focused control is hidden behind the fixed header or the action bar",
+  "severity": "Minor",
+  "spec_ref": "04-ui-rules 7, NFR-USA-002 (\"visible focus ring\"); WCAG 2.4.11",
+  "steps": [
+   "1280x800, Assets list: Tab from View on the map to the sort buttons",
+   "Registration form: Tab to Use my location"
+  ],
+  "expected": "The focused control is on screen",
+  "actual": "The page jumps, and all five sort buttons are under the header (14 to 34 px, header ends at 64). Use my location is completely behind the bar with Save.",
+  "repeats": "6/6 each",
+  "evidence": "evidence/TC-129-sort-focus-en.png, evidence/TC-129-locate-focus-ar.png, runs/t-a11y.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-17",
+  "tc": "TC-129",
+  "title": "[Keyboard] The focus is lost after some actions",
+  "severity": "Minor",
+  "spec_ref": "04-ui-rules 7, NFR-USA-002 (\"return it on close\"); TC-129",
+  "steps": [
+   "Close the nearby warning with Esc when the check took 0.7 s",
+   "Remove a filter chip",
+   "Delete a category"
+  ],
+  "expected": "The focus returns to the control or a neighbour",
+  "actual": "The focus is on no element. After the nearby warning it does return to Save when the result was already there.",
+  "repeats": "nearby 6/6, chip 6/6, category 2/2",
+  "evidence": "runs/v-a11y3.json, runs/t-a11y.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-18",
+  "tc": "TC-129",
+  "title": "[Dark mode] Main buttons have too little contrast under the pointer",
+  "severity": "Minor",
+  "spec_ref": "04-ui-rules 7, NFR-USA-002 (text 4.5:1); axe serious color-contrast",
+  "steps": [
+   "Dark mode, move the pointer over Save, Sign in or Add user"
+  ],
+  "expected": "At least 4.5:1",
+  "actual": "White on #4a7db7 = 4.27:1. Without the pointer the button passes.",
+  "repeats": "11 states in 4 dark runs",
+  "evidence": "evidence/TC-129-axe.jsonl",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-19",
+  "tc": "TC-129",
+  "title": "[Light mode] Borders of form fields are too faint",
+  "severity": "Minor",
+  "spec_ref": "04-ui-rules 7, NFR-USA-002 (UI components 3:1)",
+  "steps": [
+   "Light mode, registration form; compare the borders with the white panel"
+  ],
+  "expected": "At least 3:1",
+  "actual": "Text field #9da4ae 2.51:1; category list #d2d6db 1.46:1. Dark mode has 3.55:1.",
+  "repeats": "2/2, fixed colours",
+  "evidence": "evidence/TC-026-ar.png, runs/t-a11y.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-20",
+  "tc": "TC-129",
+  "title": "[User menu, category list] axe serious: hidden page parts can still take the focus",
+  "severity": "Trivial",
+  "spec_ref": "NFR-USA-002 (no serious axe finding); aria-hidden-focus",
+  "steps": [
+   "Open the user menu or the category list",
+   "Run axe"
+  ],
+  "expected": "No serious finding",
+  "actual": "aria-hidden-focus on the skip link behind the open menu, in all 8 combinations. With the menu or list open, Tab and Shift+Tab never reached a hidden part (12 presses each), so the effect on users seems small.",
+  "repeats": "16/16",
+  "evidence": "evidence/TC-129-axe.jsonl, runs/w-menu.json",
+  "confidence": "High"
+ },
+ {
+  "id": "FUN-21",
+  "tc": "TC-129",
+  "title": "[Header, phone] No space between the touch targets",
+  "severity": "Trivial",
+  "spec_ref": "04-ui-rules 4 (at least 8 px spacing)",
+  "steps": [
+   "360 px, measure the header buttons"
+  ],
+  "expected": "8 px or more",
+  "actual": "0 px between menu and logo, theme and language, language and user. Each target is at least 44 px.",
+  "repeats": "8/8 screens, both languages",
+  "evidence": "runs/t-a11y.json",
+  "confidence": "High"
+ }
+]

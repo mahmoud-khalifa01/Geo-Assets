@@ -16,6 +16,8 @@ interface DialogProps {
   pending?: boolean;
   submitDisabled?: boolean;
   cancelLabel?: string;
+  /** Selector of the control that gets the focus when the opener cannot take it back. */
+  returnFocusTo?: string;
   onSubmit: () => void;
   onClose: () => void;
   children?: ReactNode;
@@ -32,12 +34,13 @@ export function Dialog({
   pending = false,
   submitDisabled = false,
   cancelLabel,
+  returnFocusTo,
   onSubmit,
   onClose,
   children,
 }: DialogProps) {
   const { t } = useText();
-  const returnFocus = useReturnFocus();
+  const returnFocus = useReturnFocus(returnFocusTo);
   const submit = (event: FormEvent) => {
     event.preventDefault();
     // A dialog is outside its opener's markup, but React still bubbles events to that form.

@@ -1,0 +1,58 @@
+[
+ {
+  "bug": "BUG-005",
+  "finding": "API-01",
+  "status": "Fixed",
+  "how": "Six invalid states in the running system (radius 0, radius \"abc\" twice, missing row, unknown row, reversed bounds), each watched for more than 60 s: all requests and sign-in work with the last valid values, the log names the setting, a valid value works again without a restart. Starting with an invalid value is still refused, with the reason.",
+  "repeats": "6/6",
+  "evidence": "evidence/BUG-005-invalid-settings.json"
+ },
+ {
+  "bug": "BUG-006",
+  "finding": "API-02",
+  "status": "Fixed",
+  "how": "Samsung-style trailer, motion photo, second picture, ZIP, text and markup after the end, also progressive JPEG: 201, and the stored file no longer holds the extra data. Files were built by the tester, not taken with a phone.",
+  "repeats": "3/3 for each of 12 files",
+  "evidence": "evidence/BUG-006-jpeg.json"
+ },
+ {
+  "bug": "BUG-019",
+  "finding": "API-03",
+  "status": "Fixed",
+  "how": "By decision TQ-07: the three rows are gone from the settings, /config gives the fixed values, 100 characters are accepted and 101 refused.",
+  "repeats": "3/3",
+  "evidence": "data/b8_config.json"
+ },
+ {
+  "bug": "BUG-020",
+  "finding": "API-04",
+  "status": "Fixed",
+  "how": "9.9, 10.0 and 10.1 m in 72 directions at three places: no wrong answer.",
+  "repeats": "648/648",
+  "evidence": "evidence/TC-075-boundary.json"
+ },
+ {
+  "bug": "BUG-009",
+  "finding": "API-05",
+  "status": "Fixed",
+  "how": "createdBy and updatedBy hold the names in create, edit, details and list, for both roles; they follow a renamed user and stay for a deactivated one. API part only.",
+  "repeats": "3/3",
+  "evidence": "evidence/BUG-009-asset.json"
+ },
+ {
+  "bug": "BUG-021",
+  "finding": "API-06",
+  "status": "Fixed",
+  "how": "6.5 MB: 413 application/problem+json, IMAGE_TOO_LARGE, the same body as for 5.9 MB.",
+  "repeats": "5/5",
+  "evidence": "evidence/contract-report.json"
+ },
+ {
+  "bug": "BUG-033",
+  "finding": "API-07",
+  "status": "Fixed",
+  "how": "All statuses named in API-07 are in contract 0.3.0; 414 stays HTML and is described there. Left over: 413 and 415 for a body sent to logout or DELETE, which take none (see suggestions).",
+  "repeats": "3/3",
+  "evidence": "evidence/contract-report.json"
+ }
+]

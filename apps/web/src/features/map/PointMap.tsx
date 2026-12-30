@@ -11,6 +11,7 @@ function Pin({ map, point }: Pick<MapHandle, 'map'> & { point: Point }) {
     const marker = new Marker({ color: '#17365d' }).setLngLat([lng, lat]).addTo(map);
     // Decorative here: the coordinates are written beside the map.
     marker.getElement().setAttribute('aria-hidden', 'true');
+    marker.getElement().removeAttribute('aria-label');
     return () => void marker.remove();
   }, [map, lat, lng]);
   return null;

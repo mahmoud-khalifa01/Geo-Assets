@@ -10,6 +10,7 @@ import {
 import { QueryClientProvider, useQuery, type QueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { Locale } from '@geo-assets/shared';
+import { ASSET_LIST_KEY } from '../api/resources';
 import { authApi, isUnauthenticated, setCsrfToken, type Me } from '../api/client';
 import { readDeviceLocale, saveDeviceLocale } from '../i18n/i18n';
 import { createQueryClient } from './query-client';
@@ -68,6 +69,8 @@ function SessionStore({ client, children }: { client: QueryClient; children: Rea
       try {
         await authApi.setLanguage(lang);
         client.setQueryData<Me | null>(ME_KEY, (me) => (me ? { ...me, lang } : me));
+        // Categories are sorted by their name in this language.
+        void client.invalidateQueries({ queryKey: ASSET_LIST_KEY });
       } catch (error) {
         // The device keeps the choice either way; only a lost session needs action.
         if (isUnauthenticated(error)) client.setQueryData(ME_KEY, null);

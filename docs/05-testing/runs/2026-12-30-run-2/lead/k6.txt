@@ -1,0 +1,57 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{name:dashboard}
+    ✓ 'p(95)<1000' p(95)=36.18ms
+
+    http_req_duration{name:list}
+    ✓ 'p(95)<1000' p(95)=99.32ms
+
+    http_req_duration{name:map}
+    ✓ 'p(95)<1000' p(95)=114.2ms
+
+    http_req_duration{name:nearby}
+    ✓ 'p(95)<1000' p(95)=24.93ms
+
+    http_req_duration{name:search}
+    ✓ 'p(95)<1000' p(95)=39.8ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 5815    19.023891/s
+    checks_succeeded...: 100.00% 5815 out of 5815
+    checks_failed......: 0.00%   0 out of 5815
+
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=35.61ms min=3.05ms  med=16.22ms max=564.34ms p(90)=81.37ms  p(95)=95.29ms
+      { expected_response:true }...: avg=35.61ms min=3.05ms  med=16.22ms max=564.34ms p(90)=81.37ms  p(95)=95.29ms
+      { name:dashboard }...........: avg=13.73ms min=4.95ms  med=9.41ms  max=126.36ms p(90)=24.38ms  p(95)=36.18ms
+      { name:list }................: avg=61.18ms min=26.76ms med=51.58ms max=564.34ms p(90)=81.82ms  p(95)=99.32ms
+      { name:map }.................: avg=79.32ms min=44.07ms med=75.82ms max=189.02ms p(90)=104.97ms p(95)=114.2ms
+      { name:nearby }..............: avg=8.71ms  min=3.05ms  med=5.05ms  max=113.21ms p(90)=16.08ms  p(95)=24.93ms
+      { name:search }..............: avg=15.1ms  min=4.45ms  med=11.05ms max=138.71ms p(90)=25.98ms  p(95)=39.8ms 
+    http_req_failed................: 0.00%  0 out of 5817
+    http_reqs......................: 5817   19.030434/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.2s    min=3.11s   med=5.2s    max=7.51s    p(90)=6.01s    p(95)=6.25s  
+    iterations.....................: 1163   3.804778/s
+    vus............................: 1      min=1         max=20
+    vus_max........................: 20     min=20        max=20
+
+    NETWORK
+    data_received..................: 139 MB 455 kB/s
+    data_sent......................: 1.4 MB 4.5 kB/s
+
+
+

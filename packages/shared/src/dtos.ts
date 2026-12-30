@@ -37,7 +37,10 @@ export interface AssetDto {
   registeredAt: string;
   version: number;
   createdAt: string;
+  /** Name of the person, not the username. */
+  createdBy: string;
   updatedAt: string;
+  updatedBy: string;
 }
 export type AssetPageDto = Page<AssetDto>;
 
@@ -106,7 +109,5 @@ export interface ClientConfigDto {
     provider: MapProvider;
     styleUrl: string;
     attribution: string;
-    initialCenter: { lat: number; lng: number };
-    initialZoom: number;
   };
 }

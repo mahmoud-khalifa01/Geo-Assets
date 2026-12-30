@@ -26,6 +26,7 @@ export function NearbyDialog({ result, category, onContinue, onAdjust }: NearbyD
       submitLabel={t('nearby.continue')}
       submitDisabled={!confirmed}
       cancelLabel={t('nearby.adjust')}
+      returnFocusTo=".ga-asset-form [type=submit]"
       onSubmit={onContinue}
       onClose={onAdjust}
     >
@@ -38,7 +39,9 @@ export function NearbyDialog({ result, category, onContinue, onAdjust }: NearbyD
                 {' · '}
                 {t('nearby.distance', { meters: item.distanceMeters.toFixed(1) })}
               </p>
-              <strong dir="auto">{item.name}</strong>
+              <strong dir="auto" className="ga-name">
+                {item.name}
+              </strong>
               <p className="ga-inline">
                 {category && categoryName(category, locale)}
                 <StatusChip status={item.status} />

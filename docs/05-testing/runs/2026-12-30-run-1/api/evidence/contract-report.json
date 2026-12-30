@@ -1,0 +1,297 @@
+{
+ "operations_called": 24,
+ "calls_checked": 5593,
+ "answers_by_operation": {
+  "DELETE /assets/{id}": {
+   "403": 7,
+   "204": 23,
+   "404": 8,
+   "401": 1
+  },
+  "DELETE /categories/{id}": {
+   "403": 8,
+   "204": 15,
+   "404": 1,
+   "409": 12,
+   "401": 1,
+   "400": 1
+  },
+  "GET /assets": {
+   "401": 5,
+   "200": 489,
+   "422": 214,
+   "500": 10,
+   "400": 2,
+   "414": 1
+  },
+  "GET /assets/nearby": {
+   "200": 44,
+   "403": 3,
+   "401": 1,
+   "422": 122,
+   "500": 4
+  },
+  "GET /assets/{id}": {
+   "200": 255,
+   "404": 17,
+   "422": 6,
+   "401": 4
+  },
+  "GET /assets/{id}/image": {
+   "200": 15,
+   "404": 11,
+   "422": 1,
+   "401": 1
+  },
+  "GET /auth/me": {
+   "200": 35,
+   "401": 16,
+   "500": 7
+  },
+  "GET /categories": {
+   "401": 2,
+   "200": 18
+  },
+  "GET /config": {
+   "401": 2,
+   "200": 64,
+   "500": 4
+  },
+  "GET /dashboard": {
+   "401": 2,
+   "200": 44,
+   "500": 7
+  },
+  "GET /health": {
+   "502": 8,
+   "200": 33
+  },
+  "GET /map/assets": {
+   "401": 2,
+   "200": 67,
+   "422": 117,
+   "400": 1
+  },
+  "GET /users": {
+   "401": 2,
+   "403": 6,
+   "200": 59,
+   "422": 123,
+   "400": 1
+  },
+  "PATCH /assets/{id}": {
+   "403": 7,
+   "200": 559,
+   "422": 684,
+   "409": 76,
+   "404": 10,
+   "401": 1,
+   "400": 2
+  },
+  "PATCH /categories/{id}": {
+   "403": 7,
+   "200": 32,
+   "409": 25,
+   "422": 51,
+   "404": 1,
+   "401": 1,
+   "400": 2
+  },
+  "PATCH /users/{id}": {
+   "200": 58,
+   "403": 7,
+   "401": 1,
+   "409": 63,
+   "422": 82,
+   "404": 1,
+   "400": 1
+  },
+  "POST /assets": {
+   "403": 7,
+   "201": 304,
+   "422": 289,
+   "400": 4,
+   "415": 1,
+   "413": 1,
+   "401": 1,
+   "500": 1
+  },
+  "POST /auth/login": {
+   "200": 160,
+   "401": 142,
+   "422": 35,
+   "400": 2,
+   "415": 1,
+   "423": 35,
+   "500": 4,
+   "429": 5
+  },
+  "POST /auth/logout": {
+   "204": 8,
+   "401": 3,
+   "403": 4,
+   "400": 1
+  },
+  "POST /categories": {
+   "403": 7,
+   "201": 81,
+   "422": 35,
+   "409": 47,
+   "401": 1,
+   "400": 5
+  },
+  "POST /uploads/images": {
+   "403": 7,
+   "201": 33,
+   "401": 1,
+   "415": 13,
+   "413": 9,
+   "422": 4,
+   "400": 3
+  },
+  "POST /users": {
+   "201": 92,
+   "403": 7,
+   "422": 104,
+   "401": 1,
+   "409": 46,
+   "400": 2
+  },
+  "POST /users/{id}/password": {
+   "204": 10,
+   "403": 6,
+   "422": 31,
+   "401": 1,
+   "404": 1
+  },
+  "PUT /auth/language": {
+   "401": 3,
+   "200": 7,
+   "422": 28,
+   "403": 4
+  }
+ },
+ "differences": {
+  "POST /auth/login | undocumented-status | 415": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/auth/login",
+    "status": 415,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Unsupported Media Type\",\"status\":415,\"code\":\"UNSUPPORTED_MEDIA_TYPE\"}"
+   }
+  },
+  "POST /assets | undocumented-status | 415": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/assets",
+    "status": 415,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Unsupported Media Type\",\"status\":415,\"code\":\"UNSUPPORTED_MEDIA_TYPE\"}"
+   }
+  },
+  "POST /assets | undocumented-status | 413": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/assets",
+    "status": 413,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Payload Too Large\",\"status\":413,\"code\":\"PAYLOAD_TOO_LARGE\"}"
+   }
+  },
+  "GET /assets/{id} | undocumented-status | 422": {
+   "n": 6,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/assets/not-an-id",
+    "status": 422,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"id\":\"invalid_format\"}}"
+   }
+  },
+  "GET /users | undocumented-status | 422": {
+   "n": 123,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/users?page=0",
+    "status": 422,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"page\":\"too_small\"}}"
+   }
+  },
+  "GET /config | schema | 200 nameMaxLength: 100 was expected": {
+   "n": 22,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/config",
+    "status": 200,
+    "body": "{\"nearbyRadiusMeters\":20,\"nameMaxLength\":50,\"notesMaxLength\":60,\"imageMaxBytes\":100000,\"kingdomBounds\":{\"minLat\":24,\"maxLat\":26,\"minLng\":46,\"maxLng\":48},\"map\":{\"provider\":\"osm\",\"styleUrl\":\"/maps/osm-raster-style.json\",\"attribution\":\"© OpenStreetMap contributors\",\"initialCenter\":{\"lat\":23.8859,\"lng\":45.0792},\"initialZoom\":5}}"
+   }
+  },
+  "GET /config | schema | 200 notesMaxLength: 1000 was expected": {
+   "n": 22,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/config",
+    "status": 200,
+    "body": "{\"nearbyRadiusMeters\":20,\"nameMaxLength\":50,\"notesMaxLength\":60,\"imageMaxBytes\":100000,\"kingdomBounds\":{\"minLat\":24,\"maxLat\":26,\"minLng\":46,\"maxLng\":48},\"map\":{\"provider\":\"osm\",\"styleUrl\":\"/maps/osm-raster-style.json\",\"attribution\":\"© OpenStreetMap contributors\",\"initialCenter\":{\"lat\":23.8859,\"lng\":45.0792},\"initialZoom\":5}}"
+   }
+  },
+  "GET /config | schema | 200 imageMaxBytes: 5242880 was expected": {
+   "n": 22,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/config",
+    "status": 200,
+    "body": "{\"nearbyRadiusMeters\":20,\"nameMaxLength\":50,\"notesMaxLength\":60,\"imageMaxBytes\":100000,\"kingdomBounds\":{\"minLat\":24,\"maxLat\":26,\"minLng\":46,\"maxLng\":48},\"map\":{\"provider\":\"osm\",\"styleUrl\":\"/maps/osm-raster-style.json\",\"attribution\":\"© OpenStreetMap contributors\",\"initialCenter\":{\"lat\":23.8859,\"lng\":45.0792},\"initialZoom\":5}}"
+   }
+  },
+  "POST /auth/logout | undocumented-status | 400": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/auth/logout",
+    "status": 400,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}"
+   }
+  },
+  "DELETE /categories/{id} | undocumented-status | 400": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/categories/84c3095e-a14e-4fd2-8efb-a2c422e19d05",
+    "status": 400,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}"
+   }
+  },
+  "GET /assets | undocumented-status | 414": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/assets?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "status": 414,
+    "body": "<html>\r\n<head><title>414 Request-URI Too Large</title></head>\r\n<body>\r\n<center><h1>414 Request-URI Too Large</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+   }
+  },
+  "GET /assets | content-type | 414 text/html": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/assets?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "status": 414,
+    "body": "<html>\r\n<head><title>414 Request-URI Too Large</title></head>\r\n<body>\r\n<center><h1>414 Request-URI Too Large</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+   }
+  },
+  "GET /users | undocumented-status | 400": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/users?q=%00",
+    "status": 400,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Bad Request\",\"status\":400,\"code\":\"BAD_REQUEST\"}"
+   }
+  },
+  "POST /uploads/images | content-type | 413 text/html": {
+   "n": 4,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/uploads/images",
+    "status": 413,
+    "body": "<html>\r\n<head><title>413 Request Entity Too Large</title></head>\r\n<body>\r\n<center><h1>413 Request Entity Too Large</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+   }
+  },
+  "GET /assets/{id}/image | undocumented-status | 422": {
+   "n": 1,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/assets/249a09df-a6d8-4975-b44a-529f8a6055c9/image?size=big",
+    "status": 422,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"size\":\"invalid_value\"}}"
+   }
+  }
+ },
+ "note": "GET /config differences and all 500 answers were caused by the TC-133 settings tests. 502 answers were restarts by the tester."
+}

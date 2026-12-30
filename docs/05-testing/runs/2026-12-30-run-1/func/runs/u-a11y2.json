@@ -1,0 +1,550 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "u-a11y2.spec.ts"
+    ],
+    "configFile": "/home/claude/qa-output/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func-out/u-a11y2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func-out/u-a11y2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "args": [
+              "--disable-background-networking",
+              "--disable-component-update"
+            ],
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/func/scripts/../runs/u-a11y2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "u-a11y2.spec.ts",
+      "file": "u-a11y2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CHOOSER [ar] ten times",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4738,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "opened \u001b[33m10\u001b[39m of 10\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:11:21.537Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "09a9246c2a2be9ba4572-d9bce4225c7d63800da1",
+          "file": "u-a11y2.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "NEARBY focus [ar] #1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6039,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Escape | starts on BUTTON | returns to حفظ\n"
+                    },
+                    {
+                      "text": "button | starts on BUTTON | returns to حفظ\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:11:26.509Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "09a9246c2a2be9ba4572-fbe8994db4761aaf289d",
+          "file": "u-a11y2.spec.ts",
+          "line": 5,
+          "column": 35
+        },
+        {
+          "title": "NEARBY focus [ar] #2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5961,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Escape | starts on BUTTON | returns to حفظ\n"
+                    },
+                    {
+                      "text": "button | starts on BUTTON | returns to حفظ\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:11:32.555Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "09a9246c2a2be9ba4572-b9b3a16898cb354d8a53",
+          "file": "u-a11y2.spec.ts",
+          "line": 5,
+          "column": 35
+        },
+        {
+          "title": "NEARBY focus [ar] #3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5856,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Escape | starts on BUTTON | returns to حفظ\n"
+                    },
+                    {
+                      "text": "button | starts on BUTTON | returns to حفظ\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:11:38.525Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "09a9246c2a2be9ba4572-b1b122dcb870a05d11fc",
+          "file": "u-a11y2.spec.ts",
+          "line": 5,
+          "column": 35
+        },
+        {
+          "title": "STATUS and motion [ar]",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5044,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "good <path d=\"M1 10a9 9 0 1 0 18 0a9 9 0 1 0-18 0Z\" fill=\"currentColor\" str\n"
+                    },
+                    {
+                      "text": "needs_maintenance <path d=\"M10 1.5 19 18H1Z\" fill=\"currentColor\" stroke=\"none\"></path><p\n"
+                    },
+                    {
+                      "text": "out_of_service <path d=\"M3.5 1.5h13a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v\n"
+                    },
+                    {
+                      "text": "no-preference ddga-modal-overlay-in:150, ddga-modal-in:180\n"
+                    },
+                    {
+                      "text": "reduce \n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:11:44.387Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "09a9246c2a2be9ba4572-788cf612056ae1902326",
+          "file": "u-a11y2.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "CHOOSER [en] ten times",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4583,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "opened \u001b[33m10\u001b[39m of 10\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:11:49.437Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "09a9246c2a2be9ba4572-827d3519348f072004db",
+          "file": "u-a11y2.spec.ts",
+          "line": 4,
+          "column": 3
+        },
+        {
+          "title": "NEARBY focus [en] #1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5787,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Escape | starts on BUTTON | returns to Save\n"
+                    },
+                    {
+                      "text": "button | starts on BUTTON | returns to Save\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:11:54.028Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "09a9246c2a2be9ba4572-e2ab1ec7966a146ef917",
+          "file": "u-a11y2.spec.ts",
+          "line": 5,
+          "column": 35
+        },
+        {
+          "title": "NEARBY focus [en] #2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5711,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Escape | starts on BUTTON | returns to Save\n"
+                    },
+                    {
+                      "text": "button | starts on BUTTON | returns to Save\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:11:59.827Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "09a9246c2a2be9ba4572-1da2a17f20d79598003b",
+          "file": "u-a11y2.spec.ts",
+          "line": 5,
+          "column": 35
+        },
+        {
+          "title": "NEARBY focus [en] #3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5861,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "Escape | starts on BUTTON | returns to Save\n"
+                    },
+                    {
+                      "text": "button | starts on BUTTON | returns to Save\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:12:05.543Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "09a9246c2a2be9ba4572-1af5299fb48283c20f15",
+          "file": "u-a11y2.spec.ts",
+          "line": 5,
+          "column": 35
+        },
+        {
+          "title": "STATUS and motion [en]",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5214,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "good <path d=\"M1 10a9 9 0 1 0 18 0a9 9 0 1 0-18 0Z\" fill=\"currentColor\" str\n"
+                    },
+                    {
+                      "text": "needs_maintenance <path d=\"M10 1.5 19 18H1Z\" fill=\"currentColor\" stroke=\"none\"></path><p\n"
+                    },
+                    {
+                      "text": "out_of_service <path d=\"M3.5 1.5h13a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v\n"
+                    },
+                    {
+                      "text": "no-preference ddga-modal-overlay-in:150, ddga-modal-in:180\n"
+                    },
+                    {
+                      "text": "reduce \n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T03:12:11.408Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "09a9246c2a2be9ba4572-e4b5ab6a3b1fec0f4c9b",
+          "file": "u-a11y2.spec.ts",
+          "line": 6,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T03:11:20.806Z",
+    "duration": 55954.346,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

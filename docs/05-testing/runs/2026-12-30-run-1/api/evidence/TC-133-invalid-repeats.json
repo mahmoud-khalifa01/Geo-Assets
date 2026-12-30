@@ -1,0 +1,41 @@
+[
+ {
+  "radius 0": {
+   "/auth/me": 500,
+   "/assets": 500,
+   "/dashboard": 500,
+   "/health": 200,
+   "login": 500,
+   "after_s": 60,
+   "after repair": 200
+  }
+ },
+ {
+  "radius text": {
+   "/auth/me": 500,
+   "/assets": 500,
+   "/dashboard": 500,
+   "/health": 200,
+   "login": 500,
+   "after_s": 60,
+   "after repair": 200
+  }
+ },
+ {
+  "row missing": {
+   "/auth/me": 500,
+   "/assets": 500,
+   "/dashboard": 500,
+   "/health": 200,
+   "login": 500,
+   "after_s": 60,
+   "after repair": 200
+  }
+ },
+ {
+  "start with an invalid value": {
+   "exit": 1,
+   "reported": true
+  }
+ }
+]

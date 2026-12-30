@@ -1,6 +1,6 @@
 # Coverage matrix
 
-Phase: Testing · Version 1 · 2026-12-30 · Build to test: see the [test plan](README.md). **No test has been executed in this phase; nothing here is a result.** Results go to the [ledger](../traceability/ledger.md).
+Phase: Testing · Version 1 · 2026-12-30 · Build to test: see the [test plan](README.md). This is the state before execution and holds no results. Results are in the [ledger](../traceability/ledger.md).
 
 "Existing" shows at which levels a test with the TC id is already in the repository: U unit, I API with a database, C component (web code in a simulated browser), E real browser. It says that a test exists, not that it covers every variant of the case or that it passed.
 

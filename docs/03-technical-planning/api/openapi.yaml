@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: GeoAssets API
-  version: 0.2.0
+  version: 0.3.0
   description: |
     Contract for the GeoAssets POC (final for the 2026-12-23 Technical Planning gate; 24 operations).
     Authentication: username + password login (FEAT-001) sets the cookie `__Host-ga_session`
@@ -10,6 +10,7 @@ info:
     Roles are declared in `x-roles`; features/tasks are declared in `x-features` and `x-tasks`.
     Errors use `application/problem+json` with a stable `code` and optional `fields`/`retryAfterSeconds`.
     Archived assets are not readable: normal asset reads return 404 `ASSET_NOT_FOUND` for every role.
+    An address that is too long for the web server gets its 414 page in HTML.
     There are no operations for change-password, restore, deleted-assets list, status/location history,
     self-registration, import/export, offline sync or maintenance workflows.
   license:
@@ -68,6 +69,8 @@ paths:
               schema: {$ref: '#/components/schemas/Me'}
         '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthorized'}
+        '413': {$ref: '#/components/responses/PayloadTooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
         '422': {$ref: '#/components/responses/ValidationError'}
         '423': {$ref: '#/components/responses/AccountLocked'}
         '429': {$ref: '#/components/responses/TooManyRequests'}
@@ -84,6 +87,7 @@ paths:
         - $ref: '#/components/parameters/CsrfToken'
       responses:
         '204': {description: Session ended and cookie cleared.}
+        '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '500': {$ref: '#/components/responses/ServerError'}
@@ -127,6 +131,8 @@ paths:
         '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
+        '413': {$ref: '#/components/responses/PayloadTooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
         '422': {$ref: '#/components/responses/ValidationError'}
         '500': {$ref: '#/components/responses/ServerError'}
   /health:
@@ -200,8 +206,10 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/UserPage'}
+        '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
+        '422': {$ref: '#/components/responses/ValidationError'}
         '500': {$ref: '#/components/responses/ServerError'}
     post:
       tags: [users]
@@ -227,6 +235,8 @@ paths:
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '409': {$ref: '#/components/responses/Conflict'}
+        '413': {$ref: '#/components/responses/PayloadTooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
         '422': {$ref: '#/components/responses/ValidationError'}
         '500': {$ref: '#/components/responses/ServerError'}
   /users/{id}:
@@ -264,6 +274,8 @@ paths:
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
         '409': {$ref: '#/components/responses/Conflict'}
+        '413': {$ref: '#/components/responses/PayloadTooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
         '422': {$ref: '#/components/responses/ValidationError'}
         '500': {$ref: '#/components/responses/ServerError'}
   /users/{id}/password:
@@ -296,6 +308,8 @@ paths:
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
+        '413': {$ref: '#/components/responses/PayloadTooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
         '422': {$ref: '#/components/responses/ValidationError'}
         '500': {$ref: '#/components/responses/ServerError'}
   /categories:
@@ -341,6 +355,8 @@ paths:
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '409': {$ref: '#/components/responses/Conflict'}
+        '413': {$ref: '#/components/responses/PayloadTooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
         '422': {$ref: '#/components/responses/ValidationError'}
         '500': {$ref: '#/components/responses/ServerError'}
   /categories/{id}:
@@ -374,6 +390,8 @@ paths:
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
         '409': {$ref: '#/components/responses/Conflict'}
+        '413': {$ref: '#/components/responses/PayloadTooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
         '422': {$ref: '#/components/responses/ValidationError'}
         '500': {$ref: '#/components/responses/ServerError'}
     delete:
@@ -388,10 +406,12 @@ paths:
         - $ref: '#/components/parameters/CsrfToken'
       responses:
         '204': {description: Unused category deleted.}
+        '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
         '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/ValidationError'}
         '500': {$ref: '#/components/responses/ServerError'}
   /uploads/images:
     post:
@@ -485,6 +505,8 @@ paths:
         '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
+        '413': {$ref: '#/components/responses/PayloadTooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
         '422': {$ref: '#/components/responses/ValidationError'}
         '500': {$ref: '#/components/responses/ServerError'}
   /assets/nearby:
@@ -548,6 +570,7 @@ paths:
               schema: {$ref: '#/components/schemas/Asset'}
         '401': {$ref: '#/components/responses/Unauthorized'}
         '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationError'}
         '500': {$ref: '#/components/responses/ServerError'}
     patch:
       tags: [assets]
@@ -578,6 +601,8 @@ paths:
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
         '409': {$ref: '#/components/responses/Conflict'}
+        '413': {$ref: '#/components/responses/PayloadTooLarge'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
         '422': {$ref: '#/components/responses/ValidationError'}
         '500': {$ref: '#/components/responses/ServerError'}
     delete:
@@ -594,9 +619,11 @@ paths:
         - $ref: '#/components/parameters/CsrfToken'
       responses:
         '204': {description: Asset archived.}
+        '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationError'}
         '500': {$ref: '#/components/responses/ServerError'}
   /assets/{id}/image:
     parameters:
@@ -628,6 +655,7 @@ paths:
               schema: {type: string, format: binary}
         '401': {$ref: '#/components/responses/Unauthorized'}
         '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationError'}
         '500': {$ref: '#/components/responses/ServerError'}
   /map/assets:
     get:
@@ -772,12 +800,12 @@ components:
         application/problem+json:
           schema: {$ref: '#/components/schemas/Problem'}
     PayloadTooLarge:
-      description: File exceeds 5 MB.
+      description: Photo larger than 5 MB (`IMAGE_TOO_LARGE`), or another body larger than 64 KB.
       content:
         application/problem+json:
           schema: {$ref: '#/components/schemas/Problem'}
     UnsupportedMediaType:
-      description: File content is not JPEG or PNG.
+      description: File content is not a complete JPEG or PNG, or the body has an unsupported content type.
       content:
         application/problem+json:
           schema: {$ref: '#/components/schemas/Problem'}
@@ -954,7 +982,7 @@ components:
         expiresAt: {type: string, format: date-time}
     Asset:
       type: object
-      required: [id, number, name, category, status, location, notes, hasImage, registeredAt, version, createdAt, updatedAt]
+      required: [id, number, name, category, status, location, notes, hasImage, registeredAt, version, createdAt, createdBy, updatedAt, updatedBy]
       properties:
         id: {type: string, format: uuid}
         number: {type: string, pattern: '^GA-[0-9]{8}$', readOnly: true}
@@ -967,7 +995,9 @@ components:
         registeredAt: {type: string, format: date-time}
         version: {type: integer, minimum: 1}
         createdAt: {type: string, format: date-time}
+        createdBy: {type: string, description: Name of the person who registered the asset.}
         updatedAt: {type: string, format: date-time}
+        updatedBy: {type: string, description: Name of the person who changed it last.}
     AssetCreate:
       type: object
       required: [name, categoryId, status, location]
@@ -1087,13 +1117,11 @@ components:
         maxLng: {type: number}
     MapConfig:
       type: object
-      required: [provider, styleUrl, attribution, initialCenter, initialZoom]
+      required: [provider, styleUrl, attribution]
       properties:
         provider: {type: string, enum: [osm, esri-hybrid]}
         styleUrl: {type: string}
         attribution: {type: string}
-        initialCenter: {$ref: '#/components/schemas/GeoPoint'}
-        initialZoom: {type: number}
     ClientConfig:
       type: object
       required: [nearbyRadiusMeters, nameMaxLength, notesMaxLength, imageMaxBytes, kingdomBounds, map]

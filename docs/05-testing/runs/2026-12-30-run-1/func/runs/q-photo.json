@@ -1,0 +1,604 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "q-photo.spec.ts"
+    ],
+    "configFile": "/home/claude/qa-output/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func-out/q-photo",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func-out/q-photo",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "args": [
+              "--disable-background-networking",
+              "--disable-component-update"
+            ],
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/func/scripts/../runs/q-photo.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "q-photo.spec.ts",
+      "file": "q-photo.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "PHOTO [ar] #1 a text file named .jpg is chosen",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3396,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/q-photo.spec.ts:3:587",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                      "column": 587,
+                      "line": 3
+                    },
+                    "snippet": " \u001b[90m 1 |\u001b[39m \u001b[36mimport\u001b[39m { test\u001b[33m,\u001b[39m expect\u001b[33m,\u001b[39m \u001b[33mLANGS\u001b[39m\u001b[33m,\u001b[39m \u001b[33mT\u001b[39m\u001b[33m,\u001b[39m login\u001b[33m,\u001b[39m shot\u001b[33m,\u001b[39m mkAsset\u001b[33m,\u001b[39m \u001b[33mEVID\u001b[39m } \u001b[36mfrom\u001b[39m \u001b[32m'./lib'\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 2 |\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m l \u001b[36mof\u001b[39m \u001b[33mLANGS\u001b[39m) \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`PHOTO [${l}] #${k} a text file named .jpg is chosen`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 3 |\u001b[39m   \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets/new'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles({ name\u001b[33m:\u001b[39m \u001b[32m'fake.jpg'\u001b[39m\u001b[33m,\u001b[39m mimeType\u001b[33m:\u001b[39m \u001b[32m'image/jpeg'\u001b[39m\u001b[33m,\u001b[39m buffer\u001b[33m:\u001b[39m \u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mfrom(\u001b[32m'just text'\u001b[39m) })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m img \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-photo-field img'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m img\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'refused when chosen:'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[33mT\u001b[39m(l)(\u001b[32m'image.invalid'\u001b[39m))\u001b[33m.\u001b[39misVisible()\u001b[33m,\u001b[39m \u001b[32m'| natural width of the preview'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m img\u001b[33m.\u001b[39mevaluate((i\u001b[33m:\u001b[39m \u001b[33mHTMLImageElement\u001b[39m) \u001b[33m=>\u001b[39m i\u001b[33m.\u001b[39mnaturalWidth))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-029-preview-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[33mT\u001b[39m(l)(\u001b[32m'image.invalid'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m1000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 4 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 5 |\u001b[39m test(\u001b[32m'SPACES name with two spaces'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m \u001b[32m'en'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkAsset(page\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Pole  12   A'\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/assets/${a.id}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m`${EVID}/spaces-collapsed.png`\u001b[39m })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'stored'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(a\u001b[33m.\u001b[39mname)\u001b[33m,\u001b[39m \u001b[32m'shown'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39minnerText()))\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 6 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                        "column": 587,
+                        "line": 3
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\u001b[22m\n\n\n  1 | import { test, expect, LANGS, T, login, shot, mkAsset, EVID } from './lib';\n  2 | for (const l of LANGS) for (let k = 1; k <= 3; k += 1) test(`PHOTO [${l}] #${k} a text file named .jpg is chosen`, async ({ page }) => {\n> 3 |   await login(page, l, '/assets/new'); await page.locator('input[type=file]').setInputFiles({ name: 'fake.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('just text') }); await page.waitForTimeout(1500); const img = page.locator('.ga-photo-field img'); await img.scrollIntoViewIfNeeded(); console.log('refused when chosen:', await page.getByText(T(l)('image.invalid')).isVisible(), '| natural width of the preview', await img.evaluate((i: HTMLImageElement) => i.naturalWidth)); if (k === 1) await shot(page, `TC-029-preview-${l}`); await expect(page.getByText(T(l)('image.invalid'))).toBeVisible({ timeout: 1000 });\n    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^\n  4 |   });\n  5 | test('SPACES name with two spaces', async ({ page }) => { await login(page, 'en'); const a = await mkAsset(page, { name: 'Pole  12   A' }); await page.goto(`/assets/${a.id}`); await page.locator('h1').screenshot({ path: `${EVID}/spaces-collapsed.png` }); console.log('stored', JSON.stringify(a.name), 'shown', JSON.stringify(await page.locator('h1').innerText())); });\n  6 |\n    at /home/claude/qa-output/func/scripts/q-photo.spec.ts:3:587"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "refused when chosen: \u001b[33mfalse\u001b[39m | natural width of the preview \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:22:20.546Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/q-photo/q-photo-PHOTO-ar-1-a-text-file-named-jpg-is-chosen-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/q-photo/q-photo-PHOTO-ar-1-a-text-file-named-jpg-is-chosen-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                    "column": 587,
+                    "line": 3
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f6518a6a62f1577c9d9b-080ad9c33c7a45e65b0d",
+          "file": "q-photo.spec.ts",
+          "line": 2,
+          "column": 56
+        },
+        {
+          "title": "PHOTO [ar] #2 a text file named .jpg is chosen",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3350,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/q-photo.spec.ts:3:587",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                      "column": 587,
+                      "line": 3
+                    },
+                    "snippet": " \u001b[90m 1 |\u001b[39m \u001b[36mimport\u001b[39m { test\u001b[33m,\u001b[39m expect\u001b[33m,\u001b[39m \u001b[33mLANGS\u001b[39m\u001b[33m,\u001b[39m \u001b[33mT\u001b[39m\u001b[33m,\u001b[39m login\u001b[33m,\u001b[39m shot\u001b[33m,\u001b[39m mkAsset\u001b[33m,\u001b[39m \u001b[33mEVID\u001b[39m } \u001b[36mfrom\u001b[39m \u001b[32m'./lib'\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 2 |\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m l \u001b[36mof\u001b[39m \u001b[33mLANGS\u001b[39m) \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`PHOTO [${l}] #${k} a text file named .jpg is chosen`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 3 |\u001b[39m   \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets/new'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles({ name\u001b[33m:\u001b[39m \u001b[32m'fake.jpg'\u001b[39m\u001b[33m,\u001b[39m mimeType\u001b[33m:\u001b[39m \u001b[32m'image/jpeg'\u001b[39m\u001b[33m,\u001b[39m buffer\u001b[33m:\u001b[39m \u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mfrom(\u001b[32m'just text'\u001b[39m) })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m img \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-photo-field img'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m img\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'refused when chosen:'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[33mT\u001b[39m(l)(\u001b[32m'image.invalid'\u001b[39m))\u001b[33m.\u001b[39misVisible()\u001b[33m,\u001b[39m \u001b[32m'| natural width of the preview'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m img\u001b[33m.\u001b[39mevaluate((i\u001b[33m:\u001b[39m \u001b[33mHTMLImageElement\u001b[39m) \u001b[33m=>\u001b[39m i\u001b[33m.\u001b[39mnaturalWidth))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-029-preview-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[33mT\u001b[39m(l)(\u001b[32m'image.invalid'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m1000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 4 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 5 |\u001b[39m test(\u001b[32m'SPACES name with two spaces'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m \u001b[32m'en'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkAsset(page\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Pole  12   A'\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/assets/${a.id}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m`${EVID}/spaces-collapsed.png`\u001b[39m })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'stored'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(a\u001b[33m.\u001b[39mname)\u001b[33m,\u001b[39m \u001b[32m'shown'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39minnerText()))\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 6 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                        "column": 587,
+                        "line": 3
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\u001b[22m\n\n\n  1 | import { test, expect, LANGS, T, login, shot, mkAsset, EVID } from './lib';\n  2 | for (const l of LANGS) for (let k = 1; k <= 3; k += 1) test(`PHOTO [${l}] #${k} a text file named .jpg is chosen`, async ({ page }) => {\n> 3 |   await login(page, l, '/assets/new'); await page.locator('input[type=file]').setInputFiles({ name: 'fake.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('just text') }); await page.waitForTimeout(1500); const img = page.locator('.ga-photo-field img'); await img.scrollIntoViewIfNeeded(); console.log('refused when chosen:', await page.getByText(T(l)('image.invalid')).isVisible(), '| natural width of the preview', await img.evaluate((i: HTMLImageElement) => i.naturalWidth)); if (k === 1) await shot(page, `TC-029-preview-${l}`); await expect(page.getByText(T(l)('image.invalid'))).toBeVisible({ timeout: 1000 });\n    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^\n  4 |   });\n  5 | test('SPACES name with two spaces', async ({ page }) => { await login(page, 'en'); const a = await mkAsset(page, { name: 'Pole  12   A' }); await page.goto(`/assets/${a.id}`); await page.locator('h1').screenshot({ path: `${EVID}/spaces-collapsed.png` }); console.log('stored', JSON.stringify(a.name), 'shown', JSON.stringify(await page.locator('h1').innerText())); });\n  6 |\n    at /home/claude/qa-output/func/scripts/q-photo.spec.ts:3:587"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "refused when chosen: \u001b[33mfalse\u001b[39m | natural width of the preview \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:22:24.613Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/q-photo/q-photo-PHOTO-ar-2-a-text-file-named-jpg-is-chosen-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/q-photo/q-photo-PHOTO-ar-2-a-text-file-named-jpg-is-chosen-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                    "column": 587,
+                    "line": 3
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f6518a6a62f1577c9d9b-447dc8c005db9162b442",
+          "file": "q-photo.spec.ts",
+          "line": 2,
+          "column": 56
+        },
+        {
+          "title": "PHOTO [ar] #3 a text file named .jpg is chosen",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3328,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/q-photo.spec.ts:3:587",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                      "column": 587,
+                      "line": 3
+                    },
+                    "snippet": " \u001b[90m 1 |\u001b[39m \u001b[36mimport\u001b[39m { test\u001b[33m,\u001b[39m expect\u001b[33m,\u001b[39m \u001b[33mLANGS\u001b[39m\u001b[33m,\u001b[39m \u001b[33mT\u001b[39m\u001b[33m,\u001b[39m login\u001b[33m,\u001b[39m shot\u001b[33m,\u001b[39m mkAsset\u001b[33m,\u001b[39m \u001b[33mEVID\u001b[39m } \u001b[36mfrom\u001b[39m \u001b[32m'./lib'\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 2 |\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m l \u001b[36mof\u001b[39m \u001b[33mLANGS\u001b[39m) \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`PHOTO [${l}] #${k} a text file named .jpg is chosen`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 3 |\u001b[39m   \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets/new'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles({ name\u001b[33m:\u001b[39m \u001b[32m'fake.jpg'\u001b[39m\u001b[33m,\u001b[39m mimeType\u001b[33m:\u001b[39m \u001b[32m'image/jpeg'\u001b[39m\u001b[33m,\u001b[39m buffer\u001b[33m:\u001b[39m \u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mfrom(\u001b[32m'just text'\u001b[39m) })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m img \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-photo-field img'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m img\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'refused when chosen:'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[33mT\u001b[39m(l)(\u001b[32m'image.invalid'\u001b[39m))\u001b[33m.\u001b[39misVisible()\u001b[33m,\u001b[39m \u001b[32m'| natural width of the preview'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m img\u001b[33m.\u001b[39mevaluate((i\u001b[33m:\u001b[39m \u001b[33mHTMLImageElement\u001b[39m) \u001b[33m=>\u001b[39m i\u001b[33m.\u001b[39mnaturalWidth))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-029-preview-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[33mT\u001b[39m(l)(\u001b[32m'image.invalid'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m1000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 4 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 5 |\u001b[39m test(\u001b[32m'SPACES name with two spaces'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m \u001b[32m'en'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkAsset(page\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Pole  12   A'\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/assets/${a.id}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m`${EVID}/spaces-collapsed.png`\u001b[39m })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'stored'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(a\u001b[33m.\u001b[39mname)\u001b[33m,\u001b[39m \u001b[32m'shown'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39minnerText()))\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 6 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                        "column": 587,
+                        "line": 3
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('استخدم صورة بصيغة JPG أو PNG لا يتجاوز حجمها 5 ميجابايت.')\u001b[22m\n\n\n  1 | import { test, expect, LANGS, T, login, shot, mkAsset, EVID } from './lib';\n  2 | for (const l of LANGS) for (let k = 1; k <= 3; k += 1) test(`PHOTO [${l}] #${k} a text file named .jpg is chosen`, async ({ page }) => {\n> 3 |   await login(page, l, '/assets/new'); await page.locator('input[type=file]').setInputFiles({ name: 'fake.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('just text') }); await page.waitForTimeout(1500); const img = page.locator('.ga-photo-field img'); await img.scrollIntoViewIfNeeded(); console.log('refused when chosen:', await page.getByText(T(l)('image.invalid')).isVisible(), '| natural width of the preview', await img.evaluate((i: HTMLImageElement) => i.naturalWidth)); if (k === 1) await shot(page, `TC-029-preview-${l}`); await expect(page.getByText(T(l)('image.invalid'))).toBeVisible({ timeout: 1000 });\n    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^\n  4 |   });\n  5 | test('SPACES name with two spaces', async ({ page }) => { await login(page, 'en'); const a = await mkAsset(page, { name: 'Pole  12   A' }); await page.goto(`/assets/${a.id}`); await page.locator('h1').screenshot({ path: `${EVID}/spaces-collapsed.png` }); console.log('stored', JSON.stringify(a.name), 'shown', JSON.stringify(await page.locator('h1').innerText())); });\n  6 |\n    at /home/claude/qa-output/func/scripts/q-photo.spec.ts:3:587"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "refused when chosen: \u001b[33mfalse\u001b[39m | natural width of the preview \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:22:28.659Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/q-photo/q-photo-PHOTO-ar-3-a-text-file-named-jpg-is-chosen-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/q-photo/q-photo-PHOTO-ar-3-a-text-file-named-jpg-is-chosen-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                    "column": 587,
+                    "line": 3
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f6518a6a62f1577c9d9b-ffe0d463ac175d5af891",
+          "file": "q-photo.spec.ts",
+          "line": 2,
+          "column": 56
+        },
+        {
+          "title": "PHOTO [en] #1 a text file named .jpg is chosen",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3364,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Use a JPG or PNG image up to 5 MB.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Use a JPG or PNG image up to 5 MB.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Use a JPG or PNG image up to 5 MB.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Use a JPG or PNG image up to 5 MB.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Use a JPG or PNG image up to 5 MB.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Use a JPG or PNG image up to 5 MB.')\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/q-photo.spec.ts:3:587",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                      "column": 587,
+                      "line": 3
+                    },
+                    "snippet": " \u001b[90m 1 |\u001b[39m \u001b[36mimport\u001b[39m { test\u001b[33m,\u001b[39m expect\u001b[33m,\u001b[39m \u001b[33mLANGS\u001b[39m\u001b[33m,\u001b[39m \u001b[33mT\u001b[39m\u001b[33m,\u001b[39m login\u001b[33m,\u001b[39m shot\u001b[33m,\u001b[39m mkAsset\u001b[33m,\u001b[39m \u001b[33mEVID\u001b[39m } \u001b[36mfrom\u001b[39m \u001b[32m'./lib'\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 2 |\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m l \u001b[36mof\u001b[39m \u001b[33mLANGS\u001b[39m) \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`PHOTO [${l}] #${k} a text file named .jpg is chosen`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 3 |\u001b[39m   \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets/new'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles({ name\u001b[33m:\u001b[39m \u001b[32m'fake.jpg'\u001b[39m\u001b[33m,\u001b[39m mimeType\u001b[33m:\u001b[39m \u001b[32m'image/jpeg'\u001b[39m\u001b[33m,\u001b[39m buffer\u001b[33m:\u001b[39m \u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mfrom(\u001b[32m'just text'\u001b[39m) })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m img \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-photo-field img'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m img\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'refused when chosen:'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[33mT\u001b[39m(l)(\u001b[32m'image.invalid'\u001b[39m))\u001b[33m.\u001b[39misVisible()\u001b[33m,\u001b[39m \u001b[32m'| natural width of the preview'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m img\u001b[33m.\u001b[39mevaluate((i\u001b[33m:\u001b[39m \u001b[33mHTMLImageElement\u001b[39m) \u001b[33m=>\u001b[39m i\u001b[33m.\u001b[39mnaturalWidth))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-029-preview-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[33mT\u001b[39m(l)(\u001b[32m'image.invalid'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m1000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 4 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 5 |\u001b[39m test(\u001b[32m'SPACES name with two spaces'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m \u001b[32m'en'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkAsset(page\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Pole  12   A'\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/assets/${a.id}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m`${EVID}/spaces-collapsed.png`\u001b[39m })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'stored'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(a\u001b[33m.\u001b[39mname)\u001b[33m,\u001b[39m \u001b[32m'shown'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39minnerText()))\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 6 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                        "column": 587,
+                        "line": 3
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Use a JPG or PNG image up to 5 MB.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Use a JPG or PNG image up to 5 MB.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Use a JPG or PNG image up to 5 MB.')\u001b[22m\n\n\n  1 | import { test, expect, LANGS, T, login, shot, mkAsset, EVID } from './lib';\n  2 | for (const l of LANGS) for (let k = 1; k <= 3; k += 1) test(`PHOTO [${l}] #${k} a text file named .jpg is chosen`, async ({ page }) => {\n> 3 |   await login(page, l, '/assets/new'); await page.locator('input[type=file]').setInputFiles({ name: 'fake.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('just text') }); await page.waitForTimeout(1500); const img = page.locator('.ga-photo-field img'); await img.scrollIntoViewIfNeeded(); console.log('refused when chosen:', await page.getByText(T(l)('image.invalid')).isVisible(), '| natural width of the preview', await img.evaluate((i: HTMLImageElement) => i.naturalWidth)); if (k === 1) await shot(page, `TC-029-preview-${l}`); await expect(page.getByText(T(l)('image.invalid'))).toBeVisible({ timeout: 1000 });\n    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^\n  4 |   });\n  5 | test('SPACES name with two spaces', async ({ page }) => { await login(page, 'en'); const a = await mkAsset(page, { name: 'Pole  12   A' }); await page.goto(`/assets/${a.id}`); await page.locator('h1').screenshot({ path: `${EVID}/spaces-collapsed.png` }); console.log('stored', JSON.stringify(a.name), 'shown', JSON.stringify(await page.locator('h1').innerText())); });\n  6 |\n    at /home/claude/qa-output/func/scripts/q-photo.spec.ts:3:587"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "refused when chosen: \u001b[33mfalse\u001b[39m | natural width of the preview \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:22:32.688Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/q-photo/q-photo-PHOTO-en-1-a-text-file-named-jpg-is-chosen-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/q-photo/q-photo-PHOTO-en-1-a-text-file-named-jpg-is-chosen-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                    "column": 587,
+                    "line": 3
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f6518a6a62f1577c9d9b-e1eef39f2d960f0e2a97",
+          "file": "q-photo.spec.ts",
+          "line": 2,
+          "column": 56
+        },
+        {
+          "title": "PHOTO [en] #2 a text file named .jpg is chosen",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3376,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Use a JPG or PNG image up to 5 MB.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Use a JPG or PNG image up to 5 MB.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Use a JPG or PNG image up to 5 MB.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Use a JPG or PNG image up to 5 MB.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Use a JPG or PNG image up to 5 MB.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Use a JPG or PNG image up to 5 MB.')\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/q-photo.spec.ts:3:587",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                      "column": 587,
+                      "line": 3
+                    },
+                    "snippet": " \u001b[90m 1 |\u001b[39m \u001b[36mimport\u001b[39m { test\u001b[33m,\u001b[39m expect\u001b[33m,\u001b[39m \u001b[33mLANGS\u001b[39m\u001b[33m,\u001b[39m \u001b[33mT\u001b[39m\u001b[33m,\u001b[39m login\u001b[33m,\u001b[39m shot\u001b[33m,\u001b[39m mkAsset\u001b[33m,\u001b[39m \u001b[33mEVID\u001b[39m } \u001b[36mfrom\u001b[39m \u001b[32m'./lib'\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 2 |\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m l \u001b[36mof\u001b[39m \u001b[33mLANGS\u001b[39m) \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`PHOTO [${l}] #${k} a text file named .jpg is chosen`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 3 |\u001b[39m   \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets/new'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles({ name\u001b[33m:\u001b[39m \u001b[32m'fake.jpg'\u001b[39m\u001b[33m,\u001b[39m mimeType\u001b[33m:\u001b[39m \u001b[32m'image/jpeg'\u001b[39m\u001b[33m,\u001b[39m buffer\u001b[33m:\u001b[39m \u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mfrom(\u001b[32m'just text'\u001b[39m) })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m img \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-photo-field img'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m img\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'refused when chosen:'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[33mT\u001b[39m(l)(\u001b[32m'image.invalid'\u001b[39m))\u001b[33m.\u001b[39misVisible()\u001b[33m,\u001b[39m \u001b[32m'| natural width of the preview'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m img\u001b[33m.\u001b[39mevaluate((i\u001b[33m:\u001b[39m \u001b[33mHTMLImageElement\u001b[39m) \u001b[33m=>\u001b[39m i\u001b[33m.\u001b[39mnaturalWidth))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-029-preview-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[33mT\u001b[39m(l)(\u001b[32m'image.invalid'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m1000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 4 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 5 |\u001b[39m test(\u001b[32m'SPACES name with two spaces'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m \u001b[32m'en'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkAsset(page\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Pole  12   A'\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/assets/${a.id}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m`${EVID}/spaces-collapsed.png`\u001b[39m })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'stored'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(a\u001b[33m.\u001b[39mname)\u001b[33m,\u001b[39m \u001b[32m'shown'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39minnerText()))\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 6 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                        "column": 587,
+                        "line": 3
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Use a JPG or PNG image up to 5 MB.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Use a JPG or PNG image up to 5 MB.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Use a JPG or PNG image up to 5 MB.')\u001b[22m\n\n\n  1 | import { test, expect, LANGS, T, login, shot, mkAsset, EVID } from './lib';\n  2 | for (const l of LANGS) for (let k = 1; k <= 3; k += 1) test(`PHOTO [${l}] #${k} a text file named .jpg is chosen`, async ({ page }) => {\n> 3 |   await login(page, l, '/assets/new'); await page.locator('input[type=file]').setInputFiles({ name: 'fake.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('just text') }); await page.waitForTimeout(1500); const img = page.locator('.ga-photo-field img'); await img.scrollIntoViewIfNeeded(); console.log('refused when chosen:', await page.getByText(T(l)('image.invalid')).isVisible(), '| natural width of the preview', await img.evaluate((i: HTMLImageElement) => i.naturalWidth)); if (k === 1) await shot(page, `TC-029-preview-${l}`); await expect(page.getByText(T(l)('image.invalid'))).toBeVisible({ timeout: 1000 });\n    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^\n  4 |   });\n  5 | test('SPACES name with two spaces', async ({ page }) => { await login(page, 'en'); const a = await mkAsset(page, { name: 'Pole  12   A' }); await page.goto(`/assets/${a.id}`); await page.locator('h1').screenshot({ path: `${EVID}/spaces-collapsed.png` }); console.log('stored', JSON.stringify(a.name), 'shown', JSON.stringify(await page.locator('h1').innerText())); });\n  6 |\n    at /home/claude/qa-output/func/scripts/q-photo.spec.ts:3:587"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "refused when chosen: \u001b[33mfalse\u001b[39m | natural width of the preview \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:22:36.766Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/q-photo/q-photo-PHOTO-en-2-a-text-file-named-jpg-is-chosen-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/q-photo/q-photo-PHOTO-en-2-a-text-file-named-jpg-is-chosen-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                    "column": 587,
+                    "line": 3
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f6518a6a62f1577c9d9b-59f00060b384fae25630",
+          "file": "q-photo.spec.ts",
+          "line": 2,
+          "column": 56
+        },
+        {
+          "title": "PHOTO [en] #3 a text file named .jpg is chosen",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3300,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Use a JPG or PNG image up to 5 MB.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Use a JPG or PNG image up to 5 MB.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Use a JPG or PNG image up to 5 MB.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Use a JPG or PNG image up to 5 MB.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Use a JPG or PNG image up to 5 MB.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Use a JPG or PNG image up to 5 MB.')\u001b[22m\n\n    at /home/claude/qa-output/func/scripts/q-photo.spec.ts:3:587",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                      "column": 587,
+                      "line": 3
+                    },
+                    "snippet": " \u001b[90m 1 |\u001b[39m \u001b[36mimport\u001b[39m { test\u001b[33m,\u001b[39m expect\u001b[33m,\u001b[39m \u001b[33mLANGS\u001b[39m\u001b[33m,\u001b[39m \u001b[33mT\u001b[39m\u001b[33m,\u001b[39m login\u001b[33m,\u001b[39m shot\u001b[33m,\u001b[39m mkAsset\u001b[33m,\u001b[39m \u001b[33mEVID\u001b[39m } \u001b[36mfrom\u001b[39m \u001b[32m'./lib'\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 2 |\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m l \u001b[36mof\u001b[39m \u001b[33mLANGS\u001b[39m) \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m k \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m<=\u001b[39m \u001b[35m3\u001b[39m\u001b[33m;\u001b[39m k \u001b[33m+=\u001b[39m \u001b[35m1\u001b[39m) test(\u001b[32m`PHOTO [${l}] #${k} a text file named .jpg is chosen`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 3 |\u001b[39m   \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[32m'/assets/new'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=file]'\u001b[39m)\u001b[33m.\u001b[39msetInputFiles({ name\u001b[33m:\u001b[39m \u001b[32m'fake.jpg'\u001b[39m\u001b[33m,\u001b[39m mimeType\u001b[33m:\u001b[39m \u001b[32m'image/jpeg'\u001b[39m\u001b[33m,\u001b[39m buffer\u001b[33m:\u001b[39m \u001b[33mBuffer\u001b[39m\u001b[33m.\u001b[39mfrom(\u001b[32m'just text'\u001b[39m) })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1500\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m img \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-photo-field img'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m img\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'refused when chosen:'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[33mT\u001b[39m(l)(\u001b[32m'image.invalid'\u001b[39m))\u001b[33m.\u001b[39misVisible()\u001b[33m,\u001b[39m \u001b[32m'| natural width of the preview'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m img\u001b[33m.\u001b[39mevaluate((i\u001b[33m:\u001b[39m \u001b[33mHTMLImageElement\u001b[39m) \u001b[33m=>\u001b[39m i\u001b[33m.\u001b[39mnaturalWidth))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (k \u001b[33m===\u001b[39m \u001b[35m1\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`TC-029-preview-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[33mT\u001b[39m(l)(\u001b[32m'image.invalid'\u001b[39m)))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m1000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 4 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 5 |\u001b[39m test(\u001b[32m'SPACES name with two spaces'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m { \u001b[36mawait\u001b[39m login(page\u001b[33m,\u001b[39m \u001b[32m'en'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m mkAsset(page\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Pole  12   A'\u001b[39m })\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/assets/${a.id}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m`${EVID}/spaces-collapsed.png`\u001b[39m })\u001b[33m;\u001b[39m console\u001b[33m.\u001b[39mlog(\u001b[32m'stored'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(a\u001b[33m.\u001b[39mname)\u001b[33m,\u001b[39m \u001b[32m'shown'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'h1'\u001b[39m)\u001b[33m.\u001b[39minnerText()))\u001b[33m;\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 6 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                        "column": 587,
+                        "line": 3
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Use a JPG or PNG image up to 5 MB.')\nExpected: visible\nTimeout: 1000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Use a JPG or PNG image up to 5 MB.') with timeout 1000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Use a JPG or PNG image up to 5 MB.')\u001b[22m\n\n\n  1 | import { test, expect, LANGS, T, login, shot, mkAsset, EVID } from './lib';\n  2 | for (const l of LANGS) for (let k = 1; k <= 3; k += 1) test(`PHOTO [${l}] #${k} a text file named .jpg is chosen`, async ({ page }) => {\n> 3 |   await login(page, l, '/assets/new'); await page.locator('input[type=file]').setInputFiles({ name: 'fake.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('just text') }); await page.waitForTimeout(1500); const img = page.locator('.ga-photo-field img'); await img.scrollIntoViewIfNeeded(); console.log('refused when chosen:', await page.getByText(T(l)('image.invalid')).isVisible(), '| natural width of the preview', await img.evaluate((i: HTMLImageElement) => i.naturalWidth)); if (k === 1) await shot(page, `TC-029-preview-${l}`); await expect(page.getByText(T(l)('image.invalid'))).toBeVisible({ timeout: 1000 });\n    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^\n  4 |   });\n  5 | test('SPACES name with two spaces', async ({ page }) => { await login(page, 'en'); const a = await mkAsset(page, { name: 'Pole  12   A' }); await page.goto(`/assets/${a.id}`); await page.locator('h1').screenshot({ path: `${EVID}/spaces-collapsed.png` }); console.log('stored', JSON.stringify(a.name), 'shown', JSON.stringify(await page.locator('h1').innerText())); });\n  6 |\n    at /home/claude/qa-output/func/scripts/q-photo.spec.ts:3:587"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "refused when chosen: \u001b[33mfalse\u001b[39m | natural width of the preview \u001b[33m0\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:22:40.872Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/q-photo/q-photo-PHOTO-en-3-a-text-file-named-jpg-is-chosen-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/q-photo/q-photo-PHOTO-en-3-a-text-file-named-jpg-is-chosen-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/q-photo.spec.ts",
+                    "column": 587,
+                    "line": 3
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f6518a6a62f1577c9d9b-a329602048146d7b755c",
+          "file": "q-photo.spec.ts",
+          "line": 2,
+          "column": 56
+        },
+        {
+          "title": "SPACES name with two spaces",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1104,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "stored \"Pole  12   A\" shown \"Pole 12 A\"\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T02:22:44.882Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f6518a6a62f1577c9d9b-41c52cbf489de7d51a20",
+          "file": "q-photo.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T02:22:19.904Z",
+    "duration": 26376.974,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 6,
+    "flaky": 0
+  }
+}

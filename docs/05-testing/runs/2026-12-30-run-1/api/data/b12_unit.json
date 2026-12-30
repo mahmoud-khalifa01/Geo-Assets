@@ -1,0 +1,86 @@
+{
+ "checks": [
+  {
+   "tc": "TC-102",
+   "check": "formats Asia/Riyadh ar_SA.UTF-8",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-102",
+   "check": "formats Asia/Riyadh en_US.UTF-8",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-102",
+   "check": "formats America/New_York ar_SA.UTF-8",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-102",
+   "check": "formats America/New_York en_US.UTF-8",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-102",
+   "check": "formats UTC ar_SA.UTF-8",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-102",
+   "check": "formats UTC en_US.UTF-8",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-102",
+   "check": "formats Pacific/Auckland ar_SA.UTF-8",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-102",
+   "check": "formats Pacific/Auckland en_US.UTF-8",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-131",
+   "check": "CI has no deployment, login or secret",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-131",
+   "check": "public demo not automatic, free plan",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-131",
+   "check": "no cloud service in Compose or CI",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-131",
+   "check": "seed guard (TC-112)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-131",
+   "check": "no paid or cloud SDK",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "drift": {},
+ "seen": {},
+ "slow": [],
+ "calls": 0
+}

@@ -38,6 +38,7 @@ const HOUR_MS = 60 * 60 * 1000;
 const DTO_KEYS = [
   'category',
   'createdAt',
+  'createdBy',
   'hasImage',
   'id',
   'location',
@@ -47,6 +48,7 @@ const DTO_KEYS = [
   'registeredAt',
   'status',
   'updatedAt',
+  'updatedBy',
   'version',
 ];
 
@@ -220,9 +222,11 @@ describe('TASK-009 assets create and read API', () => {
       registeredAt: new Date(START).toISOString(),
       version: 1,
       createdAt: new Date(START).toISOString(),
+      createdBy: expect.any(String),
       updatedAt: new Date(START).toISOString(),
+      updatedBy: expect.any(String),
     });
-    expect(JSON.stringify(created)).not.toMatch(/createdBy|updatedBy|imageKey|thumbKey|password/);
+    expect(JSON.stringify(created)).not.toMatch(/imageKey|thumbKey|password/);
 
     const [row] = await assetRows();
     expect(row).toMatchObject({

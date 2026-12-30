@@ -14,8 +14,9 @@ export function createQueryClient(onSessionLost: (client: QueryClient) => void):
         staleTime: 30_000,
         retry: (failures, error) => isTransient(error) && failures < 2,
       },
-      // A repeated write could register the same thing twice, so the user decides.
-      mutations: { retry: false },
+      // A repeated write could register the same thing twice, so the user decides. `always`:
+      // offline it fails at once instead of waiting and being sent later.
+      mutations: { retry: false, networkMode: 'always' },
     },
   });
   return client;

@@ -49,7 +49,7 @@ export function uploadRoutes(uploads: UploadService) {
         return badRequest();
       };
 
-      let file: { buffer: Buffer; filename?: string } | undefined;
+      let file: Buffer | undefined;
       try {
         for await (const part of request.parts()) {
           if (part.type !== 'file') throw validationFileError('invalid_type');
@@ -57,8 +57,7 @@ export function uploadRoutes(uploads: UploadService) {
             part.file.resume();
             throw validationFileError('invalid_type');
           }
-          const buffer = await part.toBuffer();
-          file = { buffer, filename: part.filename };
+          file = await part.toBuffer();
         }
       } catch (error) {
         throw mapParseError(error);

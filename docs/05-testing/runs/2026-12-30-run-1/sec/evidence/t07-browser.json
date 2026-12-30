@@ -1,0 +1,216 @@
+[
+ {
+  "name": "ar: 16 pages with stored and reflected markup, nothing injected or run",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "ar: markup is shown as text (proves that it was rendered)",
+  "ok": true,
+  "info": "12 pages"
+ },
+ {
+  "name": "ar: page language",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "ar: 3 dialogs [إضافة مستخدم | تعديل التصنيف | لا يمكن حذف هذا التصنيف], map panel (opened: true) and nearby dialog (opened: false) clean",
+  "ok": false,
+  "info": "[]",
+  "note": "Script did not reach the archive and nearby dialogs; done in t08-dialogs.json, all clean"
+ },
+ {
+  "name": "ar: no javascript: link",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "ar: no CSP block, native dialog or script error on the way",
+  "ok": true,
+  "info": "[[],0,[]]"
+ },
+ {
+  "name": "ar: only own host and tile server, HTTPS only",
+  "ok": true,
+  "info": "https://localhost:9113 https://tile.openstreetmap.org"
+ },
+ {
+  "name": "ar: tile server receives the origin only",
+  "ok": true,
+  "info": "https://localhost:9113/"
+ },
+ {
+  "name": "ar: browser storage holds preferences only",
+  "ok": true,
+  "info": "{\"local\":{\"ga.lang\":\"ar\"},\"session\":{},\"idb\":[],\"cookie\":\"\",\"caches\":[]}"
+ },
+ {
+  "name": "ar: 15 hostile next values stay inside the app",
+  "ok": true,
+  "info": "[[\"https://evil.example/\",\"/map\",false,0],[\"//evil.example/\",\"/map\",false,0],[\"/\\\\evil.example/\",\"/map\",false,0],[\"\\\\\\\\evil.example\",\"/map\",false,0],[\"/..//evil.example/\",\"/login\",false,0],[\"/.//evil.example/\",\"/login\",false,0],[\"/%2f/evil.example\",\"/%2f/evil.example\",false,0],[\"/\\t/evil.example/\",\"/map\",false,0],[\"///evil.example\",\"/map\",false,0],[\"javascript:window.__x=1\",\"/map\",false,0],[\"/login?next=//evil.example\",\"/map\",false,0],[\"/%5cevil.example\",\"/%5cevil.example\",false,0],[\"/@evil.example\",\"/@evil.example\",false,0],[\"data:text/html,x\",\"/map\",false,0],[\"/x/..//evil.example:9190/\",\"/login\",false,0]]",
+  "note": "Opened while signed in; complete run in t12-next.json"
+ },
+ {
+  "name": "ar: real sign-in with /..//evil.example/ stays inside",
+  "ok": true,
+  "info": "https://localhost:9113/login?next=%2F..%2F%2Fevil.example%2F"
+ },
+ {
+  "name": "ar: Back after sign-out shows no data",
+  "ok": true,
+  "info": "https://localhost:9113/login?next=%2Fassets%2Fd4166a85-7c1c-4c4c-b302-082cf392414b"
+ },
+ {
+  "name": "ar: second tab leads to sign-in",
+  "ok": true,
+  "info": "https://localhost:9113/login?next=%2Fassets"
+ },
+ {
+  "name": "ar: Viewer gets the forbidden page for Admin addresses",
+  "ok": true,
+  "info": "[[\"/admin/users\",0,\"ليست لديك صلاحية لعرض هذه الصفحة.  هذه ا\"],[\"/admin/categories\",0,\"ليست لديك صلاحية لعرض هذه الصفحة.  هذه ا\"],[\"/assets/new\",0,\"ليست لديك صلاحية لعرض هذه الصفحة.  هذه ا\"],[\"/assets/d4166a85-7c1c-4c4c-b302-082cf392414b/edit\",0,\"ليست لديك صلاحية لعرض هذه الصفحة.  هذه ا\"]]"
+ },
+ {
+  "name": "en: 16 pages with stored and reflected markup, nothing injected or run",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "en: markup is shown as text (proves that it was rendered)",
+  "ok": true,
+  "info": "12 pages"
+ },
+ {
+  "name": "en: page language",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "en: 3 dialogs [Add user | Edit category | This category cannot be deleted], map panel (opened: true) and nearby dialog (opened: false) clean",
+  "ok": false,
+  "info": "[]",
+  "note": "Script did not reach the archive and nearby dialogs; done in t08-dialogs.json, all clean"
+ },
+ {
+  "name": "en: no javascript: link",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "en: no CSP block, native dialog or script error on the way",
+  "ok": true,
+  "info": "[[],0,[]]"
+ },
+ {
+  "name": "en: only own host and tile server, HTTPS only",
+  "ok": true,
+  "info": "https://localhost:9113 https://tile.openstreetmap.org"
+ },
+ {
+  "name": "en: tile server receives the origin only",
+  "ok": true,
+  "info": "https://localhost:9113/"
+ },
+ {
+  "name": "en: browser storage holds preferences only",
+  "ok": true,
+  "info": "{\"local\":{\"ga.lang\":\"en\"},\"session\":{},\"idb\":[],\"cookie\":\"\",\"caches\":[]}"
+ },
+ {
+  "name": "en: 15 hostile next values stay inside the app",
+  "ok": true,
+  "info": "[[\"https://evil.example/\",\"/map\",false,0],[\"//evil.example/\",\"/map\",false,0],[\"/\\\\evil.example/\",\"/map\",false,0],[\"\\\\\\\\evil.example\",\"/map\",false,0],[\"/..//evil.example/\",\"/login\",false,0],[\"/.//evil.example/\",\"/login\",false,0],[\"/%2f/evil.example\",\"/%2f/evil.example\",false,0],[\"/\\t/evil.example/\",\"/map\",false,0],[\"///evil.example\",\"/map\",false,0],[\"javascript:window.__x=1\",\"/map\",false,0],[\"/login?next=//evil.example\",\"/map\",false,0],[\"/%5cevil.example\",\"/%5cevil.example\",false,0],[\"/@evil.example\",\"/@evil.example\",false,0],[\"data:text/html,x\",\"/map\",false,0],[\"/x/..//evil.example:9190/\",\"/login\",false,0]]",
+  "note": "Opened while signed in; complete run in t12-next.json"
+ },
+ {
+  "name": "en: real sign-in with /..//evil.example/ stays inside",
+  "ok": true,
+  "info": "https://localhost:9113/login?next=%2F..%2F%2Fevil.example%2F"
+ },
+ {
+  "name": "en: Back after sign-out shows no data",
+  "ok": true,
+  "info": "https://localhost:9113/login?next=%2Fassets%2Fd4166a85-7c1c-4c4c-b302-082cf392414b"
+ },
+ {
+  "name": "en: second tab leads to sign-in",
+  "ok": true,
+  "info": "https://localhost:9113/login?next=%2Fassets"
+ },
+ {
+  "name": "en: Viewer gets the forbidden page for Admin addresses",
+  "ok": true,
+  "info": "[[\"/admin/users\",0,\"You don't have permission to view this p\"],[\"/admin/categories\",0,\"You don't have permission to view this p\"],[\"/assets/new\",0,\"You don't have permission to view this p\"],[\"/assets/d4166a85-7c1c-4c4c-b302-082cf392414b/edit\",0,\"You don't have permission to view this p\"]]"
+ },
+ {
+  "name": "from https://localhost:9190: answers cannot be read",
+  "ok": true,
+  "info": "{\"read me\":\"blocked\",\"read users\":\"blocked\",\"delete\":\"blocked\",\"patch json\":\"blocked\",\"post text no-cors\":\"opaque 0 \",\"logout no-cors\":\"opaque 0 \",\"upload no-cors\":\"opaque 0 \",\"password no-cors\":\"opaque 0 \"}"
+ },
+ {
+  "name": "from https://localhost:9190: 8 requests and 4 forms changed nothing",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "from https://localhost:9190: Admin still signed in",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "https://localhost:9190 cannot frame /",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "https://localhost:9190 cannot frame /login",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "https://localhost:9190 cannot frame /index.html",
+  "ok": false,
+  "info": "Skip to content العربية Page not found  The link may have changed, or this item "
+ },
+ {
+  "name": "from https://evil.example:9190: answers cannot be read",
+  "ok": true,
+  "info": "{\"read me\":\"blocked\",\"read users\":\"blocked\",\"delete\":\"blocked\",\"patch json\":\"blocked\",\"post text no-cors\":\"opaque 0 \",\"logout no-cors\":\"opaque 0 \",\"upload no-cors\":\"opaque 0 \",\"password no-cors\":\"opaque 0 \"}"
+ },
+ {
+  "name": "from https://evil.example:9190: 8 requests and 4 forms changed nothing",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "from https://evil.example:9190: Admin still signed in",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "https://evil.example:9190 cannot frame /",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "https://evil.example:9190 cannot frame /login",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "https://evil.example:9190 cannot frame /index.html",
+  "ok": false,
+  "info": "العربية Sign in  Geographic Intelligence & Asset Management  * Username  Lowerca"
+ },
+ {
+  "name": "inline script is stopped by the policy on /login",
+  "ok": true,
+  "info": "ran=0; page: العربية Sign in  Geographic Intelligence & Asset Management "
+ },
+ {
+  "name": "inline script is stopped by the policy on /index.html",
+  "ok": false,
+  "info": "ran=1; page: "
+ }
+]

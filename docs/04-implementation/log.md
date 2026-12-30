@@ -509,3 +509,11 @@ No TR rows recorded: independent testing is still ahead.
 - The location check uses an outline of the Kingdom (Natural Earth 1:10m, 1 km tolerance on land, 12 km of sea) instead of the bounding box. The configured bounds can still narrow it.
 - Tiran and Sanafir are outside the outline (Project Owner decision, 2026-12-30).
 - Checks: lint, typecheck, build, i18n, 175 unit tests and 244 database tests pass. The Chromium tests of the assets and platform specs passed (23 passed, 1 skipped) before the two islands were taken out; they were not run again after that.
+
+## Fixes of test run 1 and CR-012 (2026-12-30)
+
+- BUG-001 to 039 except BUG-014 (design corrected) and BUG-023 (accepted; `i18next` 23 → 27): see the [ledger](../traceability/ledger.md) for each bug.
+- New: migration `0005_test_run_1_fixes.sql` (deletes three settings, drops `uploads.original_name`, adds `unknown_logins`), `packages/shared/src/image-file.ts`, `apps/web/src/components/Toasts.tsx`, `apps/web/src/hooks/useInertBackground.ts`, `tests/e2e/src/run-1-bugs.spec.ts`. `MAP_INITIAL_*` left the configuration.
+- **Update of an existing installation:** back up, then run the migration before the new API starts; the API refuses to start otherwise.
+- Checks: lint, typecheck, build, i18n, 190 unit and component tests, 249 database tests, 125 Playwright tests (Chromium, desktop and phone size, 1 skipped).
+- Open: the audit job in `.github/workflows/ci.yml`.

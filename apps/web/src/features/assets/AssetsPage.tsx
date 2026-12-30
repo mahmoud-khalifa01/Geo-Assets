@@ -84,7 +84,9 @@ function AssetsTable({ data, sort, onSort }: ResultsProps) {
               </TableRowLink>
             </TableCell>
             <TableCell className="ga-wrap">
-              <span dir="auto">{asset.name}</span>
+              <span dir="auto" className="ga-name">
+                {asset.name}
+              </span>
             </TableCell>
             <TableCell>{categoryName(asset.category, locale)}</TableCell>
             <TableCell>

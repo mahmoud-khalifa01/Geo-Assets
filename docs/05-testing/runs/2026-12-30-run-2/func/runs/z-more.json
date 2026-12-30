@@ -1,0 +1,584 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/run2/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "z-more.spec.ts"
+    ],
+    "configFile": "/home/claude/qa-output/run2/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/run2/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func2-out/z-more",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/run2/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func2-out/z-more",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/run2/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/run2/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "args": [
+              "--disable-background-networking",
+              "--disable-component-update"
+            ],
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/run2/func/scripts/../runs/z-more.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "z-more.spec.ts",
+      "file": "z-more.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "WINDOW [ar] processor 1 times slower, 5 MB: how long after choosing is the photo missing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30036,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "0 ms: 0/3 saved with photo, preview after 52 ms | 50 ms: 3/3 saved with photo, preview after 30 ms | 150 ms: 3/3 saved with photo, preview after 55 ms | 400 ms: 3/3 saved with photo, preview after 37 ms\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T07:34:21.489Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a77b9a51dcd1d7744800-e8a381947d019e50ddd3",
+          "file": "z-more.spec.ts",
+          "line": 3,
+          "column": 62
+        },
+        {
+          "title": "WINDOW [ar] processor 6 times slower, 5 MB: how long after choosing is the photo missing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 59396,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "0 ms: 0/3 saved with photo, preview after 333 ms | 50 ms: 0/3 saved with photo, preview after 286 ms | 150 ms: 3/3 saved with photo, preview after 242 ms | 400 ms: 3/3 saved with photo, preview after 209 ms\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T07:34:51.952Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a77b9a51dcd1d7744800-bf08ecd890ce92e161aa",
+          "file": "z-more.spec.ts",
+          "line": 3,
+          "column": 62
+        },
+        {
+          "title": "WINDOW [ar] processor 6 times slower, 1 MB: how long after choosing is the photo missing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36891,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "0 ms: 0/3 saved with photo, preview after 332 ms | 50 ms: 3/3 saved with photo, preview after 189 ms | 150 ms: 3/3 saved with photo, preview after 168 ms | 400 ms: 3/3 saved with photo, preview after 173 ms\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T07:35:51.355Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a77b9a51dcd1d7744800-0d4343f7c78d7562a533",
+          "file": "z-more.spec.ts",
+          "line": 3,
+          "column": 62
+        },
+        {
+          "title": "SPACE [ar] does the key scroll the page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2700,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "scroll before \u001b[33m88\u001b[39m after \u001b[33m88\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T07:36:28.257Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a77b9a51dcd1d7744800-eb6ed40f817ad1fcda69",
+          "file": "z-more.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "MOTION [ar] no-preference",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4340,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "no-preference different map positions drawn during one zoom step: \u001b[33m50\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T07:36:30.964Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a77b9a51dcd1d7744800-bcc91b8f518363c406b4",
+          "file": "z-more.spec.ts",
+          "line": 7,
+          "column": 60
+        },
+        {
+          "title": "MOTION [ar] reduce",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4317,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "reduce different map positions drawn during one zoom step: \u001b[33m4\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T07:36:35.307Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a77b9a51dcd1d7744800-64c49e954adca4555a19",
+          "file": "z-more.spec.ts",
+          "line": 7,
+          "column": 60
+        },
+        {
+          "title": "WINDOW [en] processor 1 times slower, 5 MB: how long after choosing is the photo missing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 29513,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "0 ms: 0/3 saved with photo, preview after 54 ms | 50 ms: 3/3 saved with photo, preview after 33 ms | 150 ms: 3/3 saved with photo, preview after 87 ms | 400 ms: 3/3 saved with photo, preview after 33 ms\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T07:36:39.627Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a77b9a51dcd1d7744800-580f43b72f3d912616df",
+          "file": "z-more.spec.ts",
+          "line": 3,
+          "column": 62
+        },
+        {
+          "title": "WINDOW [en] processor 6 times slower, 5 MB: how long after choosing is the photo missing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 61232,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "0 ms: 0/3 saved with photo, preview after 336 ms | 50 ms: 1/3 saved with photo, preview after 267 ms | 150 ms: 3/3 saved with photo, preview after 242 ms | 400 ms: 3/3 saved with photo, preview after 257 ms\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T07:37:09.147Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a77b9a51dcd1d7744800-ce642b11bd929f0ef9c4",
+          "file": "z-more.spec.ts",
+          "line": 3,
+          "column": 62
+        },
+        {
+          "title": "WINDOW [en] processor 6 times slower, 1 MB: how long after choosing is the photo missing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36264,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "0 ms: 0/3 saved with photo, preview after 320 ms | 50 ms: 3/3 saved with photo, preview after 187 ms | 150 ms: 3/3 saved with photo, preview after 173 ms | 400 ms: 3/3 saved with photo, preview after 182 ms\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T07:38:10.411Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a77b9a51dcd1d7744800-236f506bd47abbe5e407",
+          "file": "z-more.spec.ts",
+          "line": 3,
+          "column": 62
+        },
+        {
+          "title": "SPACE [en] does the key scroll the page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2525,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "scroll before \u001b[33m88\u001b[39m after \u001b[33m88\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T07:38:46.679Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a77b9a51dcd1d7744800-e577e61f80be8f731b49",
+          "file": "z-more.spec.ts",
+          "line": 6,
+          "column": 3
+        },
+        {
+          "title": "MOTION [en] no-preference",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4364,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "no-preference different map positions drawn during one zoom step: \u001b[33m54\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T07:38:49.208Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a77b9a51dcd1d7744800-9b08b32f96536319deb2",
+          "file": "z-more.spec.ts",
+          "line": 7,
+          "column": 60
+        },
+        {
+          "title": "MOTION [en] reduce",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4857,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "reduce different map positions drawn during one zoom step: \u001b[33m4\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T07:38:53.579Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a77b9a51dcd1d7744800-0ad81dcebe360008309a",
+          "file": "z-more.spec.ts",
+          "line": 7,
+          "column": 60
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T07:34:20.843Z",
+    "duration": 277715.621,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

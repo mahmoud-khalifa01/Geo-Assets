@@ -18,6 +18,7 @@ const MIGRATIONS = [
   '0002_settings.sql',
   '0003_privileges.sql',
   '0004_image_objects.sql',
+  '0005_test_run_1_fixes.sql',
 ];
 
 describe('TASK-002 database schema, migrations and bootstrap', () => {
@@ -116,6 +117,7 @@ describe('TASK-002 database schema, migrations and bootstrap', () => {
         'schema_migrations',
         'sessions',
         'settings',
+        'unknown_logins',
         'uploads',
         'users',
       ]);
@@ -132,12 +134,9 @@ describe('TASK-002 database schema, migrations and bootstrap', () => {
         'select key, value from settings'
       );
       const settings = Object.fromEntries(result.rows.map((row) => [row.key, row.value]));
-      expect(Object.keys(settings)).toHaveLength(12);
+      expect(Object.keys(settings)).toHaveLength(9);
       expect(settings).toMatchObject({
         nearby_radius_m: 10,
-        name_max_length: 100,
-        notes_max_length: 1000,
-        image_max_bytes: 5242880,
         session_idle_minutes: 30,
         session_absolute_minutes: 720,
         lock_after_failures: 5,

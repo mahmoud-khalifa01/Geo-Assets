@@ -1,3 +1,4 @@
+import { createHmac } from 'node:crypto';
 import { sql } from 'kysely';
 import { usernameSchema } from '@geo-assets/shared';
 import type { Clock } from '../clock.js';
@@ -37,7 +38,8 @@ export interface PasswordCredentials {
 /** Column values that end a lockout; also used when an Admin resets a password. */
 export const CLEARED_LOCKOUT = { failed_login_count: 0, locked_until: null } as const;
 
-const MAX_TRACKED_UNKNOWN_USERNAMES = 10_000;
+const UNKNOWN_LOGIN_DAYS = 7;
+const MAX_UNKNOWN_LOGINS = 10_000;
 
 const secondsUntil = (end: Date, now: Date) =>
   Math.max(1, Math.ceil((end.getTime() - now.getTime()) / 1000));
@@ -46,32 +48,35 @@ export class PasswordAuthenticator implements Authenticator<PasswordCredentials>
   /** Verified for unknown usernames so they take as long as a wrong password. */
   private readonly dummyHash = hashPassword('no-account-uses-this-hash');
 
-  /**
-   * Failures for usernames that do not exist. They lock like real accounts; otherwise only
-   * real accounts would ever answer 423, which would reveal which usernames exist.
-   */
-  private readonly unknownUsernames = new Map<string, { failures: number; lockedUntil?: Date }>();
-
   constructor(
     private readonly db: Db,
     private readonly settings: SettingsStore,
-    private readonly now: Clock
+    private readonly now: Clock,
+    /** Key for the hashes of unknown names; it must not be in the database. */
+    private readonly secret: string
   ) {}
 
   async authenticate({ username, password }: PasswordCredentials): Promise<AuthenticationResult> {
     const normalized = username.trim().toLowerCase();
     // A name that breaks the username rules cannot exist, so do not query for it.
-    const user = usernameSchema.safeParse(normalized).success
-      ? await this.db
-          .selectFrom('users')
-          .select(['id', 'password_hash', 'state', 'locked_until'])
-          .where('username', '=', normalized)
-          .executeTakeFirst()
-      : undefined;
-
-    if (!user) {
-      return this.rejectUnknown(normalized, password);
-    }
+    const isPossible = usernameSchema.safeParse(normalized).success;
+    const usernameHash = createHmac('sha256', this.secret).update(normalized).digest('hex');
+    // Both, whether or not the account exists, so that the answer takes equally long.
+    const [user, unknown] = await Promise.all([
+      isPossible
+        ? this.db
+            .selectFrom('users')
+            .select(['id', 'password_hash', 'state', 'locked_until'])
+            .where('username', '=', normalized)
+            .executeTakeFirst()
+        : undefined,
+      this.db
+        .selectFrom('unknown_logins')
+        .select('locked_until')
+        .where('username_hash', '=', usernameHash)
+        .executeTakeFirst(),
+    ]);
+    if (!user) return this.rejectUnknown(usernameHash, unknown?.locked_until ?? null, password);
 
     const now = this.now();
     if (user.locked_until && user.locked_until > now) {
@@ -100,8 +105,21 @@ export class PasswordAuthenticator implements Authenticator<PasswordCredentials>
       .where('password_hash', '=', user.password_hash)
       .where((eb) => eb.or([eb('locked_until', 'is', null), eb('locked_until', '<=', now)]))
       .executeTakeFirst();
-    return accepted.numUpdatedRows === 1n
-      ? { ok: true, userId: user.id }
+    if (accepted.numUpdatedRows === 1n) return { ok: true, userId: user.id };
+
+    // Locked meanwhile: the same answer as for a wrong password, or it would confirm this one.
+    const current = await this.db
+      .selectFrom('users')
+      .select('locked_until')
+      .where('id', '=', user.id)
+      .executeTakeFirst();
+    return current?.locked_until && current.locked_until > now
+      ? {
+          ok: false,
+          reason: 'locked_account',
+          userId: user.id,
+          retryAfterSeconds: secondsUntil(current.locked_until, now),
+        }
       : { ok: false, reason: 'wrong_password', userId: user.id };
   }
 
@@ -134,42 +152,63 @@ export class PasswordAuthenticator implements Authenticator<PasswordCredentials>
   }
 
   /** Mirrors the behaviour of a real account, including its lockout. */
-  private async rejectUnknown(username: string, password: string): Promise<AuthenticationResult> {
+  private async rejectUnknown(
+    usernameHash: string,
+    lockedBefore: Date | null,
+    password: string
+  ): Promise<AuthenticationResult> {
     const now = this.now();
-    const before = this.unknownUsernames.get(username);
-    if (before?.lockedUntil && before.lockedUntil > now) {
-      return {
-        ok: false,
-        reason: 'unknown_username',
-        retryAfterSeconds: secondsUntil(before.lockedUntil, now),
-      };
-    }
+    const rejected = (lockedUntil: Date | null, lockedNow = false): AuthenticationResult => ({
+      ok: false,
+      reason: 'unknown_username',
+      ...(lockedUntil && { retryAfterSeconds: secondsUntil(lockedUntil, now) }),
+      ...(lockedNow && { lockedNow }),
+    });
+
+    if (lockedBefore && lockedBefore > now) return rejected(lockedBefore);
 
     const { lockAfterFailures, lockMinutes } = await this.settings.get();
     await verifyPassword(await this.dummyHash, password);
 
-    // Read again: parallel attempts may have counted, or locked, while the hash was computed.
-    const entry = this.unknownUsernames.get(username);
-    if (entry?.lockedUntil && entry.lockedUntil > now) {
-      return {
-        ok: false,
-        reason: 'unknown_username',
-        retryAfterSeconds: secondsUntil(entry.lockedUntil, now),
-      };
-    }
-    const failures = !entry || entry.lockedUntil ? 1 : entry.failures + 1;
-    const lockedUntil =
-      failures >= lockAfterFailures ? new Date(now.getTime() + lockMinutes * 60_000) : undefined;
-    this.unknownUsernames.delete(username);
-    this.unknownUsernames.set(username, { failures, lockedUntil });
-    if (this.unknownUsernames.size > MAX_TRACKED_UNKNOWN_USERNAMES) {
-      const [oldest] = this.unknownUsernames.keys();
-      this.unknownUsernames.delete(oldest);
-    }
-    return {
-      ok: false,
-      reason: 'unknown_username',
-      ...(lockedUntil && { retryAfterSeconds: secondsUntil(lockedUntil, now), lockedNow: true }),
-    };
+    // One statement, like `recordFailure`: parallel attempts cannot skip the limit.
+    const lockEnd = new Date(now.getTime() + lockMinutes * 60_000);
+    const failures = sql<number>`case when unknown_logins.locked_until <= ${now} then 1 else unknown_logins.failures + 1 end`;
+    const row = await this.db
+      .insertInto('unknown_logins')
+      .values({
+        username_hash: usernameHash,
+        failures: 1,
+        locked_until: lockAfterFailures === 1 ? lockEnd : null,
+        updated_at: now,
+      })
+      .onConflict((conflict) =>
+        conflict.column('username_hash').doUpdateSet({
+          failures,
+          locked_until: sql<Date | null>`case
+            when unknown_logins.locked_until > ${now} then unknown_logins.locked_until
+            when ${failures} >= ${lockAfterFailures} then ${lockEnd}::timestamptz
+          end`,
+          updated_at: now,
+        })
+      )
+      .returning(['failures', 'locked_until'])
+      .executeTakeFirstOrThrow();
+    return rejected(row.locked_until, row.failures === lockAfterFailures);
   }
+}
+
+/** Drops the counters of names that nobody has tried for days, and the oldest of too many. */
+export async function forgetUnknownLogins(db: Db, now: Date): Promise<void> {
+  const oldest = new Date(now.getTime() - UNKNOWN_LOGIN_DAYS * 24 * 60 * 60_000);
+  await db.deleteFrom('unknown_logins').where('updated_at', '<', oldest).execute();
+  await db
+    .deleteFrom('unknown_logins')
+    .where('username_hash', 'in', (query) =>
+      query
+        .selectFrom('unknown_logins')
+        .select('username_hash')
+        .orderBy('updated_at', 'desc')
+        .offset(MAX_UNKNOWN_LOGINS)
+    )
+    .execute();
 }

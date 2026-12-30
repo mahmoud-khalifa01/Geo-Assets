@@ -231,7 +231,7 @@ describe('TASK-008 uploads API and image helpers', () => {
     });
   }
 
-  it('TC-029 rejects SVG/GIF/text/truncated/polyglot and over-5MB uploads', async () => {
+  it('TC-029 rejects SVG/GIF/text/truncated and over-5MB uploads', async () => {
     const jpeg = await jpegFixture({ width: 96, height: 96 });
     const cases: Array<{
       label: string;
@@ -260,15 +260,6 @@ describe('TASK-008 uploads API and image helpers', () => {
       {
         label: 'truncated JPEG',
         buffer: jpeg.subarray(0, Math.floor(jpeg.length / 2)),
-        status: HttpStatus.ImageTypeNotAllowed,
-        code: ErrorCode.IMAGE_TYPE_NOT_ALLOWED,
-      },
-      {
-        label: 'JPEG/HTML polyglot',
-        buffer: Buffer.concat([
-          jpeg,
-          Buffer.from('<html><script>POLYGLOT_MARKER</script></html>'),
-        ]),
         status: HttpStatus.ImageTypeNotAllowed,
         code: ErrorCode.IMAGE_TYPE_NOT_ALLOWED,
       },
@@ -316,7 +307,6 @@ describe('TASK-008 uploads API and image helpers', () => {
       bytes: jpegBody.bytes,
       uploaded_by: ids.admin,
       asset_id: null,
-      original_name: 'notes.txt',
     });
     expect(first.id).toBe(jpegBody.id);
     expect(first.created_at.toISOString()).toBe(new Date(START).toISOString());
@@ -379,7 +369,7 @@ describe('TASK-008 uploads API and image helpers', () => {
     expect(uploaded.thumb_key).toMatch(new RegExp(`^thumbs/${UUID_SOURCE}\\.jpg$`));
     expect(uploaded.object_key).not.toContain('GeoCam');
     expect(uploaded.thumb_key).not.toContain('GeoCam');
-    expect(uploaded.original_name).toBe('GeoCamSecret original.jpg');
+    expect(JSON.stringify(uploaded)).not.toContain('GeoCam');
 
     const full = (await storage.get(uploaded.object_key))!;
     const thumb = (await storage.get(uploaded.thumb_key))!;
@@ -582,7 +572,7 @@ describe('TASK-008 uploads API and image helpers', () => {
     const failingStorage = new FailOnThumbStorage();
     const failingService = new UploadService(database.db, failingStorage, now);
     await expect(
-      failingService.stage(ids.admin, { buffer: jpeg, filename: 'a.jpg' })
+      failingService.stage(ids.admin, jpeg)
     ).rejects.toThrow('simulated storage failure');
     expect(failingStorage.keys()).toEqual([]);
     expect(await uploadRows()).toEqual([]);
@@ -590,7 +580,7 @@ describe('TASK-008 uploads API and image helpers', () => {
     const service = new UploadService(database.db, storage, now);
     // A valid UUID that is not a user makes the insert fail after both objects were written.
     await expect(
-      service.stage(randomUUID(), { buffer: jpeg, filename: 'b.jpg' })
+      service.stage(randomUUID(), jpeg)
     ).rejects.toThrow();
     expect(storage.keys()).toEqual([]);
     expect(await uploadRows()).toEqual([]);

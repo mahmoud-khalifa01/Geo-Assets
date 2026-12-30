@@ -1,0 +1,430 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "j-lang.spec.ts",
+      "-g",
+      "TC-099|TC-102|TC-091"
+    ],
+    "configFile": "/home/claude/qa-output/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func-out/j-lang-2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func-out/j-lang-2",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "args": [
+              "--disable-background-networking",
+              "--disable-component-update"
+            ],
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/func/scripts/../runs/j-lang-2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "j-lang.spec.ts",
+      "file": "j-lang.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-099 TC-127 [ar] 12 screens: direction, mirrored arrows, no other language",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 36897,
+                  "error": {
+                    "message": "Error: 1280 /map\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"@aria-label:Toggle attribution\",\u001b[39m\n\u001b[31m+   \"@title:Toggle attribution\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: 1280 /map\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"@aria-label:Toggle attribution\",\u001b[39m\n\u001b[31m+   \"@title:Toggle attribution\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /home/claude/qa-output/func/scripts/j-lang.spec.ts:50:96",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/j-lang.spec.ts",
+                      "column": 96,
+                      "line": 50
+                    },
+                    "snippet": " \u001b[90m 48 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mlocator(\u001b[32m'html'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'dir'\u001b[39m\u001b[33m,\u001b[39m l \u001b[33m===\u001b[39m \u001b[32m'ar'\u001b[39m \u001b[33m?\u001b[39m \u001b[32m'rtl'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'ltr'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mlocator(\u001b[32m'html'\u001b[39m))\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'lang'\u001b[39m\u001b[33m,\u001b[39m l)\u001b[33m;\u001b[39m\n \u001b[90m 49 |\u001b[39m         \u001b[36mconst\u001b[39m f \u001b[33m=\u001b[39m noise(\u001b[36mawait\u001b[39m foreign(page\u001b[33m,\u001b[39m l))\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39m(path \u001b[33m===\u001b[39m \u001b[32m'/admin/categories'\u001b[39m \u001b[33m||\u001b[39m path \u001b[33m===\u001b[39m \u001b[32m'/admin/users'\u001b[39m \u001b[33m||\u001b[39m path\u001b[33m.\u001b[39mstartsWith(\u001b[32m'/dashboard'\u001b[39m) \u001b[33m||\u001b[39m path\u001b[33m.\u001b[39mincludes(\u001b[32m'new'\u001b[39m) \u001b[33m||\u001b[39m path\u001b[33m.\u001b[39mincludes(\u001b[32m'edit'\u001b[39m)) \u001b[33m||\u001b[39m \u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mvalues(translationKeys)\u001b[33m.\u001b[39msome((v\u001b[33m:\u001b[39m any) \u001b[33m=>\u001b[39m v[o] \u001b[33m===\u001b[39m s\u001b[33m.\u001b[39mreplace(\u001b[35m/^@[\\w-]+:/\u001b[39m\u001b[33m,\u001b[39m \u001b[32m''\u001b[39m)))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 50 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(f\u001b[33m,\u001b[39m \u001b[32m`${w} ${path.replace(/[0-9a-f-]{36}/, ':id').replace(/GA-\\d+/, 'GA')}`\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m overflow(page)\u001b[33m,\u001b[39m \u001b[32m`${w} ${path}`\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 51 |\u001b[39m         \u001b[36mif\u001b[39m (w \u001b[33m===\u001b[39m \u001b[35m1280\u001b[39m) { \u001b[36mconst\u001b[39m nav \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ga-sidebar'\u001b[39m)\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(l \u001b[33m===\u001b[39m \u001b[32m'ar'\u001b[39m \u001b[33m?\u001b[39m nav\u001b[33m.\u001b[39mx \u001b[33m>\u001b[39m \u001b[35m900\u001b[39m \u001b[33m:\u001b[39m nav\u001b[33m.\u001b[39mx \u001b[33m===\u001b[39m \u001b[35m0\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m }\n \u001b[90m 52 |\u001b[39m         \u001b[36mconst\u001b[39m flips \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.ddga-icon-flip'\u001b[39m)\u001b[33m.\u001b[39mevaluateAll((e) \u001b[33m=>\u001b[39m e\u001b[33m.\u001b[39mmap((i) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m m \u001b[33m=\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mDOMMatrix\u001b[39m(getComputedStyle(i)\u001b[33m.\u001b[39mtransform)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m s \u001b[33m=\u001b[39m getComputedStyle(i)\u001b[33m.\u001b[39mscale\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m m\u001b[33m.\u001b[39ma \u001b[33m*\u001b[39m (s \u001b[33m&&\u001b[39m s \u001b[33m!==\u001b[39m \u001b[32m'none'\u001b[39m \u001b[33m?\u001b[39m parseFloat(s) \u001b[33m:\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m }))\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m v \u001b[36mof\u001b[39m flips) expect\u001b[33m.\u001b[39msoft(v\u001b[33m,\u001b[39m path)\u001b[33m.\u001b[39mtoBe(l \u001b[33m===\u001b[39m \u001b[32m'ar'\u001b[39m \u001b[33m?\u001b[39m \u001b[33m-\u001b[39m\u001b[35m1\u001b[39m \u001b[33m:\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 53 |\u001b[39m         \u001b[36mconst\u001b[39m codes \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mevaluate((m) \u001b[33m=>\u001b[39m [\u001b[33m...\u001b[39mm\u001b[33m.\u001b[39mquerySelectorAll(\u001b[32m'bdi,code,[dir=ltr]'\u001b[39m)]\u001b[33m.\u001b[39mfilter((e) \u001b[33m=>\u001b[39m \u001b[35m/GA-|\\d\\.\\d{6}|\\d\\d\\/\\d\\d\\/\\d{4}/\u001b[39m\u001b[33m.\u001b[39mtest(e\u001b[33m.\u001b[39mtextContent \u001b[33m??\u001b[39m \u001b[32m''\u001b[39m))\u001b[33m.\u001b[39mmap((e) \u001b[33m=>\u001b[39m getComputedStyle(e)\u001b[33m.\u001b[39mdirection))\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(codes\u001b[33m.\u001b[39mfilter((d) \u001b[33m=>\u001b[39m d \u001b[33m!==\u001b[39m \u001b[32m'ltr'\u001b[39m))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/j-lang.spec.ts",
+                        "column": 96,
+                        "line": 50
+                      },
+                      "message": "Error: 1280 /map\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"@aria-label:Toggle attribution\",\u001b[39m\n\u001b[31m+   \"@title:Toggle attribution\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  48 |         await expect.soft(page.locator('html')).toHaveAttribute('dir', l === 'ar' ? 'rtl' : 'ltr'); await expect.soft(page.locator('html')).toHaveAttribute('lang', l);\n  49 |         const f = noise(await foreign(page, l)).filter((s) => !(path === '/admin/categories' || path === '/admin/users' || path.startsWith('/dashboard') || path.includes('new') || path.includes('edit')) || Object.values(translationKeys).some((v: any) => v[o] === s.replace(/^@[\\w-]+:/, '')));\n> 50 |         expect.soft(f, `${w} ${path.replace(/[0-9a-f-]{36}/, ':id').replace(/GA-\\d+/, 'GA')}`).toEqual([]); expect.soft(await overflow(page), `${w} ${path}`).toBeLessThanOrEqual(0);\n     |                                                                                                ^\n  51 |         if (w === 1280) { const nav = (await page.locator('.ga-sidebar').boundingBox())!; expect.soft(l === 'ar' ? nav.x > 900 : nav.x === 0).toBe(true); }\n  52 |         const flips = await page.locator('.ddga-icon-flip').evaluateAll((e) => e.map((i) => { const m = new DOMMatrix(getComputedStyle(i).transform); const s = getComputedStyle(i).scale; return m.a * (s && s !== 'none' ? parseFloat(s) : 1); })); for (const v of flips) expect.soft(v, path).toBe(l === 'ar' ? -1 : 1);\n  53 |         const codes = await page.locator('main').evaluate((m) => [...m.querySelectorAll('bdi,code,[dir=ltr]')].filter((e) => /GA-|\\d\\.\\d{6}|\\d\\d\\/\\d\\d\\/\\d{4}/.test(e.textContent ?? '')).map((e) => getComputedStyle(e).direction)); expect.soft(codes.filter((d) => d !== 'ltr')).toEqual([]);\n    at /home/claude/qa-output/func/scripts/j-lang.spec.ts:50:96"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/j-lang.spec.ts",
+                        "column": 96,
+                        "line": 50
+                      },
+                      "message": "Error: 1280 /map?asset=GA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"@aria-label:Toggle attribution\",\u001b[39m\n\u001b[31m+   \"@title:Toggle attribution\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  48 |         await expect.soft(page.locator('html')).toHaveAttribute('dir', l === 'ar' ? 'rtl' : 'ltr'); await expect.soft(page.locator('html')).toHaveAttribute('lang', l);\n  49 |         const f = noise(await foreign(page, l)).filter((s) => !(path === '/admin/categories' || path === '/admin/users' || path.startsWith('/dashboard') || path.includes('new') || path.includes('edit')) || Object.values(translationKeys).some((v: any) => v[o] === s.replace(/^@[\\w-]+:/, '')));\n> 50 |         expect.soft(f, `${w} ${path.replace(/[0-9a-f-]{36}/, ':id').replace(/GA-\\d+/, 'GA')}`).toEqual([]); expect.soft(await overflow(page), `${w} ${path}`).toBeLessThanOrEqual(0);\n     |                                                                                                ^\n  51 |         if (w === 1280) { const nav = (await page.locator('.ga-sidebar').boundingBox())!; expect.soft(l === 'ar' ? nav.x > 900 : nav.x === 0).toBe(true); }\n  52 |         const flips = await page.locator('.ddga-icon-flip').evaluateAll((e) => e.map((i) => { const m = new DOMMatrix(getComputedStyle(i).transform); const s = getComputedStyle(i).scale; return m.a * (s && s !== 'none' ? parseFloat(s) : 1); })); for (const v of flips) expect.soft(v, path).toBe(l === 'ar' ? -1 : 1);\n  53 |         const codes = await page.locator('main').evaluate((m) => [...m.querySelectorAll('bdi,code,[dir=ltr]')].filter((e) => /GA-|\\d\\.\\d{6}|\\d\\d\\/\\d\\d\\/\\d{4}/.test(e.textContent ?? '')).map((e) => getComputedStyle(e).direction)); expect.soft(codes.filter((d) => d !== 'ltr')).toEqual([]);\n    at /home/claude/qa-output/func/scripts/j-lang.spec.ts:50:96"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/j-lang.spec.ts",
+                        "column": 96,
+                        "line": 50
+                      },
+                      "message": "Error: 1280 /assets/:id\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"@aria-label:Map marker\",\u001b[39m\n\u001b[31m+   \"@aria-label:Toggle attribution\",\u001b[39m\n\u001b[31m+   \"@title:Toggle attribution\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  48 |         await expect.soft(page.locator('html')).toHaveAttribute('dir', l === 'ar' ? 'rtl' : 'ltr'); await expect.soft(page.locator('html')).toHaveAttribute('lang', l);\n  49 |         const f = noise(await foreign(page, l)).filter((s) => !(path === '/admin/categories' || path === '/admin/users' || path.startsWith('/dashboard') || path.includes('new') || path.includes('edit')) || Object.values(translationKeys).some((v: any) => v[o] === s.replace(/^@[\\w-]+:/, '')));\n> 50 |         expect.soft(f, `${w} ${path.replace(/[0-9a-f-]{36}/, ':id').replace(/GA-\\d+/, 'GA')}`).toEqual([]); expect.soft(await overflow(page), `${w} ${path}`).toBeLessThanOrEqual(0);\n     |                                                                                                ^\n  51 |         if (w === 1280) { const nav = (await page.locator('.ga-sidebar').boundingBox())!; expect.soft(l === 'ar' ? nav.x > 900 : nav.x === 0).toBe(true); }\n  52 |         const flips = await page.locator('.ddga-icon-flip').evaluateAll((e) => e.map((i) => { const m = new DOMMatrix(getComputedStyle(i).transform); const s = getComputedStyle(i).scale; return m.a * (s && s !== 'none' ? parseFloat(s) : 1); })); for (const v of flips) expect.soft(v, path).toBe(l === 'ar' ? -1 : 1);\n  53 |         const codes = await page.locator('main').evaluate((m) => [...m.querySelectorAll('bdi,code,[dir=ltr]')].filter((e) => /GA-|\\d\\.\\d{6}|\\d\\d\\/\\d\\d\\/\\d{4}/.test(e.textContent ?? '')).map((e) => getComputedStyle(e).direction)); expect.soft(codes.filter((d) => d !== 'ltr')).toEqual([]);\n    at /home/claude/qa-output/func/scripts/j-lang.spec.ts:50:96"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/j-lang.spec.ts",
+                        "column": 96,
+                        "line": 50
+                      },
+                      "message": "Error: 360 /map\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"@aria-label:Toggle attribution\",\u001b[39m\n\u001b[31m+   \"@title:Toggle attribution\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  48 |         await expect.soft(page.locator('html')).toHaveAttribute('dir', l === 'ar' ? 'rtl' : 'ltr'); await expect.soft(page.locator('html')).toHaveAttribute('lang', l);\n  49 |         const f = noise(await foreign(page, l)).filter((s) => !(path === '/admin/categories' || path === '/admin/users' || path.startsWith('/dashboard') || path.includes('new') || path.includes('edit')) || Object.values(translationKeys).some((v: any) => v[o] === s.replace(/^@[\\w-]+:/, '')));\n> 50 |         expect.soft(f, `${w} ${path.replace(/[0-9a-f-]{36}/, ':id').replace(/GA-\\d+/, 'GA')}`).toEqual([]); expect.soft(await overflow(page), `${w} ${path}`).toBeLessThanOrEqual(0);\n     |                                                                                                ^\n  51 |         if (w === 1280) { const nav = (await page.locator('.ga-sidebar').boundingBox())!; expect.soft(l === 'ar' ? nav.x > 900 : nav.x === 0).toBe(true); }\n  52 |         const flips = await page.locator('.ddga-icon-flip').evaluateAll((e) => e.map((i) => { const m = new DOMMatrix(getComputedStyle(i).transform); const s = getComputedStyle(i).scale; return m.a * (s && s !== 'none' ? parseFloat(s) : 1); })); for (const v of flips) expect.soft(v, path).toBe(l === 'ar' ? -1 : 1);\n  53 |         const codes = await page.locator('main').evaluate((m) => [...m.querySelectorAll('bdi,code,[dir=ltr]')].filter((e) => /GA-|\\d\\.\\d{6}|\\d\\d\\/\\d\\d\\/\\d{4}/.test(e.textContent ?? '')).map((e) => getComputedStyle(e).direction)); expect.soft(codes.filter((d) => d !== 'ltr')).toEqual([]);\n    at /home/claude/qa-output/func/scripts/j-lang.spec.ts:50:96"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/j-lang.spec.ts",
+                        "column": 96,
+                        "line": 50
+                      },
+                      "message": "Error: 360 /map?asset=GA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"@aria-label:Toggle attribution\",\u001b[39m\n\u001b[31m+   \"@title:Toggle attribution\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  48 |         await expect.soft(page.locator('html')).toHaveAttribute('dir', l === 'ar' ? 'rtl' : 'ltr'); await expect.soft(page.locator('html')).toHaveAttribute('lang', l);\n  49 |         const f = noise(await foreign(page, l)).filter((s) => !(path === '/admin/categories' || path === '/admin/users' || path.startsWith('/dashboard') || path.includes('new') || path.includes('edit')) || Object.values(translationKeys).some((v: any) => v[o] === s.replace(/^@[\\w-]+:/, '')));\n> 50 |         expect.soft(f, `${w} ${path.replace(/[0-9a-f-]{36}/, ':id').replace(/GA-\\d+/, 'GA')}`).toEqual([]); expect.soft(await overflow(page), `${w} ${path}`).toBeLessThanOrEqual(0);\n     |                                                                                                ^\n  51 |         if (w === 1280) { const nav = (await page.locator('.ga-sidebar').boundingBox())!; expect.soft(l === 'ar' ? nav.x > 900 : nav.x === 0).toBe(true); }\n  52 |         const flips = await page.locator('.ddga-icon-flip').evaluateAll((e) => e.map((i) => { const m = new DOMMatrix(getComputedStyle(i).transform); const s = getComputedStyle(i).scale; return m.a * (s && s !== 'none' ? parseFloat(s) : 1); })); for (const v of flips) expect.soft(v, path).toBe(l === 'ar' ? -1 : 1);\n  53 |         const codes = await page.locator('main').evaluate((m) => [...m.querySelectorAll('bdi,code,[dir=ltr]')].filter((e) => /GA-|\\d\\.\\d{6}|\\d\\d\\/\\d\\d\\/\\d{4}/.test(e.textContent ?? '')).map((e) => getComputedStyle(e).direction)); expect.soft(codes.filter((d) => d !== 'ltr')).toEqual([]);\n    at /home/claude/qa-output/func/scripts/j-lang.spec.ts:50:96"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/j-lang.spec.ts",
+                        "column": 96,
+                        "line": 50
+                      },
+                      "message": "Error: 360 /assets/:id\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"@aria-label:Map marker\",\u001b[39m\n\u001b[31m+   \"@aria-label:Toggle attribution\",\u001b[39m\n\u001b[31m+   \"@title:Toggle attribution\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  48 |         await expect.soft(page.locator('html')).toHaveAttribute('dir', l === 'ar' ? 'rtl' : 'ltr'); await expect.soft(page.locator('html')).toHaveAttribute('lang', l);\n  49 |         const f = noise(await foreign(page, l)).filter((s) => !(path === '/admin/categories' || path === '/admin/users' || path.startsWith('/dashboard') || path.includes('new') || path.includes('edit')) || Object.values(translationKeys).some((v: any) => v[o] === s.replace(/^@[\\w-]+:/, '')));\n> 50 |         expect.soft(f, `${w} ${path.replace(/[0-9a-f-]{36}/, ':id').replace(/GA-\\d+/, 'GA')}`).toEqual([]); expect.soft(await overflow(page), `${w} ${path}`).toBeLessThanOrEqual(0);\n     |                                                                                                ^\n  51 |         if (w === 1280) { const nav = (await page.locator('.ga-sidebar').boundingBox())!; expect.soft(l === 'ar' ? nav.x > 900 : nav.x === 0).toBe(true); }\n  52 |         const flips = await page.locator('.ddga-icon-flip').evaluateAll((e) => e.map((i) => { const m = new DOMMatrix(getComputedStyle(i).transform); const s = getComputedStyle(i).scale; return m.a * (s && s !== 'none' ? parseFloat(s) : 1); })); for (const v of flips) expect.soft(v, path).toBe(l === 'ar' ? -1 : 1);\n  53 |         const codes = await page.locator('main').evaluate((m) => [...m.querySelectorAll('bdi,code,[dir=ltr]')].filter((e) => /GA-|\\d\\.\\d{6}|\\d\\d\\/\\d\\d\\/\\d{4}/.test(e.textContent ?? '')).map((e) => getComputedStyle(e).direction)); expect.soft(codes.filter((d) => d !== 'ltr')).toEqual([]);\n    at /home/claude/qa-output/func/scripts/j-lang.spec.ts:50:96"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/j-lang.spec.ts",
+                        "column": 75,
+                        "line": 66
+                      },
+                      "message": "Error: announcement without English words\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/Notification/\u001b[39m\nReceived string:      \u001b[31m\"| | جارٍ التحميل| \u001b[7mNotification\u001b[27ms (F8)|تم حفظ الأصل GA-00002341. |Notification تم حفظ الأصل GA-00002341.\"\u001b[39m\n\n  64 |     await page.goto(`/assets/${a.id}/edit`); await page.locator('[name=name]').fill(l === 'ar' ? 'عمود جديد' : 'New pole'); await save(page, l).click(); await expect(page.getByText(t('asset.saved', { number: a.number }), { exact: true })).toBeVisible();\n  65 |     const live = await page.locator('[role=status], [role=region], [aria-live]').evaluateAll((e) => e.map((x) => `${x.getAttribute('aria-label') ?? ''}|${x.textContent}`)); console.log('announced after saving:', JSON.stringify(live.filter((s) => /GA-|otif/.test(s))));\n> 66 |     expect.soft(live.join(' '), 'announcement without English words').not.toMatch(l === 'ar' ? /Notification/ : /[\\u0600-\\u06ff]/);\n     |                                                                           ^\n  67 |     await db(\"update users set name='System Administrator' where username='admin'\"); await db(\"update users set name='Demo Viewer' where username='demo.viewer'\");\n  68 |   });\n  69 |\n    at /home/claude/qa-output/func/scripts/j-lang.spec.ts:66:75"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "announced after saving: [\"Notifications (F8)|تم حفظ الأصل GA-00002341.\",\"|Notification تم حفظ الأصل GA-00002341.\"]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:49:52.267Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/j-lang-2/j-lang-TC-099-TC-127-ar-12-6108e-ed-arrows-no-other-language-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/j-lang-2/j-lang-TC-099-TC-127-ar-12-6108e-ed-arrows-no-other-language-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/j-lang-2/j-lang-TC-099-TC-127-ar-12-6108e-ed-arrows-no-other-language-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/j-lang.spec.ts",
+                    "column": 96,
+                    "line": 50
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bb0ce9d0f558c37ae41f-bc844576ee7de41163ab",
+          "file": "j-lang.spec.ts",
+          "line": 38,
+          "column": 3
+        },
+        {
+          "title": "TC-102 [ar] dates and digits, browser in New York",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13572,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:50:29.926Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb0ce9d0f558c37ae41f-e1ae03ced3a68c0fdaa7",
+          "file": "j-lang.spec.ts",
+          "line": 70,
+          "column": 3
+        },
+        {
+          "title": "TC-091 TC-092 TC-093 TC-094 TC-097 [ar] dashboard against the database",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3399,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:50:43.691Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb0ce9d0f558c37ae41f-4e8311157ca4d6331604",
+          "file": "j-lang.spec.ts",
+          "line": 82,
+          "column": 3
+        },
+        {
+          "title": "TC-099 TC-127 [en] 12 screens: direction, mirrored arrows, no other language",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 35834,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "announced after saving: [\"Notifications (F8)|Asset GA-00002348 saved.\",\"|Notification Asset GA-00002348 saved.\"]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:50:47.099Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb0ce9d0f558c37ae41f-391852557b4aa5d367e2",
+          "file": "j-lang.spec.ts",
+          "line": 38,
+          "column": 3
+        },
+        {
+          "title": "TC-102 [en] dates and digits, browser in New York",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12761,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:51:22.948Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb0ce9d0f558c37ae41f-ca9a69d3b4c7c3e4d1b6",
+          "file": "j-lang.spec.ts",
+          "line": 70,
+          "column": 3
+        },
+        {
+          "title": "TC-091 TC-092 TC-093 TC-094 TC-097 [en] dashboard against the database",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3178,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:51:35.713Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bb0ce9d0f558c37ae41f-c326231d82d6bd087f35",
+          "file": "j-lang.spec.ts",
+          "line": 82,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T01:49:51.336Z",
+    "duration": 107625.462,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -96,8 +96,9 @@ describe('Asset reads and archive API', () => {
       categoryId?: string;
       status?: AssetStatusType;
       registeredAt?: string;
-      /** Metres east of ORIGIN, placed by PostGIS itself. */
+      /** Metres from ORIGIN, placed by PostGIS itself: to the east unless `bearing` says else. */
       east?: number;
+      bearing?: number;
       archived?: boolean;
     } = {}
   ): Promise<string> {
@@ -111,7 +112,7 @@ describe('Asset reads and archive API', () => {
         name_norm: normaliseSearchText(name),
         category_id: values.categoryId ?? poles,
         status: values.status ?? 'good',
-        location: sql`ST_Project(ST_SetSRID(ST_MakePoint(${ORIGIN.lng}, ${ORIGIN.lat}), 4326)::geography, ${values.east ?? 0}::float8, radians(90))`,
+        location: sql`ST_Project(ST_SetSRID(ST_MakePoint(${ORIGIN.lng}, ${ORIGIN.lat}), 4326)::geography, ${values.east ?? 0}::float8, radians(${values.bearing ?? 90}::float8))`,
         notes: values.notes ?? null,
         registered_at: new Date(values.registeredAt ?? NOW),
         created_by: adminId,
@@ -334,6 +335,15 @@ describe('Asset reads and archive API', () => {
       expect(result.items[1].distanceMeters).toBeCloseTo(10, 3);
     });
 
+    it('TC-075 BUG-020 includes 10.0 m in every direction', async () => {
+      for (let bearing = 0; bearing < 360; bearing += 5) {
+        await asset({ name: `10.0 at ${bearing}`, east: 10, bearing });
+        const { items } = await nearby();
+        expect(items, `bearing ${bearing}`).toHaveLength(1);
+        await database.migrator.query('delete from assets');
+      }
+    });
+
     it('TC-072 TC-074 TC-076 compares active assets of the same category only', async () => {
       const id = await asset({ status: 'out_of_service', east: 4 });
       await asset({ categoryId: trees, east: 1 });
@@ -426,8 +436,6 @@ describe('Asset reads and archive API', () => {
           provider: 'osm',
           styleUrl: '/maps/osm-raster-style.json',
           attribution: '© OpenStreetMap contributors',
-          initialCenter: { lat: 23.8859, lng: 45.0792 },
-          initialZoom: 5,
         },
       });
     });

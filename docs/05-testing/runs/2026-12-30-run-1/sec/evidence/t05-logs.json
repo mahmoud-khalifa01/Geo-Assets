@@ -1,0 +1,122 @@
+[
+ {
+  "name": "event login_success",
+  "ok": true,
+  "info": "[None]"
+ },
+ {
+  "name": "event user_create",
+  "ok": true,
+  "info": "['viewer']"
+ },
+ {
+  "name": "event login_failure",
+  "ok": true,
+  "info": "['wrong_password', 'wrong_password', 'wrong_password', 'wrong_password', 'wrong_password']"
+ },
+ {
+  "name": "event login_lockout",
+  "ok": true,
+  "info": "['wrong_password']"
+ },
+ {
+  "name": "event user_role_change",
+  "ok": true,
+  "info": "['viewer to admin']"
+ },
+ {
+  "name": "event user_state_change",
+  "ok": true,
+  "info": "['active to inactive', 'inactive to active']"
+ },
+ {
+  "name": "event password_reset",
+  "ok": true,
+  "info": "[None]"
+ },
+ {
+  "name": "event logout",
+  "ok": true,
+  "info": "[None]"
+ },
+ {
+  "name": "event asset_create",
+  "ok": true,
+  "info": "['GA-00002311']"
+ },
+ {
+  "name": "event asset_update",
+  "ok": true,
+  "info": "['notes']"
+ },
+ {
+  "name": "event asset_archive",
+  "ok": true,
+  "info": "['GA-00002311']"
+ },
+ {
+  "name": "event category_delete",
+  "ok": true,
+  "info": "[None]"
+ },
+ {
+  "name": "log has no passwords, names, notes, search text",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "log has no username",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "log has no admin cookie",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "log has no user cookie",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "log has no CSRF token",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "log has no false forwarded address",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "log has no client address",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "whole log so far: no cookie, header, password or e-mail",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "no unexpected server errors in the log",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "access lines carry no raw address",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "no history or audit table",
+  "ok": true,
+  "info": "asset_number_sequence assets assets_visible categories geography_columns geometry_columns image_objects schema_migrations sessions settings spatial_ref_sys uploads users"
+ },
+ {
+  "name": "stamps filled",
+  "ok": true,
+  "info": "t|t|t|t|t|t"
+ }
+]

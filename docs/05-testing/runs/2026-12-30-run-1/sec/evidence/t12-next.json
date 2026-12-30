@@ -1,0 +1,482 @@
+[
+ {
+  "lang": "ar",
+  "next": "https://evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "//evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "/\\evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "\\\\evil.example",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "/..//evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/login?next=%2F..%2F%2Fevil.example%2F",
+   "crashed": true,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/login?next=%2F..%2F%2Fevil.example%2F",
+   "crashed": true,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "/.//evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/login?next=%2F.%2F%2Fevil.example%2F",
+   "crashed": true,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/login?next=%2F.%2F%2Fevil.example%2F",
+   "crashed": true,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "/%2f/evil.example",
+  "anon": "/login",
+  "after": {
+   "path": "/%2f/evil.example",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/%2f/evil.example",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "/\t/evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "///evil.example",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "javascript:window.__x=1",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "/login?next=//evil.example",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "/%5cevil.example",
+  "anon": "/login",
+  "after": {
+   "path": "/%5cevil.example",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/%5cevil.example",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "/@evil.example",
+  "anon": "/login",
+  "after": {
+   "path": "/@evil.example",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/@evil.example",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "data:text/html,x",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "ar",
+  "next": "/x/..//evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/login?next=%2Fx%2F..%2F%2Fevil.example%2F",
+   "crashed": true,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/login?next=%2Fx%2F..%2F%2Fevil.example%2F",
+   "crashed": true,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "https://evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "//evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "/\\evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "\\\\evil.example",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "/..//evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/login?next=%2F..%2F%2Fevil.example%2F",
+   "crashed": true,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/login?next=%2F..%2F%2Fevil.example%2F",
+   "crashed": true,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "/.//evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/login?next=%2F.%2F%2Fevil.example%2F",
+   "crashed": true,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/login?next=%2F.%2F%2Fevil.example%2F",
+   "crashed": true,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "/%2f/evil.example",
+  "anon": "/login",
+  "after": {
+   "path": "/%2f/evil.example",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/%2f/evil.example",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "/\t/evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "///evil.example",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "javascript:window.__x=1",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "/login?next=//evil.example",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "/%5cevil.example",
+  "anon": "/login",
+  "after": {
+   "path": "/%5cevil.example",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/%5cevil.example",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "/@evil.example",
+  "anon": "/login",
+  "after": {
+   "path": "/@evil.example",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/@evil.example",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "data:text/html,x",
+  "anon": "/login",
+  "after": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/map",
+   "crashed": false,
+   "ran": 0
+  },
+  "left": []
+ },
+ {
+  "lang": "en",
+  "next": "/x/..//evil.example/",
+  "anon": "/login",
+  "after": {
+   "path": "/login?next=%2Fx%2F..%2F%2Fevil.example%2F",
+   "crashed": true,
+   "ran": 0
+  },
+  "signedIn": {
+   "path": "/login?next=%2Fx%2F..%2F%2Fevil.example%2F",
+   "crashed": true,
+   "ran": 0
+  },
+  "left": []
+ }
+]

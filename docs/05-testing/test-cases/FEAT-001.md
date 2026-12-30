@@ -1,6 +1,6 @@
 # FEAT-001 — Login and logout: test cases
 
-Phase: Testing · Version 1 · 2026-12-30 · **Designed, not executed.** Test data and rules: [test plan](../README.md).
+Phase: Testing · Version 1 · 2026-12-30 · Results: [ledger](../../traceability/ledger.md). Test data and rules: [test plan](../README.md).
 
 ### TC-001 — Sign in with correct credentials
 

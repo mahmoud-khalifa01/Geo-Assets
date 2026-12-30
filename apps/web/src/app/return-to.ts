@@ -13,6 +13,8 @@ export function safeReturnTo(next: string | null, origin = window.location.origi
   } catch {
     return HOME_PATH;
   }
+  // `/../` may resolve to `//host`, which a browser reads as another site.
+  if (url.pathname.startsWith('//')) return HOME_PATH;
   if (url.origin !== origin || url.pathname === LOGIN_PATH || url.pathname === '/') {
     return HOME_PATH;
   }

@@ -1,0 +1,524 @@
+[
+ {
+  "tc": "TC-006",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps; 15 hostile return addresses lead to the map.",
+  "not_checked": "",
+  "evidence": "runs/a-auth.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-009",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/d-form.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-026",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps; the list of wrong fields above the form follows corrections and the language.",
+  "not_checked": "",
+  "evidence": "evidence/summary-360-ar.png, runs/d-form.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-027",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Mandatory only, JPEG, PNG: number, date, created by and updated by shown, list, map, search, counts +1.",
+  "not_checked": "",
+  "evidence": "runs/d-form.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-028",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps; the list of wrong fields above the form follows corrections and the language.",
+  "not_checked": "",
+  "evidence": "evidence/summary-360-ar.png, runs/d-form.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-029",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All 6 variants refused when chosen with the message, form kept, API 415 and 413, nothing stored; exactly 5 MB saved. Also a JPEG with camera data after its end is accepted (TQ-08).",
+  "not_checked": "See FUN-102 for a file that is slow to read.",
+  "evidence": "runs/d-form.json, runs/q-photo.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-031",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All 7 texts in database, details, list, card, archive dialog and form; repeated spaces are shown as typed.",
+  "not_checked": "",
+  "evidence": "runs/d-form.json, evidence/spaces-collapsed.png",
+  "finding": ""
+ },
+ {
+  "tc": "TC-033",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, both orders.",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-034",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps; details show the first Admin as creator and the second as last editor.",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-035",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps; details show the first Admin as creator and the second as last editor.",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-038",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps; details show the first Admin as creator and the second as last editor.",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-039",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps; details show the first Admin as creator and the second as last editor.",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-041",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps; the message is on the screen for conflict, server error and lost connection at 1280 and 360 px, 20 of 20, and gets the focus.",
+  "not_checked": "",
+  "evidence": "evidence/save-refused-conflict-360-ar.png, runs/f-visible.json, runs/e-edit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-050",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All contents of SCR-006 with the names of creator and editor; without photo and notes; long, mixed and renamed names, deactivated creator, as a Viewer, 360 px.",
+  "not_checked": "",
+  "evidence": "evidence/TC-050-ar.png, evidence/names-360-ar.png, runs/g-read.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-052",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All contents of SCR-006 with the names of creator and editor; without photo and notes; long, mixed and renamed names, deactivated creator, as a Viewer, 360 px.",
+  "not_checked": "",
+  "evidence": "evidence/TC-050-ar.png, evidence/names-360-ar.png, runs/g-read.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-053",
+  "levels": "E",
+  "outcome": "Fail",
+  "checked": "Arabic and English. Labels, category and status change, name and notes stay, no request. Scroll position is kept with the mouse. Failing: with the keyboard the page jumps to the top.",
+  "not_checked": "",
+  "evidence": "runs/x-scroll.json, runs/zz-causes.json, runs/g-read.json",
+  "finding": "FUN-101"
+ },
+ {
+  "tc": "TC-054",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All four ends of the Kingdom in view at 1280 and 360 px and in 5 more window sizes; cluster counts add up to the total (2,304 and 2,302); 2,300 and 10,000 assets; clusters split.",
+  "not_checked": "Response time (level P).",
+  "evidence": "evidence/TC-054-1280-en.png, evidence/TC-054-360-ar.png, runs/i-map.json, runs/10k-map.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-055",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants, mouse and touch, light, dark and greyscale.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map-oldscripts.json, runs/h-list-oldscripts.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-056",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All four ends of the Kingdom in view at 1280 and 360 px and in 5 more window sizes; cluster counts add up to the total (2,304 and 2,302); 2,300 and 10,000 assets; clusters split.",
+  "not_checked": "Response time (level P).",
+  "evidence": "evidence/TC-054-1280-en.png, evidence/TC-054-360-ar.png, runs/i-map.json, runs/10k-map.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-057",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants, mouse and touch, light, dark and greyscale.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map-oldscripts.json, runs/h-list-oldscripts.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-058",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants, mouse and touch, light, dark and greyscale.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map-oldscripts.json, runs/h-list-oldscripts.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-059",
+  "levels": "E",
+  "outcome": "Partial",
+  "checked": "Arabic and English. Emulated Pixel to the end.",
+  "not_checked": "Blocked: real phones.",
+  "evidence": "runs/l-layout.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-060",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants, mouse and touch, light, dark and greyscale.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map-oldscripts.json, runs/h-list-oldscripts.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-061",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants, mouse and touch, light, dark and greyscale.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map-oldscripts.json, runs/h-list-oldscripts.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-062",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants, mouse and touch, light, dark and greyscale.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map-oldscripts.json, runs/h-list-oldscripts.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-063",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants, mouse and touch, light, dark and greyscale.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map-oldscripts.json, runs/h-list-oldscripts.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-064",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants, mouse and touch, light, dark and greyscale.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map-oldscripts.json, runs/h-list-oldscripts.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-065",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Mouse and touch, position compared with the calculated coordinates, drag, 8 outside points by GPS and 5 on the map; also by keyboard.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map.json, runs/d-form.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-066",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Mouse and touch, position compared with the calculated coordinates, drag, 8 outside points by GPS and 5 on the map; also by keyboard.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map.json, runs/d-form.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-067",
+  "levels": "E",
+  "outcome": "Partial",
+  "checked": "Arabic and English. Emulated Pixel to the end.",
+  "not_checked": "Blocked: real phones.",
+  "evidence": "runs/l-layout.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-069",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Mouse and touch, position compared with the calculated coordinates, drag, 8 outside points by GPS and 5 on the map; also by keyboard.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map.json, runs/d-form.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-071",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, both orders.",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-072",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. One match with all fields and highlight; 12 matches: ten, nearest first, then \"there are more\" (CR-012). Warning also 2, 20 and 40 s after another Admin registered.",
+  "not_checked": "",
+  "evidence": "evidence/TC-072-twelve-ar.png, runs/e-edit.json, runs/o-nearby-stale.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-073",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, both orders.",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-074",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, both orders.",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-077",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps; details show the first Admin as creator and the second as last editor.",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-079",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, both orders.",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-084",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, desktop and 360 px, 2,300 and 10,000 assets.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/h-list-oldscripts.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-085",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, desktop and 360 px, 2,300 and 10,000 assets.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/h-list-oldscripts.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-086",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, desktop and 360 px, 2,300 and 10,000 assets.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/h-list-oldscripts.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-087",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 5 columns, both directions; category order after a language switch, twice quickly, on the last page and on a phone.",
+  "not_checked": "",
+  "evidence": "runs/h-list-oldscripts.json, runs/10k-list.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-088",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, desktop and 360 px, 2,300 and 10,000 assets.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/h-list-oldscripts.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-089",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, desktop and 360 px, 2,300 and 10,000 assets.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/h-list-oldscripts.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-097",
+  "levels": "E",
+  "outcome": "Partial",
+  "checked": "Arabic and English. 360 px in both languages.",
+  "not_checked": "Timed loads (level P).",
+  "evidence": "runs/j-lang.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-098",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Dirty form with error, photo and pin; list on page 3 with filter and sort; login with an error. The variant of the filter sheet is dropped (CR-012).",
+  "not_checked": "With the keyboard the scroll position is lost, see FUN-101.",
+  "evidence": "runs/j-lang.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-099",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps.",
+  "not_checked": "",
+  "evidence": "runs/j-lang.json, runs/d-form.json, runs/l-layout.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-100",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps; 15 hostile return addresses lead to the map.",
+  "not_checked": "",
+  "evidence": "runs/a-auth.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-101",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps.",
+  "not_checked": "",
+  "evidence": "runs/j-lang.json, runs/d-form.json, runs/l-layout.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-102",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps.",
+  "not_checked": "",
+  "evidence": "runs/j-lang.json, runs/d-form.json, runs/l-layout.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-103",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps; 15 hostile return addresses lead to the map.",
+  "not_checked": "",
+  "evidence": "runs/a-auth.json, runs/y-fixes.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-104",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 10 screens and all dialogs, sheets and the sidebar at 5 widths, light and dark, very long names.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/l-layout.json, runs/m-dialogs.json, runs/sut-shell.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-105",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps.",
+  "not_checked": "",
+  "evidence": "runs/j-lang.json, runs/d-form.json, runs/l-layout.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-106",
+  "levels": "E",
+  "outcome": "Partial",
+  "checked": "Arabic and English. Emulated Pixel to the end.",
+  "not_checked": "Blocked: real phones.",
+  "evidence": "runs/l-layout.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-127",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 12 screens, dialogs, errors, empty states at 1280 and 360 px; texts for screen readers and announcements in the interface language.",
+  "not_checked": "Key parity (level U).",
+  "evidence": "runs/j-lang.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-129",
+  "levels": "A",
+  "outcome": "Fail",
+  "checked": "Arabic and English. axe on 332 states, keyboard-only tasks at 1280 and 360 px, focus, dialogs, zoom, motion, targets and spacing. FUN-15 to 19 and 21 are gone. Failing: axe reports aria-hidden-focus (serious) with the category list open.",
+  "not_checked": "Real screen reader and phone.",
+  "evidence": "evidence/TC-129-axe.jsonl, runs/r-axe.json, runs/s-keys.json, runs/s-keys-full.json, runs/t-a11y.json, runs/v-a11y3.json",
+  "finding": "FUN-20"
+ },
+ {
+  "tc": "TC-139",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/d-form.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-141",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/d-form.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-143",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/d-form.json",
+  "finding": ""
+ }
+]

@@ -28,7 +28,8 @@ function UserMenu() {
   const { name, role } = useCurrentUser();
   const { signOut, pending } = useSignOut();
   return (
-    <DropdownMenu>
+    // Not modal: that would hide the page from assistive technology while its controls stay focusable.
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"

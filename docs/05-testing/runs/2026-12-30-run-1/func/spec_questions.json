@@ -1,0 +1,42 @@
+[
+ {
+  "id": "Q1",
+  "ref": "SCR-008, openapi NearbyResult.more",
+  "question": "The design asks for \"+n more\", the approved contract returns only true or false. Which one holds? (FUN-11)"
+ },
+ {
+  "id": "Q2",
+  "ref": "SCR-006, openapi Asset",
+  "question": "The design shows created by and updated by, the approved contract has no such fields. Should Viewers see the names of Admins? (FUN-06)"
+ },
+ {
+  "id": "Q3",
+  "ref": "TC-098, 04-ui-rules 1.7",
+  "question": "The phone filter sheet covers the header, so the language cannot be switched while it is open. Is the variant wanted?"
+ },
+ {
+  "id": "Q4",
+  "ref": "SCR-001, 04-ui-rules 5.3",
+  "question": "SCR-001 clears the password after an error, the UI rules say never to clear only the password. The application follows SCR-001."
+ },
+ {
+  "id": "Q5",
+  "ref": "SCR-009, 04-ui-rules 8",
+  "question": "Specified title: \"Archive asset {number} - {name}?\". The title is \"Archive this asset?\" and number and name stand in the text. Also gps.denied is worded differently. Accept?"
+ },
+ {
+  "id": "Q6",
+  "ref": "FEAT-015.AC2",
+  "question": "Order of mixed names is not specified. Latin names come before Arabic ones, also in the Arabic interface."
+ },
+ {
+  "id": "Q7",
+  "ref": "FEAT-005.AC4",
+  "question": "After a photo is refused at once, Save registers the asset without a photo. Intended?"
+ },
+ {
+  "id": "Q8",
+  "ref": "04-ui-rules 7",
+  "question": "Mixed-language fragments shall declare their language. Asset names and notes have no lang, because the application does not know it. Accept?"
+ }
+]

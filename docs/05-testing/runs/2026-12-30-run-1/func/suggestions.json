@@ -1,0 +1,51 @@
+[
+ {
+  "id": "S1",
+  "screen": "Asset form",
+  "priority": "High",
+  "observation": "Reloading or closing the browser tab loses a filled form without a question.",
+  "recommendation": "Ask before leaving a changed form."
+ },
+ {
+  "id": "S2",
+  "screen": "Asset form",
+  "priority": "Medium",
+  "observation": "A lost answer followed by a second Save registers the asset twice.",
+  "recommendation": "Send a key with each registration so that the server recognises the repetition."
+ },
+ {
+  "id": "S3",
+  "screen": "All",
+  "priority": "Medium",
+  "observation": "The offline banner scrolls away with the page.",
+  "recommendation": "Keep it in view."
+ },
+ {
+  "id": "S4",
+  "screen": "Assets list",
+  "priority": "Low",
+  "observation": "?page=5000 shows an empty table and \"Page 5000 of 86\".",
+  "recommendation": "Go to the last page."
+ },
+ {
+  "id": "S5",
+  "screen": "Forms",
+  "priority": "Low",
+  "observation": "The required mark stands before the label of text fields and after the label of the others.",
+  "recommendation": "Use one position."
+ },
+ {
+  "id": "S6",
+  "screen": "Asset form",
+  "priority": "Low",
+  "observation": "On the desktop Tab goes to the location column first, although the fields stand first.",
+  "recommendation": "Same order as on screen."
+ },
+ {
+  "id": "S7",
+  "screen": "Empty states, details",
+  "priority": "Low",
+  "observation": "axe moderate: a level is skipped in the headings of empty states; two regions on details have the same name.",
+  "recommendation": "Use h2; rename one region."
+ }
+]

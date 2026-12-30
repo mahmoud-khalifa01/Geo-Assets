@@ -1,0 +1,8 @@
+[
+ {
+  "id": "SQ-101",
+  "tc": "TC-002",
+  "question": "Four failures, then the owner signs in, then one more failure: an existing name answers 401, an unknown one 423, because a successful sign-in resets the counter. This confirms accounts in use. It was so in run 1 as well. Accepted?",
+  "recommended": "Accept for the POC and note it; it follows from the rule that a sign-in resets the counter"
+ }
+]

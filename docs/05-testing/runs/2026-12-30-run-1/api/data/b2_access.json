@@ -1,0 +1,4414 @@
+{
+ "checks": [
+  {
+   "tc": "TC-008",
+   "check": "viewer POST /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer POST /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon POST /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer missing/invalid POST /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "viewer PATCH /assets/482b8221-eff",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer PATCH /assets/482b8221-eff",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-040",
+   "check": "viewer PATCH /assets/482b8221-eff",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon PATCH /assets/482b8221-eff",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer missing/invalid PATCH /assets/482b8221-eff",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "viewer DELETE /assets/482b8221-eff",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer DELETE /assets/482b8221-eff",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-046",
+   "check": "viewer DELETE /assets/482b8221-eff",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon DELETE /assets/482b8221-eff",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer missing/invalid DELETE /assets/482b8221-eff",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "viewer GET /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer GET /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon GET /assets/nearby?lat=2",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer missing/invalid GET /assets/nearby?lat=2",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "viewer POST /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer POST /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon POST /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer missing/invalid POST /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "viewer POST /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer POST /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon POST /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer missing/invalid POST /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "viewer PATCH /categories/a4c08b64",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer PATCH /categories/a4c08b64",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon PATCH /categories/a4c08b64",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer missing/invalid PATCH /categories/a4c08b64",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "viewer DELETE /categories/a4c08b64",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer DELETE /categories/a4c08b64",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon DELETE /categories/a4c08b64",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer missing/invalid DELETE /categories/a4c08b64",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "viewer GET /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer GET /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon GET /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer missing/invalid GET /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "viewer POST /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer POST /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon POST /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer missing/invalid POST /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "viewer PATCH /users/33788d75-694d",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer PATCH /users/33788d75-694d",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon PATCH /users/33788d75-694d",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer missing/invalid PATCH /users/33788d75-694d",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "viewer POST /users/33788d75-694d",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer POST /users/33788d75-694d",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon POST /users/33788d75-694d",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "viewer missing/invalid POST /users/33788d75-694d",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "PUT password not possible",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "database unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-040",
+   "check": "database unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-046",
+   "check": "database unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "database unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-046",
+   "check": "asset still active",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-040",
+   "check": "asset same",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /assets/482b",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "missing",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "401 /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "401 /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "401 /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "401 /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "401 /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "401 /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "401 /assets/482b",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "missing",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "200 /assets/482b",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "missing",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "public health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "anon language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "language allowed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-008",
+   "check": "logout allowed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/deleted",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/482b8221-eff8-4505-a5b8-a9a6d895a99d/history",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/482b8221-eff8-4505-a5b8-a9a6d895a99d/restore",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /audit",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /register",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /users/de93426d-675b-452d-8817-71af77f676bf",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /categories/a4c08b64-d018-4398-b4d0-35cefecf065b",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /docs",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /docs/json",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /openapi.yaml",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /settings",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /metrics",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET //assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /ASSETS",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/deleted",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/482b8221-eff8-4505-a5b8-a9a6d895a99d/history",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/482b8221-eff8-4505-a5b8-a9a6d895a99d/restore",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /audit",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /register",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /users/de93426d-675b-452d-8817-71af77f676bf",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /categories/a4c08b64-d018-4398-b4d0-35cefecf065b",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /docs",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /docs/json",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /openapi.yaml",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /settings",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /metrics",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET //assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /ASSETS",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented POST /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PUT /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented PATCH /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented DELETE /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented OPTIONS /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented HEAD /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /auth/logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /auth/language",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /users/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /users/{id}/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /categories/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /assets/nearby",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /assets/{id}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /assets/{id}/image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented TRACE /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/archived",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/deleted",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/482b8221-eff8-4505-a5b8-a9a6d895a99d/history",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/482b8221-eff8-4505-a5b8-a9a6d895a99d/restore",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /audit",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /register",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /users/de93426d-675b-452d-8817-71af77f676bf",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /categories/a4c08b64-d018-4398-b4d0-35cefecf065b",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /docs",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /docs/json",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /openapi.yaml",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /uploads/images",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /settings",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /metrics",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /auth/login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET //assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /ASSETS",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "undocumented GET /assets/",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "nothing changed by undocumented calls",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-009",
+   "check": "viewer = admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-009",
+   "check": "200",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "upload",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "GET /auth/me",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "GET /config",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "GET /categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "GET /assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "GET /map/assets",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "GET /dashboard",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "GET /users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "GET /health",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "GET /assets/cae572c8-748",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "GET /assets/nearby?lat=2",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "edit",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "image",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "archive",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "cat patch",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "cat delete",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "user patch",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "pw",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "lang",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "own role",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "own state",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "own name allowed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-011",
+   "check": "logout",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-012",
+   "check": "before",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-012",
+   "check": "promote",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-012",
+   "check": "granted",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-012",
+   "check": "me shows role",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-012",
+   "check": "write granted",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-012",
+   "check": "refused read",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-012",
+   "check": "refused write",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-012",
+   "check": "same session",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "valid 3",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "stored lower case",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "sign-in role",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "never signed in",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "valid 64",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "stored lower case",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "sign-in role",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "never signed in",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "valid 12",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "stored lower case",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "sign-in role",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "never signed in",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid 'ab'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "field named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid '3ea8c0f5f57a443c97dde",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "field named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid 'a b c'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "field named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid 'مستخدم'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "field named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid 'a@b.c'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "field named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid ''",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "field named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid '   '",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "field named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid None",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "field named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid 5",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "field named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid 'a/b/c'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "field named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid 'ab\\x00c'",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "field named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid {'role': 'root'}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid {'role': None}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid {'name': ''}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid {'name': '   '}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid {'name': 'xxxxxxxxxxxxxxxxxxxxxx",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "invalid {'name': None}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-013",
+   "check": "name 100",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "create qa.dupfd",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "rename qa.dupfd",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "create QA.DUPFD",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "rename QA.DUPFD",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "create  qa.dupf",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "rename  qa.dupf",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "create qa.25ad1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "rename qa.25ad1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "create QA.25AD1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "rename QA.25AD1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "own name other case ok",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "race create",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "one row",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "race rename",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "race create",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "one row",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "race rename",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "race create",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "one row",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-014",
+   "check": "race rename",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-015",
+   "check": "promote",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-015",
+   "check": "role",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-015",
+   "check": "own role",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-015",
+   "check": "mixed patch",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-015",
+   "check": "nothing saved",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-016",
+   "check": "deactivate",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-016",
+   "check": "s1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-016",
+   "check": "s2",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-016",
+   "check": "login",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-016",
+   "check": "no sessions",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-016",
+   "check": "reactivate",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-016",
+   "check": "old password",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-016",
+   "check": "old session stays dead",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-016",
+   "check": "race: no live session",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-016",
+   "check": "race: no live session",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-016",
+   "check": "race: no live session",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-016",
+   "check": "race: no live session",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-016",
+   "check": "race: no live session",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "one admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "only admin {'state': 'inactive'}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "only admin {'role': 'viewer'}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "only admin {'role': 'viewer', 'state': 'inactive'}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "two admins, own account",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "race leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "ring of 3 leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "ring of 3 leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "ring of 3 leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "ring of 3 leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-017",
+   "check": "ring of 3 leaves an admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-135",
+   "check": "locked",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-135",
+   "check": "reset",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-135",
+   "check": "session ended",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-135",
+   "check": "P2 at once",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-135",
+   "check": "old fails",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-135",
+   "check": "own reset",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-135",
+   "check": "must sign in again",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-135",
+   "check": "other own session",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-135",
+   "check": "new works",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-135",
+   "check": "reset of inactive",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-135",
+   "check": "inactive still refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-135",
+   "check": "missing user",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-135",
+   "check": "bad id",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "q حمد 421c0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "arabic part",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "q QA.FIND421C0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "upper-case username",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "q 421c0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "by suffix",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "q 0% 421c0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "%",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "q a_b 421c0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "_",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "only % names",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "_ literal",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "no match",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "no password data",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "total = database",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "never = null",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "paging without repeats",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "role=admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "state=inactive",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "role=viewer&state=active",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "refuse page=0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "refuse page=-1",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "refuse page=abc",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "refuse page=1.5",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "refuse pageSize=30",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "refuse pageSize=0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "refuse role=root",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "refuse state=x",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "refuse q=aaaaaaaaaaaaaaaaaa",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "q 100",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "page beyond",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-018",
+   "check": "q مُحمد 421c0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-136",
+   "check": "same person",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-136",
+   "check": "listed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-136",
+   "check": "reactivate",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-136",
+   "check": "no delete",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-136",
+   "check": "row still there",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-136",
+   "check": "no delete in contract",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "empty patch",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "missing user",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "pw unchanged by patch",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "updated_by set",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "drift": {
+  "any | unknown method status | PATCH -> 401": {
+   "n": 1,
+   "sample": "/assets/nearby"
+  },
+  "any | unknown method status | DELETE -> 401": {
+   "n": 1,
+   "sample": "/assets/nearby"
+  },
+  "any | unknown method status | TRACE -> 405": {
+   "n": 54,
+   "sample": "/auth/login"
+  },
+  "any | unknown method status | PATCH -> 403": {
+   "n": 1,
+   "sample": "/assets/nearby"
+  },
+  "any | unknown method status | DELETE -> 403": {
+   "n": 1,
+   "sample": "/assets/nearby"
+  },
+  "GET /assets/{id} | undocumented-status | 422": {
+   "n": 4,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/assets/archived",
+    "status": 422,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"id\":\"invalid_format\"}}"
+   }
+  },
+  "any | unknown method status | PATCH -> 422": {
+   "n": 1,
+   "sample": "/assets/nearby"
+  },
+  "any | unknown method status | DELETE -> 422": {
+   "n": 1,
+   "sample": "/assets/nearby"
+  },
+  "GET /users | undocumented-status | 422": {
+   "n": 12,
+   "sample": {
+    "url": "https://localhost:9112/api/v1/users?page=0",
+    "status": 422,
+    "body": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Entity\",\"status\":422,\"code\":\"VALIDATION_ERROR\",\"fields\":{\"page\":\"too_small\"}}"
+   }
+  }
+ },
+ "seen": {
+  "POST /auth/login": {
+   "200": 86,
+   "401": 27,
+   "423": 2
+  },
+  "GET /categories": {
+   "200": 4,
+   "401": 1
+  },
+  "POST /assets": {
+   "201": 2,
+   "403": 3,
+   "401": 1
+  },
+  "POST /categories": {
+   "201": 3,
+   "403": 3,
+   "401": 1
+  },
+  "POST /users": {
+   "201": 48,
+   "403": 3,
+   "401": 1,
+   "422": 17,
+   "409": 33,
+   "400": 1
+  },
+  "PATCH /assets/{id}": {
+   "403": 3,
+   "401": 1,
+   "200": 1
+  },
+  "DELETE /assets/{id}": {
+   "403": 3,
+   "401": 1,
+   "204": 1
+  },
+  "GET /assets/nearby": {
+   "403": 3,
+   "401": 1,
+   "200": 1
+  },
+  "POST /uploads/images": {
+   "403": 3,
+   "401": 1,
+   "201": 1
+  },
+  "PATCH /categories/{id}": {
+   "403": 3,
+   "401": 1,
+   "200": 1
+  },
+  "DELETE /categories/{id}": {
+   "403": 4,
+   "401": 1,
+   "204": 1
+  },
+  "GET /users": {
+   "403": 5,
+   "401": 1,
+   "200": 25,
+   "422": 12
+  },
+  "PATCH /users/{id}": {
+   "403": 3,
+   "401": 1,
+   "200": 55,
+   "409": 51,
+   "422": 3,
+   "404": 1
+  },
+  "POST /users/{id}/password": {
+   "403": 2,
+   "401": 1,
+   "204": 4,
+   "404": 1,
+   "422": 1
+  },
+  "GET /assets/{id}": {
+   "200": 5,
+   "404": 2,
+   "401": 4,
+   "422": 4
+  },
+  "GET /auth/me": {
+   "200": 5,
+   "401": 6
+  },
+  "GET /config": {
+   "200": 3,
+   "401": 1
+  },
+  "GET /assets": {
+   "200": 3,
+   "401": 2
+  },
+  "GET /map/assets": {
+   "200": 3,
+   "401": 1
+  },
+  "GET /dashboard": {
+   "200": 5,
+   "401": 1
+  },
+  "GET /health": {
+   "200": 2
+  },
+  "POST /auth/logout": {
+   "401": 1,
+   "204": 2
+  },
+  "PUT /auth/language": {
+   "401": 1,
+   "200": 2
+  },
+  "GET /assets/{id}/image": {
+   "200": 1
+  }
+ },
+ "slow": [],
+ "calls": 902
+}

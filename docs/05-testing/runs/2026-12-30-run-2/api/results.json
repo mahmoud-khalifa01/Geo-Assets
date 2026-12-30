@@ -1,0 +1,740 @@
+[
+ {
+  "tc": "TC-001",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [14 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-002",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [14 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-003",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [6 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-004",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [12 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-005",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [5 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-006",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [9 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-008",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [16 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-009",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-011",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [23 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-012",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [8 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-014",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [21 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-015",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [5 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-016",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [13 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-017",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [35 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-019",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [23 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-020",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [20 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-021",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [14 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-022",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [4 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-023",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [34 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-026",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [6 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-027",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [36 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-028",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [35 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-029",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "All variants with exact 5 MB, 5 MB + 1, 6.5 MB, JPEG with trailers, cut JPEG with a preview at 5 positions; nothing stored after a refusal [86 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b13_images.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-030",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [7 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-031",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [57 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-034",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [9 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-035",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [7 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-036",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-037",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [5 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-039",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [15 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b5_uploads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-040",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [3 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-041",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [52 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-043",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [13 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-044",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [10 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-045",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [1 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-046",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [3 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-050",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "All fields; createdBy and updatedBy after creation, edit, rename and deactivation; both roles; list equal to details [12 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-061",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [3 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-068",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [1 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-069",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [109 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b4_border.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-072",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [18 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-074",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [4 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-075",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "72 directions at 3 places, 648 answers, none wrong [17 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "evidence/TC-075-boundary.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-076",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-077",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-079",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-080",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [38 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-081",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [31 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-087",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [56 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-091",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [6 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-092",
+  "levels": "U",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [5 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-093",
+  "levels": "U",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b7_empty_seed.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-094",
+  "levels": "U",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [3 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-095",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [4 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-100",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [11 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-102",
+  "levels": "U",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [8 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b12_unit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-109",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [13 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b7_empty_seed.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-110",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [4 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b7_empty_seed.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-111",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [16 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b7_empty_seed.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-112",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [15 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b7_empty_seed.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-113",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [6 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b7_empty_seed.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-117",
+  "levels": "P",
+  "outcome": "Partial",
+  "checked": "Correctness part: boundary data of TC-075 and 150 random points beside seeded assets (916 matches) equal to an own geodesic calculation [1 checks, 0 failed]",
+  "not_checked": "p95 at 10,000 assets (lead)",
+  "evidence": "data/b14_nearby.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-120",
+  "levels": "U,I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [25 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-121",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "24 operations as anonymous, Viewer and Admin against contract 0.3.0; undocumented addresses; 1,328 fuzz requests without a 5xx. One stray 502 for a 70 KB sign-in body, see suggestion S-103 [571 checks, 1 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b10_env.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-122",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Known and unknown names: same sequence, body and waiting time; 6 races of 12 attempts each; count and lock survive a restart; counting starts again after the lock; clean-up after 30 days; idle, 12 h, 429 with false headers, CSRF [112 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b10_env.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-123",
+  "levels": "I",
+  "outcome": "Fail",
+  "checked": "GPS, camera and comments removed, upright, 4,000 px, thumbnail, headers, 50 MP limit, access 401/200/404, expired photo deleted by the server, clean-up after a failed save. Fails only on colours of large PNG [77 checks, 4 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "evidence/png-colours.json",
+  "finding": "API-101"
+ },
+ {
+  "tc": "TC-125",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Events and 12 searched values [29 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-126",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "File name no longer stored; no contact or tracking columns [4 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b16_contract.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-127",
+  "levels": "U",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [4 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b9_misc.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-131",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [5 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b12_unit.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-132",
+  "levels": "I",
+  "outcome": "Partial",
+  "checked": "Backup and restore scripts with unknown_logins; running application, damaged snapshot, missing --confirm and production refused; an old snapshot followed by migration 0005 [15 checks, 0 failed]",
+  "not_checked": "Docker and MinIO",
+  "evidence": "data/b10_env.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-133",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Radius 20 m, idle 5 min, lockout and bounds within 60 s; esri-hybrid after a restart; invalid environment values named; 6 invalid settings survived and reported [36 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b10_env.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-134",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [6 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b1_auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-135",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [13 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-136",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [6 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b2_access.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-138",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [2 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-139",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [12 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-140",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [20 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-141",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [181 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b4_border.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-142",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [1066 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b4_border.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-143",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [12 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b3_assets.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-144",
+  "levels": "I",
+  "outcome": "Pass",
+  "checked": "Regression: the script of run 1 repeated [5 checks, 0 failed]",
+  "not_checked": "Levels other than U and I",
+  "evidence": "data/b6_reads.json",
+  "finding": ""
+ }
+]

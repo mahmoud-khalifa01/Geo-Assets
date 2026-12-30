@@ -1,6 +1,6 @@
 # FEAT-017 — Bilingual interface (Arabic / English): test cases
 
-Phase: Testing · Version 1 · 2026-12-30 · **Designed, not executed.** Test data and rules: [test plan](../README.md).
+Phase: Testing · Version 1 · 2026-12-30 · Results: [ledger](../../traceability/ledger.md). Test data and rules: [test plan](../README.md).
 
 ### TC-098 — Language switch keeps place and data
 
@@ -12,7 +12,7 @@ Phase: Testing · Version 1 · 2026-12-30 · **Designed, not executed.** Test da
 
 1. Switch the language.
 
-**Variants:** list on page 3 with filters · open filter sheet · login with an error
+**Variants:** list on page 3 with filters · login with an error
 
 **Expected**
 

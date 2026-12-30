@@ -1,11 +1,11 @@
 # Test plan
 
-Phase: Testing · Version 1 · 2026-12-30 · Build to test: the commit that contains CR-011 (after `e1d8f50`)
-**State: test cases and coverage designed. Nothing has been executed in this phase, and no TR or BUG row exists.**
+Phase: Testing · Version 1 · 2026-12-30 · Build to test: `da9e626` with the fixes of run 1
+**State after run 2, 2026-12-30: 131 Pass, 0 Fail, 10 Blocked. See the [test report](report.md).**
 
 - [Coverage matrix](coverage-matrix.md): requirement → test case → existing tests → gaps
 - [Test cases](test-cases/): one file for each feature and [one for the NFRs](test-cases/NFR.md)
-- Results go to the [ledger](../traceability/ledger.md), run summaries to `runs/`, the report to `report.md`; the last two do not exist yet.
+- Results go to the [ledger](../traceability/ledger.md), run summaries to [runs/](runs/), the summary is the [report](report.md).
 
 ## 1. Scope
 
@@ -61,7 +61,7 @@ Synthetic data only.
 | Technical Planning and Implementation approved | Met ([STATUS](../process/STATUS.md)) |
 | No open Blocker or Critical bug | Met: none recorded |
 | Environment and seed available | Met |
-| CI green | **Not met.** CI runs only on `main` and on pull requests to it, and this branch has neither. A pull request would start it |
+| CI green | Met: green on `main` for `da9e626` |
 
 ## 7. Exit criteria (from the Quality Matrix)
 
@@ -78,4 +78,4 @@ Asked before execution; the recommended option was approved for all four in chat
 | TQ-01 | The criteria refuse any point outside Saudi Arabia, but the application checked a rectangle that also contained Kuwait City, Doha, Manama, Abu Dhabi and Amman. | Check the real outline: [CR-011](../process/change-requests.md), implemented before execution |
 | TQ-02 | NFR-SEC-002 asks for comparable answer times for unknown usernames and wrong passwords, without a limit. | The medians differ by less than 20% (TC-120) |
 | TQ-03 | TC-128 needs five people; TC-032, 059, 067, 106, 107 and 130 need real phones. | The Project Owner provides people and devices before the presentation. These cases wait until then; phones also need the public demo (CR-008) |
-| TQ-04 | The code, its tests and these cases were written by the same AI. Who judges the results? | Independent test agents, and a person reviews the failures and a sample of the results |
+| TQ-04 | The code, its tests and these cases were written by the same AI. Who judges the results? | Independent test agents, and a person reviews the failures and a sample of the results. **Changed on 2026-12-30:** no more agents, because of their cost; the test lead goes on with the `testing` skill and Playwright, so the review by a person matters more |

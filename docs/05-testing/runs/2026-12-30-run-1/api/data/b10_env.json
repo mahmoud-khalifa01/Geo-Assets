@@ -1,0 +1,183 @@
+{
+ "checks": [
+  {
+   "tc": "TC-133",
+   "check": "esri-hybrid",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-133",
+   "check": "invalid MAP_PROVIDER stops the start and is named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-133",
+   "check": "invalid API_PORT stops the start and is named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-133",
+   "check": "invalid PER_IP_LOGIN_LIMIT stops the start and is named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-133",
+   "check": "invalid MAP_INITIAL_ZOOM stops the start and is named",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-133",
+   "check": "style without credit refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "docs page (CR-002)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-121",
+   "check": "docs off in production",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-133",
+   "check": "start refused and reported",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-133",
+   "check": "running system survives an invalid value",
+   "ok": false,
+   "info": "[{'radius 0': {'/auth/me': 500, '/assets': 500, '/dashboard': 500, '/health': 200, 'login': 500, 'after_s': 60, 'after repair': 200}}, {'radius text': {'/auth/me': 500, '/assets': 500, '/dashboard': 500, '/health': 200, 'login': 500, 'after_s': 60, 'after repair': 200}}, {'row missing': {'/auth/me': 500, '/assets': 500, '/dashboard': 500, '/health': 200, 'login': 500, 'after_s': 60, 'after repair': 200}}, {'start with an invalid value': {'exit': 1, 'reported': True}}]"
+  },
+  {
+   "tc": "TC-132",
+   "check": "backup",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-132",
+   "check": "refused while running",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-132",
+   "check": "damaged refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-132",
+   "check": "no --confirm refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-132",
+   "check": "production refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-132",
+   "check": "restore",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-132",
+   "check": "asset and photo back",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-132",
+   "check": "later asset gone",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-132",
+   "check": "media folder back",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-132",
+   "check": "writes work after restore",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "drift": {
+  "GET /health | undocumented-status | 502": {
+   "n": 8,
+   "sample": {
+    "url": "https://localhost:9122/api/v1/health",
+    "status": 502,
+    "body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+   }
+  },
+  "GET /health | content-type | 502 text/html": {
+   "n": 8,
+   "sample": {
+    "url": "https://localhost:9122/api/v1/health",
+    "status": 502,
+    "body": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+   }
+  }
+ },
+ "seen": {
+  "GET /health": {
+   "502": 8,
+   "200": 12
+  },
+  "POST /auth/login": {
+   "200": 9,
+   "500": 3
+  },
+  "GET /config": {
+   "200": 1
+  },
+  "GET /assets": {
+   "200": 60,
+   "500": 6
+  },
+  "GET /auth/me": {
+   "500": 3
+  },
+  "GET /dashboard": {
+   "500": 3
+  },
+  "GET /categories": {
+   "200": 1
+  },
+  "POST /uploads/images": {
+   "201": 1
+  },
+  "POST /assets": {
+   "201": 3
+  },
+  "GET /assets/{id}/image": {
+   "200": 2
+  },
+  "GET /assets/{id}": {
+   "200": 1,
+   "404": 1
+  }
+ },
+ "slow": [],
+ "calls": 120
+}

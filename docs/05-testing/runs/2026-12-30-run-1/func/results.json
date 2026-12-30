@@ -1,0 +1,1019 @@
+[
+ {
+  "tc": "TC-001",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Admin and Viewer sign in and land on /map; 200 with the role; one session cookie.",
+  "not_checked": "",
+  "evidence": "runs/a-auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-002",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Known and unknown username with a wrong password: 401 with identical body and text, username kept, password cleared, no cookie. \"a b\": same generic error. Empty fields: inline messages, no request. /assets still leads to login.",
+  "not_checked": "",
+  "evidence": "runs/a-auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-004",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Admin and Viewer: sign out, Back shows only login, replayed cookie gets 401, a second tab goes to login on its next request.",
+  "not_checked": "",
+  "evidence": "runs/a-auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-005",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. User created by an Admin in the UI, sign-in opens the Map; reset in the UI, sign-in with P2 opens the Map; no change step.",
+  "not_checked": "",
+  "evidence": "runs/a-auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-006",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All 6 variants, plus next=/\\evil.example and next=javascript:. Exact URL with its Arabic query; Viewer gets Forbidden.",
+  "not_checked": "",
+  "evidence": "runs/a-auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-007",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Map, list, details, dashboard, marker card, sidebar, user menu at 1280 and 360 px: no management control or link; admin addresses give Forbidden.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-009",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Dashboard page and GET /dashboard equal for Admin and Viewer.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-010",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Total on list and map equals the database for both roles; same items; archived asset missing for both; identical /map/assets points.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-011",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All 10 screens opened as Admin, every operation of the contract except uploads and password (covered by TC-027/135) succeeds; own role and state refused with 409.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-012",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Viewer to Admin and back through the UI with the other session open: access granted, then a write from an open dialog refused with 403 and a message; menu follows after a reload.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-013",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Viewer and Admin, usernames of 3 and 64 characters, both can sign in; 2 and 65 characters, a space, Arabic: inline message and nothing created.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-014",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 3 name variants for create and for rename: 409, message at the field, values kept; two simultaneous requests give 201 and 409.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-015",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Role change saved; own role and state controls locked with the explanation; API 409 SELF_ROLE_CHANGE_FORBIDDEN.",
+  "not_checked": "",
+  "evidence": "evidence/TC-015-ar.png, runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-016",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Deactivation with cancel and confirm; two open sessions end on their next request; generic error at sign-in; reactivation restores the old password.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-017",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Single active Admin: own state and role locked with the explanation, API 409; two Admins: own deactivation refused; both pressing Deactivate on each other in the UI, and 5 API rounds: always one active Admin left.",
+  "not_checked": "The text for LAST_ADMIN cannot be reached in the UI: the own-account lock always comes first.",
+  "evidence": "evidence/TC-017-race-1-ar.png, runs/k-empty.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-018",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 31 users: columns, never signed in, paging, search by Arabic part, upper-case username part, % and _ as plain text, no match, role and state filters against the database; no password data in the answer.",
+  "not_checked": "",
+  "evidence": "evidence/TC-018-ar.png, runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-019",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants of the case, cross-checked in the database; also a category that becomes used after the list was loaded.",
+  "not_checked": "",
+  "evidence": "runs/c-cats.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-020",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants of the case, cross-checked in the database; also a category that becomes used after the list was loaded.",
+  "not_checked": "",
+  "evidence": "runs/c-cats.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-021",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants of the case, cross-checked in the database; also a category that becomes used after the list was loaded.",
+  "not_checked": "",
+  "evidence": "runs/c-cats.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-022",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants of the case, cross-checked in the database; also a category that becomes used after the list was loaded.",
+  "not_checked": "",
+  "evidence": "runs/c-cats.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-023",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants of the case, cross-checked in the database; also a category that becomes used after the list was loaded.",
+  "not_checked": "",
+  "evidence": "runs/c-cats.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-024",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Steps 1 to 4, and a category deactivated while the form is open (message at the field, data kept).",
+  "not_checked": "",
+  "evidence": "evidence/TC-024-ar.png, runs/c-cats.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-025",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Checked with a Viewer session in the UI, writes sent with a valid CSRF token give 403 and change nothing; full notes visible; Admin sees Edit and Archive; every dashboard link opens the list with the same number.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-026",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Fields, required marks, Good chosen, generated number and date; API refuses number and registeredAt (422).",
+  "not_checked": "",
+  "evidence": "evidence/TC-026-ar.png, runs/d-form.json, runs/d-form-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-027",
+  "levels": "E",
+  "outcome": "Fail",
+  "checked": "Arabic and English. All 3 variants in the UI: number, date in Riyadh time, list, map, search, dashboard +1 in total, category and status all right. Only failing point: details do not show who created the asset (it is stored correctly).",
+  "not_checked": "",
+  "evidence": "evidence/TC-050-ar.png, runs/d-form.json, runs/d-form-2.json",
+  "finding": "FUN-06"
+ },
+ {
+  "tc": "TC-028",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All variants: message per field, focus on the first one, nothing created, number sequence untouched.",
+  "not_checked": "",
+  "evidence": "evidence/TC-028-ar.png, runs/d-form.json, runs/d-form-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-029",
+  "levels": "E",
+  "outcome": "Fail",
+  "checked": "Arabic and English. All 6 files in the UI and against the API. API answers right and nothing stored; the form is kept. Failing: wrong content (SVG as .png, text as .jpg, cut JPEG) is accepted when chosen and refused only on Save.",
+  "not_checked": "",
+  "evidence": "evidence/TC-029-preview-ar.png, runs/q-photo.json",
+  "finding": "FUN-10"
+ },
+ {
+  "tc": "TC-031",
+  "levels": "E",
+  "outcome": "Fail",
+  "checked": "Arabic and English. All 7 text variants stored, reopened in the form and shown as text, line breaks kept. Failing: repeated spaces in a name are shown as one space outside the form.",
+  "not_checked": "",
+  "evidence": "evidence/spaces-collapsed.png, runs/d-form.json, runs/d-form-2.json",
+  "finding": "FUN-12"
+ },
+ {
+  "tc": "TC-032",
+  "levels": "E",
+  "outcome": "Partial",
+  "checked": "Arabic and English. Emulated Pixel: the field accepts JPEG and PNG and does not force the camera; saved with and without a photo.",
+  "not_checked": "Blocked: the choice between camera and gallery on a real Android phone and iPhone.",
+  "evidence": "runs/l-layout.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-033",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Warning before saving, nothing stored before Continue anyway.",
+  "not_checked": "See FUN-02 for a missing warning when the neighbour is less than 30 s old.",
+  "evidence": "runs/e-edit.json, runs/e-edit-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-034",
+  "levels": "E",
+  "outcome": "Fail",
+  "checked": "Arabic and English. All fields changed and saved; the second save sends only the changed field; created at and by unchanged in the database. Only failing point: details do not show who updated the asset.",
+  "not_checked": "",
+  "evidence": "evidence/TC-050-en.png, runs/e-edit.json, runs/e-edit-2.json",
+  "finding": "FUN-06"
+ },
+ {
+  "tc": "TC-035",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and expected results, with network and database checks (nearby requests counted, old image address 404 and stored objects gone, old place stored nowhere).",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json, runs/e-edit-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-038",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and expected results, with network and database checks (nearby requests counted, old image address 404 and stored objects gone, old place stored nowhere).",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json, runs/e-edit-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-039",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and expected results, with network and database checks (nearby requests counted, old image address 404 and stored objects gone, old place stored nowhere).",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json, runs/e-edit-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-040",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Checked with a Viewer session in the UI, writes sent with a valid CSRF token give 403 and change nothing; full notes visible; Admin sees Edit and Archive; every dashboard link opens the list with the same number.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-041",
+  "levels": "E",
+  "outcome": "Fail",
+  "checked": "Arabic and English. No overwrite, values kept, Reload then Save works, simultaneous PATCH gives 200 and 409. Failing: the warning is outside the window when the page is scrolled.",
+  "not_checked": "",
+  "evidence": "evidence/save-refused-conflict-360-ar.png, runs/f-visible.json",
+  "finding": "FUN-01"
+ },
+ {
+  "tc": "TC-042",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps for Admin and Viewer where they apply, 5 archive parameters, 4 addresses, malformed ids; also an asset archived elsewhere while the dialog is open.",
+  "not_checked": "",
+  "evidence": "runs/g-read.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-043",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps for Admin and Viewer where they apply, 5 archive parameters, 4 addresses, malformed ids; also an asset archived elsewhere while the dialog is open.",
+  "not_checked": "",
+  "evidence": "runs/g-read.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-044",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps for Admin and Viewer where they apply, 5 archive parameters, 4 addresses, malformed ids; also an asset archived elsewhere while the dialog is open.",
+  "not_checked": "",
+  "evidence": "runs/g-read.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-046",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Checked with a Viewer session in the UI, writes sent with a valid CSRF token give 403 and change nothing; full notes visible; Admin sees Edit and Archive; every dashboard link opens the list with the same number.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-050",
+  "levels": "E",
+  "outcome": "Fail",
+  "checked": "Arabic and English. Everything of SCR-006 shown right with and without photo and notes. Failing: created by and updated by are missing.",
+  "not_checked": "",
+  "evidence": "evidence/TC-050-ar.png, runs/g-read.json",
+  "finding": "FUN-06"
+ },
+ {
+  "tc": "TC-051",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Checked with a Viewer session in the UI, writes sent with a valid CSRF token give 403 and change nothing; full notes visible; Admin sees Edit and Archive; every dashboard link opens the list with the same number.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-052",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps; on 053 scroll position kept and no new request during two switches.",
+  "not_checked": "",
+  "evidence": "runs/g-read.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-053",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps; on 053 scroll position kept and no new request during two switches.",
+  "not_checked": "",
+  "evidence": "runs/g-read.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-054",
+  "levels": "E",
+  "outcome": "Fail",
+  "checked": "Arabic and English. Total equals list and database; cluster counts add up to the total after zooming out once (2,268 of 2,268); attribution visible. Failing: the whole Kingdom is not in view at 1280 px and at 360 px. Also run with 10,000 assets.",
+  "not_checked": "",
+  "evidence": "evidence/TC-054-360-ar.png, evidence/TC-054-1280-en.png, runs/i-map.json, runs/i-map-2.json, runs/10k-map.json",
+  "finding": "FUN-03"
+ },
+ {
+  "tc": "TC-055",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Three markers compared with the legend by eye and by pixel colour, light, dark and greyscale; out-of-service asset on list, map without filter and dashboard.",
+  "not_checked": "",
+  "evidence": "evidence/TC-055-dark-ar-grey.png, runs/i-map.json, runs/i-map-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-056",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Clusters split into single markers over 3 zoom steps, 2,000 and 10,000 assets.",
+  "not_checked": "Response time of the map (level P) is with the lead.",
+  "evidence": "evidence/TC-056-10k-zoomed-ar.png, runs/10k-map.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-057",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Three markers compared with the legend by eye and by pixel colour, light, dark and greyscale; out-of-service asset on list, map without filter and dashboard.",
+  "not_checked": "",
+  "evidence": "evidence/TC-055-dark-ar-grey.png, runs/i-map.json, runs/i-map-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-058",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 7 filter combinations equal the database on list and map, both directions of the switch, 2,300 and 10,000 assets; Riyadh day limits; wrong date order; Clear on list, map and phone sheet; address empty afterwards.",
+  "not_checked": "",
+  "evidence": "evidence/TC-081-ar.png, runs/h-list.json, runs/h-list-2.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-059",
+  "levels": "E",
+  "outcome": "Partial",
+  "checked": "Arabic and English. Emulated phone: one and two fingers, page does not scroll, Go to my location, refused permission.",
+  "not_checked": "Blocked: real Android and iPhone.",
+  "evidence": "evidence/TC-059-ar.png, runs/l-layout.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-060",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Tiles blocked, list used, retry while still blocked, retry after unblocking; also the map style itself unreachable.",
+  "not_checked": "",
+  "evidence": "evidence/TC-060-ar.png, runs/i-map.json, runs/i-map-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-061",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Mouse and touch, Admin and Viewer, by clicking the drawn markers; cluster splits; Escape, X, background.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map.json, runs/i-map-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-062",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Mouse and touch, Admin and Viewer, by clicking the drawn markers; cluster splits; Escape, X, background.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map.json, runs/i-map-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-063",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Mouse and touch, Admin and Viewer, by clicking the drawn markers; cluster splits; Escape, X, background.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map.json, runs/i-map-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-064",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Mouse and touch, Admin and Viewer, by clicking the drawn markers; cluster splits; Escape, X, background.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map.json, runs/i-map-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-065",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Mouse and touch; position compared with the calculated coordinates; dragged pin and saved value.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map.json, runs/i-map-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-066",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Mouse and touch; position compared with the calculated coordinates; dragged pin and saved value.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/i-map.json, runs/i-map-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-067",
+  "levels": "E",
+  "outcome": "Partial",
+  "checked": "Arabic and English. Emulated position: pin set, map centred, moved afterwards.",
+  "not_checked": "Blocked: real Android and iPhone.",
+  "evidence": "runs/l-layout.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-068",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Denied, no position, no answer for 15 s: message, button usable again, manual pin saved.",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json, runs/e-edit-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-069",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 8 outside points by GPS and 5 to 6 by clicking or tapping the map: error at once, Save refused, gone when moved inside.",
+  "not_checked": "",
+  "evidence": "evidence/TC-141-ar.png, runs/d-form.json, runs/d-form-2.json, runs/i-map.json, runs/i-map-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-070",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Message at the location, nothing created.",
+  "not_checked": "",
+  "evidence": "runs/d-form.json, runs/d-form-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-071",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, both orders, archived and other-category neighbours, photo and text kept.",
+  "not_checked": "See FUN-02 for a warning that is missing when the neighbour is less than 30 s old.",
+  "evidence": "runs/e-edit.json, runs/e-edit-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-072",
+  "levels": "E",
+  "outcome": "Fail",
+  "checked": "Arabic and English. One match: all fields right, highlighted on the map. 12 matches: ten, nearest first. Failing: \"+2\" is not shown; and no warning at all for an asset registered up to 30 s before Save.",
+  "not_checked": "",
+  "evidence": "evidence/TC-072-twelve-ar.png, evidence/STALE-ar.png, runs/o-nearby-stale.json",
+  "finding": "FUN-02, FUN-11"
+ },
+ {
+  "tc": "TC-073",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, both orders, archived and other-category neighbours, photo and text kept.",
+  "not_checked": "See FUN-02 for a warning that is missing when the neighbour is less than 30 s old.",
+  "evidence": "runs/e-edit.json, runs/e-edit-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-074",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, both orders, archived and other-category neighbours, photo and text kept.",
+  "not_checked": "See FUN-02 for a warning that is missing when the neighbour is less than 30 s old.",
+  "evidence": "runs/e-edit.json, runs/e-edit-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-076",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, both orders, archived and other-category neighbours, photo and text kept.",
+  "not_checked": "See FUN-02 for a warning that is missing when the neighbour is less than 30 s old.",
+  "evidence": "runs/e-edit.json, runs/e-edit-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-077",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and expected results, with network and database checks (nearby requests counted, old image address 404 and stored objects gone, old place stored nowhere).",
+  "not_checked": "",
+  "evidence": "runs/e-edit.json, runs/e-edit-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-078",
+  "levels": "E",
+  "outcome": "Blocked",
+  "checked": "Not run.",
+  "not_checked": "Timing measurement, assigned to the lead.",
+  "evidence": "",
+  "finding": ""
+ },
+ {
+  "tc": "TC-079",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps, both orders, archived and other-category neighbours, photo and text kept.",
+  "not_checked": "See FUN-02 for a warning that is missing when the neighbour is less than 30 s old.",
+  "evidence": "runs/e-edit.json, runs/e-edit-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-080",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 18 queries on list and map, 100 characters; the field stops at 100, a longer address is cut.",
+  "not_checked": "",
+  "evidence": "runs/h-list.json, runs/h-list-2.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-081",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 7 filter combinations equal the database on list and map, both directions of the switch, 2,300 and 10,000 assets; Riyadh day limits; wrong date order; Clear on list, map and phone sheet; address empty afterwards.",
+  "not_checked": "",
+  "evidence": "evidence/TC-081-ar.png, runs/h-list.json, runs/h-list-2.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-082",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 7 filter combinations equal the database on list and map, both directions of the switch, 2,300 and 10,000 assets; Riyadh day limits; wrong date order; Clear on list, map and phone sheet; address empty afterwards.",
+  "not_checked": "",
+  "evidence": "evidence/TC-081-ar.png, runs/h-list.json, runs/h-list-2.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-083",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 7 filter combinations equal the database on list and map, both directions of the switch, 2,300 and 10,000 assets; Riyadh day limits; wrong date order; Clear on list, map and phone sheet; address empty afterwards.",
+  "not_checked": "",
+  "evidence": "evidence/TC-081-ar.png, runs/h-list.json, runs/h-list-2.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-084",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. List and map, desktop and 360 px.",
+  "not_checked": "Real phones not used (level M).",
+  "evidence": "evidence/TC-085-ar.png, runs/h-list.json, runs/h-list-2.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-085",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. List and map, desktop and 360 px.",
+  "not_checked": "Real phones not used (level M).",
+  "evidence": "evidence/TC-085-ar.png, runs/h-list.json, runs/h-list-2.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-086",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Every page at size 100 and the first pages at 25 and 50 compared with the database order; 8 wrong address values; archived asset in no search, sort or filter; 2,200 and 10,000 assets.",
+  "not_checked": "",
+  "evidence": "runs/h-list.json, runs/h-list-2.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-087",
+  "levels": "E",
+  "outcome": "Fail",
+  "checked": "Arabic and English. 5 columns in both directions over 2 pages, header direction, category by the interface language after loading. Failing: after switching the language, a list sorted by category keeps the order of the old language.",
+  "not_checked": "",
+  "evidence": "evidence/TC-087-switch-ar.png, runs/h-list.json, runs/h-list-2.json, runs/10k-list.json",
+  "finding": "FUN-05"
+ },
+ {
+  "tc": "TC-088",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 7 filter combinations equal the database on list and map, both directions of the switch, 2,300 and 10,000 assets; Riyadh day limits; wrong date order; Clear on list, map and phone sheet; address empty afterwards.",
+  "not_checked": "",
+  "evidence": "evidence/TC-081-ar.png, runs/h-list.json, runs/h-list-2.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-089",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. List and map, desktop and 360 px.",
+  "not_checked": "Real phones not used (level M).",
+  "evidence": "evidence/TC-085-ar.png, runs/h-list.json, runs/h-list-2.json, runs/10k-list.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-090",
+  "levels": "E",
+  "outcome": "Blocked",
+  "checked": "Not run.",
+  "not_checked": "Timing measurement, assigned to the lead.",
+  "evidence": "",
+  "finding": ""
+ },
+ {
+  "tc": "TC-091",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Compared with the database for Admin and Viewer; empty system; missing status 0; inactive and zero categories; counts after register, status, category and archive.",
+  "not_checked": "",
+  "evidence": "runs/j-lang.json, runs/j-lang-2.json, runs/k-empty.json, runs/10k-dash.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-092",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Compared with the database for Admin and Viewer; empty system; missing status 0; inactive and zero categories; counts after register, status, category and archive.",
+  "not_checked": "",
+  "evidence": "runs/j-lang.json, runs/j-lang-2.json, runs/k-empty.json, runs/10k-dash.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-093",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Compared with the database for Admin and Viewer; empty system; missing status 0; inactive and zero categories; counts after register, status, category and archive.",
+  "not_checked": "",
+  "evidence": "runs/j-lang.json, runs/j-lang-2.json, runs/k-empty.json, runs/10k-dash.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-094",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Compared with the database for Admin and Viewer; empty system; missing status 0; inactive and zero categories; counts after register, status, category and archive.",
+  "not_checked": "",
+  "evidence": "runs/j-lang.json, runs/j-lang-2.json, runs/k-empty.json, runs/10k-dash.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-095",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Compared with the database for Admin and Viewer; empty system; missing status 0; inactive and zero categories; counts after register, status, category and archive.",
+  "not_checked": "",
+  "evidence": "runs/j-lang.json, runs/j-lang-2.json, runs/k-empty.json, runs/10k-dash.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-096",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Checked with a Viewer session in the UI, writes sent with a valid CSRF token give 403 and change nothing; full notes visible; Admin sees Edit and Archive; every dashboard link opens the list with the same number.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-097",
+  "levels": "E",
+  "outcome": "Partial",
+  "checked": "Arabic and English. 360 px in both languages: readable, no side scrolling, nothing cut.",
+  "not_checked": "20 timed loads are with the lead.",
+  "evidence": "evidence/TC-097-360-ar.png, runs/j-lang.json, runs/j-lang-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-098",
+  "levels": "E",
+  "outcome": "Partial",
+  "checked": "Arabic and English. Dirty form with error, photo and pin; list on page 3 with filter and sort; open filter popover on the desktop; login with an error; map view kept.",
+  "not_checked": "Variant \"open filter sheet\": on a phone the sheet covers the language switch, so a user cannot do it.",
+  "evidence": "evidence/TC-098-form-ar.png, runs/j-lang.json, runs/j-lang-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-099",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 12 screens and dialogs at 1280 and 360 px: direction, side of the sidebar, mirrored arrows, codes and dates left-to-right.",
+  "not_checked": "",
+  "evidence": "runs/j-lang.json, runs/j-lang-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-100",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. New profile is Arabic; new account on a new device is Arabic; English kept after sign-out and a reopened browser; an account set to English opens in English on a new device.",
+  "not_checked": "",
+  "evidence": "runs/a-auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-101",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Text direction on list, card, details, dialogs and form; dates around midnight in Riyadh and with a New York browser; digits 0-9.",
+  "not_checked": "",
+  "evidence": "evidence/TC-101-ar.png, runs/j-lang.json, runs/j-lang-2.json, runs/d-form.json, runs/d-form-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-102",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Text direction on list, card, details, dialogs and form; dates around midnight in Riyadh and with a New York browser; digits 0-9.",
+  "not_checked": "",
+  "evidence": "evidence/TC-101-ar.png, runs/j-lang.json, runs/j-lang-2.json, runs/d-form.json, runs/d-form-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-103",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Login page with the wrong-credentials error and with empty fields in each language, and switched while the error shows; direction right.",
+  "not_checked": "",
+  "evidence": "runs/a-auth.json, runs/j-lang.json, runs/j-lang-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-104",
+  "levels": "E",
+  "outcome": "Fail",
+  "checked": "Arabic and English. 10 screens, all dialogs, sheets, sidebar at 360, 390, 768, 1280, 1920 px, light and dark; no side scrolling of the page. Failing: dialogs on a phone cut off controls and labels.",
+  "not_checked": "Real phones (level M) and layout timing (level P).",
+  "evidence": "evidence/archive-cut-390-en.png, evidence/nearby-words-360-ar.png, runs/m-dialogs.json, runs/sut-shell.json",
+  "finding": "FUN-07, FUN-08"
+ },
+ {
+  "tc": "TC-105",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 390 px, all screens, dialogs and sheets, light and dark.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/l-layout.json, runs/sut-shell.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-106",
+  "levels": "E",
+  "outcome": "Partial",
+  "checked": "Arabic and English. Emulated Pixel, with and without photo, to the end.",
+  "not_checked": "Blocked: real phones and their on-screen keyboard.",
+  "evidence": "evidence/TC-106-ar.png, runs/l-layout.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-107",
+  "levels": "E",
+  "outcome": "Blocked",
+  "checked": "Not run beyond Chromium.",
+  "not_checked": "Other browsers assigned to the lead; real phones missing.",
+  "evidence": "",
+  "finding": ""
+ },
+ {
+  "tc": "TC-108",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Taps counted: at most 2 on desktop and phone.",
+  "not_checked": "Real phones were not used (level M).",
+  "evidence": "runs/j-lang.json, runs/j-lang-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-127",
+  "levels": "E",
+  "outcome": "Fail",
+  "checked": "Arabic and English. 12 screens, errors, dialogs and empty states searched for text of the other language at 1280 and 360 px: visible text is complete. Failing: fixed English texts for screen readers in Arabic; cut-off button labels.",
+  "not_checked": "Key parity (level U).",
+  "evidence": "runs/j-lang.json, runs/j-lang-2.json",
+  "finding": "FUN-09, FUN-08"
+ },
+ {
+  "tc": "TC-128",
+  "levels": "E",
+  "outcome": "Blocked",
+  "checked": "Not run.",
+  "not_checked": "Needs five people and a phone.",
+  "evidence": "",
+  "finding": ""
+ },
+ {
+  "tc": "TC-129",
+  "levels": "A",
+  "outcome": "Fail",
+  "checked": "Arabic and English. axe on 332 states (12 screens, dialogs, sheets, menus, errors; light and dark; 1280 and 360 px). Keyboard only: sign in, register with photo, archive, filter, sort, page, switch language. Focus mark on every stop of 8 screens, order, no trap, 12 dialogs and menus closed with Esc with the focus back; error texts tied to fields, live messages, status by text and shape, 200% zoom, reduced motion, 44 px targets at 360 px.",
+  "not_checked": "No real screen reader and no real phone. axe could not judge the contrast of some text, mostly over the map or behind overlays. The first keyboard attempts to open the photo chooser timed out because of the script; 20 of 20 opened in the corrected run.",
+  "evidence": "evidence/TC-129-axe.jsonl, evidence/TC-129-pin-keyboard-ar.png, runs/r-axe-2.json, runs/s-keys.json, runs/t-a11y.json, runs/u-a11y2.json, runs/v-a11y3.json",
+  "finding": "FUN-15, FUN-16, FUN-17, FUN-18, FUN-19, FUN-20, FUN-21, FUN-09"
+ },
+ {
+  "tc": "TC-130",
+  "levels": "E",
+  "outcome": "Blocked",
+  "checked": "Not run beyond Chromium.",
+  "not_checked": "Other browsers assigned to the lead; real phones missing.",
+  "evidence": "",
+  "finding": ""
+ },
+ {
+  "tc": "TC-134",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All 4 variants through the login page.",
+  "not_checked": "",
+  "evidence": "runs/a-auth.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-135",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Locked user with an open session: session ends, old password fails, new one works at once; own reset signs the Admin out and the new password works.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-136",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Account listed as inactive with the same id, name and role; reactivated; no delete control and no DELETE operation.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-137",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Three markers compared with the legend by eye and by pixel colour, light, dark and greyscale; out-of-service asset on list, map without filter and dashboard.",
+  "not_checked": "",
+  "evidence": "evidence/TC-055-dark-ar-grey.png, runs/i-map.json, runs/i-map-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-138",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All steps and variants of the case, cross-checked in the database; also a category that becomes used after the list was loaded.",
+  "not_checked": "",
+  "evidence": "runs/c-cats.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-139",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Checked with a Viewer session in the UI, writes sent with a valid CSRF token give 403 and change nothing; full notes visible; Admin sees Edit and Archive; every dashboard link opens the list with the same number.",
+  "not_checked": "",
+  "evidence": "runs/b-users.json, runs/b-users-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-140",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 100/101 and 1,000/1,001 in Latin and Arabic, form and API, new and edit; asset unchanged after a refusal.",
+  "not_checked": "",
+  "evidence": "runs/d-form.json, runs/d-form-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-141",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All 8 outside and 5 inside points through Use my location and the API; message at once, no request sent, 422 OUTSIDE_KINGDOM; the old place kept on edit.",
+  "not_checked": "",
+  "evidence": "evidence/TC-141-ar.png, runs/d-form.json, runs/d-form-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-142",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. All 8 outside and 5 inside points through Use my location and the API; message at once, no request sent, 422 OUTSIDE_KINGDOM; the old place kept on edit.",
+  "not_checked": "",
+  "evidence": "evidence/TC-141-ar.png, runs/d-form.json, runs/d-form-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-143",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. 100/101 and 1,000/1,001 in Latin and Arabic, form and API, new and edit; asset unchanged after a refusal.",
+  "not_checked": "",
+  "evidence": "runs/d-form.json, runs/d-form-2.json",
+  "finding": ""
+ },
+ {
+  "tc": "TC-144",
+  "levels": "E",
+  "outcome": "Pass",
+  "checked": "Arabic and English. Every page at size 100 and the first pages at 25 and 50 compared with the database order; 8 wrong address values; archived asset in no search, sort or filter; 2,200 and 10,000 assets.",
+  "not_checked": "",
+  "evidence": "runs/h-list.json, runs/h-list-2.json, runs/10k-list.json",
+  "finding": ""
+ }
+]

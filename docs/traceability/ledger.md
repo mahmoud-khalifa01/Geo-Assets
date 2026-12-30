@@ -1,6 +1,6 @@
 # Live Traceability Ledger (Implementation, Test Results, Bugs, Fixes, Retests, Release)
 
-Owner: Technical Planning / future Implementation & Testing · Last updated: 2026-12-30 · Status: **Implementation in progress — all 32 tasks implemented; TASK-032 still needs the usability test and physical phones; pending human review; no TR rows recorded yet.**
+Owner: Technical Planning / future Implementation & Testing · Last updated: 2026-12-30 · Status: **Implementation approved; Testing in progress: run 2 recorded (131 Pass, 0 Fail, 10 Blocked).**
 
 This append-only ledger is the live record of what was actually built and verified. It complements [matrix.md](matrix.md), which holds the planned requirement→FEAT/NFR→SCR→TASK→TC chain. Rules are defined in [PROCESS.md](../process/PROCESS.md) and [project-profile.md](../process/project-profile.md).
 
@@ -50,7 +50,9 @@ TASK-001 and TASK-002 are **In progress (implementation complete; pending human 
 
 ## 2. Test results (append-only TR rows)
 
-**No TR rows yet — all TC-001…046, TC-050…113, TC-134…144 and TC-114…133 are planned, not executed.** (TC-047…049 are Dropped.)
+**After run 2: 131 Pass, 0 Fail, 10 Blocked** (last result of each case). Run 2 repeats the failed cases and those near the changed code; its evidence paths start with `run-2/`, which is [`docs/05-testing/runs/2026-12-30-run-2/`](../05-testing/runs/2026-12-30-run-2/README.md).
+
+**Run 1, 2026-12-30:** 141 active cases, one row each: 115 Pass, 17 Fail, 9 Blocked. TC-047…049 are Dropped. Environment **E1**: cloud Linux, 2 vCPU, API without containers, PostGIS 16, web build behind nginx with TLS, photos in the database, Chromium, synthetic data. Evidence paths are relative to [`docs/05-testing/runs/2026-12-30-run-1/`](../05-testing/runs/2026-12-30-run-1/README.md).
 
 Required columns for every future row:
 
@@ -58,15 +60,221 @@ Required columns for every future row:
 
 | TR | Date | TC | AC / NFR | FEAT | TASK | Commit/build | Environment | Runner | Outcome | Evidence | BUG | Retest of | Notes |
 |----|------|----|----------|------|------|--------------|-------------|--------|---------|----------|-----|-----------|-------|
-| _–_ | | | | | | | | | | | | | |
+| TR-001 | 2026-12-30 | TC-001 | AC1 | FEAT-001 | 004, 018 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/a-auth.json, api/data/b1_auth.json | – | – | – |
+| TR-002 | 2026-12-30 | TC-002 | AC2 | FEAT-001 | 004, 018 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/a-auth.json, api/data/b1_auth.json, sec/evidence/t02-auth.json | BUG-024 | – | Related finding, not a failed step |
+| TR-003 | 2026-12-30 | TC-003 | AC3 | FEAT-001 | 004, 006 | `da9e626` | E1 | AI (API + security tester) | Pass | api/data/b1_auth.json, sec/evidence/t02-auth.json | – | – | – |
+| TR-004 | 2026-12-30 | TC-004 | AC4 | FEAT-001 | 004, 017, 018 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/a-auth.json, api/data/b1_auth.json, sec/evidence/t02-auth.json | – | – | – |
+| TR-005 | 2026-12-30 | TC-005 | AC7 | FEAT-001 | 004, 006, 018, 028 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/a-auth.json, api/data/b1_auth.json | – | – | – |
+| TR-006 | 2026-12-30 | TC-006 | AC5 | FEAT-001 | 004, 017, 018 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/a-auth.json, api/data/b1_auth.json | – | – | – |
+| TR-007 | 2026-12-30 | TC-007 | AC1 | FEAT-002 | 017, 018 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json | – | – | – |
+| TR-008 | 2026-12-30 | TC-008 | AC2 | FEAT-002 | 005 | `da9e626` | E1 | AI (API + security tester) | Pass | api/data/b2_access.json, sec/evidence/access-matrix.json | – | – | – |
+| TR-009 | 2026-12-30 | TC-009 | AC3 | FEAT-002 | 005, 015, 029 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json, api/data/b2_access.json, sec/evidence/t01-matrix.json | – | – | – |
+| TR-010 | 2026-12-30 | TC-010 | AC4 | FEAT-002 | 017, 019, 021 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json | – | – | – |
+| TR-011 | 2026-12-30 | TC-011 | AC5 | FEAT-002 | 005, 006, 017 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json, api/data/b2_access.json | – | – | – |
+| TR-012 | 2026-12-30 | TC-012 | AC6 | FEAT-002 | 005, 006 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json, api/data/b2_access.json | – | – | – |
+| TR-013 | 2026-12-30 | TC-013 | AC1 | FEAT-003 | 006, 028 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json | – | – | – |
+| TR-014 | 2026-12-30 | TC-014 | AC2 | FEAT-003 | 006, 028 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json, api/data/b2_access.json | – | – | – |
+| TR-015 | 2026-12-30 | TC-015 | AC3 | FEAT-003 | 006, 028 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json, api/data/b2_access.json | – | – | – |
+| TR-016 | 2026-12-30 | TC-016 | AC4 | FEAT-003 | 005, 006, 028 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json, api/data/b2_access.json, sec/evidence/t02-auth.json | – | – | – |
+| TR-017 | 2026-12-30 | TC-017 | AC5 | FEAT-003 | 006, 028 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/k-empty.json, api/evidence/TC-017-race.json | – | – | – |
+| TR-018 | 2026-12-30 | TC-018 | AC7 | FEAT-003 | 006, 028 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json | – | – | – |
+| TR-019 | 2026-12-30 | TC-019 | AC1 | FEAT-004 | 007, 027 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/c-cats.json, api/data/b3_assets.json | – | – | – |
+| TR-020 | 2026-12-30 | TC-020 | AC2 | FEAT-004 | 007, 027 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/c-cats.json, api/data/b3_assets.json | – | – | – |
+| TR-021 | 2026-12-30 | TC-021 | AC3 | FEAT-004 | 007, 027 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/c-cats.json, api/data/b3_assets.json, sec/evidence/t04-inject.json | – | – | – |
+| TR-022 | 2026-12-30 | TC-022 | AC4 | FEAT-004 | 007, 027 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/c-cats.json, api/data/b3_assets.json | – | – | – |
+| TR-023 | 2026-12-30 | TC-023 | AC5 | FEAT-004 | 007, 011, 027 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/c-cats.json, api/evidence/TC-023-race.json | – | – | – |
+| TR-024 | 2026-12-30 | TC-024 | AC6 | FEAT-004 | 007, 024, 027 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/c-cats.json | – | – | – |
+| TR-025 | 2026-12-30 | TC-025 | AC7 | FEAT-004 | 017, 027 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json | – | – | – |
+| TR-026 | 2026-12-30 | TC-026 | AC1 | FEAT-005 | 024 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/d-form.json, func/runs/d-form-2.json, api/data/b3_assets.json | – | – | – |
+| TR-027 | 2026-12-30 | TC-027 | AC2 | FEAT-005 | 009, 012, 013, 015, 019, 024, 029 | `da9e626` | E1 | AI (functional + API tester) | Fail | func/runs/d-form.json, func/runs/d-form-2.json, api/data/b3_assets.json | BUG-009 | – | – |
+| TR-028 | 2026-12-30 | TC-028 | AC3 | FEAT-005 | 009, 024 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/d-form.json, func/runs/d-form-2.json, api/data/b3_assets.json | BUG-030 | – | Related finding, not a failed step |
+| TR-029 | 2026-12-30 | TC-029 | AC4 | FEAT-005 | 008, 024 | `da9e626` | E1 | AI (functional + API + security tester) | Fail | func/runs/q-photo.json, api/evidence/upload-6_5MB.json, sec/evidence/t03-uploads.json | BUG-006, BUG-013, BUG-021 | – | – |
+| TR-030 | 2026-12-30 | TC-030 | AC5 | FEAT-005 | 009 | `da9e626` | E1 | AI (API tester) | Pass | api/data/b3_assets.json | – | – | – |
+| TR-031 | 2026-12-30 | TC-031 | AC6 | FEAT-005 | 009, 024 | `da9e626` | E1 | AI (functional + API tester) | Fail | func/runs/d-form.json, func/runs/d-form-2.json, api/data/b3_assets.json | BUG-028 | – | – |
+| TR-032 | 2026-12-30 | TC-032 | AC7 | FEAT-005 | 024 | `da9e626` | E1 | AI (functional tester) | Blocked | func/runs/l-layout.json | – | – | Real phones missing (TQ-03); emulated phone passed |
+| TR-033 | 2026-12-30 | TC-033 | AC8 | FEAT-005 | 014, 024, 025 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/e-edit.json, func/runs/e-edit-2.json | – | – | – |
+| TR-034 | 2026-12-30 | TC-034 | AC1 | FEAT-006 | 010, 024 | `da9e626` | E1 | AI (functional + API tester) | Fail | func/runs/e-edit.json, func/runs/e-edit-2.json, api/data/b3_assets.json | BUG-009 | – | – |
+| TR-035 | 2026-12-30 | TC-035 | AC2 | FEAT-006 | 010, 024 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/e-edit.json, func/runs/e-edit-2.json, api/data/b3_assets.json | – | – | – |
+| TR-036 | 2026-12-30 | TC-036 | AC3 | FEAT-006 | 010 | `da9e626` | E1 | AI (API tester) | Pass | api/data/b3_assets.json | – | – | – |
+| TR-037 | 2026-12-30 | TC-037 | AC4 | FEAT-006 | 010 | `da9e626` | E1 | AI (API tester) | Pass | api/data/b3_assets.json | – | – | – |
+| TR-038 | 2026-12-30 | TC-038 | AC5 | FEAT-006 | 010, 014, 024, 025 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/e-edit.json, func/runs/e-edit-2.json | – | – | – |
+| TR-039 | 2026-12-30 | TC-039 | AC6 | FEAT-006 | 008, 010, 024 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/e-edit.json, func/runs/e-edit-2.json, api/data/b5_uploads.json | – | – | – |
+| TR-040 | 2026-12-30 | TC-040 | AC7 | FEAT-006 | 005, 017, 024 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json, api/data/b2_access.json, sec/evidence/access-matrix.json | – | – | – |
+| TR-041 | 2026-12-30 | TC-041 | AC8 | FEAT-006 | 010, 024 | `da9e626` | E1 | AI (functional + API tester) | Fail | func/runs/f-visible.json, api/data/b3_assets.json | BUG-001 | – | – |
+| TR-042 | 2026-12-30 | TC-042 | AC1 | FEAT-007 | 011, 026 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/g-read.json | – | – | – |
+| TR-043 | 2026-12-30 | TC-043 | AC2 | FEAT-007 | 009, 011, 026 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/g-read.json, api/data/b3_assets.json, sec/evidence/t01-matrix.json | – | – | – |
+| TR-044 | 2026-12-30 | TC-044 | AC6 | FEAT-009 | 009, 011, 022 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/g-read.json, api/data/b3_assets.json, sec/evidence/t01-matrix.json | – | – | – |
+| TR-045 | 2026-12-30 | TC-045 | AC3 | FEAT-007 | 009, 011 | `da9e626` | E1 | AI (API tester) | Pass | api/data/b3_assets.json | – | – | – |
+| TR-046 | 2026-12-30 | TC-046 | AC4 | FEAT-007 | 005, 011, 026 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json, api/data/b2_access.json, sec/evidence/access-matrix.json | – | – | – |
+| TR-047 | 2026-12-30 | TC-050 | AC1 | FEAT-009 | 009, 022 | `da9e626` | E1 | AI (functional + API tester) | Fail | func/runs/g-read.json, api/evidence/TC-050-asset.json | BUG-009 | – | – |
+| TR-048 | 2026-12-30 | TC-051 | AC2 | FEAT-009 | 017, 022 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json | – | – | – |
+| TR-049 | 2026-12-30 | TC-052 | AC3 | FEAT-009 | 022 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/g-read.json | – | – | – |
+| TR-050 | 2026-12-30 | TC-053 | AC4 | FEAT-009 | 022 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/g-read.json | – | – | – |
+| TR-051 | 2026-12-30 | TC-054 | AC1 | FEAT-010 | 013, 019 | `da9e626` | E1 | AI (functional tester) | Fail | func/runs/i-map.json, func/runs/i-map-2.json | BUG-003 | – | – |
+| TR-052 | 2026-12-30 | TC-055 | AC2 | FEAT-010 | 019 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/i-map.json, func/runs/i-map-2.json | – | – | – |
+| TR-053 | 2026-12-30 | TC-056 | AC3 | FEAT-010 | 013, 019 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/10k-map.json | – | – | – |
+| TR-054 | 2026-12-30 | TC-057 | AC4 | FEAT-010 | 019 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/i-map.json, func/runs/i-map-2.json | – | – | – |
+| TR-055 | 2026-12-30 | TC-058 | AC5 | FEAT-010 | 013, 019, 020 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/h-list.json, func/runs/h-list-2.json | – | – | – |
+| TR-056 | 2026-12-30 | TC-059 | AC6 | FEAT-010 | 019 | `da9e626` | E1 | AI (functional tester) | Blocked | func/runs/l-layout.json | – | – | Real phones missing (TQ-03); emulated phone passed |
+| TR-057 | 2026-12-30 | TC-060 | AC7 | FEAT-010 | 016, 019 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/i-map.json, func/runs/i-map-2.json | – | – | – |
+| TR-058 | 2026-12-30 | TC-061 | AC1 | FEAT-011 | 019 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/i-map.json, func/runs/i-map-2.json, api/data/b3_assets.json | – | – | – |
+| TR-059 | 2026-12-30 | TC-062 | AC2 | FEAT-011 | 019 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/i-map.json, func/runs/i-map-2.json | – | – | – |
+| TR-060 | 2026-12-30 | TC-063 | AC3 | FEAT-011 | 019 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/i-map.json, func/runs/i-map-2.json | – | – | – |
+| TR-061 | 2026-12-30 | TC-064 | AC4 | FEAT-011 | 019 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/i-map.json, func/runs/i-map-2.json | – | – | – |
+| TR-062 | 2026-12-30 | TC-065 | AC1 | FEAT-012 | 023 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/i-map.json, func/runs/i-map-2.json | – | – | – |
+| TR-063 | 2026-12-30 | TC-066 | AC2 | FEAT-012 | 023 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/i-map.json, func/runs/i-map-2.json | – | – | – |
+| TR-064 | 2026-12-30 | TC-067 | AC3 | FEAT-012 | 023 | `da9e626` | E1 | AI (functional tester) | Blocked | func/runs/l-layout.json | – | – | Real phones missing (TQ-03); emulated phone passed |
+| TR-065 | 2026-12-30 | TC-068 | AC4 | FEAT-012 | 023 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/e-edit.json, func/runs/e-edit-2.json, api/data/b3_assets.json, sec/evidence/t04-inject.json | – | – | – |
+| TR-066 | 2026-12-30 | TC-069 | AC5 | FEAT-012 | 016, 023, 024 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/d-form.json, func/runs/d-form-2.json, api/evidence/TC-141-points.json | – | – | – |
+| TR-067 | 2026-12-30 | TC-070 | AC6 | FEAT-012 | 023, 024 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/d-form.json, func/runs/d-form-2.json | – | – | – |
+| TR-068 | 2026-12-30 | TC-071 | AC7 | FEAT-012 | 023, 025 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/e-edit.json, func/runs/e-edit-2.json | – | – | – |
+| TR-069 | 2026-12-30 | TC-072 | AC1 | FEAT-013 | 014, 025 | `da9e626` | E1 | AI (functional + API tester) | Fail | func/runs/o-nearby-stale.json, api/data/b6_reads.json | BUG-002, BUG-014, BUG-029 | – | – |
+| TR-070 | 2026-12-30 | TC-073 | AC2 | FEAT-013 | 025 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/e-edit.json, func/runs/e-edit-2.json | – | – | – |
+| TR-071 | 2026-12-30 | TC-074 | AC3 | FEAT-013 | 014, 025 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/e-edit.json, func/runs/e-edit-2.json, api/data/b6_reads.json | – | – | – |
+| TR-072 | 2026-12-30 | TC-075 | AC4 | FEAT-013 | 014 | `da9e626` | E1 | AI (API tester) | Fail | api/evidence/TC-075-boundary.json | BUG-020 | – | – |
+| TR-073 | 2026-12-30 | TC-076 | AC5 | FEAT-013 | 014 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/e-edit.json, func/runs/e-edit-2.json, api/data/b6_reads.json | – | – | – |
+| TR-074 | 2026-12-30 | TC-077 | AC6 | FEAT-013 | 014, 024, 025 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/e-edit.json, func/runs/e-edit-2.json, api/data/b6_reads.json | – | – | – |
+| TR-075 | 2026-12-30 | TC-078 | AC7 | FEAT-013 | 014, 032 | `da9e626` | E1 | AI (test lead, measurement) | Pass | lead/screens.json, lead/k6.txt | – | – | 20 pins at 10,000 assets: p95 528 ms including the 0.3 s wait after the pin moves; API p95 20 ms |
+| TR-076 | 2026-12-30 | TC-079 | AC8 | FEAT-013 | 009, 025 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/e-edit.json, func/runs/e-edit-2.json, api/data/b6_reads.json, sec/evidence/t04-inject.json | – | – | – |
+| TR-077 | 2026-12-30 | TC-080 | AC1 | FEAT-014 | 012, 020 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/h-list.json, func/runs/h-list-2.json, api/data/b6_reads.json | – | – | – |
+| TR-078 | 2026-12-30 | TC-081 | AC2 | FEAT-014 | 012, 020 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/h-list.json, func/runs/h-list-2.json, api/data/b6_reads.json | – | – | – |
+| TR-079 | 2026-12-30 | TC-082 | AC3 | FEAT-014 | 012, 013, 019, 020, 021 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/h-list.json, func/runs/h-list-2.json | – | – | – |
+| TR-080 | 2026-12-30 | TC-083 | AC4 | FEAT-014 | 020 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/h-list.json, func/runs/h-list-2.json | – | – | – |
+| TR-081 | 2026-12-30 | TC-084 | AC5 | FEAT-014 | 020 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/h-list.json, func/runs/h-list-2.json | – | – | – |
+| TR-082 | 2026-12-30 | TC-085 | AC6 | FEAT-014 | 020 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/h-list.json, func/runs/h-list-2.json | – | – | – |
+| TR-083 | 2026-12-30 | TC-086 | AC1 | FEAT-015 | 012, 021 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/h-list.json, func/runs/h-list-2.json | – | – | – |
+| TR-084 | 2026-12-30 | TC-087 | AC2 | FEAT-015 | 012, 021 | `da9e626` | E1 | AI (functional + API tester) | Fail | func/runs/h-list.json, func/runs/h-list-2.json, api/data/b6_reads.json | BUG-008 | – | – |
+| TR-085 | 2026-12-30 | TC-088 | AC3 | FEAT-015 | 012, 021 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/h-list.json, func/runs/h-list-2.json | – | – | – |
+| TR-086 | 2026-12-30 | TC-089 | AC4 | FEAT-015 | 021 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/h-list.json, func/runs/h-list-2.json | – | – | – |
+| TR-087 | 2026-12-30 | TC-090 | AC5 | FEAT-015 | 012, 021, 032 | `da9e626` | E1 | AI (test lead, measurement) | Pass | lead/screens.json | – | – | 20 times each, p95: paging 159, sorting 119, filtering 125 ms |
+| TR-088 | 2026-12-30 | TC-091 | AC1 | FEAT-016 | 015, 029 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/j-lang.json, func/runs/j-lang-2.json, api/data/b6_reads.json | – | – | – |
+| TR-089 | 2026-12-30 | TC-092 | AC2 | FEAT-016 | 015, 029 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/j-lang.json, func/runs/j-lang-2.json, api/data/b6_reads.json | – | – | – |
+| TR-090 | 2026-12-30 | TC-093 | AC3 | FEAT-016 | 015, 029 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/j-lang.json, func/runs/j-lang-2.json, api/data/b7_empty_seed.json | – | – | – |
+| TR-091 | 2026-12-30 | TC-094 | AC4 | FEAT-016 | 015, 029 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/j-lang.json, func/runs/j-lang-2.json, api/data/b6_reads.json | – | – | – |
+| TR-092 | 2026-12-30 | TC-095 | AC5 | FEAT-016 | 015, 029 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/j-lang.json, func/runs/j-lang-2.json, api/data/b6_reads.json | – | – | – |
+| TR-093 | 2026-12-30 | TC-096 | AC6 | FEAT-016 | 015, 017, 029 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json | – | – | – |
+| TR-094 | 2026-12-30 | TC-097 | AC7 | FEAT-016 | 029, 032 | `da9e626` | E1 | AI (test lead, measurement) | Pass | lead/screens.json, func/results.json | – | – | 20 loads: p95 907 ms; phone layout checked by the functional tester |
+| TR-095 | 2026-12-30 | TC-098 | AC1 | FEAT-017 | 004, 017, 024 | `da9e626` | E1 | AI (functional tester) | Blocked | func/runs/j-lang.json, func/runs/j-lang-2.json | – | – | Variant "open filter sheet" cannot be done on a phone: decision TQ-13. All other variants passed |
+| TR-096 | 2026-12-30 | TC-099 | AC2 | FEAT-017 | 017 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/j-lang.json, func/runs/j-lang-2.json | – | – | – |
+| TR-097 | 2026-12-30 | TC-100 | AC3 | FEAT-017 | 004, 017, 018 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/a-auth.json, api/data/b1_auth.json, sec/evidence/t04-inject.json | – | – | – |
+| TR-098 | 2026-12-30 | TC-101 | AC4 | FEAT-017 | 022, 024 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/j-lang.json, func/runs/j-lang-2.json | – | – | – |
+| TR-099 | 2026-12-30 | TC-102 | AC5 | FEAT-017 | 017 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/j-lang.json, func/runs/j-lang-2.json, api/data/b12_unit.json | – | – | – |
+| TR-100 | 2026-12-30 | TC-103 | AC6 | FEAT-017 | 018 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/a-auth.json, func/runs/j-lang.json | – | – | – |
+| TR-101 | 2026-12-30 | TC-104 | AC1 | FEAT-018 | 017 | `da9e626` | E1 | AI (functional tester) | Fail | func/runs/m-dialogs.json, func/runs/sut-shell.json | BUG-010, BUG-011 | – | – |
+| TR-102 | 2026-12-30 | TC-105 | AC2 | FEAT-018 | 017 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/l-layout.json, func/runs/sut-shell.json | – | – | – |
+| TR-103 | 2026-12-30 | TC-106 | AC3 | FEAT-018 | 019, 023, 024, 025 | `da9e626` | E1 | AI (functional tester) | Blocked | func/runs/l-layout.json | – | – | Real phones missing (TQ-03); emulated phone passed |
+| TR-104 | 2026-12-30 | TC-107 | AC4 | FEAT-018 | 032 | `da9e626` | E1 | AI (functional tester) | Blocked | func/results.json | – | – | Firefox, WebKit, Edge and real phones not run; Chromium passed in the other cases |
+| TR-105 | 2026-12-30 | TC-108 | AC5 | FEAT-018 | 017, 019, 021, 029 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/j-lang.json, func/runs/j-lang-2.json | – | – | – |
+| TR-106 | 2026-12-30 | TC-109 | AC1 | FEAT-019 | 030 | `da9e626` | E1 | AI (API tester) | Pass | api/data/b7_empty_seed.json | – | – | – |
+| TR-107 | 2026-12-30 | TC-110 | AC2 | FEAT-019 | 030 | `da9e626` | E1 | AI (API tester) | Pass | api/data/b7_empty_seed.json | – | – | – |
+| TR-108 | 2026-12-30 | TC-111 | AC3 | FEAT-019 | 030 | `da9e626` | E1 | AI (API tester) | Pass | api/data/b7_empty_seed.json | – | – | – |
+| TR-109 | 2026-12-30 | TC-112 | AC4 | FEAT-019 | 030 | `da9e626` | E1 | AI (API tester) | Pass | api/data/b7_empty_seed.json | – | – | – |
+| TR-110 | 2026-12-30 | TC-113 | AC5 | FEAT-019 | 030 | `da9e626` | E1 | AI (API tester) | Pass | api/data/b7_empty_seed.json | – | – | – |
+| TR-111 | 2026-12-30 | TC-114 | NFR-CAP-001 | – | 030, 032 | `da9e626` | E1 | AI (test lead, measurement) | Pass | lead/k6.txt | – | – | 20 users, 5 minutes, 57 accounts: 5,837 requests, 0 failed; p95 list 83, search 38, map 113, nearby 20, dashboard 30 ms. 50,000 assets, single requests: map 0.40, list 0.16, search 0.11 s |
+| TR-112 | 2026-12-30 | TC-115 | NFR-PERF-001 | – | 013, 019, 032 | `da9e626` | E1 | AI (test lead, measurement) | Pass | lead/screens.json | – | – | Map ready: desktop 1592 ms at most, phone profile 2748 ms. Payload 112 KB at 10,000 and 559 KB at 50,000. Tiles answered locally |
+| TR-113 | 2026-12-30 | TC-116 | NFR-PERF-002 | – | 012, 020, 032 | `da9e626` | E1 | AI (test lead, measurement) | Pass | lead/screens.json, lead/k6.txt | – | – | 20 searches: screen p95 470 ms, filters 125 ms; API p95 38 ms |
+| TR-114 | 2026-12-30 | TC-117 | NFR-PERF-003 | – | 014, 032 | `da9e626` | E1 | AI (test lead, measurement) | Fail | lead/k6.txt, api/evidence/TC-075-boundary.json | BUG-020 | – | Speed passed (API p95 20 ms). The result at exactly 10.0 m is not always correct |
+| TR-115 | 2026-12-30 | TC-118 | NFR-PERF-004 | – | 015, 029, 032 | `da9e626` | E1 | AI (test lead, measurement) | Pass | lead/screens.json, lead/k6.txt | – | – | Dashboard at most 926 ms, API p95 30 ms; the sums by status and by category equal the total |
+| TR-116 | 2026-12-30 | TC-119 | NFR-SEC-001 | – | 031, 032 | `da9e626` | E1 | AI (security tester) | Fail | sec/evidence/t06-transport.txt, sec/evidence/t07-browser.json | BUG-022 | – | – |
+| TR-117 | 2026-12-30 | TC-120 | NFR-SEC-002 | – | 004, 006, 032 | `da9e626` | E1 | AI (API + security tester) | Pass | api/data/b1_auth.json, sec/evidence/t02-auth.json, sec/evidence/tc120-timing.json | – | – | – |
+| TR-118 | 2026-12-30 | TC-121 | NFR-SEC-003 | – | 005, 032 | `da9e626` | E1 | AI (API + security tester) | Pass | api/evidence/contract-report.json, sec/evidence/access-matrix.json | BUG-033 | – | Related finding, not a failed step |
+| BUG-034 | Minor / P2 | TC-053 | TR-148 | [All long pages] Moving to the header with the keyboard throws the page back to the top ([FUN-101](../05-testing/runs/2026-12-30-run-2/func/findings.json)) | fix commit after `da9e626` | TR-162 | Closed |
+| BUG-035 | Minor / P1 | TC-029 | TR-143 | [Asset form] Save before the chosen photo is read registers the asset without the photo and without a message ([FUN-102](../05-testing/runs/2026-12-30-run-2/func/findings.json)) | fix commit after `da9e626` | TR-164 | Closed |
+| BUG-036 | Minor / P1 | TC-123 | TR-157 | PNG photos from about 3.5 MB upwards are still reduced to 256 colours ([API-101](../05-testing/runs/2026-12-30-run-2/api/findings.json)) | fix commit after `da9e626` | TR-165 | Closed |
+| BUG-037 | Minor / P1 | TC-122 | run 2, security tester | Names typed at sign-in are kept for 30 days as an unsalted SHA-256, although people type passwords into that field ([SEC-101](../05-testing/runs/2026-12-30-run-2/sec/findings.json)) | fix commit after `da9e626` | TR-166 | Closed |
+| BUG-038 | Minor / P1 | TC-122 | run 2, security tester | The table of unknown names grows without a limit ([SEC-103](../05-testing/runs/2026-12-30-run-2/sec/findings.json)) | fix commit after `da9e626` | TR-166 | Closed |
+| BUG-039 | Trivial / P1 | TC-120 | run 2, security tester | For locked names the answer takes about a fifth longer when the name does not exist ([SEC-102](../05-testing/runs/2026-12-30-run-2/sec/findings.json)) | fix commit after `da9e626` | TR-167 | Closed |
+| TR-119 | 2026-12-30 | TC-122 | NFR-SEC-004 | – | 004, 005, 006, 032 | `da9e626` | E1 | AI (API + security tester) | Pass | api/data/b1_auth.json, sec/evidence/t02-auth.json, sec/evidence/t09-time-restart.json | BUG-024, BUG-025 | – | Related finding, not a failed step |
+| TR-120 | 2026-12-30 | TC-123 | NFR-SEC-005 | – | 008, 032 | `da9e626` | E1 | AI (API + security tester) | Pass | api/data/b11_cleanup.json, sec/evidence/t03-uploads.json | BUG-021 | – | Related finding, not a failed step |
+| TR-121 | 2026-12-30 | TC-124 | NFR-SEC-006 | – | 003, 032 | `da9e626` | E1 | AI (security tester) | Fail | sec/evidence/pnpm-audit-prod.json, sec/evidence/asvs-sample.json | BUG-023, BUG-027 | – | – |
+| TR-122 | 2026-12-30 | TC-125 | NFR-SEC-007 | – | 003, 004, 006, 009, 010, 011, 032 | `da9e626` | E1 | AI (API + security tester) | Pass | api/data/b3_assets.json, sec/evidence/t05-logs.json | – | – | – |
+| TR-123 | 2026-12-30 | TC-126 | NFR-SEC-008 | – | 002, 030, 031, 032 | `da9e626` | E1 | AI (API + security tester) | Pass | api/data/b5_uploads.json, sec/evidence/t07-browser.json, sec/evidence/pg-schema.txt | – | – | – |
+| TR-124 | 2026-12-30 | TC-127 | NFR-I18N-001 | – | 001, 017, 027, 029, 032 | `da9e626` | E1 | AI (functional + API tester) | Fail | func/runs/j-lang.json, func/runs/j-lang-2.json, api/data/b9_misc.json | BUG-011, BUG-012 | – | – |
+| TR-125 | 2026-12-30 | TC-128 | NFR-USA-001 | – | 024, 032 | `da9e626` | E1 | AI (functional tester) | Blocked | func/results.json | – | – | Needs five people (TQ-03) |
+| TR-126 | 2026-12-30 | TC-129 | NFR-USA-002 | – | 017, 024, 032 | `da9e626` | E1 | AI (functional tester) | Fail | func/evidence/TC-129-axe.jsonl, func/runs/r-axe-2.json | BUG-004, BUG-012, BUG-015, BUG-016, BUG-017, BUG-018, BUG-031, BUG-032 | – | – |
+| TR-127 | 2026-12-30 | TC-130 | NFR-COMP-001 | – | 032 | `da9e626` | E1 | AI (functional tester) | Blocked | func/results.json | – | – | Firefox, WebKit, Edge and real phones not run; Chromium passed in the other cases |
+| TR-128 | 2026-12-30 | TC-131 | NFR-HOST-001 | – | 016, 030, 031, 032 | `da9e626` | E1 | AI (API tester) | Pass | api/data/b12_unit.json | – | – | – |
+| TR-129 | 2026-12-30 | TC-132 | NFR-AVAIL-001 | – | 031, 032 | `da9e626` | E1 | AI (API tester) | Blocked | api/data/b10_env.json | – | – | No Docker in this environment: MinIO not checked. Scripts passed on PostgreSQL alone, with photos in the database |
+| TR-130 | 2026-12-30 | TC-133 | NFR-MAINT-001 | – | 002, 003, 004, 014, 016, 031, 032 | `da9e626` | E1 | AI (API tester) | Fail | api/evidence/TC-133-invalid-repeats.json | BUG-005, BUG-019 | – | – |
+| TR-131 | 2026-12-30 | TC-134 | AC6 | FEAT-001 | 004, 018 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/a-auth.json, api/data/b1_auth.json, sec/evidence/t02-auth.json | – | – | – |
+| TR-132 | 2026-12-30 | TC-135 | AC6 | FEAT-003 | 006, 028 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json, api/data/b2_access.json | – | – | – |
+| TR-133 | 2026-12-30 | TC-136 | AC8 | FEAT-003 | 006, 028 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json, api/data/b2_access.json | – | – | – |
+| TR-134 | 2026-12-30 | TC-137 | AC5 | FEAT-007 | 010, 019, 029 | `da9e626` | E1 | AI (functional tester) | Pass | func/runs/i-map.json, func/runs/i-map-2.json | – | – | – |
+| TR-135 | 2026-12-30 | TC-138 | AC6 | FEAT-007 | 007, 011, 027 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/c-cats.json, api/data/b3_assets.json | – | – | – |
+| TR-136 | 2026-12-30 | TC-139 | AC5 | FEAT-009 | 009, 022 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/b-users.json, func/runs/b-users-2.json, api/data/b3_assets.json | – | – | – |
+| TR-137 | 2026-12-30 | TC-140 | AC9 | FEAT-005 | 009, 024 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/d-form.json, func/runs/d-form-2.json, api/data/b3_assets.json | – | – | – |
+| TR-138 | 2026-12-30 | TC-141 | AC10 | FEAT-005 | 009, 023, 024 | `da9e626` | E1 | AI (functional + API + security tester) | Pass | func/runs/d-form.json, func/runs/d-form-2.json, api/evidence/TC-141-points.json, sec/evidence/t04-inject.json | – | – | – |
+| TR-139 | 2026-12-30 | TC-142 | AC9 | FEAT-006 | 010, 023, 024 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/d-form.json, func/runs/d-form-2.json, api/evidence/TC-141-points.json | – | – | – |
+| TR-140 | 2026-12-30 | TC-143 | AC10 | FEAT-006 | 010, 024 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/d-form.json, func/runs/d-form-2.json, api/data/b3_assets.json | – | – | – |
+| TR-141 | 2026-12-30 | TC-144 | AC6 | FEAT-015 | 012, 021 | `da9e626` | E1 | AI (functional + API tester) | Pass | func/runs/h-list.json, func/runs/h-list-2.json, api/data/b6_reads.json | – | – | – |
+| TR-142 | 2026-12-30 | TC-027 | AC2 | FEAT-005 | 009, 012, 013, 015, 019, 024, 029 | `da9e626` + fixes | E1 | AI (functional + API tester) | Pass | run-2/func/results.json, run-2/api/results.json | – | TR-027 | – |
+| TR-143 | 2026-12-30 | TC-029 | AC4 | FEAT-005 | 008, 024 | `da9e626` + fixes | E1 | AI (functional + API tester) | Pass | run-2/func/results.json, run-2/api/results.json | BUG-035 | TR-029 | New finding outside the written steps |
+| TR-144 | 2026-12-30 | TC-031 | AC6 | FEAT-005 | 009, 024 | `da9e626` + fixes | E1 | AI (functional + API tester) | Pass | run-2/func/results.json, run-2/api/results.json | – | TR-031 | – |
+| TR-145 | 2026-12-30 | TC-034 | AC1 | FEAT-006 | 010, 024 | `da9e626` + fixes | E1 | AI (functional + API tester) | Pass | run-2/func/results.json, run-2/api/results.json | – | TR-034 | – |
+| TR-146 | 2026-12-30 | TC-041 | AC8 | FEAT-006 | 010, 024 | `da9e626` + fixes | E1 | AI (functional + API tester) | Pass | run-2/func/results.json, run-2/api/results.json | – | TR-041 | – |
+| TR-147 | 2026-12-30 | TC-050 | AC1 | FEAT-009 | 009, 022 | `da9e626` + fixes | E1 | AI (functional + API tester) | Pass | run-2/func/results.json, run-2/api/results.json | – | TR-047 | – |
+| TR-148 | 2026-12-30 | TC-053 | AC4 | FEAT-009 | 022 | `da9e626` + fixes | E1 | AI (functional tester) | Fail | run-2/func/results.json | BUG-034 | TR-050 | – |
+| TR-149 | 2026-12-30 | TC-054 | AC1 | FEAT-010 | 013, 019 | `da9e626` + fixes | E1 | AI (functional tester) | Pass | run-2/func/results.json | – | TR-051 | – |
+| TR-150 | 2026-12-30 | TC-072 | AC1 | FEAT-013 | 014, 025 | `da9e626` + fixes | E1 | AI (functional + API tester) | Pass | run-2/func/results.json, run-2/api/results.json | – | TR-069 | – |
+| TR-151 | 2026-12-30 | TC-075 | AC4 | FEAT-013 | 014 | `da9e626` + fixes | E1 | AI (API tester) | Pass | run-2/api/results.json | – | TR-072 | – |
+| TR-152 | 2026-12-30 | TC-087 | AC2 | FEAT-015 | 012, 021 | `da9e626` + fixes | E1 | AI (functional + API tester) | Pass | run-2/func/results.json, run-2/api/results.json | – | TR-084 | – |
+| TR-153 | 2026-12-30 | TC-098 | AC1 | FEAT-017 | 004, 017, 024 | `da9e626` + fixes | E1 | AI (functional tester) | Pass | run-2/func/results.json | – | TR-095 | – |
+| TR-154 | 2026-12-30 | TC-104 | AC1 | FEAT-018 | 017 | `da9e626` + fixes | E1 | AI (functional tester) | Pass | run-2/func/results.json | – | TR-101 | – |
+| TR-155 | 2026-12-30 | TC-117 | NFR-PERF-003 | – | 014, 032 | `da9e626` + fixes | E1 | AI (API tester + test lead) | Pass | run-2/api/results.json, run-2/lead/k6.txt | – | TR-114 | Correct in 72 directions; API p95 25 ms |
+| TR-156 | 2026-12-30 | TC-119 | NFR-SEC-001 | – | 031, 032 | `da9e626` + fixes | E1 | AI (security tester) | Blocked | run-2/sec/results.json | – | TR-116 | The bug is fixed; the redirect of the HTTP port needs the Docker stack |
+| TR-157 | 2026-12-30 | TC-123 | NFR-SEC-005 | – | 008, 032 | `da9e626` + fixes | E1 | AI (API + security tester) | Fail | run-2/api/results.json, run-2/sec/results.json | BUG-036 | TR-120 | – |
+| TR-158 | 2026-12-30 | TC-124 | NFR-SEC-006 | – | 003, 032 | `da9e626` + fixes | E1 | AI (security tester) | Blocked | run-2/sec/results.json | BUG-023 | TR-121 | The bugs are fixed or accepted (CR-012); ZAP needs the Docker stack, the CI audit job the Project Owner |
+| TR-159 | 2026-12-30 | TC-127 | NFR-I18N-001 | – | 001, 017, 027, 029, 032 | `da9e626` + fixes | E1 | AI (functional + API tester) | Pass | run-2/func/results.json, run-2/api/results.json | – | TR-124 | – |
+| TR-160 | 2026-12-30 | TC-129 | NFR-USA-002 | – | 017, 024, 032 | `da9e626` + fixes | E1 | AI (functional tester) | Fail | run-2/func/results.json | BUG-031 | TR-126 | – |
+| TR-161 | 2026-12-30 | TC-133 | NFR-MAINT-001 | – | 002, 003, 004, 014, 016, 031, 032 | `da9e626` + fixes | E1 | AI (API tester) | Pass | run-2/api/results.json | – | TR-130 | – |
+| TR-162 | 2026-12-30 | TC-053 | AC4 | FEAT-009 | 022 | `da9e626` + all fixes | E1 | AI (test lead, Playwright) | Pass | run-2/lead/playwright.json | BUG-034 | TR-148 | The failed step, both languages; the rest as in the row before |
+| TR-163 | 2026-12-30 | TC-129 | NFR-USA-002 | – | 017, 024, 032 | `da9e626` + all fixes | E1 | AI (test lead, Playwright) | Pass | run-2/lead/playwright.json | BUG-031 | TR-160 | axe on the open category list and the keyboard bugs, both languages, desktop and phone size; the rest as in the row before |
+| TR-164 | 2026-12-30 | TC-029 | AC4 | FEAT-005 | 008, 024 | `da9e626` + all fixes | E1 | AI (test lead, Playwright) | Pass | run-2/lead/playwright.json | BUG-035 | TR-143 | Wrong files, and saving before the photo is read |
+| TR-165 | 2026-12-30 | TC-123 | NFR-SEC-005 | – | 008, 032 | `da9e626` + all fixes | E1 | AI (test lead, automated test) | Pass | `apps/api/src/media/image.test.ts` | BUG-036 | TR-157 | Photo of 1952 × 1464 px close to 5 MB keeps every colour; the rest as in the row before |
+| TR-166 | 2026-12-30 | TC-122 | NFR-SEC-004 | – | 004, 005, 006, 032 | `da9e626` + all fixes | E1 | AI (test lead, automated test) | Pass | `apps/api/src/__tests__/auth.integration.test.ts` | BUG-037, BUG-038 | TR-119 | Repeated because the lockout code changed: sequence, parallel attempts, restart, clean-up |
+| TR-167 | 2026-12-30 | TC-120 | NFR-SEC-002 | – | 004, 006, 032 | `da9e626` + all fixes | E1 | AI (test lead, measurement) | Pass | run-2/lead/tc120.json, run-2/lead/locked.json | BUG-039 | TR-117 | Medians differ by 1 to 4%; for locked names by 2 to 6% |
+| TR-168 | 2026-12-30 | TC-114 | NFR-CAP-001 | – | 030, 032 | `da9e626` + all fixes | E1 | AI (test lead, measurement) | Pass | run-2/lead/k6.txt | – | TR-111 | 5,817 requests, 0 failed; p95 list 99, search 40, map 114, nearby 25, dashboard 36 ms |
+| TR-169 | 2026-12-30 | TC-115 | NFR-PERF-001 | – | 013, 019, 032 | `da9e626` + all fixes | E1 | AI (test lead, measurement) | Pass | run-2/lead/screens.json | – | TR-112 | Map ready p95 1171 ms; payload 112 KB at 10,000 |
 
 ## 3. Bugs, fixes and retests
 
-**No bugs logged yet (no execution).** Every future failed TR creates a `BUG-nnn`; fixes link fix TASK/commit; retests add new TR rows above and update the retest link below without erasing the original failure.
+39 bugs: 33 from run 1 and 6 from the retest of the fixes, which the fixes had caused. 38 are closed; BUG-023 is accepted for the POC and waits for the audit job in CI. The Project Owner approved the fixes in chat (2026-12-30); a person has not yet reviewed the bugs and a sample of the results (TQ-04). A fix links its TASK and commit; a retest adds a new TR row above and its number here, without changing the original failure.
 
 | BUG | Severity / priority | TC / AC or NFR / FEAT | Found in TR | Summary / evidence | Fix TASK / commit | Retest TRs | Status |
 |-----|---------------------|-----------------------|-------------|--------------------|-------------------|------------|--------|
-| _–_ | | | | | | | |
+| BUG-001 | Major / P1 | TC-041 | TR-041 | [Asset form] The message of a refused save is outside the window when the form is scrolled down ([FUN-01](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-146 | Closed |
+| BUG-002 | Major / P1 | TC-072 | TR-069 | [Nearby check] No warning when a similar asset was registered less than 30 s before Save ([FUN-02](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-150 | Closed |
+| BUG-003 | Major / P1 | TC-054 | TR-051 | [Map] The first view does not show the whole Kingdom ([FUN-03](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-149 | Closed |
+| BUG-004 | Major / P1 | TC-129 | TR-126 | [Location picker] The pin cannot be placed or moved with the keyboard ([FUN-15](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-163 | Closed |
+| BUG-005 | Major / P2 | TC-133 | TR-130 | One invalid value in the settings table makes the whole running application answer 500, sign-in included ([API-01](../05-testing/runs/2026-12-30-run-1/api/findings.json)) | fix commit after `da9e626` | TR-161 | Closed |
+| BUG-006 | Major / P1 | TC-029 | TR-029 | Valid JPEG photos with data after the end marker, as written by some phone cameras, are refused as "type not allowed" ([API-02](../05-testing/runs/2026-12-30-run-1/api/findings.json)) | fix commit after `da9e626` | TR-143, TR-164 | Closed |
+| BUG-007 | Minor / P2 | exploratory | – | [Asset form, dialogs] Save without a connection never ends and is carried out later ([FUN-04](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | see run 2 | Closed |
+| BUG-008 | Minor / P2 | TC-087 | TR-084 | [Assets list] Sorted by category, the order stays in the old language after a language switch ([FUN-05](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-152 | Closed |
+| BUG-009 | Minor / P1 | TC-027, TC-034, TC-050 | TR-027, TR-034, TR-047 | [Asset details] Who created and who updated the asset is not shown ([FUN-06, API-05](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-142, TR-145, TR-147 | Closed |
+| BUG-010 | Minor / P1 | TC-104 | TR-101 | [Dialogs, phone] A long name without spaces pushes the Archive and View buttons out of the window ([FUN-07](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-154 | Closed |
+| BUG-011 | Minor / P1 | TC-104, TC-127 | TR-101, TR-124 | [Nearby warning, phone] Button labels are cut off ([FUN-08](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-154, TR-159 | Closed |
+| BUG-012 | Minor / P1 | TC-127, TC-129 | TR-124, TR-126 | [Arabic interface] Fixed English texts for screen readers ([FUN-09](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-159, TR-163 | Closed |
+| BUG-013 | Minor / P1 | TC-029 | TR-029 | [Photo] A file with a wrong content is accepted when chosen ([FUN-10](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-143, TR-164 | Closed |
+| BUG-014 | Minor / P1 | TC-072 | TR-069 | [Nearby warning] The number of further matches is missing ([FUN-11](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | CR-012 (design corrected) | TR-150 | Closed |
+| BUG-015 | Minor / P1 | TC-129 | TR-126 | [Desktop] The focused control is hidden behind the fixed header or the action bar ([FUN-16](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-163 | Closed |
+| BUG-016 | Minor / P1 | TC-129 | TR-126 | [Keyboard] The focus is lost after some actions ([FUN-17](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-163 | Closed |
+| BUG-017 | Minor / P1 | TC-129 | TR-126 | [Dark mode] Main buttons have too little contrast under the pointer ([FUN-18](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-163 | Closed |
+| BUG-018 | Minor / P1 | TC-129 | TR-126 | [Light mode] Borders of form fields are too faint ([FUN-19](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-163 | Closed |
+| BUG-019 | Minor / P2 | TC-133 | TR-130 | The settings for name, notes and image limits have no effect in the API ([API-03](../05-testing/runs/2026-12-30-run-1/api/findings.json)) | fix commit after `da9e626` | TR-161 | Closed |
+| BUG-020 | Minor / P1 | TC-075, TC-117 | TR-072, TR-114 | A neighbour at exactly 10.0 m is not always reported ([API-04](../05-testing/runs/2026-12-30-run-1/api/findings.json)) | fix commit after `da9e626` | TR-151, TR-155 | Closed |
+| BUG-021 | Minor / P1 | TC-029, TC-123 | TR-029, TR-120 | A photo above about 6 MB gets an HTML error page instead of problem+json ([API-06, SEC-07](../05-testing/runs/2026-12-30-run-1/api/findings.json)) | fix commit after `da9e626` | TR-143, TR-164, TR-165 | Closed |
+| BUG-022 | Minor / P1 | TC-119 | TR-116 | The app is also served at /index.html without Content-Security-Policy, frame protection and Referrer-Policy ([SEC-01](../05-testing/runs/2026-12-30-run-1/sec/findings.json)) | fix commit after `da9e626` | TR-156 | Closed |
+| BUG-023 | Minor / P1 | TC-124 | TR-121 | Open high advisory in the dependencies, five moderate ones, no written acceptance and no audit in CI ([SEC-02](../05-testing/runs/2026-12-30-run-1/sec/findings.json)) | CR-012, `i18next` updated | TR-158 | Accepted for the POC; CI audit job open |
+| BUG-024 | Minor / P1 | TC-002, TC-122 | TR-002, TR-119 | After a restart of the API the lockout shows which usernames exist ([SEC-03](../05-testing/runs/2026-12-30-run-1/sec/findings.json)) | fix commit after `da9e626` | TR-166 | Closed |
+| BUG-025 | Minor / P1 | TC-122 | TR-119 | While an account is being locked, parallel sign-ins tell a correct password from a wrong one ([SEC-04](../05-testing/runs/2026-12-30-run-1/sec/findings.json)) | fix commit after `da9e626` | TR-166 | Closed |
+| BUG-026 | Minor / P2 | exploratory | – | A prepared sign-in link leaves the user on a raw error page with a stack trace ([SEC-05](../05-testing/runs/2026-12-30-run-1/sec/findings.json)) | fix commit after `da9e626` | see run 2 | Closed |
+| BUG-027 | Minor / P1 | TC-124 | TR-121 | The ASVS checklist states more than the system does (4 of 24 sampled rows) ([SEC-06](../05-testing/runs/2026-12-30-run-1/sec/findings.json)) | fix commit after `da9e626` | TR-158 | Closed |
+| BUG-028 | Trivial / P1 | TC-031 | TR-031 | [Asset name] Several spaces in a row are shown as one ([FUN-12](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-144 | Closed |
+| BUG-029 | Trivial / P1 | TC-072 | TR-069 | [Nearby warning] Name and category run together ([FUN-13](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-150 | Closed |
+| BUG-030 | Trivial / P1 | TC-028 | TR-028 | [Asset form, phone] No summary of the errors at the top ([FUN-14](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | see run 2 | Closed |
+| BUG-031 | Trivial / P1 | TC-129 | TR-126 | [User menu, category list] axe serious: hidden page parts can still take the focus ([FUN-20](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-163 | Closed |
+| BUG-032 | Trivial / P1 | TC-129 | TR-126 | [Header, phone] No space between the touch targets ([FUN-21](../05-testing/runs/2026-12-30-run-1/func/findings.json)) | fix commit after `da9e626` | TR-163 | Closed |
+| BUG-033 | Trivial / P1 | TC-121 | TR-118 | The API returns status codes that the contract does not list ([API-07](../05-testing/runs/2026-12-30-run-1/api/findings.json)) | fix commit after `da9e626` | see run 2 | Closed |
 
 ## 4. Release links
 

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Button, EmptyState } from '@dev-dga/react';
 import { useCurrentUser } from '../../app/session';
 import { useText } from '../../i18n/useText';
+import { focusSearch } from './FilterBar';
 
 /** Nothing found: clear the filter. Nothing registered yet: an Admin can add the first asset. */
 export function NoMatch({ isFiltered, onClear }: { isFiltered: boolean; onClear: () => void }) {
@@ -15,7 +16,14 @@ export function NoMatch({ isFiltered, onClear }: { isFiltered: boolean; onClear:
       title={t(isFiltered ? 'search.empty' : 'asset.none')}
       action={
         isFiltered ? (
-          <Button onClick={onClear}>{t('filter.clear')}</Button>
+          <Button
+            onClick={() => {
+              focusSearch();
+              onClear();
+            }}
+          >
+            {t('filter.clear')}
+          </Button>
         ) : isAdmin ? (
           <Button asChild>
             <Link to="/assets/new">{t('asset.add')}</Link>

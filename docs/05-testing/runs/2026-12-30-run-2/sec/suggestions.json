@@ -1,0 +1,7 @@
+[
+ "A JSON body above 6 MB gets the code IMAGE_TOO_LARGE from nginx, one of 70 KB PAYLOAD_TOO_LARGE from the API; limit the nginx answer to /api/v1/uploads/.",
+ "The redirect of /api lacks nosniff (it has HSTS). No effect in practice.",
+ "HSTS still lasts five minutes on the public demo, which uses the same template.",
+ "ga_app may still update settings, although the API never writes them.",
+ "CR-012 decisions TQ-05, 08, 10, 14 and 15 were found implemented as written, except the CI job."
+]

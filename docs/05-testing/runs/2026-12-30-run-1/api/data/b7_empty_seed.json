@@ -1,0 +1,512 @@
+{
+ "checks": [
+  {
+   "tc": "TC-091",
+   "check": "empty system 0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-093",
+   "check": "three statuses with zero",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-091",
+   "check": "empty list",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-091",
+   "check": "empty map",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-093",
+   "check": "missing status 0",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-027",
+   "check": "first number",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "11th refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "code",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "wait at most 60 s",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "false header X-Forwarded-For",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "false header X-Forwarded-For",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "false header X-Real-IP",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "false header Forwarded",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "open session not limited",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-122",
+   "check": "free afterwards",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-109",
+   "check": "refuses with one asset",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "seed production refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "reset production refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "production: nothing changed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "seed not set refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "reset not set refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "not set: nothing changed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "seed staging refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "reset staging refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "staging: nothing changed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "seed empty refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "reset empty refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "empty: nothing changed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "seed PRODUCTION refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "reset PRODUCTION refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-112",
+   "check": "PRODUCTION: nothing changed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-109",
+   "check": "seed ok under 5 min",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-109",
+   "check": "counts",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-109",
+   "check": "categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-109",
+   "check": "database",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-109",
+   "check": "accounts",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-109",
+   "check": "sign in demo.admin",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-109",
+   "check": "sign in demo.viewer",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-109",
+   "check": "passwords not in database",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-109",
+   "check": "none in another country",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-109",
+   "check": "all inside the outline",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-109",
+   "check": "second run refuses",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-109",
+   "check": "second run changes nothing",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-110",
+   "check": "statuses",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-110",
+   "check": "47/34/19",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-110",
+   "check": "30 pairs or more",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-110",
+   "check": "pair found by the API",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-113",
+   "check": "consecutive unique numbers",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-113",
+   "check": "sequence",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-113",
+   "check": "dates and stamps",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-113",
+   "check": "dates rise with numbers",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-113",
+   "check": "no history or audit table",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-113",
+   "check": "next number after the seed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-080",
+   "check": "10K search number 12",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-094",
+   "check": "10K sums",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-082",
+   "check": "10K {}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-082",
+   "check": "10K {'status': 'good'}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-082",
+   "check": "10K {'q': 'رياض'}",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-082",
+   "check": "10K {'registeredFrom': '2026-06-01', 'registeredTo",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-082",
+   "check": "10K {'categoryId': 'd9ff601d-789d-4e59-894c-87e61f",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-086",
+   "check": "10K paging no repeats",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "without --confirm refused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "nothing happened",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "reset ok",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "only handmade assets left",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "users",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "categories",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "photo objects gone",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "application works",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "number not reused",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "handmade user signs in",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "second reset harmless",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "seed refuses beside handmade data",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "bad arguments ('seed', '--count', '10')",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "bad arguments ('seed', '--count', 'abc')",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "bad arguments ('bogus',)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "tc": "TC-111",
+   "check": "bad arguments ()",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "drift": {},
+ "seen": {
+  "POST /auth/login": {
+   "200": 11,
+   "401": 4,
+   "429": 5
+  },
+  "GET /dashboard": {
+   "200": 3
+  },
+  "GET /assets": {
+   "200": 109
+  },
+  "GET /map/assets": {
+   "200": 7
+  },
+  "POST /assets": {
+   "201": 4
+  },
+  "GET /auth/me": {
+   "200": 1
+  },
+  "GET /assets/nearby": {
+   "200": 1
+  },
+  "GET /categories": {
+   "200": 1
+  },
+  "POST /users": {
+   "201": 1
+  },
+  "POST /categories": {
+   "201": 1
+  },
+  "POST /uploads/images": {
+   "201": 1
+  },
+  "PATCH /assets/{id}": {
+   "200": 1
+  },
+  "DELETE /assets/{id}": {
+   "204": 1
+  }
+ },
+ "slow": [],
+ "calls": 151
+}

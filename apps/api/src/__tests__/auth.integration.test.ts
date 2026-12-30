@@ -1,6 +1,6 @@
 import type { FastifyInstance, InjectOptions } from 'fastify';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { CLEARED_LOCKOUT } from '../auth/authenticator.js';
+import { CLEARED_LOCKOUT, forgetUnknownLogins } from '../auth/authenticator.js';
 import { hashPassword } from '../auth/password.js';
 import { SessionService } from '../auth/session-service.js';
 import { createTestDatabase, type TestDatabase } from '../db/__tests__/test-database.js';
@@ -206,6 +206,54 @@ describe('TASK-004 authentication API', () => {
         expect((await login(username)).statusCode).toBe(423);
       }
     );
+
+    it('TC-122 BUG-024 a restart does not show which usernames exist', async () => {
+      for (const username of ['viewer.one', 'nobody.here']) {
+        for (let i = 0; i < 4; i += 1) await login(username, 'Wrong1Password');
+      }
+      await app.close();
+      app = await startApp();
+      for (const username of ['viewer.one', 'nobody.here']) {
+        expect((await login(username, 'Wrong1Password')).statusCode).toBe(423);
+      }
+      const { rows } = await database.app.query('select * from unknown_logins');
+      expect(JSON.stringify(rows)).not.toContain('nobody');
+    });
+
+    it('TC-122 BUG-025 the correct password looks like the others while the account is locked', async () => {
+      for (let round = 0; round < 5; round += 1) {
+        await database.app.query('update users set failed_login_count = 4, locked_until = null');
+        const [correct, ...wrong] = await Promise.all(
+          [PASSWORD, ...Array<string>(5).fill('Wrong1Password')].map((password) =>
+            login('viewer.one', password)
+          )
+        );
+        // Either it was first and signed in, or it is refused like every attempt after the lock.
+        expect([200, 423]).toContain(correct.statusCode);
+        if (correct.statusCode === 423) {
+          expect(wrong.map((res) => res.statusCode)).toEqual([423, 423, 423, 423, 423]);
+        }
+      }
+    });
+
+    it('CR-012 forgets unknown names after 7 days, and the oldest of more than 10,000', async () => {
+      await login('nobody.here', 'Wrong1Password');
+      const count = async () =>
+        (await database.app.query('select 1 from unknown_logins')).rows.length;
+      await forgetUnknownLogins(database.db, new Date(clock + 6 * 24 * 60 * MINUTE));
+      expect(await count()).toBe(1);
+      await forgetUnknownLogins(database.db, new Date(clock + 8 * 24 * 60 * MINUTE));
+      expect(await count()).toBe(0);
+      await database.app.query(
+        `insert into unknown_logins select 'h' || i, 1, null, $1::timestamptz + i * interval '1 ms'
+         from generate_series(1, 10003) i`,
+        [new Date(clock)]
+      );
+      await forgetUnknownLogins(database.db, new Date(clock));
+      expect(await count()).toBe(10_000);
+      const { rows } = await database.app.query('select min(updated_at) as oldest from unknown_logins');
+      expect(rows[0].oldest).toEqual(new Date(clock + 4));
+    });
 
     it('TC-133 follows changed lockout settings', async () => {
       await database.app.query(

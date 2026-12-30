@@ -1,0 +1,1154 @@
+[
+ {
+  "place": "Riyadh",
+  "lat": 24.7136,
+  "lng": 46.6753,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Al Khafji",
+  "lat": 28.4342,
+  "lng": 48.4989,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Al Batha",
+  "lat": 24.2167,
+  "lng": 51.45,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Haql",
+  "lat": 29.2889,
+  "lng": 34.9386,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Najran",
+  "lat": 17.4917,
+  "lng": 44.1322,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Farasan",
+  "lat": 16.7029,
+  "lng": 42.1185,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Al Hadithah",
+  "lat": 31.44,
+  "lng": 37.15,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Al Qurayyat",
+  "lat": 31.3318,
+  "lng": 37.3428,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Turaif",
+  "lat": 31.6725,
+  "lng": 38.6637,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Arar",
+  "lat": 30.9753,
+  "lng": 41.0381,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Rafha",
+  "lat": 29.6203,
+  "lng": 43.4948,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Hafar al-Batin",
+  "lat": 28.4328,
+  "lng": 45.9708,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Ar Ruqi",
+  "lat": 29.0,
+  "lng": 46.54,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Halat Ammar",
+  "lat": 29.15,
+  "lng": 36.07,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Al Bad",
+  "lat": 28.4833,
+  "lng": 35.0167,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Maqna",
+  "lat": 28.3903,
+  "lng": 34.7467,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Ras Sheikh Humaid",
+  "lat": 28.1,
+  "lng": 34.6,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0.14
+ },
+ {
+  "place": "Duba",
+  "lat": 27.3513,
+  "lng": 35.6901,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Umluj",
+  "lat": 25.0213,
+  "lng": 37.2685,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Al Wajh",
+  "lat": 26.2286,
+  "lng": 36.4564,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0.05
+ },
+ {
+  "place": "Yanbu",
+  "lat": 24.0895,
+  "lng": 38.0618,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Rabigh",
+  "lat": 22.7986,
+  "lng": 39.0349,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "KAUST",
+  "lat": 22.3095,
+  "lng": 39.1047,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Jeddah corniche",
+  "lat": 21.6028,
+  "lng": 39.105,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Al Lith",
+  "lat": 20.15,
+  "lng": 40.27,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Al Qunfudhah",
+  "lat": 19.1264,
+  "lng": 41.0789,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Al Birk",
+  "lat": 18.2089,
+  "lng": 41.5358,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Jazan port",
+  "lat": 16.8894,
+  "lng": 42.5411,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0.53
+ },
+ {
+  "place": "Samtah",
+  "lat": 16.5961,
+  "lng": 42.9444,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "At Tuwal",
+  "lat": 16.525,
+  "lng": 42.97,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Abu Arish",
+  "lat": 16.9689,
+  "lng": 42.8325,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Fayfa",
+  "lat": 17.25,
+  "lng": 43.1,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Dhahran al-Janub",
+  "lat": 17.6631,
+  "lng": 43.52,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Sharurah",
+  "lat": 17.485,
+  "lng": 47.114,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "As Sulayyil",
+  "lat": 20.4607,
+  "lng": 45.5779,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Shaybah",
+  "lat": 22.5167,
+  "lng": 53.95,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Salwa",
+  "lat": 24.73,
+  "lng": 50.77,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0.05
+ },
+ {
+  "place": "Al Uqair",
+  "lat": 25.6433,
+  "lng": 50.2147,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Al Khobar",
+  "lat": 26.2172,
+  "lng": 50.1971,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Dammam port",
+  "lat": 26.49,
+  "lng": 50.19,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 7.59
+ },
+ {
+  "place": "Tarout",
+  "lat": 26.5706,
+  "lng": 50.0403,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 3.55
+ },
+ {
+  "place": "Ras Tanura",
+  "lat": 26.643,
+  "lng": 50.159,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Jubail",
+  "lat": 27.0046,
+  "lng": 49.646,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Safaniyah",
+  "lat": 27.98,
+  "lng": 48.77,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0.8
+ },
+ {
+  "place": "Jeddah Islamic port",
+  "lat": 21.47,
+  "lng": 39.16,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Sajid island",
+  "lat": 16.86,
+  "lng": 41.93,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0
+ },
+ {
+  "place": "Abu Ali island",
+  "lat": 27.33,
+  "lng": 49.55,
+  "expected": true,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0.17
+ },
+ {
+  "place": "Kuwait City",
+  "lat": 29.3759,
+  "lng": 47.9774,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 67.43
+ },
+ {
+  "place": "Al Wafra",
+  "lat": 28.639,
+  "lng": 47.93,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 11.44
+ },
+ {
+  "place": "Nuwaiseeb",
+  "lat": 28.57,
+  "lng": 48.39,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 3.28
+ },
+ {
+  "place": "Al Khiran",
+  "lat": 28.66,
+  "lng": 48.37,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 13.31
+ },
+ {
+  "place": "Al Salmi",
+  "lat": 29.1,
+  "lng": 46.7,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 2.54
+ },
+ {
+  "place": "Doha",
+  "lat": 25.2854,
+  "lng": 51.531,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 73.93
+ },
+ {
+  "place": "Dukhan",
+  "lat": 25.43,
+  "lng": 50.785,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 29.18
+ },
+ {
+  "place": "Al Wakrah",
+  "lat": 25.1659,
+  "lng": 51.5976,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 62.67
+ },
+ {
+  "place": "Mesaieed",
+  "lat": 24.99,
+  "lng": 51.55,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 42.54
+ },
+ {
+  "place": "Umm Bab",
+  "lat": 25.21,
+  "lng": 50.8,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 25.45
+ },
+ {
+  "place": "Manama",
+  "lat": 26.2285,
+  "lng": 50.586,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 37.0
+ },
+ {
+  "place": "Hamad Town",
+  "lat": 26.1128,
+  "lng": 50.5139,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 31.46
+ },
+ {
+  "place": "Umm an Nasan",
+  "lat": 26.15,
+  "lng": 50.4,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 19.39
+ },
+ {
+  "place": "Hawar",
+  "lat": 25.65,
+  "lng": 50.77,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 38.1
+ },
+ {
+  "place": "Abu Dhabi",
+  "lat": 24.4539,
+  "lng": 54.3773,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 192.08
+ },
+ {
+  "place": "Sila",
+  "lat": 24.03,
+  "lng": 51.76,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 10.16
+ },
+ {
+  "place": "Ruwais",
+  "lat": 24.11,
+  "lng": 52.73,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 93.61
+ },
+ {
+  "place": "Liwa",
+  "lat": 23.13,
+  "lng": 53.77,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 38.04
+ },
+ {
+  "place": "Al Ain",
+  "lat": 24.2075,
+  "lng": 55.7447,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 176.56
+ },
+ {
+  "place": "Dubai",
+  "lat": 25.2048,
+  "lng": 55.2708,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 278.28
+ },
+ {
+  "place": "Ibri",
+  "lat": 23.2257,
+  "lng": 56.5157,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 146.34
+ },
+ {
+  "place": "Muscat",
+  "lat": 23.588,
+  "lng": 58.3829,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 330.45
+ },
+ {
+  "place": "Al Mazyunah",
+  "lat": 17.84,
+  "lng": 52.65,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 144.79
+ },
+ {
+  "place": "Salalah",
+  "lat": 17.0151,
+  "lng": 54.0924,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 281.96
+ },
+ {
+  "place": "Sana'a",
+  "lat": 15.3694,
+  "lng": 44.191,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 179.37
+ },
+ {
+  "place": "Sa'dah",
+  "lat": 16.94,
+  "lng": 43.7639,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 43.18
+ },
+ {
+  "place": "Haradh",
+  "lat": 16.41,
+  "lng": 43.05,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 12.46
+ },
+ {
+  "place": "Midi",
+  "lat": 16.32,
+  "lng": 42.81,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 6.14
+ },
+ {
+  "place": "Al Abr",
+  "lat": 16.15,
+  "lng": 47.24,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 89.02
+ },
+ {
+  "place": "Thamud",
+  "lat": 17.3,
+  "lng": 49.92,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 156.25
+ },
+ {
+  "place": "Amman",
+  "lat": 31.9539,
+  "lng": 35.9106,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 111.58
+ },
+ {
+  "place": "Aqaba",
+  "lat": 29.532,
+  "lng": 35.0063,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 20.71
+ },
+ {
+  "place": "Tala Bay",
+  "lat": 29.408,
+  "lng": 34.978,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 6.66
+ },
+ {
+  "place": "Maan",
+  "lat": 30.1962,
+  "lng": 35.7341,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 101.06
+ },
+ {
+  "place": "Al Mudawwarah",
+  "lat": 29.32,
+  "lng": 35.99,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 13.82
+ },
+ {
+  "place": "Azraq",
+  "lat": 31.83,
+  "lng": 36.82,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 39.96
+ },
+ {
+  "place": "Baghdad",
+  "lat": 33.3152,
+  "lng": 44.3661,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 327.2
+ },
+ {
+  "place": "Basra",
+  "lat": 30.5085,
+  "lng": 47.7804,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 171.49
+ },
+ {
+  "place": "As Samawah",
+  "lat": 31.33,
+  "lng": 45.28,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 217.98
+ },
+ {
+  "place": "Nukhayb",
+  "lat": 32.04,
+  "lng": 42.25,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 100.0
+ },
+ {
+  "place": "Rutbah",
+  "lat": 33.04,
+  "lng": 40.28,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 118.61
+ },
+ {
+  "place": "Eilat",
+  "lat": 29.5577,
+  "lng": 34.9519,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 22.94
+ },
+ {
+  "place": "Taba",
+  "lat": 29.49,
+  "lng": 34.89,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 16.5
+ },
+ {
+  "place": "Nuweiba",
+  "lat": 29.03,
+  "lng": 34.66,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 18.84
+ },
+ {
+  "place": "Dahab",
+  "lat": 28.5,
+  "lng": 34.51,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 24.76
+ },
+ {
+  "place": "Sharm el-Sheikh",
+  "lat": 27.9158,
+  "lng": 34.33,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 30.57
+ },
+ {
+  "place": "Cairo",
+  "lat": 30.0444,
+  "lng": 31.2357,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 364.89
+ },
+ {
+  "place": "Tiran",
+  "lat": 27.95,
+  "lng": 34.56,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 10.38
+ },
+ {
+  "place": "Sanafir",
+  "lat": 27.94,
+  "lng": 34.68,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 11.24
+ },
+ {
+  "place": "Damascus",
+  "lat": 33.5138,
+  "lng": 36.2765,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 233.63
+ },
+ {
+  "place": "Port Sudan",
+  "lat": 19.6158,
+  "lng": 37.2164,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 261.94
+ },
+ {
+  "place": "Massawa",
+  "lat": 15.6097,
+  "lng": 39.45,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 282.78
+ },
+ {
+  "place": "Dahlak",
+  "lat": 15.65,
+  "lng": 40.1,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 221.2
+ },
+ {
+  "place": "Bushehr",
+  "lat": 28.9684,
+  "lng": 50.8385,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 214.85
+ },
+ {
+  "place": "Farsi island",
+  "lat": 27.993,
+  "lng": 50.172,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 88.73
+ },
+ {
+  "place": "London",
+  "lat": 51.5074,
+  "lng": -0.1278,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 3397.56
+ },
+ {
+  "place": "Null Island",
+  "lat": 0.0,
+  "lng": 0.0,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 4948.33
+ },
+ {
+  "place": "Open Red Sea",
+  "lat": 21.0,
+  "lng": 38.0,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 117.5
+ },
+ {
+  "place": "Open Gulf",
+  "lat": 27.0,
+  "lng": 51.0,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 91.42
+ },
+ {
+  "place": "Gulf of Aqaba middle",
+  "lat": 28.75,
+  "lng": 34.6,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 19.18
+ },
+ {
+  "place": "swapped Riyadh",
+  "lat": 46.6753,
+  "lng": 24.7136,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 1929.79
+ },
+ {
+  "place": "negative Riyadh",
+  "lat": -24.7136,
+  "lng": 46.6753,
+  "expected": false,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 4585.48
+ },
+ {
+  "place": "Al Kharkhir?(coordinate unverified)",
+  "lat": 18.87,
+  "lng": 51.13,
+  "expected": null,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 1.33
+ },
+ {
+  "place": "Karan",
+  "lat": 27.717,
+  "lng": 49.822,
+  "expected": null,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 46.21
+ },
+ {
+  "place": "Jana",
+  "lat": 27.367,
+  "lng": 49.9,
+  "expected": null,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 21.48
+ },
+ {
+  "place": "Jurayd",
+  "lat": 27.19,
+  "lng": 49.87,
+  "expected": null,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 22.86
+ },
+ {
+  "place": "Arabiyah",
+  "lat": 27.78,
+  "lng": 50.175,
+  "expected": null,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 70.12
+ },
+ {
+  "place": "Harqus",
+  "lat": 27.94,
+  "lng": 49.68,
+  "expected": null,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 61.66
+ },
+ {
+  "place": "Kurayn",
+  "lat": 27.65,
+  "lng": 49.82,
+  "expected": null,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 39.05
+ },
+ {
+  "place": "Shura",
+  "lat": 25.54,
+  "lng": 36.86,
+  "expected": null,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0.04
+ },
+ {
+  "place": "Ummahat",
+  "lat": 25.64,
+  "lng": 36.54,
+  "expected": null,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 0.01
+ },
+ {
+  "place": "Numan",
+  "lat": 27.1,
+  "lng": 35.76,
+  "expected": null,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 6.05
+ },
+ {
+  "place": "Sindalah",
+  "lat": 27.91,
+  "lng": 35.22,
+  "expected": null,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 5.4
+ },
+ {
+  "place": "Jabal Hassan",
+  "lat": 24.99,
+  "lng": 37.08,
+  "expected": null,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 16.83
+ },
+ {
+  "place": "Marka",
+  "lat": 18.22,
+  "lng": 41.33,
+  "expected": null,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 16.26
+ },
+ {
+  "place": "Dumsuk",
+  "lat": 16.55,
+  "lng": 42.05,
+  "expected": null,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 9.17
+ },
+ {
+  "place": "Zufaf",
+  "lat": 16.72,
+  "lng": 41.76,
+  "expected": null,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 9.22
+ },
+ {
+  "place": "Zakhnuniyah",
+  "lat": 25.55,
+  "lng": 50.34,
+  "expected": null,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 3.97
+ },
+ {
+  "place": "Qishran",
+  "lat": 20.25,
+  "lng": 40.0,
+  "expected": null,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 2.1
+ },
+ {
+  "place": "Jabal as Sabaya",
+  "lat": 18.58,
+  "lng": 40.9,
+  "expected": null,
+  "create": 422,
+  "edit": 422,
+  "km_to_ksa_land": 35.25
+ },
+ {
+  "place": "King Fahd Causeway (Saudi half)",
+  "lat": 26.18,
+  "lng": 50.28,
+  "expected": null,
+  "create": 201,
+  "edit": 200,
+  "km_to_ksa_land": 6.97
+ }
+]

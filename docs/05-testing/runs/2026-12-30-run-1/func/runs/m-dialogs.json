@@ -1,0 +1,908 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/qa-output/func/scripts/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "pw.config.ts",
+      "m-dialogs.spec.ts"
+    ],
+    "configFile": "/home/claude/qa-output/func/scripts/pw.config.ts",
+    "rootDir": "/home/claude/qa-output/func/scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/func-out/m-dialogs",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/func-out/m-dialogs",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/claude/qa-output/func/scripts",
+        "snapshotDir": "/home/claude/qa-output/func/scripts",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://localhost:9111",
+          "ignoreHTTPSErrors": true,
+          "trace": "off",
+          "screenshot": "only-on-failure",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "actionTimeout": 10000,
+          "launchOptions": {
+            "args": [
+              "--disable-background-networking",
+              "--disable-component-update"
+            ],
+            "executablePath": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/qa-output/func/scripts/../runs/m-dialogs.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "m-dialogs.spec.ts",
+      "file": "m-dialogs.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "DIALOG [ar] 360px: from which name length is the dialog cut off",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15138,
+                  "error": {
+                    "message": "Error: words: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: words: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                      "column": 375,
+                      "line": 9
+                    },
+                    "snippet": " \u001b[90m  7 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/assets/${a.id}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'archive.action'\u001b[39m)\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alertdialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m s \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'archive.submit'\u001b[39m) }))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (n \u001b[33m===\u001b[39m \u001b[32m'100'\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`archive-cut-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m  8 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/assets/new'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m gps(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[33mP\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=name]'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'x'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m pickCategory(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m catName(c\u001b[33m,\u001b[39m l))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(q)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m v \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m,\u001b[39m g \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'nearby.continue'\u001b[39m) }))\u001b[33m,\u001b[39m k \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'nearby.adjust'\u001b[39m) }))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (n \u001b[33m===\u001b[39m \u001b[32m'words'\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`nearby-words-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m     console\u001b[33m.\u001b[39mlog(n\u001b[33m.\u001b[39mpadEnd(\u001b[35m6\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'archive button'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(s)\u001b[33m,\u001b[39m \u001b[32m'| nearby View'\u001b[39m\u001b[33m,\u001b[39m v\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m'| continue'\u001b[39m\u001b[33m,\u001b[39m g\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m g\u001b[33m.\u001b[39mtruncated\u001b[33m,\u001b[39m \u001b[32m'| cancel'\u001b[39m\u001b[33m,\u001b[39m k\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m'truncated'\u001b[39m\u001b[33m,\u001b[39m k\u001b[33m.\u001b[39mtruncated)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(s\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m`${n}: archive`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'100%'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(v\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m`${n}: view`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'100%'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(k\u001b[33m.\u001b[39mtruncated\u001b[33m,\u001b[39m \u001b[32m`${n}: label of Cancel`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 10 |\u001b[39m   }\n \u001b[90m 11 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: words: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 20: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 30: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m100\u001b[27m%\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m73\u001b[27m%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 30: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 260,
+                        "line": 9
+                      },
+                      "message": "Error: 40: archive\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m100\u001b[27m%\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m96\u001b[27m%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                    ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:260"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 40: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 40: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 260,
+                        "line": 9
+                      },
+                      "message": "Error: 60: archive\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m100\u001b[27m%\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m29\u001b[27m%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                    ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:260"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 60: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 60: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 260,
+                        "line": 9
+                      },
+                      "message": "Error: 100: archive\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                    ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:260"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 100: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 100: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: url: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: url: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "words  archive button {\"visible\":\"100%\",\"w\":150,\"truncated\":false} | nearby View 100% | continue 100% \u001b[33mtrue\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "20     archive button {\"visible\":\"100%\",\"w\":150,\"truncated\":false} | nearby View 100% | continue 100% \u001b[33mtrue\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "30     archive button {\"visible\":\"100%\",\"w\":150,\"truncated\":false} | nearby View 73% | continue 100% \u001b[33mtrue\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "40     archive button {\"visible\":\"96%\",\"w\":165,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mtrue\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "60     archive button {\"visible\":\"29%\",\"w\":251,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mtrue\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "100    archive button {\"visible\":\"0%\",\"w\":422,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mtrue\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "url    archive button {\"visible\":\"100%\",\"w\":150,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mtrue\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:57:50.497Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/m-dialogs/m-dialogs-DIALOG-ar-360px--69862-ength-is-the-dialog-cut-off-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/m-dialogs/m-dialogs-DIALOG-ar-360px--69862-ength-is-the-dialog-cut-off-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                    "column": 375,
+                    "line": 9
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cbe32f1049ea9fe19272-9b0b3f1123a7b9f87bb9",
+          "file": "m-dialogs.spec.ts",
+          "line": 3,
+          "column": 52
+        },
+        {
+          "title": "DIALOG [ar] 390px: from which name length is the dialog cut off",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15178,
+                  "error": {
+                    "message": "Error: words: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: words: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                      "column": 375,
+                      "line": 9
+                    },
+                    "snippet": " \u001b[90m  7 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/assets/${a.id}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'archive.action'\u001b[39m)\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alertdialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m s \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'archive.submit'\u001b[39m) }))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (n \u001b[33m===\u001b[39m \u001b[32m'100'\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`archive-cut-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m  8 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/assets/new'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m gps(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[33mP\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=name]'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'x'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m pickCategory(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m catName(c\u001b[33m,\u001b[39m l))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(q)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m v \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m,\u001b[39m g \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'nearby.continue'\u001b[39m) }))\u001b[33m,\u001b[39m k \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'nearby.adjust'\u001b[39m) }))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (n \u001b[33m===\u001b[39m \u001b[32m'words'\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`nearby-words-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m     console\u001b[33m.\u001b[39mlog(n\u001b[33m.\u001b[39mpadEnd(\u001b[35m6\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'archive button'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(s)\u001b[33m,\u001b[39m \u001b[32m'| nearby View'\u001b[39m\u001b[33m,\u001b[39m v\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m'| continue'\u001b[39m\u001b[33m,\u001b[39m g\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m g\u001b[33m.\u001b[39mtruncated\u001b[33m,\u001b[39m \u001b[32m'| cancel'\u001b[39m\u001b[33m,\u001b[39m k\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m'truncated'\u001b[39m\u001b[33m,\u001b[39m k\u001b[33m.\u001b[39mtruncated)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(s\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m`${n}: archive`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'100%'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(v\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m`${n}: view`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'100%'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(k\u001b[33m.\u001b[39mtruncated\u001b[33m,\u001b[39m \u001b[32m`${n}: label of Cancel`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 10 |\u001b[39m   }\n \u001b[90m 11 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: words: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 20: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 30: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 40: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 40: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 260,
+                        "line": 9
+                      },
+                      "message": "Error: 60: archive\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"1\u001b[7m00\u001b[27m%\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m4\u001b[27m1%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                    ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:260"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 60: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 60: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 260,
+                        "line": 9
+                      },
+                      "message": "Error: 100: archive\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                    ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:260"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 100: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 100: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: url: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m4\u001b[27m0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: url: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "words  archive button {\"visible\":\"100%\",\"w\":165,\"truncated\":false} | nearby View 100% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "20     archive button {\"visible\":\"100%\",\"w\":165,\"truncated\":false} | nearby View 100% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "30     archive button {\"visible\":\"100%\",\"w\":165,\"truncated\":false} | nearby View 100% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "40     archive button {\"visible\":\"100%\",\"w\":165,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "60     archive button {\"visible\":\"41%\",\"w\":251,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "100    archive button {\"visible\":\"0%\",\"w\":422,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "url    archive button {\"visible\":\"100%\",\"w\":165,\"truncated\":false} | nearby View 40% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:58:06.699Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/m-dialogs/m-dialogs-DIALOG-ar-390px--b81f1-ength-is-the-dialog-cut-off-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/m-dialogs/m-dialogs-DIALOG-ar-390px--b81f1-ength-is-the-dialog-cut-off-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                    "column": 375,
+                    "line": 9
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cbe32f1049ea9fe19272-6240c0bbcf3825b1f7ec",
+          "file": "m-dialogs.spec.ts",
+          "line": 3,
+          "column": 52
+        },
+        {
+          "title": "DIALOG [en] 360px: from which name length is the dialog cut off",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15431,
+                  "error": {
+                    "message": "Error: words: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: words: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                      "column": 375,
+                      "line": 9
+                    },
+                    "snippet": " \u001b[90m  7 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/assets/${a.id}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'archive.action'\u001b[39m)\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alertdialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m s \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'archive.submit'\u001b[39m) }))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (n \u001b[33m===\u001b[39m \u001b[32m'100'\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`archive-cut-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m  8 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/assets/new'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m gps(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[33mP\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=name]'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'x'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m pickCategory(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m catName(c\u001b[33m,\u001b[39m l))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(q)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m v \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m,\u001b[39m g \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'nearby.continue'\u001b[39m) }))\u001b[33m,\u001b[39m k \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'nearby.adjust'\u001b[39m) }))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (n \u001b[33m===\u001b[39m \u001b[32m'words'\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`nearby-words-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m     console\u001b[33m.\u001b[39mlog(n\u001b[33m.\u001b[39mpadEnd(\u001b[35m6\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'archive button'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(s)\u001b[33m,\u001b[39m \u001b[32m'| nearby View'\u001b[39m\u001b[33m,\u001b[39m v\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m'| continue'\u001b[39m\u001b[33m,\u001b[39m g\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m g\u001b[33m.\u001b[39mtruncated\u001b[33m,\u001b[39m \u001b[32m'| cancel'\u001b[39m\u001b[33m,\u001b[39m k\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m'truncated'\u001b[39m\u001b[33m,\u001b[39m k\u001b[33m.\u001b[39mtruncated)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(s\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m`${n}: archive`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'100%'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(v\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m`${n}: view`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'100%'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(k\u001b[33m.\u001b[39mtruncated\u001b[33m,\u001b[39m \u001b[32m`${n}: label of Cancel`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 10 |\u001b[39m   }\n \u001b[90m 11 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: words: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 20: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 30: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m100\u001b[27m%\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m73\u001b[27m%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 30: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 260,
+                        "line": 9
+                      },
+                      "message": "Error: 40: archive\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m100\u001b[27m%\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m96\u001b[27m%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                    ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:260"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 40: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 40: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 260,
+                        "line": 9
+                      },
+                      "message": "Error: 60: archive\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m100\u001b[27m%\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m29\u001b[27m%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                    ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:260"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 60: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 60: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 260,
+                        "line": 9
+                      },
+                      "message": "Error: 100: archive\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                    ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:260"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 100: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 100: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: url: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: url: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "words  archive button {\"visible\":\"100%\",\"w\":150,\"truncated\":false} | nearby View 100% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "20     archive button {\"visible\":\"100%\",\"w\":150,\"truncated\":false} | nearby View 100% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "30     archive button {\"visible\":\"100%\",\"w\":150,\"truncated\":false} | nearby View 73% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "40     archive button {\"visible\":\"96%\",\"w\":165,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "60     archive button {\"visible\":\"29%\",\"w\":251,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "100    archive button {\"visible\":\"0%\",\"w\":422,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "url    archive button {\"visible\":\"100%\",\"w\":150,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:58:22.646Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/m-dialogs/m-dialogs-DIALOG-en-360px--ce2a6-ength-is-the-dialog-cut-off-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/m-dialogs/m-dialogs-DIALOG-en-360px--ce2a6-ength-is-the-dialog-cut-off-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                    "column": 375,
+                    "line": 9
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cbe32f1049ea9fe19272-85d2aca9bb2e16c45c18",
+          "file": "m-dialogs.spec.ts",
+          "line": 3,
+          "column": 52
+        },
+        {
+          "title": "DIALOG [en] 390px: from which name length is the dialog cut off",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15259,
+                  "error": {
+                    "message": "Error: words: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                    "stack": "Error: words: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375",
+                    "location": {
+                      "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                      "column": 375,
+                      "line": 9
+                    },
+                    "snippet": " \u001b[90m  7 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m`/assets/${a.id}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'archive.action'\u001b[39m)\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alertdialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m s \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'archive.submit'\u001b[39m) }))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (n \u001b[33m===\u001b[39m \u001b[32m'100'\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`archive-cut-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m  8 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/assets/new'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m gps(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m \u001b[33mP\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=name]'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'x'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m pickCategory(page\u001b[33m,\u001b[39m l\u001b[33m,\u001b[39m catName(c\u001b[33m,\u001b[39m l))\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m save(page\u001b[33m,\u001b[39m l)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m q \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(q)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m v \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m,\u001b[39m g \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'nearby.continue'\u001b[39m) }))\u001b[33m,\u001b[39m k \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m inside(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m t(\u001b[32m'nearby.adjust'\u001b[39m) }))\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (n \u001b[33m===\u001b[39m \u001b[32m'words'\u001b[39m) \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m`nearby-words-${w}-${l}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m     console\u001b[33m.\u001b[39mlog(n\u001b[33m.\u001b[39mpadEnd(\u001b[35m6\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'archive button'\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(s)\u001b[33m,\u001b[39m \u001b[32m'| nearby View'\u001b[39m\u001b[33m,\u001b[39m v\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m'| continue'\u001b[39m\u001b[33m,\u001b[39m g\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m g\u001b[33m.\u001b[39mtruncated\u001b[33m,\u001b[39m \u001b[32m'| cancel'\u001b[39m\u001b[33m,\u001b[39m k\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m'truncated'\u001b[39m\u001b[33m,\u001b[39m k\u001b[33m.\u001b[39mtruncated)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(s\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m`${n}: archive`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'100%'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(v\u001b[33m.\u001b[39mvisible\u001b[33m,\u001b[39m \u001b[32m`${n}: view`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'100%'\u001b[39m)\u001b[33m;\u001b[39m expect\u001b[33m.\u001b[39msoft(k\u001b[33m.\u001b[39mtruncated\u001b[33m,\u001b[39m \u001b[32m`${n}: label of Cancel`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                                                                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 10 |\u001b[39m   }\n \u001b[90m 11 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: words: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 20: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 30: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 40: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 40: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 260,
+                        "line": 9
+                      },
+                      "message": "Error: 60: archive\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"1\u001b[7m00\u001b[27m%\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m4\u001b[27m1%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                    ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:260"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 60: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 60: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 260,
+                        "line": 9
+                      },
+                      "message": "Error: 100: archive\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                    ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:260"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: 100: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: 100: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 311,
+                        "line": 9
+                      },
+                      "message": "Error: url: view\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m10\u001b[27m0%\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m4\u001b[27m0%\"\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:311"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                        "column": 375,
+                        "line": 9
+                      },
+                      "message": "Error: url: label of Cancel\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   7 |     await page.goto(`/assets/${a.id}`); await page.getByRole('button', { name: t('archive.action'), exact: true }).click(); await page.waitForTimeout(400); const d = page.getByRole('alertdialog'); const s = await inside(page, d.getByRole('button', { name: t('archive.submit') })); if (n === '100') await shot(page, `archive-cut-${w}-${l}`); await page.keyboard.press('Escape');\n   8 |     await page.goto('/assets/new'); await gps(page, l, P); await page.locator('[name=name]').fill('x'); await pickCategory(page, l, catName(c, l)); await save(page, l).click(); const q = page.getByRole('dialog'); await expect(q).toBeVisible(); await page.waitForTimeout(400); const v = await inside(page, q.getByRole('link').first()), g = await inside(page, q.getByRole('button', { name: t('nearby.continue') })), k = await inside(page, q.getByRole('button', { name: t('nearby.adjust') })); if (n === 'words') await shot(page, `nearby-words-${w}-${l}`);\n>  9 |     console.log(n.padEnd(6), 'archive button', JSON.stringify(s), '| nearby View', v.visible, '| continue', g.visible, g.truncated, '| cancel', k.visible, 'truncated', k.truncated); await page.keyboard.press('Escape'); expect.soft(s.visible, `${n}: archive`).toBe('100%'); expect.soft(v.visible, `${n}: view`).toBe('100%'); expect.soft(k.truncated, `${n}: label of Cancel`).toBe(false);\n     |                                                                                                                                                                                                                                                                                                                                                                                       ^\n  10 |   }\n  11 | });\n  12 |\n    at /home/claude/qa-output/func/scripts/m-dialogs.spec.ts:9:375"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "words  archive button {\"visible\":\"100%\",\"w\":165,\"truncated\":false} | nearby View 100% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "20     archive button {\"visible\":\"100%\",\"w\":165,\"truncated\":false} | nearby View 100% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "30     archive button {\"visible\":\"100%\",\"w\":165,\"truncated\":false} | nearby View 100% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "40     archive button {\"visible\":\"100%\",\"w\":165,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "60     archive button {\"visible\":\"41%\",\"w\":251,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "100    archive button {\"visible\":\"0%\",\"w\":422,\"truncated\":false} | nearby View 0% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    },
+                    {
+                      "text": "url    archive button {\"visible\":\"100%\",\"w\":165,\"truncated\":false} | nearby View 40% | continue 100% \u001b[33mfalse\u001b[39m | cancel 100% truncated \u001b[33mtrue\u001b[39m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T01:58:38.860Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/tmp/func-out/m-dialogs/m-dialogs-DIALOG-en-390px--e7b9f-ength-is-the-dialog-cut-off-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/func-out/m-dialogs/m-dialogs-DIALOG-en-390px--e7b9f-ength-is-the-dialog-cut-off-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/qa-output/func/scripts/m-dialogs.spec.ts",
+                    "column": 375,
+                    "line": 9
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "cbe32f1049ea9fe19272-1b7790cd213e73343a5e",
+          "file": "m-dialogs.spec.ts",
+          "line": 3,
+          "column": 52
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T01:57:49.751Z",
+    "duration": 64661.049999999996,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}
